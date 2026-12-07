@@ -162,8 +162,8 @@ main section:not(.ds-card) > h2 { border-top: var(--border-heavy) solid var(--cs
 .headline-number { font-size: var(--fs-h4); margin: var(--space-1) var(--space-0); }
 .headline-number .num-value { font-family: var(--font-headline); font-weight: var(--fw-black); color: var(--cs-navy); }
 .num-value { font-variant-numeric: lining-nums tabular-nums; }
-.num-label { color: var(--color-text-muted); }
-.headline-number .num-label { font-size: var(--fs-body); }
+.num-label, .num-years { color: var(--color-text-muted); }
+.headline-number .num-label, .headline-number .num-years { font-size: var(--fs-body); }
 .range-text { font-variant-numeric: lining-nums tabular-nums; }
 
 /* scenario cards */
@@ -211,6 +211,7 @@ main section:not(.ds-card) > h2 { border-top: var(--border-heavy) solid var(--cs
 .data-table thead th { background: var(--color-surface); border-bottom: var(--border-thick) solid var(--cs-navy); font-family: var(--font-display); font-weight: var(--fw-bold); letter-spacing: var(--ls-tag); text-transform: uppercase; color: var(--cs-navy); font-size: var(--fs-caption); vertical-align: bottom; }
 .data-table tbody th { font-weight: var(--fw-bold); }
 .data-table th .small, .data-table th .muted { font-weight: var(--fw-regular); }
+.data-table th .th-years { display: block; font-weight: var(--fw-regular); letter-spacing: normal; text-transform: none; }
 .data-table .num-col { text-align: right; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
 .warning-row td { background: var(--color-warning-bg); border-left: var(--border-heavy) solid var(--color-warning-border); }
 .illustration-row th, .illustration-row td { background: var(--color-surface); border-top: var(--border-thick) dashed var(--cs-navy); }

@@ -12,7 +12,7 @@ import { Button } from '../components/ds/Button.tsx';
 import { TourStart } from '../components/Tour.tsx';
 import { Checkbox } from '../components/ds/Checkbox.tsx';
 import { StatCallout } from '../components/ds/StatCallout.tsx';
-import { fmtCount, fmtShare } from '../lib/format.ts';
+import { fmtCount, fmtShare, horizonText } from '../lib/format.ts';
 import { SHORT, stateName } from '../lib/names.ts';
 import { rankIncrements, registerLookup, scenarioView, type ScenarioView } from '../lib/viewmodel.ts';
 import { countyTable, saveFile, toCSV, viewTable } from '../lib/downloads.ts';
@@ -41,10 +41,10 @@ function Landing() {
             <tr>
               <th scope="col">State</th>
               <th scope="col" className="num-col">
-                <Term term="baseline">Baseline</Term>, permits
+                <Term term="baseline">Baseline</Term>, permits over 2026-2030
               </th>
               <th scope="col" className="num-col">
-                <Term term="combined">All five together</Term> (illustration), permits added
+                <Term term="combined">All five together</Term> (illustration), permits added over 2026-2030
               </th>
               <th scope="col" className="num-col">Share of the baseline</th>
             </tr>
@@ -130,6 +130,7 @@ function CompareTable({ r, views }: { r: Results; views: ScenarioView[] }) {
   const anyAdjusted = views.some((v) => v.adjusted.exactness !== 'unchanged');
   const caseDefault = views.every((v) => v.caseKey === 'register_default');
   const combined = r.combined;
+  const years = horizonText(r.baseline.forecast_years);
   return (
     <section aria-labelledby="compare-h" data-tour="compare">
       <h2 id="compare-h">Compare the reforms</h2>
@@ -144,10 +145,10 @@ function CompareTable({ r, views }: { r: Results; views: ScenarioView[] }) {
             <tr>
               <th scope="col">Rank</th>
               <th scope="col">Reform</th>
-              <th scope="col" className="num-col">Low, permits</th>
-              <th scope="col" className="num-col">Middle, permits</th>
-              <th scope="col" className="num-col">High, permits</th>
-              {anyAdjusted && <th scope="col" className="num-col">With your assumptions, permits</th>}
+              <th scope="col" className="num-col">Low, permits <span className="th-years">{years}</span></th>
+              <th scope="col" className="num-col">Middle, permits <span className="th-years">{years}</span></th>
+              <th scope="col" className="num-col">High, permits <span className="th-years">{years}</span></th>
+              {anyAdjusted && <th scope="col" className="num-col">With your assumptions, permits <span className="th-years">{years}</span></th>}
               <th scope="col">Status</th>
               <th scope="col">Benchmark (own unit, not ranked)</th>
             </tr>

@@ -48,6 +48,11 @@ export function statusLabel(s: string): string {
   return STATUS_LABELS[s] ?? s;
 }
 
+/** "over 2026-2030": the years a standalone permit count covers (the ramp makes years unequal, so never a per-year average). */
+export function horizonText(years: number[]): string {
+  return `over ${years[0]}-${years[years.length - 1]}`;
+}
+
 /** "a, b and c" */
 export function joinWords(items: string[]): string {
   if (items.length <= 1) return items.join('');

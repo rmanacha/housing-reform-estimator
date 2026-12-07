@@ -169,7 +169,7 @@ function Cases({ s }: { s: Scenario }) {
           <StatusBadge status={sel.status} />
         </p>
         <p>
-          <Num value={sel.estimate_permits.mid} outcome="permits" /> (<RangeText v={sel.estimate_permits} outcome="permits" />); in
+          <Num value={sel.estimate_permits.mid} outcome="permits" years={s.increment.years} /> (<RangeText v={sel.estimate_permits} outcome="permits" />); in
           the source's unit <Num value={sel.estimate.mid} outcome={sel.outcome} linked={false} />.
         </p>
         <p className="small">What this case assumes:</p>
@@ -195,7 +195,7 @@ function Joint({ s }: { s: Scenario }) {
           return (
             <Card key={d} eyebrow={d === 'favorable' ? 'Joint favorable' : 'Joint unfavorable'} title={`Every assumption at its ${d === 'favorable' ? 'most' : 'least'} favorable end`} titleAs="h3">
               <p className="headline-number">
-                <Num value={j.value} outcome="permits" />
+                <Num value={j.value} outcome="permits" years={s.increment.years} />
               </p>
               <p className="small">{j.reading}</p>
               <details className="details">
@@ -469,7 +469,7 @@ function ScenarioBody({ r, name }: { r: Results; name: ScenarioName }) {
             </dt>
             <dd>
               <span className="headline-number">
-                <Num value={v.increment.mid} outcome="permits" />
+                <Num value={v.increment.mid} outcome="permits" years={v.years} />
               </span>{' '}
               (<RangeText v={v.increment} outcome="permits" />)
               {name === 'adu' && (
@@ -486,7 +486,7 @@ function ScenarioBody({ r, name }: { r: Results; name: ScenarioName }) {
               <Term term="total">Total</Term>
             </dt>
             <dd>
-              <Num value={v.total.mid} outcome="permits" /> (<RangeText v={v.total} outcome="permits" />). {s.total.pairing_rule}
+              <Num value={v.total.mid} outcome="permits" years={v.years} /> (<RangeText v={v.total} outcome="permits" />). {s.total.pairing_rule}
             </dd>
           </div>
         </dl>

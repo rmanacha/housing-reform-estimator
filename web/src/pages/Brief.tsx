@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { useShared, useView } from '../app/context.tsx';
 import { NeedState, StateResults } from '../components/StateResults.tsx';
 import { cliCommand } from '../engine/rescale.ts';
-import { fmtCount, fmtShare, outcomeLabel, statusLabel } from '../lib/format.ts';
+import { fmtCount, fmtShare, horizonText, outcomeLabel, statusLabel } from '../lib/format.ts';
 import { SHORT, stateName } from '../lib/names.ts';
 import { registerLookup, scenarioView } from '../lib/viewmodel.ts';
 import { SITE_URL } from '../content/site.ts';
@@ -19,6 +19,7 @@ function BriefBody({ r }: { r: Results }) {
   const b = r.baseline;
   const changed = Object.keys(view.settings);
   const caseLabel = views[0]?.caseLabel ?? '';
+  const years = horizonText(b.forecast_years);
   return (
     <article className="brief">
       <p className="no-print">
@@ -38,10 +39,10 @@ function BriefBody({ r }: { r: Results }) {
       </header>
       <h2>If nothing changes</h2>
       <p>
-        <strong>{fmtCount(b.state.mid)} permits</strong> over five years (range {fmtCount(b.state.low)} to {fmtCount(b.state.high)} permits).{' '}
+        <strong>{fmtCount(b.state.mid)} permits</strong> {years} (range {fmtCount(b.state.low)} to {fmtCount(b.state.high)} permits).{' '}
         {b.band_rule.reading}
       </p>
-      <h2>What each reform adds over current law</h2>
+      <h2>What each reform adds over current law, permits {years}</h2>
       <table className="data-table brief-table">
         <thead>
           <tr>

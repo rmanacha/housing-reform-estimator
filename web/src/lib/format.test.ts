@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fmtCount, fmtShare, outcomeLabel } from './format.ts';
+import { fmtCount, fmtShare, horizonText, outcomeLabel } from './format.ts';
 
 test('counts, shares and labels', () => {
   assert.equal(fmtCount(24250), '24,250');
@@ -12,4 +12,8 @@ test('counts, shares and labels', () => {
   assert.equal(fmtShare(0.000126), 'under 0.1%');
   assert.equal(outcomeLabel('cost_response_proxy'), 'cost-response permits');
   assert.equal(outcomeLabel('completed_homes'), 'completed homes');
+});
+
+test('a standalone permit count names its years, never a per-year average', () => {
+  assert.equal(horizonText([2026, 2027, 2028, 2029, 2030]), 'over 2026-2030');
 });

@@ -1,5 +1,5 @@
 // Every number from the bundle is shown with its outcome label (decision 30).
-import { fmtCount, OUTCOME_LABELS, outcomeLabel } from '../lib/format.ts';
+import { fmtCount, horizonText, OUTCOME_LABELS, outcomeLabel } from '../lib/format.ts';
 import type { LMH, Outcome } from '../types/results.ts';
 import { Term } from './Term.tsx';
 
@@ -14,10 +14,12 @@ export function Label({ outcome, linked = true }: { outcome: Outcome | string; l
   );
 }
 
-export function Num({ value, outcome, linked = true }: { value: number; outcome: Outcome | string; linked?: boolean }) {
+/** A count with its outcome label; `years` adds the horizon ("5,058 permits over 2026-2030") where the number stands alone. */
+export function Num({ value, outcome, linked = true, years }: { value: number; outcome: Outcome | string; linked?: boolean; years?: number[] }) {
   return (
     <span className="num">
       <span className="num-value">{fmtCount(value)}</span> <Label outcome={outcome} linked={linked} />
+      {years && <span className="num-years"> {horizonText(years)}</span>}
     </span>
   );
 }

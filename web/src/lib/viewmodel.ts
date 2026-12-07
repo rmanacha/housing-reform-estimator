@@ -17,6 +17,8 @@ export interface ScenarioView {
   delay: number;
   /** The increment in permits under the selected case (the register default unless a case is chosen). */
   increment: LMH;
+  /** The forecast years the increment and total cover. */
+  years: number[];
   total: LMH;
   /** Increment x completed homes per permit (shown beside ADU permits). */
   homes: LMH;
@@ -78,6 +80,7 @@ export function scenarioView(
     share: key === 'register_default' ? s.increment.newly_affected_share : cs.newly_affected_share,
     delay: cs.delay_years,
     increment,
+    years: s.increment.years,
     total: { low: base.low + increment.low, mid: base.mid + increment.mid, high: base.high + increment.high },
     homes: scale(increment, homesRatio),
     adjusted: adjust(s, register, settings, key),

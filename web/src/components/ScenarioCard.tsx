@@ -42,7 +42,7 @@ export function ScenarioCard({ v, state, stateName }: { v: ScenarioView; state: 
             ) : (
               <>
                 <span className="headline-number">
-                  <Num value={v.increment.mid} outcome="permits" />
+                  <Num value={v.increment.mid} outcome="permits" years={v.years} />
                 </span>{' '}
                 <span className="muted">
                   (<RangeText v={v.increment} outcome="permits" />)
@@ -71,7 +71,7 @@ export function ScenarioCard({ v, state, stateName }: { v: ScenarioView; state: 
             <Term term="total">Total</Term> (baseline plus increment)
           </dt>
           <dd>
-            <Num value={v.total.mid} outcome="permits" />{' '}
+            <Num value={v.total.mid} outcome="permits" years={v.years} />{' '}
             <span className="muted">
               (<RangeText v={v.total} outcome="permits" />)
             </span>
@@ -97,7 +97,7 @@ export function ScenarioCard({ v, state, stateName }: { v: ScenarioView; state: 
       )}
       <AdjustedResult a={v.adjusted} state={state} settings={view.settings} compact />
       <p className="card-link">
-        <a href={href({ page: 'scenario', scenario: v.name })}>How this is computed, cases, the tornado and current law</a>
+        <a href={href({ page: 'scenario', scenario: v.name })}>How it's built, by year, the law check and the tornado</a>
       </p>
     </Card>
   );

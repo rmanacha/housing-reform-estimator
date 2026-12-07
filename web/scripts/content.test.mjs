@@ -53,3 +53,12 @@ test('every tour stop targets an element on a real page, with no internal wordin
     assert.equal(internal.exec(`${s.title} ${s.text}`), null, `stop "${s.title}" uses internal wording`);
   }
 });
+
+test('a permit count that stands alone on a card names its years (the headline, the total)', () => {
+  const card = readFileSync(join(SRC, 'components', 'ScenarioCard.tsx'), 'utf8');
+  const headline = /className="headline-number">\s*<Num [^>]*years=\{v\.years\}/.exec(card);
+  assert.ok(headline, 'the card headline Num has no years prop');
+  assert.ok(/<Num value=\{v\.total\.mid\} [^>]*years=\{v\.years\}/.test(card), 'the card total Num has no years prop');
+  const num = readFileSync(join(SRC, 'components', 'Num.tsx'), 'utf8');
+  assert.ok(num.includes('horizonText(years)'), 'Num renders the years through horizonText');
+});
