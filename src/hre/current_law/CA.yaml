@@ -137,7 +137,7 @@ scenarios:
       law and none would be newly affected. Larger ADUs built under the general rules may still need one parking
       space away from transit.'
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'All four statuses unchanged from Adam''s record. Statute site (leginfo) blocked scripted access with

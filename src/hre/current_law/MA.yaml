@@ -101,7 +101,7 @@ scenarios:
       parking, is not: towns may require one space except within half a mile of a transit station. The places covered
       hold 98% of the state''s detached homes, so 3 / 4 × 0.976 = 0.73 of the benchmark is in law.'
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Re-checked 2026-11-03 on malegislature.gov (40A s. 3, s. 1A, Acts 2024 c. 150, which has an emergency

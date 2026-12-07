@@ -114,7 +114,7 @@ scenarios:
       the whole benchmark is already in law and none of it would be newly affected. Deed restrictions and homeowner
       association rules can still bar ADUs on some lots.'
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Re-verified 2026-11-03 against the Iowa Code 2026 section PDFs (which include S.F. 592) and the 2026

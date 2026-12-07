@@ -33,7 +33,7 @@ def test_nh_adu_worked_example():
     r = current_strength("NH", "adu")
     assert r["source"] == "register" and r["current_strength"] == 0.75
     assert r["newly_affected_share"] == 0.25
-    assert r["human_review"]["status"] == "pending"
+    assert r["human_review"]["status"] == "team_only"
     assert "674-72" in r["record"]["url"]
     assert register_digest("NH") is not None
 

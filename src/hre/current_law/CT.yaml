@@ -115,7 +115,7 @@ scenarios:
       0.73. But 115 towns opted out before 2023, and the towns that stayed in hold 29% of the state''s detached
       homes, so 0.73 × 0.29 = 0.21 of the benchmark is in law.'
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Re-checked 2026-11-03 on cga.ct.gov: 2026 Supplement chapter 124 (8-2o with Nov. Sp. Sess. PA 25-1 subsection

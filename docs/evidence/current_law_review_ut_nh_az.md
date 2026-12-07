@@ -1,7 +1,9 @@
 # Current-law review: Utah, New Hampshire, Arizona (for the policy teammate)
 
-Status (2026-11-03): **all 15 records await review**; every card on the website says "Human review
-pending" until a person signs. About 45 minutes. You need a browser and the three files:
+Status (2026-12-07): **the 15 signatures were skipped before submission** (decision 120); every
+record carries the review status "team only" (quotes checked against the statute's page; the feature
+reading is the team's, not a lawyer's), which the website shows beside each feature checklist. This
+checklist stays for a reviewer who signs after submission. About 45 minutes. You need a browser and the three files:
 `src/hre/current_law/UT.yaml`, `NH.yaml`, `AZ.yaml`. The rules are in
 `docs/methods/current_law.md` ("Review checklist"); the machine checks have already run (every
 quote appears on its page: `docs/evidence/current_law_quotes.md`; coverage reproduces:

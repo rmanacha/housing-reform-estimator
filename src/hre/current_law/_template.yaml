@@ -41,5 +41,5 @@ scenarios:
     #   basis: "The arithmetic from docs/evidence/current_law_coverage.md."
     current_strength: 0.0
     strength_rationale: "Plain sentences: which features count, the places covered, the arithmetic."
-    human_review: {status: pending, by: null, date: null}
+    human_review: {status: team_only, by: null, date: null}
     # notes: "Internal references the website does not show."

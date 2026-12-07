@@ -91,7 +91,7 @@ scenarios:
       and urban land in counties of more than 15,000; those places hold about 74% of the state''s detached homes
       (62% counting cities alone), so 3 / 4 × 0.744 = 0.56 of the benchmark is in law.'
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Statuses unchanged from Adam''s record except size: Adam had unknown with no source; now differs, because

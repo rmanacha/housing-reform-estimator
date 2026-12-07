@@ -76,7 +76,7 @@ scenarios:
       the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not
       counted.
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Official checks: 2023 Final Bill Status Report (ndlegis.gov, all 68th Assembly bills) has no accessory

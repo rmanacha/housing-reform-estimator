@@ -83,7 +83,7 @@ scenarios:
     strength_rationale: New Jersey has no statewide law requiring cities or counties to allow ADUs, so none of the
       benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Official statute database search for the phrase accessory dwelling (lis.njleg.state.nj.us, updated through

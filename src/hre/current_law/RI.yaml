@@ -100,7 +100,7 @@ scenarios:
       required, not new detached units or additions, and towns may require a parking space per bedroom. So 2 / 4
       = 0.50 of the benchmark is in law and 0.50 would be newly affected.'
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Re-checked 2026-11-03 on webserver.rilegislature.gov (45-24-73, 45-24-37 and P.L. 2024 chapters 284

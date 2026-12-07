@@ -138,7 +138,7 @@ scenarios:
       more in the state''s five metropolitan planning areas, plus Highlands Ranch; they hold 63% of the state''s
       detached homes, so 1 × 0.63 = 0.63 of the benchmark is in law. Homes elsewhere would be newly covered.'
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Re-verified 2026-11-03 against the signed act PDF (leg.colorado.gov); the bill page (blocked to curl,

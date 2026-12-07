@@ -85,7 +85,7 @@ scenarios:
       and leaves their form, size and parking to local rules. So none of the benchmark is guaranteed by state law
       and all of it would be newly affected. Local laws adopted to meet the deadline are not counted.
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Re-checked 2026-11-03 on mgaleg.maryland.gov (Land Use 4-501 to 4-504, 1-401, 10-103; HB 1466 bill page:

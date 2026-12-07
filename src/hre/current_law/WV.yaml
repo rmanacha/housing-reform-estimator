@@ -113,7 +113,7 @@ scenarios:
       for 80% of 2026 to 2030, and incorporated places hold 36% of the state''s detached homes: 0.80 × 0.355 = 0.28
       of the benchmark is in law. Homes outside cities and towns would be newly covered.'
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Changed from Adam: section numbers 8-40 to 8-42 (redesignated per the bill history ''Code Affected''

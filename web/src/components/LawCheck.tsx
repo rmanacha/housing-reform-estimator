@@ -62,7 +62,7 @@ export function LawCheck({ v, state, stateName }: { v: ScenarioView; state: stri
       {limits.length > 0 && <p className="small muted">{limits.join(' ')}</p>}
       {v.humanReview && (
         <p className="small">
-          <ReviewBadge text={v.humanReview} />
+          <ReviewBadge review={v.humanReview} />
         </p>
       )}
     </div>

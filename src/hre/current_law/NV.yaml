@@ -122,7 +122,7 @@ scenarios:
       In force for 90% of 2026 to 2030, in places holding 85% of the state''s detached homes: 2 / 4 × 0.90 × 0.853
       = 0.38 of the benchmark is in law.'
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Re-verified 2026-11-03 from the official NRS chapter 278 page (codified as NRS 278.257, added by 2025

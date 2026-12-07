@@ -84,7 +84,7 @@ scenarios:
     strength_rationale: New Mexico has no statewide law requiring cities or counties to allow ADUs, so none of the
       benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Closest call of the 12: NMSA 3-21-1(F) (2007) is a statewide duty but it is a second-kitchen mechanism

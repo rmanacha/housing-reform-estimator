@@ -125,8 +125,9 @@ def _range(e: dict[str, float]) -> str:
 
 
 def _review(h: dict[str, Any] | None) -> str:
+    """The review-status cell: "team only" (quotes checked against the page; the reading is the team's) or who signed."""
     if not h or h.get("status") != "reviewed":
-        return "pending"
+        return "team only"
     return f"reviewed by {h.get('by')} on {h.get('date')}"
 
 
@@ -207,7 +208,7 @@ def current_law_showcase() -> str:
     for st in SHOWCASE:
         doc = law_files()[st]
         out += [f"**{names[st]}**", "",
-                "| Reform | Statute | Benchmark features in law | Coverage | Strength | Newly affected | Human review |",
+                "| Reform | Statute | Benchmark features in law | Coverage | Strength | Newly affected | Review status |",
                 "|---|---|---|---|---|---|---|"]
         for sc in REFORMS:
             s = doc["scenarios"][sc]

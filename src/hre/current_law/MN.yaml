@@ -97,7 +97,7 @@ scenarios:
       benchmark is in law and all of it would be newly affected. A 2025 funding bonus and a Housing Finance Agency
       loan power mention ADUs but require nothing of cities. Cities that allow ADUs on their own are not counted.
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Checked 2026-11-03. Adam''s MN file is empty, so nothing was ported. Official full-text search of the

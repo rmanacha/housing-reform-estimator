@@ -105,7 +105,7 @@ scenarios:
       already in law and 0.80 newly affected. The law reaches only residential lots in the state urban district,
       and a county may instead allow ADUs only in districts it chooses.'
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Re-verified 2026-11-03 against the official HRS 46-4.8 page (data.capitol.hawaii.gov; history note L

@@ -31,8 +31,8 @@ Where each part of the challenge is answered: a file in this repository, a secti
 
 | What a judge looks for | Where it is answered |
 |---|---|
-| A clear interface | The website's [Explore page](https://rmanacha.github.io/permit-horizon/#/explore?st=NH): one state, its baseline, five reform cards |
-| Easy comparison of scenarios | The compare table on Explore (increments ranked in permits, flip warnings); the [one-page brief](https://rmanacha.github.io/permit-horizon/#/brief?st=NH); the Policy Scenario Comparison |
+| A clear interface | The website's [Explore page](https://rmanacha.github.io/permit-horizon/#/explore?st=NH), a scan page: one state, its baseline, the ranked table, then one slim card per reform with its law check; the [five-stop tour](https://rmanacha.github.io/permit-horizon/#/explore?st=NH&tour=1) (about three minutes) explains how to read it |
+| Easy comparison of scenarios | The ranked compare table and range chart at the top of the scan page (increments in permits over 2026-2030, flip warnings); the [one-page brief](https://rmanacha.github.io/permit-horizon/#/brief?st=NH); the Policy Scenario Comparison |
 | Clear labels, instructions and outputs | Every number carries its outcome label; CSV and JSON downloads with an outcome column; [the website note](methods/ui.md) |
 | Fast and stable | A static site with no server and no model in the browser; phone width supported; the equality test in `make test-web` |
 | Plain-language terms | The glossary beside each term and on the [Methods and limits page](https://rmanacha.github.io/permit-horizon/#/methods); [docs/GLOSSARY.md](GLOSSARY.md) |
@@ -103,4 +103,4 @@ Scope and disclosures:
 - [x] Fee scenario at $50,000 a home cut by 50%
 - [x] Data provenance documented
 - [x] AI tools, models, services and dependencies disclosed
-- [ ] Human review signed for the 15 Utah, New Hampshire and Arizona current-law records (a policy teammate)
+- [x] Every current-law record states its review status (quotes checked against the statute's page; the feature reading is the team's, not a lawyer's; the 15 signatures were skipped, `make check` enforces the statement)

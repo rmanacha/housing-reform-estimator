@@ -112,7 +112,7 @@ scenarios:
       parking rules, and are not counted. A court order paused the law from December 2023 to September 2024; the
       Montana Supreme Court upheld it in March 2026.'
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'One status changed from Adam''s record: size (Adam: differs) is supported with limits under the method''s

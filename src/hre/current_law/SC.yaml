@@ -83,7 +83,7 @@ scenarios:
       of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are
       not counted.
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'No statewide requirement; zero by the gate. Changed from Adam: record moved to the no-statewide-law

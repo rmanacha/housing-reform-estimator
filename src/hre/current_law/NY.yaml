@@ -93,7 +93,7 @@ scenarios:
     strength_rationale: New York has no statewide law requiring cities or counties to allow ADUs, so none of the
       benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Town Law 261, Village Law 7-700 and General City Law 20(25) read in a browser on 2026-11-03; nysenate.gov

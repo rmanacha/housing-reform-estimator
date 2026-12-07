@@ -36,11 +36,15 @@ export function ExactBadge({ exactness }: { exactness: Exactness }) {
   );
 }
 
-export function ReviewBadge({ text }: { text: string }) {
+/** The review status of a law record: a short tag (the Tag never wraps) and the sentence that says what was checked. */
+export function ReviewBadge({ review }: { review: { tag: string; text: string } }) {
   return (
-    <Tag tone="outline" size="sm">
-      <Term term="human-review">{text}</Term>
-    </Tag>
+    <>
+      <Tag tone="outline" size="sm">
+        <Term term="human-review">{review.tag}</Term>
+      </Tag>{' '}
+      <span className="muted">{review.text}</span>
+    </>
   );
 }
 

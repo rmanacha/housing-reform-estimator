@@ -86,6 +86,10 @@ SPEC = Spec(
         ("Where parking is cheap surface parking, builders keep building it; counties outside metropolitan "
         "cores get half the response at mid."),
         "Results are statewide; the model does not say which places will build.",
+        ("In the law check every benchmark feature counts equally; the model has no evidence on how much of the "
+        "source policy's effect came from any one feature."),
+        ("The current-law quotes were checked against the statute's page; the feature reading is the team's, not "
+        "a lawyer's."),
     ),
     linear=("builder_response_override", "parking_cost_per_space", "parking_low_density_factor"),
     grid=("builder_response_override", "parking_built_share", "parking_cost_per_space", "new_home_price_ratio"),

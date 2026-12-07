@@ -12,7 +12,7 @@ shows every field. Per scenario (adu, missing_middle, tod, parking, fees):
     strength_method: rule (default) | quantified
     strength_arithmetic: required when strength_method is quantified
     strength_rationale: plain sentences shown on the website
-    human_review:    {status: pending | reviewed, by, date}
+    human_review:    {status: team_only | reviewed, by, date}
     notes:           optional; kept in the bundle, never shown on the page
 
 Feature status values (Adam Ruege's v2.0 schema): ``supported_with_limits``,
@@ -45,7 +45,9 @@ from typing import Any
 
 SCENARIOS = ("adu", "missing_middle", "tod", "parking", "fees")
 FEATURE_STATUSES = ("supported_with_limits", "differs", "not_yet_effective", "unknown")
-REVIEW_STATUSES = ("pending", "reviewed")
+# team_only: the quotes were checked against the statute's page (by script or by hand) and the
+# feature reading is the team's, with no policy specialist's signature; reviewed: signed, by and date.
+REVIEW_STATUSES = ("team_only", "reviewed")
 STATUS_WEIGHT = {"supported_with_limits": 1.0, "differs": 0.0, "not_yet_effective": 0.0, "unknown": 0.0}
 STRENGTH_METHODS = ("rule", "quantified")
 DEFAULT_NOTE = "No statewide law found; local permissions unverified."

@@ -143,9 +143,9 @@ export interface Grid {
   cells: Record<string, number>;
 }
 
-/** The human_review block of a current-law record (src/hre/current_law/schema.py allows pending or reviewed). */
+/** The human_review block of a current-law record (src/hre/current_law/schema.py: team_only or reviewed). */
 export interface HumanReview {
-  status: 'pending' | 'reviewed';
+  status: 'team_only' | 'reviewed';
   by?: string | null;
   date?: string | null;
 }

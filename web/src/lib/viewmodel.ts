@@ -36,7 +36,7 @@ export interface ScenarioView {
   /** Middle increment / middle baseline: a secondary label only (permits first). */
   shareOfBaseline: number;
   lawNote: string;
-  humanReview: string | null;
+  humanReview: { tag: string; text: string } | null;
   /** "register" when a current-law file covers this reform, "default" when none does (strength 0). */
   lawSource: string;
   zeroNote: string | null;
@@ -94,11 +94,11 @@ export function equalWeightsText(n: number): string {
   return `Each of the ${n} features counts ${share} of the reform; the model has no evidence on how much of the source policy's effect came from any one feature.`;
 }
 
-/** "reviewed by X on D" or "human review pending" for a current-law record; null when the state has no file. */
-export function humanReviewText(h: HumanReview | null): string | null {
+/** The review status of a current-law record as a short tag and the sentence beside it; null when the state has no file. */
+export function humanReviewText(h: HumanReview | null): { tag: string; text: string } | null {
   if (h === null) return null;
-  if (h.status === 'reviewed') return `reviewed${h.by ? ` by ${h.by}` : ''}${h.date ? ` on ${h.date}` : ''}`;
-  return `human review ${h.status}`;
+  if (h.status === 'reviewed') return { tag: 'Reviewed', text: `Reviewed${h.by ? ` by ${h.by}` : ''}${h.date ? ` on ${h.date}` : ''}.` };
+  return { tag: 'Team reading', text: "Quotes checked against the statute's page; the feature reading is the team's, not a lawyer's." };
 }
 
 export function scenarioView(

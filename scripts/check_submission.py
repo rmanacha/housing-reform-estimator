@@ -30,12 +30,12 @@ sys.path.insert(0, str(REPO / "src"))
 import yaml
 
 from hre import docs
+from hre.current_law.schema import REVIEW_STATUSES
 from hre.data import net
 from hre.model.run import OUTCOMES, validate_results
 
 SITE = "https://rmanacha.github.io/permit-horizon/"
 RELEASE_API = "https://api.github.com/repos/rmanacha/permit-horizon/releases/tags/v1.0.0-submission"
-SHOWCASE = ("UT", "NH", "AZ")
 # The seven documents a reviewer reads, with the headings each must keep (the starter template's).
 DOCS = {
     "README.md": ["Command contract", "Documentation", "Team", "License"],
@@ -256,19 +256,26 @@ def check_sbom() -> Item:
 
 
 def check_reviews() -> Item:
-    pending = []
-    for st in SHOWCASE:
-        doc = yaml.safe_load((REPO / "src" / "hre" / "current_law" / f"{st}.yaml").read_text(encoding="utf-8"))
+    """Every current-law record states its review status (team_only: quotes checked against the statute's page,
+    the feature reading is the team's; reviewed: signed, by and date). The 15 signatures were skipped (decision
+    120), so the gate is the statement, not the signature."""
+    counts = {s: 0 for s in REVIEW_STATUSES}
+    bad = []
+    for path in sorted((REPO / "src" / "hre" / "current_law").glob("[A-Z][A-Z].yaml")):
+        doc = yaml.safe_load(path.read_text(encoding="utf-8"))
         for sc, s in doc["scenarios"].items():
             h = s.get("human_review") or {}
-            if not (h.get("status") == "reviewed" and h.get("by") and h.get("date")):
-                pending.append(f"{st} {sc}")
-    total = 5 * len(SHOWCASE)
-    if pending:
-        return Item("PENDING", "Human review of the showcase laws",
-                    f"{total - len(pending)} of {total} signed; waiting: {', '.join(pending)} "
-                    "(docs/evidence/current_law_review_ut_nh_az.md)")
-    return Item("PASS", "Human review of the showcase laws", f"all {total} Utah, New Hampshire and Arizona records signed")
+            status = h.get("status")
+            if status not in REVIEW_STATUSES or (status == "reviewed" and not (h.get("by") and h.get("date"))):
+                bad.append(f"{path.stem} {sc}: {status!r}")
+            else:
+                counts[status] += 1
+    if bad:
+        return Item("FAIL", "Review status of the law records", f"not stated or incomplete: {', '.join(bad[:6])}")
+    total = sum(counts.values())
+    return Item("PASS", "Review status of the law records",
+                f"all {total} records state it: {counts['team_only']} team only (quotes checked against the statute's "
+                f"page; the feature reading is the team's, not a lawyer's), {counts['reviewed']} signed")
 
 
 def security_block(text: str) -> dict[str, str]:

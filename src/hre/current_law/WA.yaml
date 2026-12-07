@@ -120,7 +120,7 @@ scenarios:
       late 2026 or mid 2027; weighted by those dates, they hold 72% of the state''s detached homes, so 3 / 4 × 0.72
       = 0.54 of the benchmark is in law.'
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'All four statuses unchanged from Adam''s record. No in_effect_from set: most covered homes are in counties

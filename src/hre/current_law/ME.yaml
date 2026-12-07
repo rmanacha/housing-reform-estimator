@@ -97,7 +97,7 @@ scenarios:
       is already in law and 0.25 would be newly affected. Until July 1, 2027, towns may also require the owner to
       live on the lot.'
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Re-checked 2026-11-03 against the statute page (extracted 10/05/2026) and the chaptered laws PL 2025

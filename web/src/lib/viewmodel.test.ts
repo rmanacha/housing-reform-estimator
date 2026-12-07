@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { cardLimitations, equalWeightsText, FEATURE_STATUS, featureStatusText, lawCheckLead, rankIncrements, registerLookup, scenarioView } from './viewmodel.ts';
+import { cardLimitations, equalWeightsText, FEATURE_STATUS, featureStatusText, humanReviewText, lawCheckLead, rankIncrements, registerLookup, scenarioView } from './viewmodel.ts';
 import type { Registers, Results } from '../types/results.ts';
 
 const DIR = fileURLToPath(new URL('../../public/results/', import.meta.url));
@@ -18,7 +18,6 @@ test('register default: increment, total and homes come straight from the result
   assert.ok(Math.abs(v.homes.mid - NH.scenarios.adu.increment.completed_homes_equivalent.mid) < 1e-9);
   assert.equal(v.status, 'register_default');
   assert.equal(v.share, 0.25);
-  assert.equal(v.humanReview, 'human review pending');
 });
 
 test('a user case reads that case from the file', () => {
@@ -71,4 +70,13 @@ test('feature statuses have words, a date when in force later, and a card shows 
   assert.match(lim[0], /^A 2025 law \(chapter 204\)/);
   assert.deepEqual(cardLimitations(REGISTERS.current_law.AK.scenarios.adu!.features), ['Local ordinances that allow ADUs are not counted.']);
   assert.equal(equalWeightsText(4), 'Each of the 4 features counts a quarter of the reform; the model has no evidence on how much of the source policy\'s effect came from any one feature.');
+});
+
+test('a law record says what was checked: team reading, or who signed', () => {
+  assert.deepEqual(humanReviewText({ status: 'team_only', by: null, date: null }), {
+    tag: 'Team reading',
+    text: "Quotes checked against the statute's page; the feature reading is the team's, not a lawyer's.",
+  });
+  assert.deepEqual(humanReviewText({ status: 'reviewed', by: 'A. Name', date: '2026-12-20' }), { tag: 'Reviewed', text: 'Reviewed by A. Name on 2026-12-20.' });
+  assert.equal(humanReviewText(null), null);
 });

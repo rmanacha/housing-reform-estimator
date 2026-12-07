@@ -111,7 +111,7 @@ scenarios:
       and no added parking. Cities and towns hold 65% of the state''s detached single-family homes, so 1 × 0.65
       = 0.65 of the benchmark is in law. Homes outside cities and towns would be newly covered.'
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Re-verified 2026-11-03 against the Act 313 PDF on arkleg.state.ar.us (approved March 18, 2025; no emergency

@@ -120,7 +120,7 @@ scenarios:
       which hold 27% of the state''s detached homes: 0.792 × 0.272 = 0.22 of the benchmark is in law. Counties and
       smaller towns would be newly covered.'
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Adam marked all four not yet effective; the brief''s horizon rule gives each its substantive status

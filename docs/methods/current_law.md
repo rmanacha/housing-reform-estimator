@@ -140,16 +140,31 @@ the check reports them as "checked by hand", never as found.
 
 ## What the website shows
 
-The Scenario page prints the record (law, summary, quote with a link, in effect), the feature
-table with limits and sources, and "Current strength X, so Y is newly affected" followed by
-`strength_rationale` verbatim. That text, the feature rows and the record are written for
+The Explore card shows a lead sentence built from the entry (features in law, the coverage
+share, the strength: "3 of 4 benchmark features are in Washington law; the law reaches 72% of
+the state's detached homes over 2026-2030; 54% of the reform is already in law and 46% is new"),
+one line per feature with its status in words (in law, not in law, not yet in force, unknown;
+labels in `web/src/content/features.md`), the limitation lines of the features not in law, and
+the review status. The Scenario page prints the record (law, summary, quote with a link, in
+effect), the same lead sentence with the equal-weights assumption, the feature table with limits
+and sources, and "Current strength X, so Y is newly affected" followed by `strength_rationale`
+verbatim. That text, the feature rows and the record are written for
 legislators: plain sentences, no decision numbers, no ids (a test rejects them). Internal notes
 go in `notes` or in YAML comments, which the page never shows. A state or reform with no file
 reads "No statewide law found; local permissions unverified." and strength 0.
 
-## Review checklist (a policy teammate signs `human_review`)
+## Review status (`human_review`)
 
-For each reform in the file:
+Every entry states what was checked. `team_only` (every record today): the quotes were checked
+against the statute's page, by script or by hand (`docs/evidence/current_law_quotes.md`), the
+coverage share reproduces from the cache, and the feature reading is the team's, not a lawyer's;
+no policy specialist signed it. The website shows this beside every feature table and once in
+each reform's limits. `reviewed` (none yet): a policy teammate went through the checklist below
+and signed with `by` and `date`. The 15 showcase signatures planned for Utah, New Hampshire and
+Arizona were skipped before submission (decision 120), so the submission gate is that every
+record states its status, not that it is signed.
+
+For each reform in the file, a reviewer who signs:
 
 1. Open every source link; the quote appears on the page and the locator points to it.
 2. The law citation, chapter number and effective dates match the official page.
@@ -162,7 +177,7 @@ For each reform in the file:
 7. Search for later amendments (the state legislature's session laws for 2025 and 2026).
 
 Then set `human_review: {status: reviewed, by: <name>, date: <YYYY-MM-DD>}`; the card then
-shows "reviewed by <name> on <date>". Nothing is marked reviewed by the software.
+shows "Reviewed by <name> on <date>". Nothing is marked reviewed by the software.
 
 ## Adding a state
 

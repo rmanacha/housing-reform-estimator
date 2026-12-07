@@ -112,7 +112,7 @@ scenarios:
       of more than 10,000 people that hold 53% of the state''s detached homes: 3 / 4 × 0.78 × 0.53 = 0.31 of the
       benchmark is in law.'
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Adam''s record had the law and dates but no feature rows (all unknown); every row is new, from the official

@@ -80,7 +80,7 @@ scenarios:
       none of the benchmark is in law and all of it would be newly affected. Cities and counties that allow ADUs
       on their own are not counted.
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Enabling only, zero by the gate. Changed from Adam: forms, size, parking unknown to differs (enabling-only

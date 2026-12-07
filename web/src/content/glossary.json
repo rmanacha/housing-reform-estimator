@@ -117,8 +117,8 @@
   },
   {
    "id": "human-review",
-   "term": "Human review",
-   "definition": "Whether a person has checked a current-law record against the statute. \"Pending\" means not yet.",
+   "term": "Review status",
+   "definition": "What was checked on a current-law record. \"Team reading\" means the quotes were checked against the statute's page, by script or by hand, and the feature reading is the team's, not a lawyer's; \"Reviewed by\" names the person who signed it after going through the review checklist.",
    "section": "Assumptions and cases"
   },
   {

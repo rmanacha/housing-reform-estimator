@@ -79,7 +79,7 @@ scenarios:
     strength_rationale: Missouri has no statewide law requiring cities or counties to allow ADUs, so none of the
       benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Checked 2026-11-03. Adam''s MO file is empty, so nothing was ported. Official full-text search of the

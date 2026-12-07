@@ -90,7 +90,7 @@ scenarios:
       is in law and all of it would be newly affected. Places that allow ADUs on their own, including after the
       review, are not counted.
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Hearing-only law; zero by the gate. Changed from Adam: per lot unknown to differs (the enacted text

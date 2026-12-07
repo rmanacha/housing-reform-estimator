@@ -67,7 +67,7 @@ scenarios:
       parking space. So 2 / 4 = 0.50 of the benchmark is in law and 0.50 would be newly affected.
       Detached ADUs required on large lots since October 2026 are noted but do not meet the
       benchmark's form on most lots.
-    human_review: {status: pending, by: null, date: null}
+    human_review: {status: team_only, by: null, date: null}
     notes: "Strength rule from decision 91; size status changed from Adam's record on re-check (decision 92)."
 
   missing_middle:
@@ -113,7 +113,7 @@ scenarios:
       Utah asks cities to choose housing strategies from a menu but does not give single-family
       lots the right to two to six homes, so none of the benchmark is in law and all of it would be
       newly affected.
-    human_review: {status: pending, by: null, date: null}
+    human_review: {status: team_only, by: null, date: null}
     notes: "New entry 2026-11-03; zero by the gate rule (decision 91)."
 
   tod:
@@ -153,7 +153,7 @@ scenarios:
       Utah defines station areas and requires cities to plan them, but it does not require higher
       density there, so none of the benchmark's density increase is in law and all of it would be
       newly affected. Densities that cities adopt in their own station area plans are not counted.
-    human_review: {status: pending, by: null, date: null}
+    human_review: {status: team_only, by: null, date: null}
     notes: "New entry 2026-11-03; zero by the gate rule even though the geography feature is supported (decision 91)."
 
   parking:
@@ -185,7 +185,7 @@ scenarios:
     strength_rationale: >-
       Utah regulates the size of required parking spaces but not how many are required, so none of
       the benchmark is in law and all of it would be newly affected.
-    human_review: {status: pending, by: null, date: null}
+    human_review: {status: team_only, by: null, date: null}
     notes: "New entry 2026-11-03; zero by the gate rule (decision 91)."
 
   fees:
@@ -222,5 +222,5 @@ scenarios:
     strength_rationale: >-
       Utah regulates impact fees and exempts ADUs inside existing houses, but it has not cut fees
       on new homes, so none of the 50% fee cut is in law and all of it would be newly affected.
-    human_review: {status: pending, by: null, date: null}
+    human_review: {status: team_only, by: null, date: null}
     notes: "New entry 2026-11-03; zero by the gate rule (decision 91)."

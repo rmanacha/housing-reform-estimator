@@ -280,7 +280,11 @@ function CurrentLaw({ state, name, s, stateLabel }: { state: string; name: Scena
         <p>{registers.current_law_default}</p>
       ) : (
         <Card eyebrow="Statute on file" title={law.record.law} titleAs="h3">
-          <p>{review && <ReviewBadge text={review} />}</p>
+          {review && (
+            <p className="small">
+              <ReviewBadge review={review} />
+            </p>
+          )}
           <p>{law.record.summary}</p>
           <blockquote className="quote-block">
             “{law.record.quote}” (<a href={law.record.url} target="_blank" rel="noreferrer">statute</a>, accessed {law.record.accessed})

@@ -105,7 +105,7 @@ scenarios:
       Housing Act mentions ADUs only in a definition and a reporting duty for cities of 20,000 or more. Cities that
       allow ADUs on their own are not counted.
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Checked 2026-11-03. Adam''s NE file is empty, so nothing was ported. Statute pages are from nebraskalegislature.gov;

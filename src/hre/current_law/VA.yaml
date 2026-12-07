@@ -101,7 +101,7 @@ scenarios:
       bound: a county or city that adopted its own ADU ordinance before 2026 is exempt, and those places have not
       yet been counted.'
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Adam marked all four not yet effective; brief''s horizon rule gives per lot and forms supported_with_limits

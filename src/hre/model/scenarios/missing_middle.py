@@ -98,6 +98,10 @@ SPEC = Spec(
         "The rate comes from one city's first year; Minneapolis saw almost no net effect and Arlington far less.",
         "Permits are not completions; about 92 of every 100 permitted homes are completed (Census NRC).",
         "Results are statewide; the model does not say which places will build.",
+        ("In the law check every benchmark feature counts equally; the model has no evidence on how much of the "
+        "source policy's effect came from any one feature."),
+        ("The current-law quotes were checked against the statute's page; the feature reading is the team's, not "
+        "a lawyer's."),
     ),
     always=("value_ratio_exponent",),
     linear=("mm_sf_only_share", "mm_code_penalty"),

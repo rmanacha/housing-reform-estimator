@@ -118,7 +118,7 @@ scenarios:
       is already in law and none would be newly affected. The owner must still live on site, apartments inside small
       houses are capped below 600 square feet, and the Georgetown zones need a special exception.'
     human_review:
-      status: pending
+      status: team_only
       by: null
       date: null
     notes: 'Changed from Adam: size differs to supported_with_limits and parking unknown to supported_with_limits,
