@@ -83,3 +83,16 @@ test('every feature id in the register has a label, the core marks match the eng
   const words = [...viewmodel.match(/FEATURE_STATUS: [^=]+= \{([^}]*\}[^}]*\}[^}]*\}[^}]*\})/)[1].matchAll(/^\s*([a-z_]+): \{/gm)].map((m) => m[1]).sort();
   assert.deepEqual(words, statuses, 'FEATURE_STATUS in viewmodel.ts must map exactly the schema\'s status values');
 });
+
+test('the tour reads the Explore page from top to bottom: baseline, the ranked table, then each card (law check, then the folded layers)', () => {
+  const { stops } = JSON.parse(readFileSync(join(SRC, 'content', 'tour.json'), 'utf8'));
+  const explore = readFileSync(join(SRC, 'pages', 'Explore.tsx'), 'utf8');
+  const card = readFileSync(join(SRC, 'components', 'ScenarioCard.tsx'), 'utf8');
+  // how the page composes its sections and the card its parts
+  const state = explore.slice(explore.indexOf('function ExploreState'));
+  const sections = ['<BaselineCard', '<CompareTable', '<ScenarioCard'].map((tag) => state.indexOf(tag));
+  assert.ok(sections[0] < sections[1] && sections[1] < sections[2], 'Explore composes baseline, compare table, cards');
+  assert.ok(card.indexOf('<LawCheck') < card.indexOf('data-tour="layers"'), 'the card shows the law check before the folded layers');
+  const pageOrder = ['baseline', 'compare', 'law-note', 'layers'];
+  assert.deepEqual(stops.filter((s) => s.page === 'explore').map((s) => s.target), pageOrder);
+});

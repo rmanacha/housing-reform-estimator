@@ -175,6 +175,10 @@ main section:not(.ds-card) > h2 { border-top: var(--border-heavy) solid var(--cs
 .layer dd { margin: var(--space-1) var(--space-0) var(--space-0); }
 .layer-main { background: var(--cs-sky-100); border-top: var(--border-heavy) solid var(--cs-sky); padding: var(--space-3) var(--space-4); margin: var(--space-1) var(--space-0); }
 .zero-note { color: var(--color-text-muted); font-weight: var(--fw-bold); }
+.card-headline p { margin: var(--space-1) var(--space-0); }
+.card-headline .headline-number { margin: var(--space-0); }
+.card-details { margin: var(--space-2) var(--space-0) var(--space-0); }
+.card-details .layers { margin-top: var(--space-2); }
 .law-note, .mover, .law-check { font-size: var(--fs-small); }
 .law-check p { margin: var(--space-2) var(--space-0); }
 .feature-list { list-style: none; padding: var(--space-0); margin: var(--space-2) var(--space-0); }

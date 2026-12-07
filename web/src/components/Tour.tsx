@@ -52,6 +52,8 @@ export function Tour() {
       if (!found || found === el) return;
       el = found;
       el.classList.add('tour-target');
+      const fold = el.closest('details');
+      if (fold) fold.open = true;
       el.scrollIntoView({ block: 'start' });
       watcher.disconnect();
     };

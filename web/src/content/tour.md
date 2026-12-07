@@ -4,8 +4,9 @@ Five stops on New Hampshire, about three minutes. This file is the source: `cd w
 turns it into `web/src/content/tour.json`, which the site reads, and a test fails when the two differ.
 Each stop is a heading in the form `## Title (`target`, page)`, where the target names an element on
 that page (`data-tour="..."` in `web/src/`), followed by two or three sentences. A Markdown link in the
-text opens another page and closes the tour. The tour explains how to read the tool; it never argues
-for a reform, and the result sentences on the cards stay the engine's.
+text opens another page and closes the tour. The stops follow the page from top to bottom (a test checks
+the order against the Explore page), and a stop inside a folded section opens it. The tour explains how
+to read the tool; it never argues for a reform, and the result sentences on the cards stay the engine's.
 
 ## The baseline (`baseline`, explore)
 
@@ -14,25 +15,25 @@ averaged and carried forward. The range beside it, 12,991 to 38,616, is as wide 
 In 80% of past five-year periods the actual total landed inside a range this wide; it's a reading of history,
 with no probability attached.
 
-## One reform, three layers (`layers`, explore)
+## Compare the reforms (`compare`, explore)
 
-The benchmark is what the reform produced where it was measured, moved to New Hampshire, in the source's own
-unit. The increment in the blue band is the part that would be new here, in building permits, and the total
-adds it to the baseline. Every number carries its unit and its own low and high, so finished homes and
-permits never get added together.
+This table ranks the five increments, all in permits over 2026-2030, so they can be compared. The warning row
+says where the order changes between the low, middle and high assumption sets: a ranking that flips isn't one
+to repeat on its own. Benchmarks sit in their own units and aren't ranked.
 
 ## Current law is a dimmer switch (`law-note`, explore)
 
-This checklist says how much of the reform New Hampshire already has: one line per benchmark feature,
-with whether it is in state law. Its ADU law carries three of the four, so three quarters of the switch is
+Each card below the table opens with its increment and this checklist: one line per benchmark feature, with
+whether it is in New Hampshire law. Its ADU law carries three of the four, so three quarters of the switch is
 already on and a quarter of the reform would be new. The reading is the team's, checked against the
 statute's page; the Scenario detail page quotes and links every line.
 
-## Compare the reforms (`compare`, explore)
+## One reform, three layers (`layers`, explore)
 
-This table ranks the five increments, all in permits, so they can be compared. The warning row says where the
-order changes between the low, middle and high assumption sets: a ranking that flips isn't one to repeat on
-its own. Benchmarks sit in their own units and aren't ranked.
+The tour opened the fold under the checklist. The benchmark is what the reform produced where it was measured,
+moved to New Hampshire, in the source's own unit; the increment in the blue band is the part that would be
+new here, in building permits; and the total adds it to the baseline. Every number carries its unit and its
+own low and high, so finished homes and permits never get added together.
 
 ## Every check, including the misses (`ledger`, validation)
 

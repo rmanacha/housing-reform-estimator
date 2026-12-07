@@ -211,27 +211,13 @@ function CompareTable({ r, views }: { r: Results; views: ScenarioView[] }) {
           </tbody>
         </table>
       </div>
-      {combined && (
-        <details className="details">
-          <summary>Why the package is less than the sum, and its limits</summary>
-          <ul>
-            {combined.rules.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-            {combined.limits.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-          {!caseDefault && <p className="small">The package is shown at the register default; the selected case is not applied to it.</p>}
-        </details>
-      )}
       <ChartTable
-        title="Increment over current law by reform, permits over 2026-2030 (bars: middle; lines: low to high)"
+        title={`Increment over current law by reform, permits ${years} (bars: middle; lines: low to high)`}
         chart={
           <RangeChart
             rows={order.map((n) => ({ key: n, label: SHORT[n], ...byName.get(n)!.increment }))}
             unit="permits"
-            ariaLabel={`Increment over current law by reform in permits: ${order
+            ariaLabel={`Increment over current law by reform in permits ${years}: ${order
               .map((n) => `${SHORT[n]} ${fmtCount(byName.get(n)!.increment.mid)}`)
               .join(', ')}`}
           />
@@ -254,13 +240,27 @@ function CompareTable({ r, views }: { r: Results; views: ScenarioView[] }) {
                   <td className="num-col">{fmtCount(byName.get(n)!.increment.low)}</td>
                   <td className="num-col">{fmtCount(byName.get(n)!.increment.mid)}</td>
                   <td className="num-col">{fmtCount(byName.get(n)!.increment.high)}</td>
-                  <td>permits</td>
+                  <td>permits {years}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         }
       />
+      {combined && (
+        <details className="details">
+          <summary>Why the package is less than the sum, and its limits</summary>
+          <ul>
+            {combined.rules.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+            {combined.limits.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+          {!caseDefault && <p className="small">The package is shown at the register default; the selected case is not applied to it.</p>}
+        </details>
+      )}
     </section>
   );
 }
@@ -349,12 +349,13 @@ function ExploreState({ r }: { r: Results }) {
       <p className="lead">{r.baseline.narrative[0]}</p>
       <TourStart />
       <BaselineCard r={r} name={name} />
+      <CompareTable r={r} views={views} />
       <section aria-labelledby="reforms-h">
-        <h2 id="reforms-h">Five reforms, three layers each</h2>
+        <h2 id="reforms-h">Each reform, with its law check</h2>
         <p className="small muted">
-          Each reform shows the <Term term="benchmark">benchmark</Term> in the source's own unit, the{' '}
-          <Term term="increment">increment over current law</Term> in permits, and the <Term term="total">total</Term>.
-          Numbers with different units are never added.
+          Each card shows the <Term term="increment">increment over current law</Term> in permits and the state law
+          behind it; open "The three layers" for the <Term term="benchmark">benchmark</Term> in the source's own unit
+          and the <Term term="total">total</Term>. Numbers with different units are never added.
         </p>
         <div className="controls-row no-print">
           <CaseControl />
@@ -376,7 +377,6 @@ function ExploreState({ r }: { r: Results }) {
           ))}
         </div>
       </section>
-      <CompareTable r={r} views={views} />
       <Downloads r={r} views={views} />
     </>
   );
