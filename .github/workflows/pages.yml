@@ -1,6 +1,8 @@
-# Deploys the website (web/dist) to GitHub Pages on every push to main, and on demand.
-# The results bundle in web/public/results/ is committed (decision 74); Vite copies it into the
-# build and this workflow never regenerates results.
+# Deploys the website (web/dist) to GitHub Pages after a green CI run on main, and on demand.
+# It is triggered by the CI workflow finishing (workflow_run), builds the commit that run tested
+# (workflow_run.head_sha) and skips when that run failed, so a push whose tests fail never
+# reaches the public site. The results bundle in web/public/results/ is committed (decision 74);
+# Vite copies it into the build and this workflow never regenerates results.
 #
 # One-time repository setting: Settings > Pages > Build and deployment > Source: GitHub Actions
 # (https://github.com/rmanacha/permit-horizon/settings/pages). Until that is set, the build job
@@ -9,7 +11,9 @@
 name: Pages
 
 on:
-  push:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
     branches: ["main"]
   workflow_dispatch:
 
@@ -22,6 +26,8 @@ concurrency:
 
 jobs:
   build:
+    # On demand, or after a CI run on main that passed; a failed or cancelled run deploys nothing.
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -30,6 +36,9 @@ jobs:
       enabled: ${{ steps.pages.outputs.enabled }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          # the commit CI tested, not whatever main points at when this workflow starts
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - uses: actions/setup-node@v7
         with:
