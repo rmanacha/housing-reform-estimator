@@ -1,12 +1,12 @@
 {
  "results_schema_version": "1",
  "jurisdictions": 51,
- "export_date": "2026-11-04",
+ "export_date": "2026-12-07",
  "run_dates": [
-  "2026-11-04"
+  "2026-12-07"
  ],
  "git_shas": [
-  "fcbe5f0cbb46229a51032ba912c0a5997ec5b983"
+  "182fd17ec6fec5eb48be2b16abaf891733798cd3"
  ],
  "input_schema_versions": [
   "3"

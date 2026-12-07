@@ -2317,7 +2317,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Alaska has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -2415,7 +2415,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Alabama has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -2556,7 +2556,7 @@
      "current_strength": 0.65,
      "strength_rationale": "All four benchmark features are in Arkansas law, but only in cities and towns: one ADU per lot by right, attached or detached, at least 600 square feet where the house has 800 square feet or more, and no added parking. Cities and towns hold 65% of the state's detached single-family homes, so 1 \u00d7 0.65 = 0.65 of the benchmark is in law. Homes outside cities and towns would be newly covered.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -2687,7 +2687,7 @@
      "current_strength": 0.8,
      "strength_rationale": "All four benchmark features are in Arizona law, but only in the places the law covers: cities and towns of more than 75,000 people and the areas outside any city or town, which hold 80% of the state's detached single-family homes. So 1 \u00d7 0.80 = 0.80 of the benchmark is already in law. The other 20% of homes, in smaller cities and towns, would be newly covered.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -2788,7 +2788,7 @@
      "current_strength": 0.04,
      "strength_rationale": "Three of the four benchmark features are in Arizona law (lots gaining rights, two to four homes, and a building envelope no stricter than for single-family homes); the three-story height is not. But the law reaches only single-family lots within a mile of downtown in the 15 largest cities, at most 5% of the state's detached homes. So 0.75 \u00d7 0.05 = 0.04 of the benchmark is in law at most, and almost all of it would be newly affected.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -2858,7 +2858,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Arizona has no statewide law that raises housing density near transit stops, so none of the benchmark is in law and all of it would be newly affected. A 2024 law that lets large cities' obsolete commercial buildings become apartments is not tied to transit and is not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -2919,7 +2919,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Arizona caps parking only for ADUs and small middle-housing buildings. Minimums for apartment buildings, which the parking estimate covers, are untouched, so none of the benchmark is in law and all of it would be newly affected.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -2987,7 +2987,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Arizona regulates how development fees are set but has not cut them, so none of the 50% fee cut is in law and all of it would be newly affected.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -3144,7 +3144,7 @@
      "current_strength": 1.0,
      "strength_rationale": "All four benchmark features are in California law in every city and county: one ADU per lot approved without a hearing, attached or detached, a new detached unit of up to 800 square feet with local size caps no lower than 850, and no parking for those units. So 4 / 4 = 1.00 of the benchmark is already in law and none would be newly affected. Larger ADUs built under the general rules may still need one parking space away from transit.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -3297,7 +3297,7 @@
      "current_strength": 0.63,
      "strength_rationale": "All four benchmark features are in Colorado law in the places it covers: one ADU per lot approved by staff, attached or detached, of at least 600 square feet, and no new parking except on a few lots with no off-street space where street parking is banned. The law covers cities and towns of 1,000 people or more in the state's five metropolitan planning areas, plus Highlands Ranch; they hold 63% of the state's detached homes, so 1 \u00d7 0.63 = 0.63 of the benchmark is in law. Homes elsewhere would be newly covered.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -3443,7 +3443,7 @@
      "current_strength": 0.21,
      "strength_rationale": "Three of the four benchmark features are in Connecticut law in the towns that did not opt out: one ADU per lot as of right, attached or detached, and, since July 1, 2026, no denial for lacking parking in most places. The fourth, a size of at least 600 square feet, is not: towns may cap the size at 30% of the house. The parking rule counts for the nine tenths of 2026 to 2030 it is in force, so (1 + 1 + 0.90) / 4 = 0.73. But 115 towns opted out before 2023, and the towns that stayed in hold 29% of the state's detached homes, so 0.73 \u00d7 0.29 = 0.21 of the benchmark is in law.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -3699,7 +3699,7 @@
      "current_strength": 1.0,
      "strength_rationale": "All four benchmark features are in the District's zoning regulations: one accessory apartment per house as a matter of right in the residential house zones, in the house or in a detached building, of at least 600 square feet in a two-story accessory building, with no added parking. So all of the benchmark is already in law and none would be newly affected. The owner must still live on site, apartments inside small houses are capped below 600 square feet, and the Georgetown zones need a special exception.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -3806,7 +3806,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Delaware's 2026 housing law asks every county and town of more than 2,000 people to authorize ADUs, without a conditional use permit or special exception, in the affordable housing plan of its next comprehensive plan. It does not require an ADU on every single-family lot and says nothing about their form, size or parking, so none of the benchmark is in law and all of it would be newly affected. Cities and counties that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -3906,7 +3906,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Florida law lets counties and cities allow ADUs but does not require any of them to, so none of the benchmark is in law and all of it would be newly affected. Cities and counties that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -4004,7 +4004,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Georgia has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -4121,7 +4121,7 @@
      "current_strength": 0.2,
      "strength_rationale": "One of the four benchmark features is in Hawaii law from December 31, 2026: ADUs allowed on residential lots, at least two per lot or the equivalent. The other three, detached and attached forms, a size of at least 600 square feet and no added parking, are not: the law leaves form, size and parking to each county's standards. In force for 80% of 2026 to 2030, that gives 1 / 4 \u00d7 0.80 = 0.20 of the benchmark already in law and 0.80 newly affected. The law reaches only residential lots in the state urban district, and a county may instead allow ADUs only in districts it chooses.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -4251,7 +4251,7 @@
      "current_strength": 1.0,
      "strength_rationale": "All four benchmark features are in Iowa law in every city and county: one ADU per lot approved without discretionary review, attached or detached, of at least 600 square feet, and no added parking. So the whole benchmark is already in law and none of it would be newly affected. Deed restrictions and homeowner association rules can still bar ADUs on some lots.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -4377,7 +4377,7 @@
      "current_strength": 0.31,
      "strength_rationale": "Three of the four benchmark features are in Idaho law from February 1, 2027, in the cities it covers: one ADU per lot as a matter of right, a detached unit allowed, and a size of at least 600 square feet for most houses. The fourth, no added parking, is not: cities may require parking near transit, jobs or shops, or where the house has no off-street parking. The law is in force for 78% of 2026 to 2030, in cities of more than 10,000 people that hold 53% of the state's detached homes: 3 / 4 \u00d7 0.78 \u00d7 0.53 = 0.31 of the benchmark is in law.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -4483,7 +4483,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Illinois has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -4589,7 +4589,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Indiana requires its counties, cities and towns to review their zoning in a public hearing, with ADUs among the options to consider, but does not require any of them to allow ADUs. So none of the benchmark is in law and all of it would be newly affected. Places that allow ADUs on their own, including after the review, are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -4696,7 +4696,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Kansas law speeds approval of ADUs that local zoning already allows but does not require any city or county to allow them, so none of the benchmark is in law and all of it would be newly affected. Cities and counties that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -4794,7 +4794,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Kentucky has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -4892,7 +4892,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Louisiana has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -5007,7 +5007,7 @@
      "current_strength": 0.73,
      "strength_rationale": "Three of the four benchmark features are in Massachusetts law in every city and town except Boston, which zones under its own law: one ADU per lot without a special permit, attached or detached, and a protected size of at least 600 square feet for houses of 1,200 square feet or more. The fourth, no added parking, is not: towns may require one space except within half a mile of a transit station. The places covered hold 98% of the state's detached homes, so 3 / 4 \u00d7 0.976 = 0.73 of the benchmark is in law.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -5120,7 +5120,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Maryland requires every county and municipality to adopt a local law authorizing ADUs by October 1, 2026, but the state law does not require them on every lot with a single-family home or by right, and leaves their form, size and parking to local rules. So none of the benchmark is guaranteed by state law and all of it would be newly affected. Local laws adopted to meet the deadline are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -5226,7 +5226,7 @@
      "current_strength": 0.75,
      "strength_rationale": "Three of the four benchmark features are in Maine law in every municipality: one ADU per lot, attached or detached, with no added parking. The fourth, a size of at least 600 square feet, is not: the law sets only a 190 square foot minimum and lets towns cap the size. So 3 / 4 = 0.75 of the benchmark is already in law and 0.25 would be newly affected. Until July 1, 2027, towns may also require the owner to live on the lot.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -5331,7 +5331,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Michigan has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -5444,7 +5444,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Minnesota has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. A 2025 funding bonus and a Housing Finance Agency loan power mention ADUs but require nothing of cities. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -5542,7 +5542,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Missouri has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -5640,7 +5640,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Mississippi has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -5761,7 +5761,7 @@
      "current_strength": 0.49,
      "strength_rationale": "All four benchmark features are in Montana law for cities and towns: one ADU per lot by right, attached, detached or internal, up to 75% of the house or 1,000 square feet (600 square feet for houses of 800 or more), with no added parking. Cities and towns hold 49% of the state's detached homes, so 1 \u00d7 0.49 = 0.49 of the benchmark is in law. County zoning districts must also allow ADUs, but without the size and parking rules, and are not counted. A court order paused the law from December 2023 to September 2024; the Montana Supreme Court upheld it in March 2026.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -5904,7 +5904,7 @@
      "current_strength": 0.22,
      "strength_rationale": "All four benchmark features are in North Carolina law from January 15, 2027: one ADU per lot, attached or detached, of at least 600 square feet, with no added parking. The law counts for the 79% of 2026 to 2030 it is in force, and it binds only cities of 50,000 people or more outside the coastal counties, which hold 27% of the state's detached homes: 0.792 \u00d7 0.272 = 0.22 of the benchmark is in law. Counties and smaller towns would be newly covered.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -6021,7 +6021,7 @@
      "current_strength": 0.0,
      "strength_rationale": "North Dakota has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -6141,7 +6141,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Nebraska has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. The state's Municipal Density and Missing Middle Housing Act mentions ADUs only in a definition and a reporting duty for cities of 20,000 or more. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -6255,7 +6255,7 @@
      "current_strength": 0.75,
      "strength_rationale": "Three of the four benchmark features are in New Hampshire law in every town with zoning: one ADU per lot, attached or detached, of at least 600 square feet. The fourth, no added parking, is not: towns may require one more space. So 3 / 4 = 0.75 of the benchmark is already in law and 0.25 would be newly affected. Towns may also still require the owner to live on site.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -6341,7 +6341,7 @@
      "current_strength": 0.0,
      "strength_rationale": "New Hampshire requires towns to make room for workforce housing but lets each town choose where, and does not give single-family lots the right to two to six homes. So none of the benchmark is in law and all of it would be newly affected.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -6411,7 +6411,7 @@
      "current_strength": 0.0,
      "strength_rationale": "New Hampshire has no law that raises housing density near transit stops, so none of the benchmark is in law and all of it would be newly affected. The 2025 law allowing apartments on commercial land is not tied to transit and is not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -6468,7 +6468,7 @@
      "strength_arithmetic": "The parking estimate removes each county's required spaces per home: 1.7955 in Hillsborough (Manchester-Nashua metro), 1.9139 in Rockingham and Strafford (Boston metro), and the register's 1 elsewhere. The cap already removes the spaces above one, a share 1 - 1/spaces of each county's benchmark: 0.4431 and 0.4775, and 0 where one space is required. Weighted by the mid increment before the cap (Hillsborough 61.37, Rockingham 58.26, Strafford 25.00 of 157.29 permits): (61.37 x 0.4431 + 58.26 x 0.4775 + 25.00 x 0.4775) / 157.29 = 0.426.",
      "strength_rationale": "Since September 2025 New Hampshire towns may require at most one parking space per home. The parking estimate removes the spaces local codes require, about 1.8 to 1.9 per home in the Manchester-Nashua and Boston-area counties and one elsewhere, so the cap has already removed the part above one. Weighted by where the estimate's added homes are, that is 0.43 of the benchmark; the remaining 0.57, the last required space, would be newly affected.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -6536,7 +6536,7 @@
      "current_strength": 0.0,
      "strength_rationale": "New Hampshire limits impact fees to a proportional share of new capital costs but has not cut fees, so none of the 50% fee cut is in law and all of it would be newly affected.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -6642,7 +6642,7 @@
      "current_strength": 0.0,
      "strength_rationale": "New Jersey has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -6749,7 +6749,7 @@
      "current_strength": 0.0,
      "strength_rationale": "New Mexico has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -6884,7 +6884,7 @@
      "current_strength": 0.38,
      "strength_rationale": "Two of the four benchmark features are in Nevada law from July 1, 2026, in Clark and Washoe counties and the five cities of 60,000 people or more: ADUs allowed on single-family lots, attached or detached. The other two are not: the law sets no minimum size, and a county or city may require an added parking space. In force for 90% of 2026 to 2030, in places holding 85% of the state's detached homes: 2 / 4 \u00d7 0.90 \u00d7 0.853 = 0.38 of the benchmark is in law.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -7007,7 +7007,7 @@
      "current_strength": 0.0,
      "strength_rationale": "New York has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -7119,7 +7119,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Ohio has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -7217,7 +7217,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Oklahoma has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -7324,7 +7324,7 @@
      "current_strength": 0.56,
      "strength_rationale": "Three of the four benchmark features are in Oregon law in the places it covers: one ADU per detached house, interior, attached or detached, with no added parking. The fourth, a size of at least 600 square feet, is not: the statute sets no minimum size. The law covers cities of more than 2,500 people and urban land in counties of more than 15,000; those places hold about 74% of the state's detached homes (62% counting cities alone), so 3 / 4 \u00d7 0.744 = 0.56 of the benchmark is in law.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -7431,7 +7431,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Pennsylvania has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -7551,7 +7551,7 @@
      "current_strength": 0.5,
      "strength_rationale": "Two of the four benchmark features are in Rhode Island law in every city and town: one ADU per lot by right, and a protected size of at least 600 square feet for houses of 1,000 square feet or more. The other two are not: on lots under 20,000 square feet only conversions within existing buildings are required, not new detached units or additions, and towns may require a parking space per bedroom. So 2 / 4 = 0.50 of the benchmark is in law and 0.50 would be newly affected.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -7657,7 +7657,7 @@
      "current_strength": 0.0,
      "strength_rationale": "South Carolina has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -7762,7 +7762,7 @@
      "current_strength": 0.0,
      "strength_rationale": "South Dakota has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -7860,7 +7860,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Tennessee has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -7958,7 +7958,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Texas has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -8078,7 +8078,7 @@
      "current_strength": 0.5,
      "strength_rationale": "Two of the four benchmark features are in Utah law in every city, town and county: one ADU per lot as a permitted use and no limit on its size relative to the house. The other two are not: the statewide rule covers only units inside the house, and towns may require an added parking space. So 2 / 4 = 0.50 of the benchmark is in law and 0.50 would be newly affected. Detached ADUs required on large lots since October 2026 are noted but do not meet the benchmark's form on most lots.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -8164,7 +8164,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Utah asks cities to choose housing strategies from a menu but does not give single-family lots the right to two to six homes, so none of the benchmark is in law and all of it would be newly affected.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -8236,7 +8236,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Utah defines station areas and requires cities to plan them, but it does not require higher density there, so none of the benchmark's density increase is in law and all of it would be newly affected. Densities that cities adopt in their own station area plans are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -8297,7 +8297,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Utah regulates the size of required parking spaces but not how many are required, so none of the benchmark is in law and all of it would be newly affected.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -8365,7 +8365,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Utah regulates impact fees and exempts ADUs inside existing houses, but it has not cut fees on new homes, so none of the 50% fee cut is in law and all of it would be newly affected.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -8479,7 +8479,7 @@
      "current_strength": 0.35,
      "strength_rationale": "Two of the four benchmark features are in Virginia law from July 1, 2027: one ADU per lot as a permitted use, attached or detached. The other two are not: localities may cap an ADU at 500 square feet and may require a parking space for it. Because the law takes effect halfway through 2027, it counts for 70% of the 2026-2030 period, so 2 / 4 \u00d7 0.70 = 0.35 of the benchmark is in law where it applies. This is an upper bound: a county or city that adopted its own ADU ordinance before 2026 is exempt, and those places have not yet been counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -8586,7 +8586,7 @@
      "current_strength": 0.75,
      "strength_rationale": "Three of the four benchmark features are in Vermont law in every municipality: one ADU per lot as a permitted use, within or appurtenant to the house (including converted detached buildings), of up to at least 900 square feet. The fourth, no added parking, is not: towns may require one space per dwelling unit where sewer and water serve, and the statute sets no limit elsewhere. So 3 / 4 = 0.75 of the benchmark is already in law and 0.25 would be newly affected.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -8715,7 +8715,7 @@
      "current_strength": 0.54,
      "strength_rationale": "Three of the four benchmark features are in Washington law in the places it covers: one ADU per lot (two are required), attached or detached, of at least 1,000 square feet. The fourth, no added parking, is not: away from major transit stops a city or county may require one or two spaces. The law covers urban growth areas in the 28 counties that fully plan under the Growth Management Act, 14 of them only from late 2026 or mid 2027; weighted by those dates, they hold 72% of the state's detached homes, so 3 / 4 \u00d7 0.72 = 0.54 of the benchmark is in law.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -8867,7 +8867,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Wisconsin has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -8993,7 +8993,7 @@
      "current_strength": 0.28,
      "strength_rationale": "All four benchmark features are in West Virginia law for its cities, towns and villages: one ADU per lot by right, attached or detached, at least 600 square feet where the house has 800 square feet or more, with no added parking. Conflicting local rules become invalid on January 1, 2027, so the law counts for 80% of 2026 to 2030, and incorporated places hold 36% of the state's detached homes: 0.80 \u00d7 0.355 = 0.28 of the benchmark is in law. Homes outside cities and towns would be newly covered.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
@@ -9106,7 +9106,7 @@
      "current_strength": 0.0,
      "strength_rationale": "Wyoming has no statewide law requiring cities or counties to allow ADUs, so none of the benchmark is in law and all of it would be newly affected. Cities that allow ADUs on their own are not counted.",
      "human_review": {
-      "status": "pending",
+      "status": "team_only",
       "by": null,
       "date": null
      },
