@@ -1,6 +1,8 @@
-// The site's glossary, limits and tour come from Markdown; these tests keep the JSON the site
-// imports in step with it, make sure every term the components link to is defined, and that every
-// tour stop points at an element on its page and reads like the rest of the site.
+// The site's glossary, limits, tour and feature labels come from Markdown; these tests keep the
+// JSON the site imports in step with it, make sure every term the components link to is defined,
+// that every tour stop points at an element on its page and reads like the rest of the site, and
+// that the law-check checklist has a label for every feature in the register and words for every
+// status the engine's schema allows.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -21,7 +23,7 @@ function sourceFiles(dir, out = []) {
   return out;
 }
 
-test('glossary.json, limits.json and tour.json match their Markdown sources (fix: cd web && npm run content)', () => {
+test('glossary.json, limits.json, tour.json and features.json match their Markdown sources (fix: cd web && npm run content)', () => {
   for (const [path, text] of Object.entries(render())) {
     assert.equal(readFileSync(join(REPO, path), 'utf8'), text, `${path} is out of date`);
   }
@@ -61,4 +63,23 @@ test('a permit count that stands alone on a card names its years (the headline, 
   assert.ok(/<Num value=\{v\.total\.mid\} [^>]*years=\{v\.years\}/.test(card), 'the card total Num has no years prop');
   const num = readFileSync(join(SRC, 'components', 'Num.tsx'), 'utf8');
   assert.ok(num.includes('horizonText(years)'), 'Num renders the years through horizonText');
+});
+
+test('every feature id in the register has a label, the core marks match the engine, and every status has words', () => {
+  const { features } = JSON.parse(readFileSync(join(SRC, 'content', 'features.json'), 'utf8'));
+  const labels = new Map(features.map((f) => [f.id, f]));
+  const registers = JSON.parse(readFileSync(join(REPO, 'web', 'public', 'results', 'registers.json'), 'utf8'));
+  const missing = new Set();
+  for (const law of Object.values(registers.current_law)) {
+    for (const sc of Object.values(law.scenarios)) for (const f of sc.features) if (!labels.has(f.id)) missing.add(f.id);
+  }
+  assert.deepEqual([...missing], [], 'feature ids with no line in web/src/content/features.md');
+  // the engine's gate features and status values, read from src/hre/current_law/schema.py so they are written once
+  const schema = readFileSync(join(REPO, 'src', 'hre', 'current_law', 'schema.py'), 'utf8');
+  const gates = [...schema.match(/GATES = \{([^}]*)\}/)[1].matchAll(/"([a-z_]+)": "([a-z_]+)"/g)].map((m) => m[2]).sort();
+  assert.deepEqual(features.filter((f) => f.core).map((f) => f.id).sort(), gates);
+  const statuses = [...schema.match(/FEATURE_STATUSES = \(([^)]*)\)/)[1].matchAll(/"([a-z_]+)"/g)].map((m) => m[1]).sort();
+  const viewmodel = readFileSync(join(SRC, 'lib', 'viewmodel.ts'), 'utf8');
+  const words = [...viewmodel.match(/FEATURE_STATUS: [^=]+= \{([^}]*\}[^}]*\}[^}]*\}[^}]*\})/)[1].matchAll(/^\s*([a-z_]+): \{/gm)].map((m) => m[1]).sort();
+  assert.deepEqual(words, statuses, 'FEATURE_STATUS in viewmodel.ts must map exactly the schema\'s status values');
 });

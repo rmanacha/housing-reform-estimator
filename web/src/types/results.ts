@@ -325,6 +325,8 @@ export interface LawFeature {
   status: string;
   sources: SourceRef[];
   limitations?: string[];
+  /** A feature in force only from a date inside 2026-2030 (YYYY-MM-DD). */
+  in_effect_from?: string | null;
 }
 
 export interface LawScenario {
@@ -337,6 +339,8 @@ export interface LawScenario {
     in_effect: string;
   };
   features: LawFeature[];
+  /** The share of the state's detached homes the law binds; 1 when absent. */
+  coverage?: { share: number; basis: string } | null;
   current_strength: number;
   strength_rationale: string;
   human_review?: unknown;

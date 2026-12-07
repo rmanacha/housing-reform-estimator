@@ -1,0 +1,85 @@
+{
+ "source": "web/src/content/features.md",
+ "features": [
+  {
+   "id": "adu_per_lot",
+   "label": "One ADU per lot",
+   "core": true
+  },
+  {
+   "id": "adu_forms",
+   "label": "Detached and attached ADUs",
+   "core": false
+  },
+  {
+   "id": "adu_size",
+   "label": "At least 600 square feet",
+   "core": false
+  },
+  {
+   "id": "adu_parking",
+   "label": "No added parking",
+   "core": false
+  },
+  {
+   "id": "mm_parcels",
+   "label": "Single-family lots included",
+   "core": true
+  },
+  {
+   "id": "mm_units",
+   "label": "Two to six homes per lot",
+   "core": false
+  },
+  {
+   "id": "mm_height",
+   "label": "Up to three stories",
+   "core": false
+  },
+  {
+   "id": "mm_envelope",
+   "label": "Setbacks and lot coverage fit",
+   "core": false
+  },
+  {
+   "id": "tod_density",
+   "label": "More density near major stops",
+   "core": true
+  },
+  {
+   "id": "tod_geography",
+   "label": "Major stops defined",
+   "core": false
+  },
+  {
+   "id": "tod_parking",
+   "label": "Less parking near transit",
+   "core": false
+  },
+  {
+   "id": "parking_minimum",
+   "label": "Minimums cut or removed",
+   "core": true
+  },
+  {
+   "id": "parking_provision",
+   "label": "Parking built without a mandate",
+   "core": false
+  },
+  {
+   "id": "fees_level",
+   "label": "$50,000 in fees per home",
+   "core": false
+  },
+  {
+   "id": "fees_cut",
+   "label": "Fees cut by half",
+   "core": true
+  },
+  {
+   "id": "fees_categories",
+   "label": "All fee categories",
+   "core": false
+  }
+ ]
+}

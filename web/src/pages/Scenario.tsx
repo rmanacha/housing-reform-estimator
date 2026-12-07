@@ -8,6 +8,7 @@ import { Button } from '../components/ds/Button.tsx';
 import { Card } from '../components/ds/Card.tsx';
 import { Tabs, tabId } from '../components/ds/Tabs.tsx';
 import { AdjustedResult } from '../components/AdjustedResult.tsx';
+import { FeatureStatusTag } from '../components/LawCheck.tsx';
 import { LevelControl } from '../components/Controls.tsx';
 import { ChartTable } from '../components/Figure.tsx';
 import { TornadoChart, YearChart } from '../components/charts.tsx';
@@ -16,7 +17,7 @@ import { acceptsValue, isMultiplicative, relevantIds } from '../engine/rescale.t
 import { fmtCount, fmtNumber, fmtShare, outcomeLabel } from '../lib/format.ts';
 import { SCENARIO_TERM, SHORT, stateName } from '../lib/names.ts';
 import { DELAYS, SHARES, caseKey, type CaseSel } from '../lib/route.ts';
-import { humanReviewText, registerLookup, scenarioView } from '../lib/viewmodel.ts';
+import { equalWeightsText, humanReviewText, lawCheckLead, registerLookup, scenarioView } from '../lib/viewmodel.ts';
 import { SCENARIOS, type Results, type Scenario, type ScenarioName } from '../types/results.ts';
 
 function ReformTabs() {
@@ -266,7 +267,7 @@ function Tornado({ s }: { s: Scenario }) {
   );
 }
 
-function CurrentLaw({ state, name, s }: { state: string; name: ScenarioName; s: Scenario }) {
+function CurrentLaw({ state, name, s, stateLabel }: { state: string; name: ScenarioName; s: Scenario; stateLabel: string }) {
   const { registers } = useShared();
   const law = registers.current_law[state]?.scenarios?.[name];
   const review = humanReviewText(s.increment.current_law.human_review);
@@ -285,6 +286,9 @@ function CurrentLaw({ state, name, s }: { state: string; name: ScenarioName; s: 
             “{law.record.quote}” (<a href={law.record.url} target="_blank" rel="noreferrer">statute</a>, accessed {law.record.accessed})
           </blockquote>
           <p className="small">In effect: {law.record.in_effect}</p>
+          <p>
+            <strong>{lawCheckLead(law, stateLabel, s.increment.years)}</strong> {equalWeightsText(law.features.length)}
+          </p>
           <div className="table-wrap">
             <table className="data-table">
               <caption>Benchmark features compared with this state's law</caption>
@@ -304,7 +308,9 @@ function CurrentLaw({ state, name, s }: { state: string; name: ScenarioName; s: 
                       {f.observed_position}
                       {f.limitations?.length ? <span className="small muted"> Limits: {f.limitations.join(' ')}</span> : null}
                     </td>
-                    <td>{f.status.replace(/_/g, ' ')}</td>
+                    <td>
+                      <FeatureStatusTag f={f} />
+                    </td>
                     <td>
                       <SourceList sources={f.sources} />
                     </td>
@@ -523,7 +529,7 @@ function ScenarioBody({ r, name }: { r: Results; name: ScenarioName }) {
       <Cases s={s} />
       <Joint s={s} />
       <Tornado s={s} />
-      <CurrentLaw state={r.meta.state} name={name} s={s} />
+      <CurrentLaw state={r.meta.state} name={name} s={s} stateLabel={stateLabel} />
       <Diagnostics r={r} s={s} name={name} />
       <section aria-labelledby="limits-h">
         <h2 id="limits-h">This reform's limits</h2>

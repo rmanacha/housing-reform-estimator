@@ -2,8 +2,18 @@
 // selected case's increment and total, the user's assumption changes, and the compare table's
 // ranking. Pure functions (no React), so the rules are tested in viewmodel.test.ts.
 import { adjust, type Adjusted, type RegisterValues } from '../engine/rescale.ts';
+import { fmtShare, horizonText } from './format.ts';
 import { caseKey, type CaseSel, type Settings } from './route.ts';
-import { type HumanReview, type LMH, type Outcome, type Results, type ScenarioName, type TornadoBar } from '../types/results.ts';
+import {
+  type HumanReview,
+  type LawFeature,
+  type LawScenario,
+  type LMH,
+  type Outcome,
+  type Results,
+  type ScenarioName,
+  type TornadoBar,
+} from '../types/results.ts';
 
 export interface ScenarioView {
   name: ScenarioName;
@@ -27,9 +37,8 @@ export interface ScenarioView {
   shareOfBaseline: number;
   lawNote: string;
   humanReview: string | null;
+  /** "register" when a current-law file covers this reform, "default" when none does (strength 0). */
   lawSource: string;
-  /** Share of the benchmark already in state law (0 when nothing is, or no file). */
-  lawStrength: number;
   zeroNote: string | null;
   mover: TornadoBar | null;
 }
@@ -38,10 +47,51 @@ function scale(x: LMH, f: number): LMH {
   return { low: x.low * f, mid: x.mid * f, high: x.high * f };
 }
 
-/** The card's lead-in before the law note: nothing for the default, and for a file, whether any of the reform is in law. */
-export function lawLead(source: string, strength: number): string {
-  if (source === 'default') return '';
-  return strength > 0 ? 'A statewide law is on file. ' : 'State law checked. ';
+/**
+ * The law-check lead sentence on a card and the Scenario page, from the register's feature statuses,
+ * coverage share and current strength. It describes the law, never the result.
+ */
+export function lawCheckLead(law: LawScenario, stateName: string, years: number[]): string {
+  const total = law.features.length;
+  const inLaw = law.features.filter((f) => f.status === 'supported_with_limits').length;
+  const count = `${inLaw} of ${total} benchmark features ${inLaw === 1 ? 'is' : 'are'} in ${stateName} law`;
+  const s = law.current_strength;
+  if (s === 0) {
+    const why = inLaw > 0 ? ', but not the core one, so none of the reform counts as in law' : ', so none of the reform counts as in law';
+    return `${count}${why}: all of it is new.`;
+  }
+  const cov = law.coverage?.share ?? 1;
+  return `${count}; the law reaches ${fmtShare(cov)} of the state's detached homes ${horizonText(years)}; ${fmtShare(s)} of the reform is already in law and ${fmtShare(1 - s)} is new.`;
+}
+
+/** The feature status values of src/hre/current_law/schema.py, each mapped once to its words and tag tone. */
+export const FEATURE_STATUS: Record<string, { text: string; tone: 'lime' | 'outline' | 'sunshine' | 'sand' }> = {
+  supported_with_limits: { text: 'in law', tone: 'lime' },
+  differs: { text: 'not in law', tone: 'outline' },
+  not_yet_effective: { text: 'not yet in force', tone: 'sunshine' },
+  unknown: { text: 'unknown', tone: 'sand' },
+};
+
+/** "in law", "in law from 2027-01-01", "not in law", ... for one feature row. */
+export function featureStatusText(f: LawFeature): string {
+  const base = FEATURE_STATUS[f.status]?.text ?? f.status.replace(/_/g, ' ');
+  return f.status === 'supported_with_limits' && f.in_effect_from ? `${base} from ${f.in_effect_from}` : base;
+}
+
+/** The limitation lines a card shows: those on features not in law, each once (the Scenario page shows every line). */
+export function cardLimitations(features: LawFeature[]): string[] {
+  const out: string[] = [];
+  for (const f of features) {
+    if (f.status === 'supported_with_limits') continue;
+    for (const t of f.limitations ?? []) if (!out.includes(t)) out.push(t);
+  }
+  return out;
+}
+
+/** The equal-weights assumption behind the feature share, said out loud. */
+export function equalWeightsText(n: number): string {
+  const share = ({ 2: 'half', 3: 'a third', 4: 'a quarter' } as Record<number, string>)[n] ?? `one ${n}th`;
+  return `Each of the ${n} features counts ${share} of the reform; the model has no evidence on how much of the source policy's effect came from any one feature.`;
 }
 
 /** "reviewed by X on D" or "human review pending" for a current-law record; null when the state has no file. */
@@ -88,7 +138,6 @@ export function scenarioView(
     lawNote: s.increment.current_law.note,
     humanReview: humanReviewText(s.increment.current_law.human_review),
     lawSource: s.increment.current_law.source,
-    lawStrength: s.increment.current_law.current_strength ?? 0,
     zeroNote: zero,
     mover: s.tornado[0] ?? null,
   };

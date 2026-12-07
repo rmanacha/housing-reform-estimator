@@ -175,7 +175,10 @@ main section:not(.ds-card) > h2 { border-top: var(--border-heavy) solid var(--cs
 .layer dd { margin: var(--space-1) var(--space-0) var(--space-0); }
 .layer-main { background: var(--cs-sky-100); border-top: var(--border-heavy) solid var(--cs-sky); padding: var(--space-3) var(--space-4); margin: var(--space-1) var(--space-0); }
 .zero-note { color: var(--color-text-muted); font-weight: var(--fw-bold); }
-.law-note, .mover { font-size: var(--fs-small); }
+.law-note, .mover, .law-check { font-size: var(--fs-small); }
+.law-check p { margin: var(--space-2) var(--space-0); }
+.feature-list { list-style: none; padding: var(--space-0); margin: var(--space-2) var(--space-0); }
+.feature-list li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); padding: var(--space-1) var(--space-0); border-top: var(--border-thin) solid var(--border-subtle); }
 .card-link { font-size: var(--fs-small); margin-top: var(--space-3); font-weight: var(--fw-bold); }
 .adjusted { margin-top: var(--space-3); padding: var(--space-3) var(--space-4); border: var(--border-thick) dashed var(--cs-navy); }
 .adjusted p { margin: var(--space-1) var(--space-0); }

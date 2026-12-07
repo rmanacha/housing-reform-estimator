@@ -66,7 +66,10 @@ strength = gate x feature share x coverage share
    areas does not count without a density rule to apply in them.
 2. **Feature share.** Every feature counts equally: 1 when supported with limits (times the share
    of 2026-2030 it is in force), 0 otherwise. This is the starting rule the planning window set in
-   decision 62; New Hampshire's ADU law has three of four features, 0.75.
+   decision 62; New Hampshire's ADU law has three of four features, 0.75. The equal weight is an
+   assumption, not a measurement: each feature counts the same share of the reform (a quarter of
+   the ADU benchmark), and the model has no evidence on how much of the source policy's effect
+   came from any one feature. The website says so beside every feature table.
 3. **Coverage share.** The share of the state's detached single-family homes inside the places
    the law binds (ACS 2020-2024), 1 when it binds every city, town and county. Arizona's ADU law
    binds cities and towns over 75,000 people and the areas outside any city: 79.89% of the

@@ -3,9 +3,10 @@ import { useView } from '../app/context.tsx';
 import { fmtCount, fmtShare } from '../lib/format.ts';
 import { SCENARIO_TERM, SHORT } from '../lib/names.ts';
 import { Card } from './ds/Card.tsx';
-import { lawLead, type ScenarioView } from '../lib/viewmodel.ts';
+import type { ScenarioView } from '../lib/viewmodel.ts';
 import { AdjustedResult } from './AdjustedResult.tsx';
-import { ReviewBadge, StatusBadge } from './Badge.tsx';
+import { StatusBadge } from './Badge.tsx';
+import { LawCheck } from './LawCheck.tsx';
 import { Num, RangeText } from './Num.tsx';
 import { Term } from './Term.tsx';
 
@@ -78,14 +79,7 @@ export function ScenarioCard({ v, state, stateName }: { v: ScenarioView; state: 
           </dd>
         </div>
       </dl>
-      <p className="law-note" data-tour="law-note">
-        <strong>
-          <Term term="current-law">Current law</Term>:
-        </strong>{' '}
-        {lawLead(v.lawSource, v.lawStrength)}
-        {v.lawNote}{' '}
-        {v.humanReview && <ReviewBadge text={v.humanReview} />}
-      </p>
+      <LawCheck v={v} state={state} stateName={stateName} />
       {v.mover && !(v.zeroNote && v.increment.high === 0) && (
         <p className="mover">
           <strong>
