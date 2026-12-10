@@ -50,7 +50,7 @@
    "direction": 0,
    "sources": [
     {
-     "title": "Permit Horizon baseline backtest (docs/evidence/baseline_backtest.md)",
+     "title": "Housing Reform Estimator baseline backtest (docs/evidence/baseline_backtest.md)",
      "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/baseline_backtest.md",
      "locator": "Method comparison table (origins 1999-2020, 1,122 state-origin runs)",
      "accessed": "2026-11-03"
@@ -82,7 +82,7 @@
    "direction": 1,
    "sources": [
     {
-     "title": "Permit Horizon baseline backtest (docs/evidence/baseline_backtest.md, this document)",
+     "title": "Housing Reform Estimator baseline backtest (docs/evidence/baseline_backtest.md, this document)",
      "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/baseline_backtest.md",
      "locator": "Band rule A: estimation table, origins 1990-2015 (1,326 state-origin runs)",
      "accessed": "2026-11-03"
@@ -246,7 +246,7 @@
    "direction": 0,
    "sources": [
     {
-     "title": "Permit Horizon baseline backtest (docs/evidence/baseline_backtest.md), band rule B",
+     "title": "Housing Reform Estimator baseline backtest (docs/evidence/baseline_backtest.md), band rule B",
      "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/baseline_backtest.md",
      "locator": "Section 3 (origins 2000, 2005, 2010, 2015, 2020) and section 4 (origins 2016-2020)",
      "accessed": "2026-11-03"
@@ -993,7 +993,7 @@
      "accessed": "2026-11-03"
     },
     {
-     "title": "Permit Horizon ADU tier calibration (docs/evidence/adu_tiers.md)",
+     "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
      "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
      "accessed": "2026-11-03"
@@ -1037,7 +1037,7 @@
      "accessed": "2026-11-03"
     },
     {
-     "title": "Permit Horizon ADU tier calibration (docs/evidence/adu_tiers.md)",
+     "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
      "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
      "accessed": "2026-11-03"
@@ -1081,7 +1081,7 @@
      "accessed": "2026-11-03"
     },
     {
-     "title": "Permit Horizon ADU tier calibration (docs/evidence/adu_tiers.md)",
+     "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
      "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
      "accessed": "2026-11-03"
@@ -1125,7 +1125,7 @@
      "accessed": "2026-11-03"
     },
     {
-     "title": "Permit Horizon ADU tier calibration (docs/evidence/adu_tiers.md)",
+     "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
      "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
      "accessed": "2026-11-03"
@@ -1169,7 +1169,7 @@
      "accessed": "2026-11-03"
     },
     {
-     "title": "Permit Horizon ADU tier calibration (docs/evidence/adu_tiers.md)",
+     "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
      "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
      "accessed": "2026-11-03"
@@ -1213,7 +1213,7 @@
      "accessed": "2026-11-03"
     },
     {
-     "title": "Permit Horizon ADU tier calibration (docs/evidence/adu_tiers.md)",
+     "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
      "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
      "accessed": "2026-11-03"
@@ -1257,7 +1257,7 @@
      "accessed": "2026-11-03"
     },
     {
-     "title": "Permit Horizon ADU tier calibration (docs/evidence/adu_tiers.md)",
+     "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
      "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
      "accessed": "2026-11-03"
@@ -1301,7 +1301,7 @@
      "accessed": "2026-11-03"
     },
     {
-     "title": "Permit Horizon ADU tier calibration (docs/evidence/adu_tiers.md)",
+     "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
      "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
      "accessed": "2026-11-03"
@@ -1345,7 +1345,7 @@
      "accessed": "2026-11-03"
     },
     {
-     "title": "Permit Horizon ADU tier calibration (docs/evidence/adu_tiers.md)",
+     "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
      "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
      "accessed": "2026-11-03"
@@ -1694,7 +1694,7 @@
    "direction": 0,
    "sources": [
     {
-     "title": "Permit Horizon method note, missing middle (market adjustment, a team convention)",
+     "title": "Housing Reform Estimator method note, missing middle (market adjustment, a team convention)",
      "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/methods/missing_middle.md",
      "locator": "market adjustment = clip((county_value / source_city_value) ^ gamma, 0.5, 1.5)",
      "accessed": "2026-11-03"
