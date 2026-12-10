@@ -2,11 +2,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { cardLimitations, equalWeightsText, FEATURE_STATUS, featureStatusText, humanReviewText, lawCheckLead, rankIncrements, registerLookup, scenarioView } from './viewmodel.ts';
+import { cardLimitations, equalWeightsText, FEATURE_STATUS, featureStatusText, flipsText, humanReviewText, lawCheckLead, lawClause, rankIncrements, readingNote, registerLookup, scenarioView } from './viewmodel.ts';
 import type { Registers, Results } from '../types/results.ts';
 
 const DIR = fileURLToPath(new URL('../../public/results/', import.meta.url));
 const NH = JSON.parse(readFileSync(`${DIR}NH.json`, 'utf8')) as Results;
+const WA = JSON.parse(readFileSync(`${DIR}WA.json`, 'utf8')) as Results;
+const AL = JSON.parse(readFileSync(`${DIR}AL.json`, 'utf8')) as Results;
 const REGISTERS = JSON.parse(readFileSync(`${DIR}registers.json`, 'utf8')) as Registers;
 const REG = registerLookup(REGISTERS.assumptions);
 const YEARS = [2026, 2027, 2028, 2029, 2030];
@@ -35,6 +37,36 @@ test('order flips are reported only for strict reversals', () => {
   ]);
   assert.deepEqual(order, ['fees', 'adu', 'parking']);
   assert.deepEqual(flips, [{ above: 'fees', below: 'adu', level: 'low' }]);
+});
+
+test('the state page law clause takes one of five branches: no file, nothing in law, parts without the main one, parts statewide, parts in a share of the state', () => {
+  const cl = REGISTERS.current_law;
+  assert.equal(lawClause(undefined, 'Washington'), "We haven't checked Washington's law for this reform, so the estimate assumes none of it is in place.");
+  assert.equal(lawClause(cl.IN.scenarios.adu!, 'Indiana'), 'None of this is Indiana law today.');
+  assert.equal(lawClause(cl.UT.scenarios.tod!, 'Utah'), 'Utah has 1 of the 3 parts of this reform but not the main one, so the estimate counts none of it as in place.');
+  assert.equal(lawClause(cl.NH.scenarios.adu!, 'New Hampshire'), 'New Hampshire already has 3 of the 4 parts of this reform, so only the rest counts.');
+  assert.equal(lawClause(cl.WA.scenarios.adu!, 'Washington'), 'Washington already has 3 of the 4 parts of this reform in the 72% of the state its law reaches, so only the rest counts.');
+  // the no-file branch is what the state page shows for every reform the register does not cover
+  assert.equal(scenarioView(WA, 'parking', REG, {}, { kind: 'register_default' }).lawSource, 'default');
+  assert.equal(scenarioView(WA, 'adu', REG, {}, { kind: 'register_default' }).lawSource, 'register');
+});
+
+test('the reading notes fire only where a bundle field supports them', () => {
+  assert.equal(readingNote(NH, 'fees', 'New Hampshire'), 'The widest range of the five: it depends on how strongly builders respond to lower costs.');
+  assert.equal(readingNote(NH, 'tod', 'New Hampshire'), 'New Hampshire has very few train or ferry stops, so there is little to build on.');
+  assert.equal(readingNote(AL, 'tod', 'Alabama'), 'Alabama has no train or ferry stops in the data, so there is nothing to build on.');
+  assert.equal(readingNote(WA, 'tod', 'Washington'), null); // 10% of its detached homes are near a stop
+  assert.equal(readingNote(WA, 'fees', 'Washington'), null); // ADUs have the wider range there
+  assert.equal(readingNote(NH, 'adu', 'New Hampshire'), null);
+});
+
+test('the flips line names, for each end, the reform that rises above another', () => {
+  const { flips } = rankIncrements(Object.values(NH.scenarios).map((s, i) => ({ name: Object.keys(NH.scenarios)[i] as 'adu', increment: s.increment.estimate })));
+  assert.equal(
+    flipsText(flips),
+    "The order isn't fixed: at the low end, ADUs by right ranks above Missing middle and Fees cut in half; at the high end, Fees cut in half ranks above Missing middle.",
+  );
+  assert.equal(flipsText([]), '');
 });
 
 test('the law-check lead sentence counts the features in law, the coverage and the strength', () => {

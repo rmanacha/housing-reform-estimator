@@ -1,14 +1,9 @@
-// The law check behind a card's increment: a lead sentence from the register's feature statuses,
-// coverage share and strength, one line per benchmark feature with its status in words, the limits
-// on the features not in law, and the review status. The Scenario page shows the same table with
-// every source and quote.
-import { useShared, useView } from '../app/context.tsx';
+// The law-check checklist on the reform page: one line per benchmark feature with its status in
+// words and a tag (color is never the only cue). The statuses and their words are in viewmodel.ts.
 import { featureLabel, isCore } from '../content/features.ts';
-import { cardLimitations, FEATURE_STATUS, featureStatusText, lawCheckLead, type ScenarioView } from '../lib/viewmodel.ts';
+import { FEATURE_STATUS, featureStatusText } from '../lib/viewmodel.ts';
 import type { LawFeature } from '../types/results.ts';
-import { PlainTag, ReviewBadge } from './Badge.tsx';
 import { Tag } from './ds/Tag.tsx';
-import { Term } from './Term.tsx';
 
 export function FeatureStatusTag({ f }: { f: LawFeature }) {
   const tone = FEATURE_STATUS[f.status]?.tone ?? 'outline';
@@ -32,39 +27,5 @@ export function FeatureList({ features }: { features: LawFeature[] }) {
         </li>
       ))}
     </ul>
-  );
-}
-
-export function LawCheck({ v, state, stateName }: { v: ScenarioView; state: string; stateName: string }) {
-  const { registers } = useShared();
-  const { href } = useView();
-  const law = v.lawSource === 'register' ? registers.current_law[state]?.scenarios?.[v.name] : undefined;
-  const link = <a href={href({ page: 'scenario', scenario: v.name })}>Law check</a>;
-  if (!law) {
-    return (
-      <div className="law-check" data-tour="law-note">
-        <p>
-          <PlainTag tone="sunshine">No law check on file</PlainTag> for this state: the estimate assumes none of the reform is in law. {link}
-        </p>
-      </div>
-    );
-  }
-  const limits = cardLimitations(law.features);
-  return (
-    <div className="law-check" data-tour="law-note">
-      <p>
-        <strong>
-          <Term term="current-law">Current law</Term>:
-        </strong>{' '}
-        {lawCheckLead(law, stateName, v.years)} {link}
-      </p>
-      <FeatureList features={law.features} />
-      {limits.length > 0 && <p className="small muted">{limits.join(' ')}</p>}
-      {v.humanReview && (
-        <p className="small">
-          <ReviewBadge review={v.humanReview} />
-        </p>
-      )}
-    </div>
   );
 }

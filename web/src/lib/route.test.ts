@@ -10,10 +10,9 @@ test('a share link restores the view', () => {
     scenario: 'fees' as const,
     caseSel: { kind: 'eligible' as const, share: 50 as const, delay: 1 as const },
     settings: { builder_response_override: { level: 'high' as const }, fee_cut_share: { value: 0.3 } },
-    show: ['adu' as const, 'fees' as const],
   };
   const h = buildHash(v);
-  assert.equal(h, '#/scenario?st=UT&sc=fees&case=50-1&set=builder_response_override:high,fee_cut_share:0.3&show=adu,fees');
+  assert.equal(h, '#/scenario?st=UT&sc=fees&case=50-1&set=builder_response_override:high,fee_cut_share:0.3');
   assert.deepEqual(parseHash(h), v);
   assert.equal(caseKey(v.caseSel), 'eligible_50_delay_1');
 });

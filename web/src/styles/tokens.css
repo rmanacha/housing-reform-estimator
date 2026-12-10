@@ -136,6 +136,7 @@
     --fs-h4: 19px;
     --fs-stat: 40px;
     --container-pad: 16px;
+    --banner-title: 34px;
   }
 }
 
@@ -261,4 +262,10 @@
   --control-min: 44px;
   --tour-panel-width: 360px;
   --tour-sheet-max: 45vh;
+
+  /* the state page: the banner's title, the bar rows' name and number columns, the bar's height */
+  --banner-title: 40px;
+  --bar-name-w: 200px;
+  --bar-num-w: 190px;
+  --bar-h: 28px;
 }

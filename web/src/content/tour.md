@@ -4,36 +4,36 @@ Five stops on New Hampshire, about three minutes. This file is the source: `cd w
 turns it into `web/src/content/tour.json`, which the site reads, and a test fails when the two differ.
 Each stop is a heading in the form `## Title (`target`, page)`, where the target names an element on
 that page (`data-tour="..."` in `web/src/`), followed by two or three sentences. A Markdown link in the
-text opens another page and closes the tour. The stops follow the page from top to bottom (a test checks
-the order against the Explore page), and a stop inside a folded section opens it. The tour explains how
-to read the tool; it never argues for a reform, and the result sentences on the cards stay the engine's.
+text opens another page and closes the tour. The stops follow the state page from top to bottom (a test
+checks the order), then step down to the reform page and the Validation page. The tour explains how to
+read the tool; it never argues for a reform, and the result sentences on the reform page stay the engine's.
 
-## The baseline (`baseline`, explore)
+## If nothing changes (`baseline`, explore)
 
-If nothing changes, New Hampshire issues about 24,250 building permits over 2026-2030: the last three years,
-averaged and carried forward. The range beside it, 12,991 to 38,616, is as wide as history says it should be.
-In 80% of past five-year periods the actual total landed inside a range this wide; it's a reading of history,
-with no probability attached.
+The banner is the starting point: if New Hampshire's rules stay as they are, about 24,250 homes get
+permitted over 2026-2030, the last three years averaged and carried forward. The range, 12,991 to 38,616,
+is as wide as 35 years of history say it should be: in 80% of past five-year periods the actual total
+landed inside a range this wide. It's a reading of history, with no probability attached.
 
-## Compare the reforms (`compare`, explore)
+## Which reform adds the most? (`compare`, explore)
 
-This table ranks the five increments, all in permits over 2026-2030, so they can be compared. The warning row
-says where the order changes between the low, middle and high assumption sets: a ranking that flips isn't one
-to repeat on its own. Benchmarks sit in their own units and aren't ranked.
+Each bar is one reform's middle estimate of the homes it would add over 2026-2030, largest first; the thin
+line runs from its low to its high end. The small line under the bars says where the order changes
+between the low, middle and high assumption sets: a ranking that flips isn't one to repeat on its own.
+"All five together" is less than the sum, because the reforms overlap.
 
-## Current law is a dimmer switch (`law-note`, explore)
+## One line per reform (`reading`, explore)
 
-Each card below the table opens with its increment and this checklist: one line per benchmark feature, with
-whether it is in New Hampshire law. Its ADU law carries three of the four, so three quarters of the switch is
-already on and a quarter of the reform would be new. The reading is the team's, checked against the
-statute's page; the Scenario detail page quotes and links every line.
+Under each bar, one sentence says what the reform asks for and what New Hampshire already has: its ADU
+law carries three of the four parts, so only the fourth would be new here. The chip "How we got this
+number" opens the page that defends the bar, with the arithmetic, the statute and every quote.
 
-## One reform, three layers (`layers`, explore)
+## What's already law (`law`, scenario)
 
-The tour opened the fold under the checklist. The benchmark is what the reform produced where it was measured,
-moved to New Hampshire, in the source's own unit; the increment in the blue band is the part that would be
-new here, in building permits; and the total adds it to the baseline. Every number carries its unit and its
-own low and high, so finished homes and permits never get added together.
+The tour opened the reform page at its law check. One line per benchmark part says whether it is in
+New Hampshire law, then the limits of the reading, the statute's own words with a link, and the tag that
+says who checked it: the team, not a lawyer. Each part counts an equal share of the reform; that is an
+assumption, said out loud.
 
 ## Every check, including the misses (`ledger`, validation)
 

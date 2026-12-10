@@ -1,44 +1,10 @@
-// Controls for the view: the case (share and delay), and one assumption's level or value.
+// The control for one assumption's level or value (the reform page's editors).
 import { useId, useState } from 'react';
 import { useView } from '../app/context.tsx';
-import { DELAYS, SHARES, encodeCase, type CaseSel, type Choice } from '../lib/route.ts';
+import type { Choice } from '../lib/route.ts';
 import type { Level, RegisterEntry } from '../types/results.ts';
-import { Term } from './Term.tsx';
 import { Button } from './ds/Button.tsx';
 import { Input } from './ds/Input.tsx';
-import { Select } from './ds/Select.tsx';
-
-type CaseOption = { key: string; label: string; sel: CaseSel };
-
-const CASE_OPTIONS: CaseOption[] = [
-  { key: 'register_default', label: 'Register default (from current law)', sel: { kind: 'register_default' } },
-  ...SHARES.flatMap((share) =>
-    DELAYS.map((delay) => ({
-      key: `${share}-${delay}`,
-      label: `${share}% newly affected, ${delay === 0 ? 'starting at once' : `after a ${delay}-year delay`}`,
-      sel: { kind: 'eligible', share, delay } as CaseSel,
-    })),
-  ),
-  { key: 'after', label: 'Starts after the five years (zero)', sel: { kind: 'after_horizon' } },
-  { key: 'none', label: 'No change to current policy (zero)', sel: { kind: 'no_change' } },
-];
-
-export function CaseControl() {
-  const { view, update } = useView();
-  return (
-    <div className="case-control">
-      <Select
-        label="Case: how much of each reform is new, and when it starts"
-        value={encodeCase(view.caseSel) ?? 'register_default'}
-        options={CASE_OPTIONS.map((o) => ({ value: o.key, label: o.label }))}
-        onChange={(e) => update({ caseSel: CASE_OPTIONS.find((o) => o.key === e.target.value)?.sel ?? { kind: 'register_default' } })}
-      />
-      <p className="small muted">
-        <Term term="register-default">What is a case?</Term>
-      </p>
-    </div>
-  );
-}
 
 function levelText(e: RegisterEntry, lv: Level): string {
   const t = e.levels?.[lv];

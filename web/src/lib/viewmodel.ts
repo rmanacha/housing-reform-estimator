@@ -1,10 +1,13 @@
 // What the pages show for one state, derived from its results file and the user's view: the
-// selected case's increment and total, the user's assumption changes, and the compare table's
-// ranking. Pure functions (no React), so the rules are tested in viewmodel.test.ts.
+// selected case's increment and total, the user's assumption changes, the state page's ranking,
+// its law clause and reading notes. Pure functions (no React), so the rules are tested in
+// viewmodel.test.ts.
 import { adjust, type Adjusted, type RegisterValues } from '../engine/rescale.ts';
-import { fmtShare, horizonText } from './format.ts';
+import { fmtShare, horizonText, joinWords } from './format.ts';
+import { SHORT } from './names.ts';
 import { caseKey, type CaseSel, type Settings } from './route.ts';
 import {
+  SCENARIOS,
   type HumanReview,
   type LawFeature,
   type LawScenario,
@@ -36,10 +39,8 @@ export interface ScenarioView {
   /** Middle increment / middle baseline: a secondary label only (permits first). */
   shareOfBaseline: number;
   lawNote: string;
-  humanReview: { tag: string; text: string } | null;
   /** "register" when a current-law file covers this reform, "default" when none does (strength 0). */
   lawSource: string;
-  zeroNote: string | null;
   mover: TornadoBar | null;
 }
 
@@ -62,6 +63,43 @@ export function lawCheckLead(law: LawScenario, stateName: string, years: number[
   }
   const cov = law.coverage?.share ?? 1;
   return `${count}; the law reaches ${fmtShare(cov)} of the state's detached homes ${horizonText(years)}; ${fmtShare(s)} of the reform is already in law and ${fmtShare(1 - s)} is new.`;
+}
+
+/**
+ * The law clause under a reform's bar on the state page: one plain sentence from the same register fields
+ * (feature statuses, coverage share, current strength). `law` is undefined when no file covers the reform.
+ */
+export function lawClause(law: LawScenario | undefined, stateName: string): string {
+  if (!law) return `We haven't checked ${stateName}'s law for this reform, so the estimate assumes none of it is in place.`;
+  const total = law.features.length;
+  const inLaw = law.features.filter((f) => f.status === 'supported_with_limits').length;
+  if (law.current_strength === 0) {
+    return inLaw > 0
+      ? `${stateName} has ${inLaw} of the ${total} parts of this reform but not the main one, so the estimate counts none of it as in place.`
+      : `None of this is ${stateName} law today.`;
+  }
+  const cov = law.coverage?.share ?? 1;
+  const where = cov < 1 ? ` in the ${fmtShare(cov)} of the state its law reaches` : '';
+  return `${stateName} already has ${inLaw} of the ${total} parts of this reform${where}, so only the rest counts.`;
+}
+
+/**
+ * One more sentence under a bar where a bundle field supports it: fees when its low-to-high range is the
+ * widest of the five; transit when the state has no stop in the data, or under 2% of its detached homes
+ * within half a mile of one.
+ */
+export function readingNote(r: Results, name: ScenarioName, stateName: string): string | null {
+  if (name === 'fees') {
+    const width = (n: ScenarioName) => r.scenarios[n].increment.estimate.high - r.scenarios[n].increment.estimate.low;
+    return SCENARIOS.every((n) => width(n) <= width('fees')) ? 'The widest range of the five: it depends on how strongly builders respond to lower costs.' : null;
+  }
+  if (name === 'tod') {
+    const detached = (r.scenarios.adu.factors.exposure ?? []).reduce((a, b) => a + b, 0);
+    const near = Number(r.scenarios.tod.diagnostics.homes_within_half_mile ?? 0);
+    if (near === 0) return `${stateName} has no train or ferry stops in the data, so there is nothing to build on.`;
+    if (detached > 0 && near / detached < 0.02) return `${stateName} has very few train or ferry stops, so there is little to build on.`;
+  }
+  return null;
 }
 
 /** The feature status values of src/hre/current_law/schema.py, each mapped once to its words and tag tone. */
@@ -118,7 +156,6 @@ export function scenarioView(
   const homesRatio = (['mid', 'high', 'low'] as const).map((lv) => (inc[lv] ? s.increment.completed_homes_equivalent[lv] / inc[lv] : null)).find(
     (x): x is number => x !== null,
   ) ?? 1;
-  const zero = [...(s.factors.notes ?? []), ...s.notes].find((n) => /^No block group within/.test(n)) ?? null;
   return {
     name,
     label: s.label,
@@ -136,9 +173,7 @@ export function scenarioView(
     adjusted: adjust(s, register, settings, key),
     shareOfBaseline: base.mid ? increment.mid / base.mid : 0,
     lawNote: s.increment.current_law.note,
-    humanReview: humanReviewText(s.increment.current_law.human_review),
     lawSource: s.increment.current_law.source,
-    zeroNote: zero,
     mover: s.tornado[0] ?? null,
   };
 }
@@ -170,6 +205,20 @@ export function rankIncrements(rows: Array<{ name: ScenarioName; increment: LMH 
     }
   }
   return { order: order.map((r) => r.name), flips };
+}
+
+/**
+ * The state page's one small line when the ranking is not fixed: for each end, the reforms that rank above
+ * another there although they rank below it at the middle.
+ */
+export function flipsText(flips: Flip[]): string {
+  const parts: string[] = [];
+  for (const level of ['low', 'high'] as const) {
+    const rises = new Map<ScenarioName, ScenarioName[]>();
+    for (const f of flips) if (f.level === level) rises.set(f.below, [...(rises.get(f.below) ?? []), f.above]);
+    for (const [b, above] of rises) parts.push(`at the ${level} end, ${SHORT[b]} ranks above ${joinWords(above.map((a) => SHORT[a]))}`);
+  }
+  return parts.length ? `The order isn't fixed: ${parts.join('; ')}.` : '';
 }
 
 export function registerLookup(entries: RegisterValues[]): Record<string, RegisterValues> {

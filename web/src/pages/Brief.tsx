@@ -8,14 +8,14 @@ import { SHORT, stateName } from '../lib/names.ts';
 import { registerLookup, scenarioView } from '../lib/viewmodel.ts';
 import { SITE_URL } from '../content/site.ts';
 import { Button } from '../components/ds/Button.tsx';
-import type { Results } from '../types/results.ts';
+import { SCENARIOS, type Results } from '../types/results.ts';
 
 function BriefBody({ r }: { r: Results }) {
   const { registers, index, meta } = useShared();
   const { view, href } = useView();
   const reg = useMemo(() => registerLookup(registers.assumptions), [registers]);
   const name = stateName(index, r.meta.state);
-  const views = view.show.map((n) => scenarioView(r, n, reg, view.settings, view.caseSel));
+  const views = SCENARIOS.map((n) => scenarioView(r, n, reg, view.settings, view.caseSel));
   const b = r.baseline;
   const changed = Object.keys(view.settings);
   const caseLabel = views[0]?.caseLabel ?? '';

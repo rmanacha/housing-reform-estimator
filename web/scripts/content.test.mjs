@@ -52,20 +52,28 @@ test('every tour stop targets an element on a real page, with no internal wordin
   assert.equal(stops.length, 5);
   const code = sourceFiles(SRC).map((f) => readFileSync(f, 'utf8')).join('\n');
   for (const s of stops) {
-    assert.ok(code.includes(`data-tour="${s.target}"`), `stop "${s.title}": no element carries data-tour="${s.target}"`);
+    // the attribute is a literal, or an expression that names the target (the ADU row on the state page)
+    assert.ok(new RegExp(`data-tour=(?:"${s.target}"|\\{[^}]*'${s.target}')`).test(code), `stop "${s.title}": no element carries data-tour="${s.target}"`);
     assert.ok(PAGES.includes(s.page), `stop "${s.title}": unknown page ${s.page}`);
     assert.ok(s.text.split('. ').length <= 4, `stop "${s.title}": more than four sentences`);
     assert.equal(internal.exec(`${s.title} ${s.text}`), null, `stop "${s.title}" uses internal wording`);
   }
 });
 
-test('a permit count that stands alone on a card names its years (the headline, the total)', () => {
-  const card = readFileSync(join(SRC, 'components', 'ScenarioCard.tsx'), 'utf8');
-  const headline = /className="headline-number">\s*<Num [^>]*years=\{v\.years\}/.exec(card);
-  assert.ok(headline, 'the card headline Num has no years prop');
-  assert.ok(/<Num value=\{v\.total\.mid\} [^>]*years=\{v\.years\}/.test(card), 'the card total Num has no years prop');
+test('a permit count that stands alone names its years: the reform page headline and the state page chart', () => {
+  const scenario = readFileSync(join(SRC, 'pages', 'Scenario.tsx'), 'utf8');
+  assert.ok(/className="headline-number">[\s\S]{0,300}horizonText\(years\)/.test(scenario), 'the reform page headline names its years');
+  const explore = readFileSync(join(SRC, 'pages', 'Explore.tsx'), 'utf8');
+  assert.ok(explore.includes('More homes permitted over {y[0]} to {y[y.length - 1]}'), 'the state page chart names its years');
   const num = readFileSync(join(SRC, 'components', 'Num.tsx'), 'utf8');
   assert.ok(num.includes('horizonText(years)'), 'Num renders the years through horizonText');
+});
+
+test('the state page carries no tag, badge or control from the detail tier', () => {
+  const explore = readFileSync(join(SRC, 'pages', 'Explore.tsx'), 'utf8');
+  for (const name of ['StatusBadge', 'ReviewBadge', 'FeatureList', 'CaseControl', 'ExactBadge', 'PlainTag', 'Checkbox']) {
+    assert.ok(!new RegExp(`\\b${name}\\b`).test(explore), `Explore.tsx mentions ${name}`);
+  }
 });
 
 test('every feature id in the register has a label, the core marks match the engine, and every status has words', () => {
@@ -87,33 +95,17 @@ test('every feature id in the register has a label, the core marks match the eng
   assert.deepEqual(words, statuses, 'FEATURE_STATUS in viewmodel.ts must map exactly the schema\'s status values');
 });
 
-test('the tour reads the Explore page from top to bottom: baseline, the ranked table, then each card (law check, then the folded layers)', () => {
+test('the tour reads the state page from top to bottom (banner, bars, one reading line), then the reform page, then Validation', () => {
   const { stops } = JSON.parse(readFileSync(join(SRC, 'content', 'tour.json'), 'utf8'));
   const explore = readFileSync(join(SRC, 'pages', 'Explore.tsx'), 'utf8');
-  const card = readFileSync(join(SRC, 'components', 'ScenarioCard.tsx'), 'utf8');
-  // how the page composes its sections and the card its parts
   const state = explore.slice(explore.indexOf('function ExploreState'));
-  const sections = ['<BaselineCard', '<CompareTable', '<ScenarioCard'].map((tag) => state.indexOf(tag));
-  assert.ok(sections[0] < sections[1] && sections[1] < sections[2], 'Explore composes baseline, compare table, cards');
-  assert.ok(card.indexOf('<LawCheck') < card.indexOf('data-tour="layers"'), 'the card shows the law check before the folded layers');
-  const pageOrder = ['baseline', 'compare', 'law-note', 'layers'];
-  assert.deepEqual(stops.filter((s) => s.page === 'explore').map((s) => s.target), pageOrder);
-});
-
-test('the state page has a reading line for every reform and a phrase for every assumption that tops a tornado, with no internal wording', () => {
-  const { readings } = JSON.parse(readFileSync(join(SRC, 'content', 'readings.json'), 'utf8'));
-  assert.deepEqual(readings.map((r) => r.id).sort(), [...SCENARIOS].sort(), 'web/src/content/readings.md needs one line per reform');
-  const { movers } = JSON.parse(readFileSync(join(SRC, 'content', 'movers.json'), 'utf8'));
-  const phrases = new Set(movers.map((m) => m.id));
-  const dir = join(REPO, 'web', 'public', 'results');
-  const missing = new Set();
-  for (const f of readdirSync(dir).filter((n) => /^[A-Z]{2}\.json$/.test(n))) {
-    const r = JSON.parse(readFileSync(join(dir, f), 'utf8'));
-    for (const s of Object.values(r.scenarios)) if (s.tornado[0] && !phrases.has(s.tornado[0].id)) missing.add(s.tornado[0].id);
-  }
-  assert.deepEqual([...missing], [], 'top-mover ids with no line in web/src/content/movers.md');
-  for (const l of [...readings, ...movers]) {
-    assert.equal(internal.exec(`${l.label} ${l.text}`), null, `"${l.label}" uses internal wording`);
-    assert.ok(l.text.length > 0 && l.text.split('. ').length <= 2, `"${l.label}": one sentence or phrase`);
-  }
+  assert.ok(state.indexOf('<Banner') < state.indexOf('<Chart'), 'Explore composes the banner, then the chart');
+  const row = explore.slice(explore.indexOf('function Row'), explore.indexOf('function Chart'));
+  assert.ok(/data-tour=\{[^}]*'reading'/.test(row), 'the ADU row carries the reading stop');
+  const chart = explore.slice(explore.indexOf('function Chart'), explore.indexOf('function Columns'));
+  assert.ok(chart.includes('data-tour="compare"') && chart.includes('<Row '), 'the rows sit inside the chart');
+  assert.deepEqual(
+    stops.map((s) => [s.page, s.target]),
+    [['explore', 'baseline'], ['explore', 'compare'], ['explore', 'reading'], ['scenario', 'law'], ['validation', 'ledger']],
+  );
 });

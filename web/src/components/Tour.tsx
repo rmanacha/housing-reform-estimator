@@ -8,7 +8,8 @@ import { buildHash, DEFAULT_VIEW, type Page } from '../lib/route.ts';
 import { Button } from './ds/Button.tsx';
 
 const STOPS = tour.stops;
-const START = buildHash({ ...DEFAULT_VIEW, state: 'NH', tour: 1 });
+/** The link that opens the tour at its first stop (the landing's button and the state page's "Show me around"). */
+export const TOUR_START = buildHash({ ...DEFAULT_VIEW, state: 'NH', tour: 1 });
 
 /** A Markdown link in a stop's text becomes a link; it carries no tour=, so following it closes the tour. */
 function withLinks(text: string): ReactNode[] {
@@ -25,8 +26,8 @@ function withLinks(text: string): ReactNode[] {
 export function TourStart() {
   return (
     <p className="tour-start no-print">
-      <Button variant="brand" size="sm" href={START}>
-        Take the tour
+      <Button variant="brand" size="sm" href={TOUR_START}>
+        Show me around
       </Button>
       <span className="small muted">Five stops on New Hampshire, about three minutes.</span>
     </p>
