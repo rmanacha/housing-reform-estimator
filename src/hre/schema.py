@@ -1,4 +1,4 @@
-"""Canonical input schema for Permit Horizon.
+"""Canonical input schema for Housing Reform Estimator.
 
 One state = one ``StateInputs`` = one file ``data/processed/{ST}.json``. The
 pipeline (``hre build``) writes it; the engine (Phase 2) reads it. Plain

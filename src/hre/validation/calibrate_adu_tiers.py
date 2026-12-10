@@ -199,7 +199,7 @@ def register_block(fit: TierFit, n_cities: int, la_rate: float, run_date: str) -
            "        url: https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/\n"
            "        locator: \"place summary level 160, B25077_E001 and B25024_E002\"\n"
            f"        accessed: \"{run_date}\"\n"
-           "      - title: Permit Horizon ADU tier calibration (docs/evidence/adu_tiers.md)\n"
+           "      - title: Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)\n"
            "        url: https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md\n"
            "        locator: \"tier table and city-split check\"\n"
            f"        accessed: \"{run_date}\"\n")
