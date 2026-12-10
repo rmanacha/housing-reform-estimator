@@ -113,7 +113,7 @@ function Limits() {
       </ul>
       <p className="small">
         States with a <Term term="current-law">current-law</Term> file in this version: {lawStates.join(', ') || 'none'}. Every other
-        state and reform is treated as having no statewide law. Each reform's own limits are on its Scenario detail page.
+        state and reform is treated as having no statewide law. Each reform's own limits are on its Reform detail page.
       </p>
     </section>
   );

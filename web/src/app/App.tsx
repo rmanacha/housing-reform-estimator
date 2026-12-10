@@ -13,7 +13,7 @@ import { Tour } from '../components/Tour.tsx';
 
 const NAV: Array<{ page: Page; label: string }> = [
   { page: 'explore', label: 'Explore' },
-  { page: 'scenario', label: 'Scenario detail' },
+  { page: 'scenario', label: 'Reform detail' },
   { page: 'data', label: 'Assumptions and data' },
   { page: 'methods', label: 'Methods and limits' },
   { page: 'validation', label: 'Validation' },
@@ -22,7 +22,7 @@ const NAV: Array<{ page: Page; label: string }> = [
 
 const TITLES: Record<Page, string> = {
   explore: 'Explore',
-  scenario: 'Scenario detail',
+  scenario: 'Reform detail',
   data: 'Assumptions and data',
   methods: 'Methods and limits',
   validation: 'Validation',
@@ -50,7 +50,7 @@ function Shell() {
   const { index } = useShared();
   const stateName = index.states.find((s) => s.state === view.state)?.name;
   useEffect(() => {
-    document.title = `${TITLES[view.page]}${stateName ? `: ${stateName}` : ''} · Permit Horizon`;
+    document.title = `${TITLES[view.page]}${stateName ? `: ${stateName}` : ''} · Housing Reform Estimator`;
   }, [view.page, stateName]);
   // `at=` names a section to scroll to (the reform page's "On this page" list, the state page's links into
   // Methods). The section may render after the state's results load, so watch until it exists, then drop
@@ -96,9 +96,9 @@ function Shell() {
       <header className="site-header no-print">
         <div className="site-header-inner">
           <div className="site-brand">
-            <p className="ds-eyebrow site-tagline">Statewide housing reform estimator</p>
+            <p className="ds-eyebrow site-tagline">Five reforms, every state, with the assumptions showing</p>
             <p className="site-title">
-              <a href={href({ page: 'explore' })}>Permit Horizon</a>
+              <a href={href({ page: 'explore' })}>Housing Reform Estimator</a>
             </p>
           </div>
           <StatePicker />

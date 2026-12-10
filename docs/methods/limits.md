@@ -2,7 +2,7 @@
 
 The plain-language limits shown on the website's Methods and limits page. This file is the
 source: `cd web && npm run content` turns it into `web/src/content/limits.json`. Each scenario
-also carries its own limits in the results file (`limits[]`), shown on its Scenario detail page.
+also carries its own limits in the results file (`limits[]`), shown on its Reform detail page.
 Each line is `- **Short title**: sentence`.
 
 - **Which places will build**: Results are statewide totals built from county figures; the tool does not say which towns, neighborhoods or lots will see new homes.

@@ -24,8 +24,8 @@ function Landing() {
     <>
       <h1>How would five state reforms change home building?</h1>
       <p className="lead">
-        Permit Horizon estimates, for every state, how many more homes five reforms would get permitted over 2026 to 2030 than
-        if nothing changes: second homes on house lots, two to four homes on single-family lots, taller buildings near transit,
+        Housing Reform Estimator puts a number, for every state, on how many more homes five reforms would get permitted over 2026
+        to 2030 than if nothing changes: second homes on house lots, two to four homes on single-family lots, taller buildings near transit,
         no parking minimums, and builder fees cut in half. It is written for legislators and their staff, and for anyone who
         wants the number with its reasons attached.
       </p>
@@ -232,7 +232,7 @@ function Actions({ r, views }: { r: Results; views: ScenarioView[] }) {
             <li>
               <Button variant="outline" size="sm" onClick={() => {
                 const t = viewTable(r, views, view.settings);
-                saveFile(`permit-horizon-${st}-view.csv`, toCSV(t.header, t.rows), 'text/csv');
+                saveFile(`housing-reform-estimator-${st}-view.csv`, toCSV(t.header, t.rows), 'text/csv');
               }}>
                 This page's numbers (CSV)
               </Button>
@@ -250,7 +250,7 @@ function Actions({ r, views }: { r: Results; views: ScenarioView[] }) {
                   combined: r.combined?.increment.estimate ?? null,
                   no_llm: r.no_llm,
                 };
-                saveFile(`permit-horizon-${st}-view.json`, `${JSON.stringify(out, null, 1)}\n`, 'application/json');
+                saveFile(`housing-reform-estimator-${st}-view.json`, `${JSON.stringify(out, null, 1)}\n`, 'application/json');
               }}>
                 This page's numbers (JSON)
               </Button>
@@ -258,7 +258,7 @@ function Actions({ r, views }: { r: Results; views: ScenarioView[] }) {
             <li>
               <Button variant="outline" size="sm" onClick={() => {
                 const t = countyTable(r);
-                saveFile(`permit-horizon-${st}-counties.csv`, toCSV(t.header, t.rows), 'text/csv');
+                saveFile(`housing-reform-estimator-${st}-counties.csv`, toCSV(t.header, t.rows), 'text/csv');
               }}>
                 County table (CSV, with outcome and caveats columns)
               </Button>

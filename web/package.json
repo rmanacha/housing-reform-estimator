@@ -1,8 +1,8 @@
 {
-  "name": "permit-horizon-web",
+  "name": "housing-reform-estimator-web",
   "version": "0.1.0",
   "private": true,
-  "description": "Permit Horizon web front-end: a static site that reads the precomputed results bundle in public/results/.",
+  "description": "Housing Reform Estimator web front-end: a static site that reads the precomputed results bundle in public/results/.",
   "license": "Apache-2.0",
   "type": "module",
   "engines": {

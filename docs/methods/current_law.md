@@ -145,7 +145,7 @@ share, the strength: "3 of 4 benchmark features are in Washington law; the law r
 the state's detached homes over 2026-2030; 54% of the reform is already in law and 46% is new"),
 one line per feature with its status in words (in law, not in law, not yet in force, unknown;
 labels in `web/src/content/features.md`), the limitation lines of the features not in law, and
-the review status. The Scenario page prints the record (law, summary, quote with a link, in
+the review status. The reform page prints the record (law, summary, quote with a link, in
 effect), the same lead sentence with the equal-weights assumption, the feature table with limits
 and sources, and "Current strength X, so Y is newly affected" followed by `strength_rationale`
 verbatim. That text, the feature rows and the record are written for

@@ -33,7 +33,7 @@ function BriefBody({ r }: { r: Results }) {
           {name}: five housing reforms and building permits, {b.forecast_years[0]}-{b.forecast_years[b.forecast_years.length - 1]}
         </h1>
         <p className="small">
-          Permit Horizon brief. Build <code>{r.meta.build_id}</code>, results run {r.meta.run_date}, bundle exported {meta.export_date}.
+          Housing Reform Estimator brief. Build <code>{r.meta.build_id}</code>, results run {r.meta.run_date}, bundle exported {meta.export_date}.
           Case: {caseLabel}.{changed.length > 0 && ` Changed assumptions: ${changed.join(', ')}.`}
         </p>
       </header>

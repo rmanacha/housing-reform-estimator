@@ -8,11 +8,11 @@ export function AboutPage() {
   const { view } = useView();
   return (
     <>
-      <h1>About Permit Horizon</h1>
+      <h1>About Housing Reform Estimator</h1>
       <p className="lead">
-        A statewide housing reform estimator built for the Housing Data and Technology Innovation Challenge, for state legislators
-        and their staff. It estimates how five benchmark reforms change building permits over 2026-2030 against a no-change baseline,
-        for every state and DC, with the assumptions, sources and limits behind every number.
+        Housing Reform Estimator was built for the Housing Data and Technology Innovation Challenge, for state legislators and their
+        staff. It estimates how five benchmark reforms change building permits over 2026-2030 against a no-change baseline, for every
+        state and DC, with the assumptions, sources and limits behind every number.
       </p>
       <h2>Team</h2>
       <ul>
