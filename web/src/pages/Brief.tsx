@@ -113,6 +113,9 @@ function BriefBody({ r }: { r: Results }) {
 
 export function BriefPage() {
   const { view } = useView();
-  if (!view.state) return <NeedState what="a one-page brief" />;
-  return <StateResults state={view.state}>{(r) => <BriefBody r={r} />}</StateResults>;
+  return (
+    <div className="page">
+      {!view.state ? <NeedState what="a one-page brief" /> : <StateResults state={view.state}>{(r) => <BriefBody r={r} />}</StateResults>}
+    </div>
+  );
 }

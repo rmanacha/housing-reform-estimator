@@ -127,19 +127,6 @@
   --dur-slow: 360ms;
 }
 
-/* Smaller headings and stats on phones (values only; the layout uses the same names). */
-@media (max-width: 640px) {
-  :root {
-    --fs-h1: 34px;
-    --fs-h2: 28px;
-    --fs-h3: 22px;
-    --fs-h4: 19px;
-    --fs-stat: 40px;
-    --container-pad: 16px;
-    --banner-title: 34px;
-  }
-}
-
 /* --- 3. Self-hosted fonts (web/public/fonts/, SIL Open Font License 1.1; manifest.json) --- */
 @font-face { font-family: "Raleway"; src: url("/fonts/Raleway-VF.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Asap Condensed"; src: url("/fonts/AsapCondensed-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
@@ -225,9 +212,12 @@
 
   /* component sizes, from the system's component source (Button, Tag, Card, StatCallout,
      Select, Input, Checkbox, Tabs) */
-  --button-sm-font: 14px;
-  --button-md-font: 16px;
+  --button-sm-font: 12px;
+  --button-md-font: 15px;
   --button-lg-font: 19px;
+  --button-sm-pad: 6px 14px;
+  --button-md-pad: 11px 24px;
+  --ls-pill: 0.12em;
   --tag-sm-font: 12px;
   --tag-md-font: 14px;
   --tag-sm-pad: 3px 10px;
@@ -279,4 +269,34 @@
 
   /* the brand motif (web/public/brand/quarter-block.svg): a CSS mask, so it takes a token color */
   --motif-url: url("/brand/quarter-block.svg");
+  --motif-lg: 56px;
+  --motif-sm: 44px;
+
+  /* the fields and sections: a band's padding, the gap inside a band, the landing's hero and close */
+  --band-pad: 64px;
+  --band-gap: 28px;
+  --stack-gap: 20px;
+  --hero-pad: 88px;
+  --hero-title: 56px;
+  --hero-lead-max: 640px;
+  --glance-max: 720px;
+  --close-gap: 40px;
+  --fs-text: 16px;
+}
+
+/* --- 5. Phone values (max-width 640px), last so they win over sections 2 and 4 ------------- */
+/* Smaller headings, stats, fields and the hero on phones (values only; the layout uses the same names). */
+@media (max-width: 640px) {
+  :root {
+    --fs-h1: 34px;
+    --fs-h2: 28px;
+    --fs-h3: 22px;
+    --fs-h4: 19px;
+    --fs-stat: 40px;
+    --container-pad: 16px;
+    --banner-title: 34px;
+    --band-pad: 40px;
+    --hero-pad: 48px;
+    --hero-title: 36px;
+  }
 }

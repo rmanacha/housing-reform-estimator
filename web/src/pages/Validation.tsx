@@ -243,7 +243,7 @@ export function ValidationPage() {
   const st = view.state ?? 'NH';
   const name = index.states.find((s) => s.state === st)?.name ?? st;
   return (
-    <>
+    <div className="page">
       <h1>Validation</h1>
       <p className="lead">How the baseline rule did on 35 years of permits, where it failed, and the checks of the reforms.</p>
       <StateResults state={st}>
@@ -256,6 +256,6 @@ export function ValidationPage() {
       </StateResults>
       {!view.state && <p className="small muted">Showing New Hampshire's swing range; choose a state at the top for its own.</p>}
       <Ledger />
-    </>
+    </div>
   );
 }

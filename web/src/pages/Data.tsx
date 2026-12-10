@@ -259,6 +259,9 @@ function DataBody({ r }: { r: Results }) {
 
 export function DataPage() {
   const { view } = useView();
-  if (!view.state) return <NeedState what="its assumptions and data sources" />;
-  return <StateResults state={view.state}>{(r) => <DataBody r={r} />}</StateResults>;
+  return (
+    <div className="page">
+      {!view.state ? <NeedState what="its assumptions and data sources" /> : <StateResults state={view.state}>{(r) => <DataBody r={r} />}</StateResults>}
+    </div>
+  );
 }

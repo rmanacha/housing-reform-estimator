@@ -9,7 +9,7 @@ export const TEAM = [
   { name: 'Maxine Webster', role: 'Manager, Strategic Partnerships', org: 'Community Solutions' },
 ];
 // Test counts shown on the About page; scripts/check_submission.py fails when they differ from a run.
-export const TEST_COUNTS = { python: 332, web: 45 };
+export const TEST_COUNTS = { python: 332, web: 46 };
 
 export const DOCS = [
   { label: 'README and the command contract', path: 'README.md' },
@@ -25,6 +25,13 @@ export const DOCS = [
   { label: 'Baseline backtest evidence', path: 'docs/evidence/baseline_backtest.md' },
   { label: 'Glossary', path: 'docs/GLOSSARY.md' },
   { label: 'Licence (Apache-2.0)', path: 'LICENSE' },
+];
+
+// The three limits the state page and the landing both list, in the state page's words.
+export const THREE_LIMITS = [
+  'Which towns will build.',
+  'How likely any one number is. Low and high are what the evidence supports, not odds.',
+  'What happens to prices, rents or who moves in.',
 ];
 
 export const EXCLUDED_PARCELS =

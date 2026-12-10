@@ -109,3 +109,18 @@ test('the tour reads the state page from top to bottom (banner, bars, one readin
     [['explore', 'baseline'], ['explore', 'compare'], ['explore', 'reading'], ['scenario', 'law'], ['validation', 'ledger']],
   );
 });
+
+test('the landing takes its three limits from the constant the state page uses and its reading lines from readings.json', () => {
+  const explore = readFileSync(join(SRC, 'pages', 'Explore.tsx'), 'utf8');
+  assert.match(explore, /import \{ THREE_LIMITS \} from '\.\.\/content\/site\.ts'/);
+  const landing = explore.slice(explore.indexOf('function Landing'), explore.indexOf('function Banner'));
+  const columns = explore.slice(explore.indexOf('function Columns'), explore.indexOf('function Actions'));
+  assert.ok(landing.includes('THREE_LIMITS') && columns.includes('THREE_LIMITS'), 'both tiers render THREE_LIMITS');
+  assert.ok(landing.includes('readingText('), 'the landing renders the reading lines through readingText');
+  const { readings } = JSON.parse(readFileSync(join(SRC, 'content', 'readings.json'), 'utf8'));
+  for (const f of sourceFiles(SRC)) {
+    const text = readFileSync(f, 'utf8');
+    for (const r of readings) assert.ok(!text.includes(r.text), `${f.slice(SRC.length + 1)} retypes the reading line "${r.text}"`);
+    if (!f.endsWith('site.ts')) assert.ok(!text.includes('Which towns will build'), `${f.slice(SRC.length + 1)} retypes the three limits`);
+  }
+});

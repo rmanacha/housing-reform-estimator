@@ -23,17 +23,6 @@ function withLinks(text: string): ReactNode[] {
   return out;
 }
 
-export function TourStart() {
-  return (
-    <p className="tour-start no-print">
-      <Button variant="brand" size="sm" href={TOUR_START}>
-        Show me around
-      </Button>
-      <span className="small muted">Five stops on New Hampshire, about three minutes.</span>
-    </p>
-  );
-}
-
 export function Tour() {
   const { view, update } = useView();
   const n = view.tour;

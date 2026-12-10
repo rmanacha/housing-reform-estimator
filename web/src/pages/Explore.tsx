@@ -3,14 +3,16 @@
 // reform page, one line for all five together, two columns (what moves the numbers, what the tool
 // can't say), four buttons and a footer line. No tags, no model vocabulary, no unit but permits;
 // everything that defends a number is one click down on the reform page. Without a state, the
-// landing: two sentences, the tour and the state list.
+// landing: the hero with the state picker, the five reforms on Navy, every state's baseline, the close.
 import { useMemo, useState } from 'react';
 import { useShared, useView } from '../app/context.tsx';
 import { StateResults } from '../components/StateResults.tsx';
 import { Button } from '../components/ds/Button.tsx';
-import { TOUR_START, TourStart } from '../components/Tour.tsx';
+import { Select } from '../components/ds/Select.tsx';
+import { TOUR_START } from '../components/Tour.tsx';
 import { moverPhrase } from '../content/movers.ts';
 import { readingText } from '../content/readings.ts';
+import { THREE_LIMITS } from '../content/site.ts';
 import { fmtCount } from '../lib/format.ts';
 import { SHORT, stateName } from '../lib/names.ts';
 import { flipsText, lawClause, rankIncrements, readingNote, registerLookup, scenarioView, type ScenarioView } from '../lib/viewmodel.ts';
@@ -19,38 +21,117 @@ import { SCENARIOS, type Results } from '../types/results.ts';
 
 function Landing() {
   const { index } = useShared();
-  const { href } = useView();
+  const { update, href } = useView();
+  // the hero's choice; "Show my state" opens the state page (the header's picker elsewhere opens it on change)
+  const [draft, setDraft] = useState('');
   return (
     <>
-      <h1>How would five state reforms change home building?</h1>
-      <p className="lead">
-        Housing Reform Estimator puts a number, for every state, on how many more homes five reforms would get permitted over 2026
-        to 2030 than if nothing changes: second homes on house lots, two to four homes on single-family lots, taller buildings near transit,
-        no parking minimums, and builder fees cut in half. It is written for legislators and their staff, and for anyone who
-        wants the number with its reasons attached.
-      </p>
-      <TourStart />
-      <div className="table-wrap">
-        <table className="data-table">
-          <caption>Every state: permits over 2026-2030 if nothing changes (the middle estimate)</caption>
-          <thead>
-            <tr>
-              <th scope="col">State</th>
-              <th scope="col" className="num-col">If nothing changes, permits over 2026-2030</th>
-            </tr>
-          </thead>
-          <tbody>
-            {index.states.map((s) => (
-              <tr key={s.state}>
-                <th scope="row">
-                  <a href={href({ page: 'explore', state: s.state })}>{s.name}</a>
-                </th>
-                <td className="num-col">{fmtCount(s.baseline.mid)}</td>
-              </tr>
+      <section className="band band--sand hero" aria-labelledby="hero-h">
+        <div className="band-inner">
+          <p className="ds-eyebrow">For state legislators and their staff</p>
+          <h1 id="hero-h" className="hero-title">
+            How many more homes would a reform add in your state?
+          </h1>
+          <p className="hero-lead">
+            Pick a state. For five housing reforms, the estimator shows how many more homes would get permitted over 2026 to 2030
+            than if nothing changes, with every assumption showing.
+          </p>
+          <div className="hero-actions">
+            <Select
+              className="state-picker"
+              label="State"
+              placeholder="Choose a state…"
+              value={draft}
+              options={index.states.map((s) => ({ value: s.state, label: s.name }))}
+              onChange={(e) => setDraft(e.target.value)}
+            />
+            <Button variant="primary" disabled={!draft} onClick={() => update({ state: draft }, { push: true })}>
+              Show my state
+            </Button>
+            <Button variant="outline" href={TOUR_START}>
+              Show me around
+            </Button>
+          </div>
+        </div>
+      </section>
+      <section className="band band--navy" aria-labelledby="five-h">
+        <div className="band-inner">
+          <div className="sec-head">
+            <div className="motif" aria-hidden="true" />
+            <div>
+              <p className="ds-eyebrow">The five reforms</p>
+              <h2 id="five-h">Five reforms, every state.</h2>
+            </div>
+          </div>
+          <div className="five">
+            {SCENARIOS.map((n) => (
+              <div key={n}>
+                <p className="ds-eyebrow">{SHORT[n]}</p>
+                <p>{readingText(n)}</p>
+              </div>
             ))}
-          </tbody>
-        </table>
-      </div>
+          </div>
+          <p className="band-note">
+            Every estimate starts from a real place that passed the reform, moved onto your state's homes and lots, with the part your
+            state already has in law taken out. Each comes with a low, a middle and a high.
+          </p>
+        </div>
+      </section>
+      <section className="band glance" aria-labelledby="glance-h">
+        <div className="band-inner">
+          <p className="ds-eyebrow">Every state at a glance</p>
+          <h2 id="glance-h">If nothing changes.</h2>
+          <p>
+            New homes each state would permit over 2026 to 2030 if its rules stay as they are: the last three years, averaged and
+            carried forward. Pick a row to see what each reform would add.
+          </p>
+          <div className="table-wrap">
+            <table className="data-table" aria-labelledby="glance-h">
+              <thead>
+                <tr>
+                  <th scope="col">State</th>
+                  <th scope="col" className="num-col">Permits over 2026 to 2030, if nothing changes</th>
+                </tr>
+              </thead>
+              <tbody>
+                {index.states.map((s) => (
+                  <tr key={s.state}>
+                    <th scope="row">
+                      <a href={href({ page: 'explore', state: s.state })}>{s.name}</a>
+                    </th>
+                    <td className="num-col">{fmtCount(s.baseline.mid)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section className="band band--sand-50 close" aria-label="How it's built, and what it can't tell you">
+        <div className="band-inner">
+          <div>
+            <p className="ds-eyebrow">How it's built</p>
+            <h2>Three sentences.</h2>
+            <p>
+              Each estimate starts from a real place that passed the reform: California for backyard homes, Portland for two to four
+              homes on a lot. That activity is moved onto your state's homes and lots. The part your state already has in law is
+              taken out, and what's left is phased in over five years.
+            </p>
+            <Button variant="outline" href={href({ page: 'methods' })}>
+              Methods and limits
+            </Button>
+          </div>
+          <div>
+            <p className="ds-eyebrow">What it can't tell you</p>
+            <h2>Three limits.</h2>
+            <p>{THREE_LIMITS.join(' ')}</p>
+            <p className="small muted">
+              Open source under Apache-2.0. Every number has its sources and arithmetic one click down. The site sets no cookies and
+              tracks nothing.
+            </p>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
@@ -60,16 +141,18 @@ function Banner({ r, name }: { r: Results; name: string }) {
   const b = r.baseline;
   const y = b.forecast_years;
   return (
-    <section className="banner" aria-labelledby="banner-h" data-tour="baseline">
-      <p className="ds-eyebrow">
-        {name}, {y[0]} to {y[y.length - 1]}
-      </p>
-      <h1 id="banner-h">If nothing changes, {fmtCount(b.state.mid)} new homes get permitted in the next five years.</h1>
-      <p>
-        Range {fmtCount(b.state.low)} to {fmtCount(b.state.high)}, as wide as{' '}
-        <a href={href({ page: 'validation' })}>35 years of history</a> say it should be. A permit is a town's approval to build one
-        home. Each bar below shows how many more a reform would add.
-      </p>
+    <section className="band band--navy banner" aria-labelledby="banner-h" data-tour="baseline">
+      <div className="band-inner">
+        <p className="ds-eyebrow">
+          {name}, {y[0]} to {y[y.length - 1]}
+        </p>
+        <h1 id="banner-h">If nothing changes, {fmtCount(b.state.mid)} new homes get permitted in the next five years.</h1>
+        <p>
+          Range {fmtCount(b.state.low)} to {fmtCount(b.state.high)}, as wide as{' '}
+          <a href={href({ page: 'validation' })}>35 years of history</a> say it should be. A permit is a town's approval to build one
+          home. Each bar below shows how many more a reform would add.
+        </p>
+      </div>
     </section>
   );
 }
@@ -187,9 +270,9 @@ function Columns({ r, order }: { r: Results; order: ScenarioView['name'][] }) {
       </section>
       <section aria-labelledby="cant-h">
         <h2 id="cant-h">What this can't tell you</h2>
-        <p>Which towns will build.</p>
-        <p>How likely any one number is. Low and high are what the evidence supports, not odds.</p>
-        <p>What happens to prices, rents or who moves in.</p>
+        {THREE_LIMITS.map((t) => (
+          <p key={t}>{t}</p>
+        ))}
         <p>
           <a href={href({ page: 'methods', at: 'limits' })}>The full list of limits</a>
         </p>
@@ -284,13 +367,15 @@ function ExploreState({ r }: { r: Results }) {
   return (
     <>
       <Banner r={r} name={name} />
-      <Chart r={r} views={views} name={name} />
-      <Columns r={r} order={order} />
-      <Actions r={r} views={views} />
-      <p className="small muted page-foot">
-        Every number has its sources, its arithmetic and its law check one click down. Law readings are the team's, not a
-        lawyer's. The site sets no cookies and tracks nothing.
-      </p>
+      <div className="page">
+        <Chart r={r} views={views} name={name} />
+        <Columns r={r} order={order} />
+        <Actions r={r} views={views} />
+        <p className="small muted page-foot">
+          Every number has its sources, its arithmetic and its law check one click down. Law readings are the team's, not a
+          lawyer's. The site sets no cookies and tracks nothing.
+        </p>
+      </div>
     </>
   );
 }

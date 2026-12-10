@@ -102,7 +102,7 @@ function Shell() {
               <a href={href({ page: 'explore' })}>Housing Reform Estimator</a>
             </p>
           </div>
-          <StatePicker />
+          {(view.page !== 'explore' || view.state) && <StatePicker />}
           <nav className="site-nav" aria-label="Pages">
             <ul>
               {NAV.map((n) => (

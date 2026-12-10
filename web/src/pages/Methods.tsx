@@ -145,7 +145,7 @@ export function MethodsPage() {
   const { view } = useView();
   const { meta } = useShared();
   return (
-    <>
+    <div className="page">
       <h1>Methods and limits</h1>
       <p className="note">
         <Term term="templates">{meta.no_llm}</Term>
@@ -164,6 +164,6 @@ export function MethodsPage() {
       <p className="small muted">
         Reform names used on this site: {SCENARIOS.map((n) => SHORT[n]).join(', ')}.
       </p>
-    </>
+    </div>
   );
 }

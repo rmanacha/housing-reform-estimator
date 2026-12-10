@@ -7,7 +7,7 @@ export function AboutPage() {
   const { meta } = useShared();
   const { view } = useView();
   return (
-    <>
+    <div className="page">
       <h1>About Housing Reform Estimator</h1>
       <p className="lead">
         Housing Reform Estimator was built for the Housing Data and Technology Innovation Challenge, for state legislators and their
@@ -87,6 +87,6 @@ make test    # the automated tests (offline)`}</pre>
         the <a href={doc('docs/DISCLOSURES.md')}>disclosures</a> list the tools. {meta.no_llm}
       </p>
       <p>This site is static: it sends nothing anywhere, sets no cookies and has no tracking. Downloads are built in your browser.</p>
-    </>
+    </div>
   );
 }

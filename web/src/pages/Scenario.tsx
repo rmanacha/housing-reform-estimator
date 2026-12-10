@@ -632,9 +632,15 @@ function ScenarioBody({ r, name }: { r: Results; name: ScenarioName }) {
 export function ScenarioPage() {
   const { view, href } = useView();
   const { index } = useShared();
-  if (!view.state) return <NeedState what="each reform in detail" />;
+  if (!view.state) {
+    return (
+      <div className="page">
+        <NeedState what="each reform in detail" />
+      </div>
+    );
+  }
   return (
-    <>
+    <div className="page">
       <nav className="crumbs" aria-label="Breadcrumb">
         <a href={href({ page: 'explore' })}>{stateName(index, view.state)}</a> › {SHORT[view.scenario]}
       </nav>
@@ -642,6 +648,6 @@ export function ScenarioPage() {
       <div role="tabpanel" aria-labelledby={tabId('reform', view.scenario)}>
         <StateResults state={view.state}>{(r) => <ScenarioBody r={r} name={view.scenario} />}</StateResults>
       </div>
-    </>
+    </div>
   );
 }
