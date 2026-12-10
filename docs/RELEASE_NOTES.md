@@ -1,8 +1,8 @@
-# Permit Horizon v1.0.0-submission
+# Housing Reform Estimator v1.0.0-submission
 
-The build submitted to the Housing Data and Technology Innovation Challenge (sponsored by Arnold Ventures, run by The Turnout).
+The build submitted to the Housing Data and Technology Innovation Challenge (sponsored by Arnold Ventures, run by The Turnout). Formerly Permit Horizon: the tool was renamed on December 10, 2026, before this release; the package and the command keep the name `hre`, the initials of Housing Reform Estimator.
 
-Permit Horizon estimates how many more homes would get building permits over 2026-2030 if a state passed one of five reforms (ADUs by right, missing middle, transit-oriented density, no parking minimums, fees cut in half), compared with the laws it has today, for every state and DC. Every number carries its unit, its range, its sources and what current state law already provides.
+Housing Reform Estimator works out how many more homes would get building permits over 2026-2030 if a state passed one of five reforms (ADUs by right, missing middle, transit-oriented density, no parking minimums, fees cut in half), compared with the laws it has today, for every state and DC. Every number carries its unit, its range, its sources and what current state law already provides.
 
 **Open the tool:** https://rmanacha.github.io/permit-horizon/ (no account; nothing to install).
 

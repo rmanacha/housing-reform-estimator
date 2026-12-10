@@ -21,8 +21,11 @@ def test_sbom_is_github_spdx_for_this_repository():
 
 
 def test_python_packages_match_uv_lock():
-    sbom = {(docs._norm(p["name"]), p["version"]) for p in docs.sbom_packages() if p["ecosystem"] == "pypi"}
-    lock = {(n, v) for n, (v, _) in docs.uv_packages().items()}
+    # The project's own entry is left out: GitHub names it from the lock it last saw, so a rename
+    # of the distribution reaches the SBOM one push later than the lock.
+    sbom = {(docs._norm(p["name"]), p["version"]) for p in docs.sbom_packages()
+            if p["ecosystem"] == "pypi" and p["name"] not in docs.PROJECT_NAMES}
+    lock = {(n, v) for n, (v, role) in docs.uv_packages().items() if role != "this project"}
     assert sbom == lock, {"only in the SBOM": sorted(sbom - lock), "only in uv.lock": sorted(lock - sbom)}
 
 

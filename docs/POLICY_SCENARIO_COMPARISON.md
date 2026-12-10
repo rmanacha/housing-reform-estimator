@@ -1,6 +1,6 @@
 # Policy Scenario Comparison
 
-If your state passed one of five housing reforms, how many more homes would get building permits over 2026-2030 than under the laws you have now? This page compares the five in Utah, New Hampshire and Arizona. Every table is generated from Permit Horizon's published results.
+If your state passed one of five housing reforms, how many more homes would get building permits over 2026-2030 than under the laws you have now? This page compares the five in Utah, New Hampshire and Arizona. Every table is generated from the estimator's published results.
 
 **How to read the numbers.** The figure to compare is the *increment over current law*: extra building permits over five years, after subtracting what your state's statutes already allow. The middle number uses the middle assumptions. The low and high numbers use the low and high assumption sets; they show how far honest disagreement about the evidence moves the answer, and no probability is attached to them.
 

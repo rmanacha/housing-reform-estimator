@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="Helvetica, Arial, sans-serif" font-size="12" role="img" aria-labelledby="t d">
-  <title id="t">Permit Horizon: how a number is made</title>
+  <title id="t">Housing Reform Estimator: how a number is made</title>
   <desc id="d">Top row: public sources are downloaded with a manifest, built into one checked input file per state, run through the engine, exported to a committed bundle and read by a static website. Bottom row: inside the engine, exposure times a source rate times five years gives the benchmark in the source's unit; times the newly affected share from the state's current law and a phase-in, converted to permits, gives the increment over current law; added to the baseline it gives the total. The register supplies every assumption and the current-law file supplies the strength.</desc>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">

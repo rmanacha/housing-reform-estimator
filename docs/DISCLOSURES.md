@@ -1,6 +1,6 @@
 # Disclosures
 
-What Permit Horizon was built with, what it depends on, and under which terms. The dependency table is generated from the SBOM GitHub exports for this repository (`docs/sbom/sbom.spdx.json`), so it lists exactly what the lock files pin.
+What Housing Reform Estimator was built with, what it depends on, and under which terms. The dependency table is generated from the SBOM GitHub exports for this repository (`docs/sbom/sbom.spdx.json`), so it lists exactly what the lock files pin.
 
 # AI-Assisted Code Generation
 
@@ -68,7 +68,7 @@ Each dataset keeps its own terms; the code licence doesn't change them. The ones
 | openpyxl | 3.1.5 | MIT | runtime (engine and command line) |
 | packaging | 26.3 | Apache-2.0 OR BSD-2-Clause | development only (tests, lint) |
 | pandas | 3.1.0 | BSD-3-Clause | optional extra `pipeline` |
-| permit-horizon | 0.1.0 | Apache-2.0 | this project |
+| permit-horizon | 0.1.0 | Apache-2.0 | not in uv.lock |
 | pluggy | 1.7.0 | MIT | development only (tests, lint) |
 | pygments | 2.21.0 | BSD-2-Clause | runtime (engine and command line) |
 | pypdf | 6.21.4 | BSD-3-Clause | optional extra `law` |

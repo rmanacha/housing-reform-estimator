@@ -9,7 +9,7 @@ import hre
 
 def test_package_imports_with_docstring():
     assert hre.__doc__ is not None
-    assert "Permit Horizon" in hre.__doc__
+    assert "Housing Reform Estimator" in hre.__doc__
 
 
 def test_version_is_semver():

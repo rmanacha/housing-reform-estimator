@@ -1,11 +1,11 @@
 [project]
-name = "permit-horizon"
+name = "housing-reform-estimator"
 version = "0.1.0"
 description = "Estimates how five state-level housing reforms change building permits over five years, for all 50 states."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.12,<3.15"
-authors = [{ name = "Permit Horizon team (Community Solutions)" }]
+authors = [{ name = "Housing Reform Estimator team (Community Solutions)" }]
 # Runtime dependencies. The engine itself (src/hre/model) imports only numpy; pandas is a
 # pipeline-only extra. Downloads use the standard library (src/hre/data/net.py): requests was
 # dropped because its certificate bundle, certifi, is MPL-2.0 (copyleft).

@@ -1,6 +1,6 @@
 # Model & Assumptions Overview
 
-Permit Horizon estimates how many more homes would get building permits over 2026-2030 if a state passed one of five housing reforms, compared with the laws it has today. It covers all 50 states and DC. This document says what the tool assumes, where each number comes from, and how far to trust it.
+Housing Reform Estimator works out how many more homes would get building permits over 2026-2030 if a state passed one of five housing reforms, compared with the laws it has today. It covers all 50 states and DC. This document says what the tool assumes, where each number comes from, and how far to trust it.
 
 Every table inside a "generated" marker is written by `make docs` from the files the model itself reads (the assumption register, the state law files, the validation ledger and the committed results). A test fails if one of those tables drifts from its source, so the numbers here are the numbers the website shows. Everything else was written by the team.
 

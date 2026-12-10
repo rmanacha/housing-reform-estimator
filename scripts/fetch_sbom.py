@@ -31,7 +31,7 @@ OUT = REPO / "docs" / "sbom" / "sbom.spdx.json"
 
 
 def main() -> int:
-    doc = net.with_retries(lambda: net.get_json(API, headers={"User-Agent": "permit-horizon-sbom",
+    doc = net.with_retries(lambda: net.get_json(API, headers={"User-Agent": "housing-reform-estimator-sbom",
                                                               "Accept": "application/vnd.github+json"}))
     sbom = doc["sbom"]
     OUT.parent.mkdir(parents=True, exist_ok=True)

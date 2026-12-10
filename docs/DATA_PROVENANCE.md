@@ -1,6 +1,6 @@
 # Data Provenance
 
-Every dataset Permit Horizon uses, where it comes from, which release we hold,
+Every dataset Housing Reform Estimator uses, where it comes from, which release we hold,
 under what terms, what we did to it, and what it cannot tell you. The code
 licence (Apache-2.0) does not relicense any of this data; each row carries its
 own terms. No raw data is committed: `data/manifests/<source>.json` records the

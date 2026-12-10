@@ -243,9 +243,12 @@ def check_sbom() -> Item:
                     "Export SBOM)")
     doc = json.loads(docs.SBOM_PATH.read_text(encoding="utf-8"))
     bad = docs.licence_problems()
-    py = {(docs._norm(p["name"]), p["version"]) for p in docs.sbom_packages() if p["ecosystem"] == "pypi"}
+    # The project's own entry is left out, as in tests/test_sbom.py: GitHub names it from the lock it last saw.
+    py = {(docs._norm(p["name"]), p["version"]) for p in docs.sbom_packages()
+          if p["ecosystem"] == "pypi" and p["name"] not in docs.PROJECT_NAMES}
     npm = {(p["name"], p["version"]) for p in docs.sbom_packages() if p["ecosystem"] == "npm"}
-    same = py == {(n, v) for n, (v, _) in docs.uv_packages().items()} and npm == set(docs.npm_packages())
+    lock = {(n, v) for n, (v, role) in docs.uv_packages().items() if role != "this project"}
+    same = py == lock and npm == set(docs.npm_packages())
     if bad or not same:
         return Item("FAIL", "SBOM", f"licences {bad}; matches the lock files: {same} (run make sbom after GitHub's dependency graph has updated)")
     return Item("PASS", "SBOM", f"{len(doc['packages'])} packages, created {doc['creationInfo']['created']}, the same "
@@ -319,7 +322,7 @@ def check_release(offline: bool) -> Item:
     if offline:
         return Item("PENDING", "Release v1.0.0-submission", "not checked (--offline)")
     try:
-        rel = net.get_json(RELEASE_API, headers={"User-Agent": "permit-horizon-check"}, timeout=20)
+        rel = net.get_json(RELEASE_API, headers={"User-Agent": "housing-reform-estimator-check"}, timeout=20)
     except net.HTTPError as e:
         if e.status == 404:
             return Item("PENDING", "Release v1.0.0-submission", "not created yet (the owner creates it on GitHub; "
@@ -338,7 +341,7 @@ def check_site(offline: bool) -> Item:
         return Item("PENDING", "Public website", "not checked (--offline)")
     local = json.loads((REPO / "web" / "public" / "results" / "meta.json").read_text(encoding="utf-8"))
     try:
-        live = net.get_json(SITE + "results/meta.json", headers={"User-Agent": "permit-horizon-check"}, timeout=20)
+        live = net.get_json(SITE + "results/meta.json", headers={"User-Agent": "housing-reform-estimator-check"}, timeout=20)
     except net.HTTPError as e:
         return Item("PENDING", "Public website", f"{SITE} answered {e.status}: Settings > Pages > Source: GitHub Actions")
     except net.TRANSIENT as e:

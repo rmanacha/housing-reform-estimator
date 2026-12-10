@@ -68,7 +68,7 @@ def manifest_dir() -> Path:
 
 def user_agent() -> str:
     contact = os.environ.get("HRE_CONTACT_EMAIL", "").strip()
-    base = f"permit-horizon/{__version__} (+https://github.com/rmanacha/permit-horizon"
+    base = f"housing-reform-estimator/{__version__} (+https://github.com/rmanacha/permit-horizon"
     return f"{base}; {contact})" if contact else f"{base})"
 
 

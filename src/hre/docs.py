@@ -52,7 +52,7 @@ PERMISSIVE = frozenset({"MIT", "ISC", "BSD-2-Clause", "BSD-3-Clause", "0BSD", "A
 ACTION_LICENCES = {"actions/checkout": "MIT", "actions/setup-python": "MIT", "actions/setup-node": "MIT",
                    "actions/upload-pages-artifact": "MIT", "actions/deploy-pages": "MIT",
                    "astral-sh/setup-uv": "MIT"}
-PROJECT_NAMES = {"permit-horizon", "com.github.rmanacha/permit-horizon", "rmanacha/permit-horizon"}
+PROJECT_NAMES = {"permit-horizon", "housing-reform-estimator", "com.github.rmanacha/permit-horizon", "rmanacha/permit-horizon"}
 
 SHOWCASE = ("UT", "NH", "AZ")
 REFORMS = ("adu", "missing_middle", "tod", "parking", "fees")
@@ -401,7 +401,7 @@ def uv_packages() -> dict[str, tuple[str, str]]:
     """uv.lock: normalized name -> (version, role) where role is runtime, an extra, or dev."""
     lock = tomllib.loads(UV_LOCK.read_text(encoding="utf-8"))
     pkgs = {_norm(p["name"]): p for p in lock["package"]}
-    root = next(p for p in lock["package"] if p["name"] == "permit-horizon")
+    root = next(p for p in lock["package"] if p["name"] == "housing-reform-estimator")
 
     def closure(names: list[str], seen: set[str]) -> set[str]:
         todo, got = [_norm(n) for n in names], set()
@@ -413,7 +413,7 @@ def uv_packages() -> dict[str, tuple[str, str]]:
             todo += [_norm(d["name"]) for d in pkgs[n].get("dependencies", [])]
         return got
 
-    roles: dict[str, str] = {"permit-horizon": "this project"}
+    roles: dict[str, str] = {"housing-reform-estimator": "this project"}
     runtime = closure([d["name"] for d in root.get("dependencies", [])], set())
     roles |= dict.fromkeys(runtime, "runtime (engine and command line)")
     taken = set(roles)

@@ -22,7 +22,7 @@ Subject: Parcel Mosaic: publishing county-level counts of single-family parcels
 
 > Hi,
 >
-> I'm building Permit Horizon, an open-source tool that estimates how state housing reforms
+> I'm building Housing Reform Estimator, an open-source tool that estimates how state housing reforms
 > would change home building (https://github.com/rmanacha/permit-horizon, Apache-2.0). It's our
 > team's entry in the Housing Data and Technology Innovation Challenge.
 >

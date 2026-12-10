@@ -1,8 +1,8 @@
-# Permit Horizon
+# Housing Reform Estimator
 
 ## What this tool tells you, in plain words
 
-If your state passed one of five housing reforms, how many more homes would get building permits over the next five years? That's the question Permit Horizon answers, for all 50 states and DC. We built it for state legislators and their staff, and you don't need a policy background to read it.
+If your state passed one of five housing reforms, how many more homes would get building permits over the next five years? That's the question Housing Reform Estimator answers, for all 50 states and DC. We built it for state legislators and their staff, and you don't need a policy background to read it.
 
 The five reforms, as the challenge defines them:
 
@@ -22,7 +22,7 @@ What the tool can't tell you: which towns will build, what happens to prices or 
 
 Where to click first: open the site, press **Show me around** (five stops on New Hampshire, about three minutes), then pick your own state at the top of the page.
 
-A statewide housing reform estimator. Permit Horizon estimates how many more homes would get building permits over 2026-2030 if a state passed one of five reforms (accessory dwelling units by right, missing middle, transit-oriented density, no parking minimums, development fees cut in half), compared with the laws it has today. It covers all 50 states and DC, gives every number with its unit and a low-to-high range, and shows the source, the page and the arithmetic behind every assumption. Built for state legislators and their staff, for the Housing Data and Technology Innovation Challenge.
+Housing Reform Estimator works out how many more homes would get building permits over 2026-2030 if a state passed one of five reforms (accessory dwelling units by right, missing middle, transit-oriented density, no parking minimums, development fees cut in half), compared with the laws it has today. It covers all 50 states and DC, gives every number with its unit and a low-to-high range, and shows the source, the page and the arithmetic behind every assumption. Built for state legislators and their staff, for the Housing Data and Technology Innovation Challenge.
 
 **Open it:** https://rmanacha.github.io/permit-horizon/ (no account, nothing to install). Or run it yourself with the three commands below.
 
