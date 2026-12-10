@@ -282,6 +282,12 @@
   --glance-max: 720px;
   --close-gap: 40px;
   --fs-text: 16px;
+
+  /* the reform page: the reform pills, the number block's figure, the layers' figures */
+  --pill-xs-font: 13px;
+  --pill-xs-pad: 5px 14px;
+  --number-size: 72px;
+  --layer-n: 32px;
 }
 
 /* --- 5. Phone values (max-width 640px), last so they win over sections 2 and 4 ------------- */
@@ -298,5 +304,6 @@
     --band-pad: 40px;
     --hero-pad: 48px;
     --hero-title: 36px;
+    --number-size: 48px;
   }
 }

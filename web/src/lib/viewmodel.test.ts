@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { cardLimitations, equalWeightsText, FEATURE_STATUS, featureStatusText, flipsText, humanReviewText, lawCheckLead, lawClause, rankIncrements, readingNote, registerLookup, scenarioView } from './viewmodel.ts';
+import { cardLimitations, equalWeightsText, FEATURE_STATUS, featureStatusText, flipsText, humanReviewText, lawCheckLead, lawClause, lawHeadline, rankIncrements, readingNote, registerLookup, scenarioView } from './viewmodel.ts';
 import type { Registers, Results } from '../types/results.ts';
 
 const DIR = fileURLToPath(new URL('../../public/results/', import.meta.url));
@@ -49,6 +49,15 @@ test('the state page law clause takes one of five branches: no file, nothing in 
   // the no-file branch is what the state page shows for every reform the register does not cover
   assert.equal(scenarioView(WA, 'parking', REG, {}, { kind: 'register_default' }).lawSource, 'default');
   assert.equal(scenarioView(WA, 'adu', REG, {}, { kind: 'register_default' }).lawSource, 'register');
+});
+
+test('the reform page law headline takes the same branches on the same five cases', () => {
+  const cl = REGISTERS.current_law;
+  assert.equal(lawHeadline(cl.WA.scenarios.adu!, 'Washington'), '3 of 4 parts are Washington law.');
+  assert.equal(lawHeadline(cl.NH.scenarios.adu!, 'New Hampshire'), '3 of 4 parts are New Hampshire law.');
+  assert.equal(lawHeadline(cl.UT.scenarios.tod!, 'Utah'), '1 of 3 parts is Utah law, but not the main one.');
+  assert.equal(lawHeadline(cl.IN.scenarios.adu!, 'Indiana'), 'None of this is Indiana law today.');
+  assert.equal(lawHeadline(undefined, 'Washington'), "We haven't checked Washington's law for this reform.");
 });
 
 test('the reading notes fire only where a bundle field supports them', () => {

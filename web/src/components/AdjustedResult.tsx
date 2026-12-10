@@ -9,8 +9,8 @@ export function AdjustedResult({ a, state, settings, compact = false }: { a: Adj
   if (a.exactness === 'unchanged') return null;
   return (
     <div className={`adjusted adjusted-${a.exactness}`}>
-      <p>
-        <strong>With your assumptions:</strong>{' '}
+      <p className="ds-eyebrow">With your assumptions</p>
+      <p className="adjusted-n">
         {a.value !== null ? <Num value={a.value} outcome="permits" /> : <span>not computed here</span>} (middle) <ExactBadge exactness={a.exactness} />
       </p>
       {!compact && <p className="small">{a.reason}</p>}

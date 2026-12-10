@@ -84,6 +84,19 @@ export function lawClause(law: LawScenario | undefined, stateName: string): stri
 }
 
 /**
+ * The reform page's "What's already law" headline, from the same fields as the clause: no file, nothing in
+ * law, parts without the main one, or parts in law.
+ */
+export function lawHeadline(law: LawScenario | undefined, stateName: string): string {
+  if (!law) return `We haven't checked ${stateName}'s law for this reform.`;
+  const total = law.features.length;
+  const inLaw = law.features.filter((f) => f.status === 'supported_with_limits').length;
+  const count = `${inLaw} of ${total} parts ${inLaw === 1 ? 'is' : 'are'} ${stateName} law`;
+  if (law.current_strength === 0) return inLaw > 0 ? `${count}, but not the main one.` : `None of this is ${stateName} law today.`;
+  return `${count}.`;
+}
+
+/**
  * One more sentence under a bar where a bundle field supports it: fees when its low-to-high range is the
  * widest of the five; transit when the state has no stop in the data, or under 2% of its detached homes
  * within half a mile of one.
