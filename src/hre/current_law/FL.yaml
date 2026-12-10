@@ -1,12 +1,12 @@
 # Florida current-law register (ADU).
-# Entry seeded from Adam Ruege's v2.0 record (ported_from: adam-v2.0) and re-checked against the official text on 2026-11-03; changes from the
+# Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # (decisions 62 and 91); quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
 
 state: FL
 scenarios:
   adu:
-    ported_from: adam-v2.0
+    ported_from: v2.0
     rechecked: '2026-11-03'
     record:
       law: Florida Statutes 163.31771 (accessory dwelling units), first enacted by chapter 2004-372, Laws of Florida,
@@ -83,8 +83,8 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Enabling only, zero by the gate. Changed from Adam: forms, size, parking unknown to differs (enabling-only
-      law requires nothing). Adam''s record URL was leg.state.fl.us over http; replaced with the flsenate.gov 2026
+    notes: 'Enabling only, zero by the gate. Changed from v2.0: forms, size, parking unknown to differs (enabling-only
+      law requires nothing). the v2.0 record URL was leg.state.fl.us over http; replaced with the flsenate.gov 2026
       statute page. Bill searches (flsenate.gov, phrase ''accessory dwelling'', current versions) for 2023 to 2026
       listed in the header comment; S.B. 48 (2026) page: https://www.flsenate.gov/Session/Bill/2026/48 ; H.B. 1389
       enrolled text checked for ''accessory dwelling'': none.'

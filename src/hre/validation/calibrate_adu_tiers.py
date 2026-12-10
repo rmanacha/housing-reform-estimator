@@ -1,9 +1,9 @@
 """Calibrate the ADU home-value tiers from HCD Table A2 and ACS place values.
 
-Ports the logic of Adam Ruege's ``download_data.py --california-adu`` (Housing
-Reform Estimator v2.0) as his register describes it; his source archive has not
+Ports the logic of the earlier build's ``download_data.py --california-adu`` (Housing
+Reform Estimator v2.0) as its register describes it; that source archive has not
 arrived (decision 43), so the steps below are re-derived and every difference
-from his published numbers is reported in docs/evidence/adu_tiers.md.
+from its published numbers is reported in docs/evidence/adu_tiers.md.
 
 1. Cities: every incorporated California city that appears in the de-duplicated
    HCD ADU table (``data/processed/CA_hcd_adu.json``, decision 50) and has an ACS
@@ -22,7 +22,7 @@ from his published numbers is reported in docs/evidence/adu_tiers.md.
 6. City-split check: 1,000 random halves (seed ``SEED``); fit steps 4-5 on one half
    (always without LA), predict the other half's three-year completions at low, mid
    and high; count splits where the actual total is inside. Run with LA in the pool
-   and without it. Adam's run: 953 of 1,000 with LA (median 1.31x the middle),
+   and without it. The earlier build's run: 953 of 1,000 with LA (median 1.31x the middle),
    1,000 of 1,000 without (0.98x).
 """
 
@@ -176,7 +176,7 @@ def split_check(c: Cities, include_la: bool, n_splits: int = N_SPLITS, seed: int
 
 # ---------------------------------------------------------------- register and report
 
-ADAM = {  # Adam Ruege's v2.0 register (payload, build v2.0-a3d61961fd76), for comparison only
+V2 = {  # the earlier build's register (v2.0, payload build v2.0-a3d61961fd76), for comparison only
     "bounds": [453700, 647820, 847440, 1201720],
     "mid": [0.000828, 0.001601, 0.002773, 0.002492, 0.002905],
     "low": [0.000181, 0.000818, 0.001481, 0.001422, 0.001566],
@@ -238,8 +238,8 @@ def register_block(fit: TierFit, n_cities: int, la_rate: float, run_date: str) -
             f"      City rates: first quartile {fit.q1[k]:.6f}, median {fit.q2[k]:.6f}, third quartile {fit.q3[k]:.6f};\n"
             f"      low = {fit.mid[k]:.6f} x {fit.q1[k]:.6f} / {fit.q2[k]:.6f} = {fit.low[k]:.6f}; high = {fit.mid[k]:.6f} x\n"
             f"      {fit.q3[k]:.6f} / {fit.q2[k]:.6f} = {fit.high[k]:.6f}. Los Angeles ({100 * la_rate:.3f}% a year) is left\n"
-            f"      out because it alone would set its tier's rate. Adam Ruege's v2.0 value for this tier:\n"
-            f"      {ADAM['mid'][k]:.6f} (raw completions, 403 cities).\n"
+            f"      out because it alone would set its tier's rate. The earlier build's (v2.0) value for this tier:\n"
+            f"      {V2['mid'][k]:.6f} (raw completions, 403 cities).\n"
             f"    rationale: Under the same state law, California cities where homes are worth more completed more ADUs per detached home.\n"
             f"    transferability: California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it.\n"
             f"    levels: {{low: \"{100 * fit.low[k]:.3f}%\", mid: \"{100 * fit.mid[k]:.3f}%\", high: \"{100 * fit.high[k]:.3f}%\"}}\n")
@@ -278,7 +278,7 @@ def render_markdown(c: Cities, fit: TierFit, with_la: dict, without_la: dict, ru
         "",
         "## Tiers (written into the register)",
         "",
-        "| Tier | Median value | Cities | Detached homes | ADU completions 2023-25 | Low | Mid | High | Adam v2.0 mid (low-high) |",
+        "| Tier | Median value | Cities | Detached homes | ADU completions 2023-25 | Low | Mid | High | v2.0 mid (low-high) |",
         "|---|---|---|---|---|---|---|---|---|",
     ]
     for k in range(5):
@@ -287,20 +287,20 @@ def render_markdown(c: Cities, fit: TierFit, with_la: dict, without_la: dict, ru
                f"{_money(fit.bounds[k - 1])} to {_money(fit.bounds[k])}")
         L.append(f"| {k + 1} | {rng} | {fit.n_cities[k]} | {fit.detached[k]:,.0f} | {fit.completed[k]:,.0f} | "
                  f"{100 * fit.low[k]:.3f}% | **{100 * fit.mid[k]:.3f}%** | {100 * fit.high[k]:.3f}% | "
-                 f"{100 * ADAM['mid'][k]:.3f}% ({100 * ADAM['low'][k]:.3f}-{100 * ADAM['high'][k]:.3f}%) |")
+                 f"{100 * V2['mid'][k]:.3f}% ({100 * V2['low'][k]:.3f}-{100 * V2['high'][k]:.3f}%) |")
     L += [
         "",
         (f"Los Angeles: {c.completed[la].sum():,.0f} completions over {c.detached[la].sum():,.0f} detached homes "
-        f"= {100 * la_rate:.3f}% a year, about three times its tier's rate (Adam: 0.938%, raw completions)."),
+        f"= {100 * la_rate:.3f}% a year, about three times its tier's rate (v2.0: 0.938%, raw completions)."),
         "",
         ("Arithmetic for each rate (mid = tier completions ÷ (3 × tier detached homes); low and high scale the mid "
         "by the first- and third-quartile city rate over the median city rate) is in each register entry's "
         "`citation`."),
         "",
-        "Bounds, Adam v2.0: " + ", ".join(_money(b) for b in ADAM["bounds"]) + " (403 cities). Ours: "
+        "Bounds, v2.0: " + ", ".join(_money(b) for b in V2["bounds"]) + " (403 cities). Ours: "
         + ", ".join(_money(b) for b in fit.bounds) + f" ({n} cities). Differences: we use de-duplicated "
-        "completions (his Los Angeles rate matches the raw series) and every city in the HCD ADU table with an "
-        "ACS value; his city filter is not documented in the payload.",
+        "completions (its Los Angeles rate matches the raw series) and every city in the HCD ADU table with an "
+        "ACS value; its city filter is not documented in the payload.",
         "",
         "## City-split check (1,000 random halves)",
         "",
@@ -308,7 +308,7 @@ def render_markdown(c: Cities, fit: TierFit, with_la: dict, without_la: dict, ru
         "2023-2025 completions at the low, mid and high rates, and count the splits whose actual total is "
         f"inside the low-high range. Seed {SEED}."),
         "",
-        "| Pool | Cities | Splits inside | Median actual ÷ mid | Range of actual ÷ mid | Splits with LA held out | Adam v2.0 |",
+        "| Pool | Cities | Splits inside | Median actual ÷ mid | Range of actual ÷ mid | Splits with LA held out | v2.0 |",
         "|---|---|---|---|---|---|---|",
         (f"| With Los Angeles | {with_la['cities']} | {with_la['inside']} of {with_la['splits']} | "
         f"{with_la['median_ratio']:.2f} | {with_la['min_ratio']:.2f} to {with_la['max_ratio']:.2f} | "

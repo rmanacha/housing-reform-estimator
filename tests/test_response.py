@@ -1,4 +1,4 @@
-"""Builder response: hand-computed cases and Adam's NH fee example."""
+"""Builder response: hand-computed cases and the earlier build's NH fee example."""
 
 import numpy as np
 import pytest
@@ -22,12 +22,12 @@ def test_composite_by_hand():
     assert arr == pytest.approx([0.75 * 0.65 / 1.4, 1.61 * 0.65 / 2.26])
 
 
-def test_stock_route_matches_adams_high():
+def test_stock_route_matches_v2_high():
     assert stock_route_response(0.3, 0.5, 0.0529) == pytest.approx(2.8355, abs=1e-4)
 
 
 def test_quantity_change_nh_fee_example():
-    # Adam's NH mid: 22,690 x 0.75 x 25,000 / (402,500 x 1.2546) = 842.5
+    # the earlier build's NH mid: 22,690 x 0.75 x 25,000 / (402,500 x 1.2546) = 842.5
     homes = quantity_change(22689.68, 25000, 402500 * 1.2546, 0.75)
     assert homes == pytest.approx(842.48, abs=0.05)
     assert quantity_change(1000, 0, 400000, 0.75) == 0.0

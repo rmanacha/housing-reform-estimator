@@ -24,10 +24,10 @@ Low, mid and high pair like with like: the low benchmark with the low ramp. Each
 
 ## Worked examples
 
-- Delay only (Adam's case): NH ADU benchmark middle 2,046.2 over five years is 409.2 a year; a 1-year delay leaves 4 × 409.2 = **1,637.0**.
+- Delay only (the earlier build's case): NH ADU benchmark middle 2,046.2 over five years is 409.2 a year; a 1-year delay leaves 4 × 409.2 = **1,637.0**.
 - Register default for NH ADUs: three of four benchmark features (one ADU per lot, attached or detached, at least 600 sq ft) are already in RSA 674:72, the fourth (no added parking) differs, so strength = 3 ÷ 4 = 0.75 and the newly affected share is 0.25. With a benchmark of 100 a year and the mid ramp: 0.25 × 100 × (0.25 + 0.40 + 0.55 + 0.70 + 0.85) = **68.75**.
 - Hand case: 50% affected, 2-year delay, mid ramp, 100 a year: years 3-5 get 0.5 × 100 × 0.25, 0.40, 0.55 = 12.5 + 20 + 27.5 = **60**.
 
 ## The current-law register
 
-Per state and scenario: the statute record (law, summary, quote, URL, access date, effective date), a feature-by-feature comparison with the challenge benchmark (`supported_with_limits`, `differs`, `not_yet_effective`, `unknown`, each with sources and quotes), `current_strength` with its rationale, and `human_review`. Template: `src/hre/current_law/_template.yaml`. Starting rule for the strength (decision 62): the share of benchmark features supported with limits; a file may differ only with a stated reason. NH's ADU entry is seeded from Adam Ruege's v2.0 record and was re-checked against the statute on 2026-11-03; its review status is team only (decision 120). Phase 5 fills ADU for every state and all five scenarios for UT, NH and AZ.
+Per state and scenario: the statute record (law, summary, quote, URL, access date, effective date), a feature-by-feature comparison with the challenge benchmark (`supported_with_limits`, `differs`, `not_yet_effective`, `unknown`, each with sources and quotes), `current_strength` with its rationale, and `human_review`. Template: `src/hre/current_law/_template.yaml`. Starting rule for the strength (decision 62): the share of benchmark features supported with limits; a file may differ only with a stated reason. NH's ADU entry is seeded from the earlier build's v2.0 record and was re-checked against the statute on 2026-11-03; its review status is team only (decision 120). Phase 5 fills ADU for every state and all five scenarios for UT, NH and AZ.

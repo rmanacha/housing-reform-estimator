@@ -9,17 +9,17 @@ Rule A, ours (decision 29)
     band  = point x [P10, P90] of the ratios, estimated on origins 1990-2015 and
     tested on origins 2016-2020 (out of sample).
 
-Rule B, Adam Ruege's (Housing Reform Estimator v2.0, decision 29's alternative)
+Rule B, the earlier build's (Housing Reform Estimator v2.0, decision 29's alternative)
     point = the last five years' total; band = point x (slowest, fastest) / average,
     where slowest, fastest and average are taken over the rolling five-year totals of
-    the prior 20 years. His run: 181 of 255 inside, 37 above, 37 below, worst origin
-    2005 with 20 of 51 inside. Adam's ``src/estimator/backtest.py`` has not arrived
-    (decision 43's archive), so the rule was re-derived from his payload text and the
-    variant that reproduces his counts exactly was kept (docs/evidence/baseline_backtest.md);
-    the reproduction credits his design.
+    the prior 20 years. The earlier build's run: 181 of 255 inside, 37 above, 37 below, worst origin
+    2005 with 20 of 51 inside. The earlier build's ``src/estimator/backtest.py`` has not arrived
+    (decision 43's archive), so the rule was re-derived from its payload text and the
+    variant that reproduces its counts exactly was kept (docs/evidence/baseline_backtest.md);
+    the reproduction notes the design.
 
 Vocabulary. A forecast *origin* T is the last year of data the forecast uses; the
-five-year window is T+1..T+5. Adam calls T the "start year"; this module says
+five-year window is T+1..T+5. The earlier build calls T the "start year"; this module says
 origin to avoid confusing it with the first forecast year.
 
 Jurisdictions: the 50 states and DC. Territories (Puerto Rico, Virgin Islands under
@@ -47,8 +47,8 @@ HORIZON = 5
 WINDOW = 3
 EST_ORIGINS = tuple(range(1990, 2016))
 TEST_ORIGINS = tuple(range(2016, 2021))
-ADAM_ORIGINS = (2000, 2005, 2010, 2015, 2020)
-ADAM_HISTORY = 20
+SWING_ORIGINS = (2000, 2005, 2010, 2015, 2020)
+SWING_HISTORY = 20
 PERCENTILES = (10.0, 90.0)
 # Origin groups for coverage by period (decision 66): calm 1990s, early 2000s, the bust,
 # the recovery, the out-of-sample test window.
@@ -189,11 +189,11 @@ def apply_band(runs: list[Run], lo: float, hi: float) -> list[Run]:
     return [Run(x.state, x.origin, x.point, x.actual, x.point * lo, x.point * hi) for x in runs]
 
 
-# ---------------------------------------------------------------- rule B (Adam's)
+# ---------------------------------------------------------------- rule B (the earlier build's)
 
 
-def adam_runs(panel: Panel, origins: tuple[int, ...] = ADAM_ORIGINS,
-              history: int = ADAM_HISTORY) -> list[Run]:
+def swing_runs(panel: Panel, origins: tuple[int, ...] = SWING_ORIGINS,
+              history: int = SWING_HISTORY) -> list[Run]:
     """Point = last five years' total; band = point x (min, max) / mean of rolling 5-yr totals."""
     runs = []
     for f in sorted(panel):
@@ -264,8 +264,8 @@ def run_backtest(panel: Panel) -> dict:
     lo, hi = percentile_band(est)
     test = apply_band(mean3_runs(panel, TEST_ORIGINS), lo, hi)
     est_b = apply_band(est, lo, hi)
-    adam = adam_runs(panel)
-    adam_test = adam_runs(panel, TEST_ORIGINS)
+    swing = swing_runs(panel)
+    swing_test = swing_runs(panel, TEST_ORIGINS)
     return {
         "states": len(panel),
         "years": (min(y for s in panel.values() for y in s), max(y for s in panel.values() for y in s)),
@@ -274,8 +274,8 @@ def run_backtest(panel: Panel) -> dict:
         "ours": {"p10": lo, "p90": hi, "estimation": coverage(est_b), "test": coverage(test),
                  "estimation_by_origin": by_origin(est_b), "test_by_origin": by_origin(test),
                  "by_period": coverage_by_period(panel, lo, hi), "realtime": realtime_test(panel)},
-        "adam": {"runs": coverage(adam), "by_origin": by_origin(adam),
-                 "test": coverage(adam_test), "test_by_origin": by_origin(adam_test)},
+        "swing": {"runs": coverage(swing), "by_origin": by_origin(swing),
+                 "test": coverage(swing_test), "test_by_origin": by_origin(swing_test)},
     }
 
 
@@ -313,7 +313,7 @@ def write_register_band(r: dict, path: Path) -> None:
         f"share_inside: {rec['share_inside']:.4f}, origins_under_5pct: {rec['origins_under_5pct']}, "
         f"groups: {_period_flow(o['realtime']['groups'])}}}"), block, count=1)
     text = text[:start] + block + text[end:]
-    a, at = r["adam"]["runs"], r["adam"]["test"]
+    a, at = r["swing"]["runs"], r["swing"]["test"]
     start = text.index("  - id: baseline_alt_band_history_years")
     end = text.index("\n  - id:", start + 10)
     alt = re.sub(r"\n    coverage: [^\n]+", (
@@ -352,7 +352,7 @@ def _pct(x: float) -> str:
 
 
 def render_markdown(r: dict, run_date: str) -> str:
-    o, a = r["ours"], r["adam"]
+    o, a = r["ours"], r["swing"]
     y0, y1 = r["years"]
     L = [
         "# Baseline backtest: how often the real five-year total fell inside the band",
@@ -442,16 +442,16 @@ def render_markdown(r: dict, run_date: str) -> str:
     worst = min(a["by_origin"].items(), key=lambda kv: kv[1]["share_inside"])
     L += [
         "",
-        "## 3. Band rule B (Adam Ruege's v2.0): slowest and fastest five-year totals of the prior 20 years",
+        "## 3. Band rule B (the earlier build's rule): slowest and fastest five-year totals of the prior 20 years",
         "",
         ("Point = the last five years' total. Band = point × (slowest ÷ average) to point × (fastest ÷ "
         "average), over the rolling five-year totals of the 20 years up to the origin. Origins "
-        f"{', '.join(map(str, ADAM_ORIGINS))}, as in his run."),
+        f"{', '.join(map(str, SWING_ORIGINS))}, as in the earlier build's run."),
         "",
         (f"Reproduction: **{ac['inside']} of {ac['n']} inside ({ac['share_inside']:.0%}), {ac['above']} above, "
         f"{ac['below']} below**; worst origin {worst[0]} with {worst[1]['inside']} of {worst[1]['n']} inside "
         f"and a median miss of {_pct(worst[1]['miss_vs_point'])} (|forecast − actual| ÷ forecast, his "
-        f"measure; {_pct(worst[1]['mdape'])} measured against the actual). Adam's payload reports 181 of 255, 37 "
+        f"measure; {_pct(worst[1]['mdape'])} measured against the actual). The earlier build reported 181 of 255, 37 "
         "above, 37 below, worst start year 2005 with 20 of 51 inside and a median miss of 39%."),
         "",
         "| Origin | Runs | Inside | Above | Below | Share inside | Median abs. error | Median high ÷ low |",
@@ -469,7 +469,7 @@ def render_markdown(r: dict, run_date: str) -> str:
         "|---|---|---|---|---|---|",
         (f"| A, ours (P10/P90 fitted 1990-2015) | {o['test']['n']} | {o['test']['share_inside']:.0%} | "
         f"{o['test']['above']} | {o['test']['below']} | {o['test']['median_width']:.2f} |"),
-        (f"| B, Adam's 20-year min/max | {at['n']} | {at['share_inside']:.0%} | {at['above']} | "
+        (f"| B, the earlier build's 20-year min/max | {at['n']} | {at['share_inside']:.0%} | {at['above']} | "
         f"{at['below']} | {at['median_width']:.2f} |"),
         "",
         "## 5. Which band is the headline, and why both are shown",
@@ -491,7 +491,7 @@ def render_markdown(r: dict, run_date: str) -> str:
         (f"- On origins 2016-2020, which the fit never saw, {o['test']['share_inside']:.0%} of actual "
         f"totals fell inside ({o['test']['inside']} of {o['test']['n']}); {o['test']['above']} were "
         f"above the band and {o['test']['below']} below."),
-        (f"- Adam's rule put {ac['share_inside']:.0%} of his {ac['n']} runs inside; its band is set by each "
+        (f"- The earlier build's rule put {ac['share_inside']:.0%} of its {ac['n']} runs inside; its band is set by each "
         "state's own swings, so it is narrow in steady states and wide in boom-and-bust states."),
         ("- Neither band is a probability. Both are summaries of how far five-year building has strayed "
         "from a simple continuation in the past; a recession or a boom outside that history would "

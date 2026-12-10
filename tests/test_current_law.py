@@ -77,7 +77,7 @@ def test_every_state_file_follows_the_schema_and_the_rule(path):
         for f in s["features"]:
             assert f["sources"], f"{path.stem} {name} {f['id']}: every feature cites a source"
         if s.get("ported_from"):
-            assert s["ported_from"] == "adam-v2.0" and s.get("rechecked"), "ported entries carry a re-check date"
+            assert s["ported_from"] == "v2.0" and s.get("rechecked"), "ported entries carry a re-check date"
 
 
 @pytest.mark.parametrize("path", STATE_FILES, ids=lambda p: p.stem)

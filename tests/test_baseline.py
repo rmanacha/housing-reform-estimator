@@ -65,11 +65,11 @@ def test_engine_swing_band_equals_the_backtested_rule():
     from pathlib import Path
 
     from hre.model.baseline import swing_band
-    from hre.validation.backtest_baseline import adam_runs
+    from hre.validation.backtest_baseline import swing_runs
 
     d = json.loads((Path(__file__).parent / "fixtures" / "bps_state_totals_az_nh_ut.json").read_text())
     nh = d["states"]["33"]
-    (run,) = adam_runs({"33": {int(y): float(v) for y, v in nh.items()}}, origins=(2020,))
+    (run,) = swing_runs({"33": {int(y): float(v) for y, v in nh.items()}}, origins=(2020,))
     eng = swing_band({y: v for y, v in nh.items() if int(y) <= 2020}, 20, 5)
     assert (eng["point"], eng["low"], eng["high"]) == pytest.approx((run.point, run.low, run.high))
 

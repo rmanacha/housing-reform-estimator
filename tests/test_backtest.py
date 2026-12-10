@@ -25,11 +25,11 @@ def test_mean3_run_by_hand():
     assert run.actual == 1000.0 and run.ratio == pytest.approx(1000 / 600)
 
 
-def test_adam_rule_by_hand():
+def test_swing_rule_by_hand():
     # 25 years of 100 a year except one slow and one fast year inside the 20-year history
     s = {y: 100.0 for y in range(1981, 2006)}
     s[1990], s[1995] = 50.0, 150.0
-    (run,) = bt.adam_runs({"99": s}, origins=(2000,))
+    (run,) = bt.swing_runs({"99": s}, origins=(2000,))
     totals = [sum(s[y] for y in range(a, a + 5)) for a in range(1981, 1997)]
     avg = sum(totals) / 16
     assert run.point == 500.0
@@ -53,7 +53,7 @@ def test_three_state_subset_reproduces(panel):
     assert r["ours"]["p10"] == pytest.approx(0.458453, abs=1e-6)
     assert r["ours"]["p90"] == pytest.approx(1.812254, abs=1e-6)
     assert r["ours"]["test"]["inside"] == 15
-    a = r["adam"]["runs"]
+    a = r["swing"]["runs"]
     assert (a["n"], a["inside"], a["above"], a["below"]) == (15, 11, 2, 2)
 
 

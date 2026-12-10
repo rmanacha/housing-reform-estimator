@@ -1,12 +1,12 @@
 # South Carolina current-law register (ADU).
-# Entry seeded from Adam Ruege's v2.0 record (ported_from: adam-v2.0) and re-checked against the official text on 2026-11-03; changes from the
+# Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # (decisions 62 and 91); quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
 
 state: SC
 scenarios:
   adu:
-    ported_from: adam-v2.0
+    ported_from: v2.0
     rechecked: '2026-11-03'
     record:
       law: 'No statewide ADU law found. Local zoning authority: S.C. Code 6-29-720. The planning law lists accessory
@@ -86,8 +86,8 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'No statewide requirement; zero by the gate. Changed from Adam: record moved to the no-statewide-law
-      form (Adam: ''allows only'' citing 6-29-1110(3)); forms, size, parking unknown to differs. 2007 Act No. 31
+    notes: 'No statewide requirement; zero by the gate. Changed from v2.0: record moved to the no-statewide-law
+      form (v2.0: ''allows only'' citing 6-29-1110(3)); forms, size, parking unknown to differs. 2007 Act No. 31
       section 4 confirmed from the 6-29-1110 history note (''1994 Act No. 355, SECTION 1; 2007 Act No. 31, SECTION
       4, eff May 23, 2007''); bill number of Act 31 not confirmed. Enacted acts 2023 to 2026 checked by title on
       scstatehouse.gov/listofacts.php; ADU bills found by full-text search (H. 5372 of 2024, H. 3469 of 2025-2026)

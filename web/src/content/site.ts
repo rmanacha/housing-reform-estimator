@@ -10,9 +10,6 @@ export const TEAM = [
 ];
 // Test counts shown on the About page; scripts/check_submission.py fails when they differ from a run.
 export const TEST_COUNTS = { python: 332, web: 43 };
-export const CREDITS = [
-  "This tool is one team's work across two builds. Adam Ruege's Housing Reform Estimator (v2.0, October 2026) came first, and this build grew out of it and the notes the team shared along the way. The 20-year swing range, the ADU home-value tiers, several assumption entries and the New Hampshire ADU law record carry over from the first build; each is marked in the assumption register file and in the methods notes, so a reader can trace it.",
-];
 
 export const DOCS = [
   { label: 'README and the command contract', path: 'README.md' },

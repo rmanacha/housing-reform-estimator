@@ -1,12 +1,12 @@
 # Montana current-law register (ADU).
-# Entry seeded from Adam Ruege's v2.0 record (ported_from: adam-v2.0) and re-checked against the official text on 2026-11-03; changes from the
+# Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # (decisions 62 and 91); quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
 
 state: MT
 scenarios:
   adu:
-    ported_from: adam-v2.0
+    ported_from: v2.0
     rechecked: '2026-11-03'
     record:
       law: MCA 76-2-345 (cities and towns), enacted by S.B. 528 (2023, chapter 502); MCA 76-2-215 (counties with
@@ -115,7 +115,7 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'One status changed from Adam''s record: size (Adam: differs) is supported with limits under the method''s
+    notes: 'One status changed from the v2.0 record: size (v2.0: differs) is supported with limits under the method''s
       size rule, because the protected size of 75% of the house or 1,000 square feet reaches 600 square feet for
       houses of 800 or more (as for Arizona). Strength before coverage rises from 0.75 to 1.00. Litigation checked
       (see header): injunction reversed 2024 MT 200; law upheld 2026 MT 53. The official juddocumentservice.mt.gov

@@ -22,8 +22,8 @@ def test_hand_computed_case():
     assert inc.sum() == pytest.approx(60.0)
 
 
-def test_delay_one_keeps_four_fifths_like_adam():
-    # Adam's NH ADU middle 2,046.2 over five years -> 1,637.0 with a 1-year delay
+def test_delay_one_keeps_four_fifths_like_v2():
+    # the earlier build's NH ADU middle 2,046.2 over five years -> 1,637.0 with a 1-year delay
     b = np.full(5, 2046.19811 / 5)
     assert increment(b, 1.0, 1, ONES).sum() == pytest.approx(1636.958488)
 

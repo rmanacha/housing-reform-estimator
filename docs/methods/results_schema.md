@@ -11,7 +11,7 @@ Written by `hre run --state XX` (or `hre run --all`) (`src/hre/model/run.py`), c
 | `baseline` | the baseline block below |
 | `scenarios` | `{name: scenario block}` for `adu`, `missing_middle`, `tod`, `parking`, `fees` (below); `cross_check` and `combined` sit beside it |
 | `registers_used` | path and sha256 of `parameters.yaml` (and how many entries), `elasticities.yaml`, and `current_law/{ST}.yaml` (`sha256: null` when the state has no file) |
-| `no_llm` | "No language model is used; all text comes from fixed templates in src/hre/model/drivers.py." |
+| `no_llm` | "No language model runs inside this tool: every result sentence is a fixed template filled with the engine's numbers (src/hre/model/drivers.py). AI tools helped the team build it, as docs/DISCLOSURES.md describes." |
 
 ## `baseline`
 
@@ -23,7 +23,7 @@ Written by `hre run --state XX` (or `hre run --all`) (`src/hre/model/run.py`), c
 | `state` | `low`, `mid`, `high`, `by_type`, `by_year[{year, low, mid, high}]` (flat: point ÷ 5) |
 | `band_rule` | `name` (`empirical_p10_p90`), `low_ratio`, `high_ratio`, `reading`, `applied_to_counties`, `coverage_by_period[]` (`origins` [first, last], `runs`, `inside`, `above`, `below`, `share_inside`: the fixed band on origins 1990-99, 2000-04, 2005-10, 2011-15, 2016-20), `coverage_realtime` (`origins`, `runs`, `inside`, `share_inside`, `origins_under_5pct`: the band refitted each year on closed windows only), `reading_history` (the second reading sentence, decision 66), `source`, `alternative`. Added in Phase 3 step 0 as new keys; `results_schema_version` stays "1" because nothing read version-1 files yet (the front-end starts in Phase 4) |
 | `method`, `notes[]`, `narrative[]` | one-line method; county-years with no BPS row; 2-3 template sentences |
-| `alternative_band` | the 20-year swing band (Adam Ruege's rule), shown in its own section: `available`; when true `outcome`, `credit`, `low`, `mid` (the last five years' total), `high`, `low_ratio`, `high_ratio`, `average_five_year_total`, `slowest_window` and `fastest_window` (`[first year, last year, total]`), `point_years`, `history`, `how_built`, `how_it_did`, `why_not_headline`, `applied_to_counties` (always false), `narrative[]`; when false, `reason` |
+| `alternative_band` | the 20-year swing band (the earlier build's rule), shown in its own section: `available`; when true `outcome`, `credit`, `low`, `mid` (the last five years' total), `high`, `low_ratio`, `high_ratio`, `average_five_year_total`, `slowest_window` and `fastest_window` (`[first year, last year, total]`), `point_years`, `history`, `how_built`, `how_it_did`, `why_not_headline`, `applied_to_counties` (always false), `narrative[]`; when false, `reason` |
 
 ## `cross_check.housing_units_pep` (decisions 56, 68)
 
@@ -589,7 +589,7 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
    "... 3 more"
   ],
   "limits": [
-   "An illustration, not a forecast of a package: reforms interact in ways no study has measured together. A teammate's earlier prototype does not combine them a...",
+   "An illustration, not a forecast of a package: reforms interact in ways no study has measured together. This tool's earlier build did not combine them a...",
    "Results are statewide; the model does not say which places will build."
   ]
  },
@@ -728,6 +728,6 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
    "sha256": "b70e6b4436d9e73ae66505bd2bd9049ecd5f6b9d641ddd48e0b8f1b94578818b"
   }
  },
- "no_llm": "No language model is used; all text comes from fixed templates in src/hre/model/drivers.py."
+ "no_llm": "No language model runs inside this tool: every result sentence is a fixed template filled with the engine's numbers (src/hre/model/drivers.py). AI tools helped the team build it, as docs/DISCLOSURES.md describes."
 }
 ```

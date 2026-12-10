@@ -6,7 +6,7 @@
 ``benchmark_by_year`` is the steady-state source activity in each horizon year
 (the benchmark layer divided over the years), as an array [years] or [years, counties].
 
-Named cases (Adam Ruege's v2.0 policy cases, plus our register default):
+Named cases (the earlier build's policy cases, plus our register default):
 - ``register_default``: share = 1 - current_strength from current_law/{ST}.yaml
   (0 strength, so share 1, where no statewide law is on file), the scenario's ramp,
   no delay. Status ``register_default``.

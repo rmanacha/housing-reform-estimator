@@ -8,7 +8,7 @@ Three routes, documented in docs/methods/builder_response.md:
 
 1. Primary (decision 61): ``builder_response_override`` from the register,
    0 / 0.75 / 2.84 % per 1% (Mayer and Somerville 2000 for low and mid,
-   Baum-Snow and Han 2024 for high; ported from Adam Ruege's v2.0 with his
+   Baum-Snow and Han 2024 for high; carried from the earlier build (v2.0) with its
    locators and arithmetic). Used whenever the entry has ``primary: true``.
 
 2. Composite (diagnostic, shown per county):
@@ -20,14 +20,14 @@ Three routes, documented in docs/methods/builder_response.md:
    reading the composite as a share of five years' FLOW mixes units, which is
    why it is not the primary route.
 
-3. Stock-elasticity diagnostic (Adam's): stock elasticity x realization share /
+3. Stock-elasticity diagnostic (the earlier build's): stock elasticity x realization share /
    national five-year growth = 0.3 x 0.5 / 0.0529 = 2.84 (the high end of route 1;
    ``stock_route_response`` states the arithmetic, and the fee scenario's diagnostics
    apply the stock route to each state's housing stock).
 
 ``quantity_change`` turns a response into homes:
        base_units x response x (cost_cut / price)
-NH check (Adam's mid): 22,690 x 0.75 x 25,000 / (402,500 x 1.2546) = 842.
+NH check (the earlier build's mid): 22,690 x 0.75 x 25,000 / (402,500 x 1.2546) = 842.
 """
 
 from __future__ import annotations

@@ -21,8 +21,8 @@ from hre.data.states import lookup
 SCENARIOS = ("adu", "missing_middle", "tod", "parking", "fees")
 MIN_MEDIAN_PCT = 0.1
 MARKER = "<!-- observations below are written by hand; hre validate --overview keeps them -->"
-# Adam Ruege's v2.0 New Hampshire results (research/boss_version_review.md section 4)
-ADAM_NH = {"adu": (700, 2000, 4700, "completed homes"), "missing_middle": (0, 1600, 3800, "net permits"),
+# the earlier build's (v2.0) New Hampshire results, for comparison only
+V2_NH = {"adu": (700, 2000, 4700, "completed homes"), "missing_middle": (0, 1600, 3800, "net permits"),
            "tod": (0, 0, 0, "stock change (3.7 and 42 unrounded)"), "parking": (0, 100, 400, "cost-response proxy"),
            "fees": (0, 800, 3200, "cost-response proxy")}
 
@@ -127,12 +127,12 @@ def render(results: list[dict[str, Any]], run_date: str, keep: str = "") -> str:
                  f"{share:.2f}% of its stock: below Auckland, as a single-state reform with a narrower scope should be.")
     nh = next((r for r in rs if r["state"] == "NH"), None)
     if nh:
-        L += ["", "## 4. New Hampshire against Adam Ruege's v2.0", "",
-              "| Scenario | Adam low / mid / high | Ours: benchmark mid (unit) | Ours: increment low / mid / high (permits) |",
+        L += ["", "## 4. New Hampshire against the earlier build (v2.0)", "",
+              "| Scenario | v2.0 low / mid / high | Ours: benchmark mid (unit) | Ours: increment low / mid / high (permits) |",
               "|---|---|---|---|"]
         r = next(x for x in results if x["meta"]["state"] == "NH")
         for s in SCENARIOS:
-            a = ADAM_NH[s]
+            a = V2_NH[s]
             sc = r["scenarios"][s]
             e = sc["increment"]["estimate"]
             b = sc["benchmark"]

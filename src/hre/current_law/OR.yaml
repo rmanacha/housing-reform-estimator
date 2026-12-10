@@ -1,12 +1,12 @@
 # Oregon current-law register (ADU).
-# Entry seeded from Adam Ruege's v2.0 record (ported_from: adam-v2.0) and re-checked against the official text on 2026-11-03; changes from the
+# Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # (decisions 62 and 91); quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
 
 state: OR
 scenarios:
   adu:
-    ported_from: adam-v2.0
+    ported_from: v2.0
     rechecked: '2026-11-03'
     record:
       law: ORS 197A.425 (formerly ORS 197.312(5) and (6)), enacted by S.B. 1051 (2017, chapter 745) and amended
@@ -94,7 +94,7 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Statuses unchanged from Adam''s record except size: Adam had unknown with no source; now differs, because
+    notes: 'Statuses unchanged from the v2.0 record except size: v2.0 had unknown with no source; now differs, because
       197A.425 contains no size rule and the method counts a feature no statute addresses as differs. Strength unchanged
       at 0.75 before coverage. Coverage pending: proposal and alternative above; preliminary probe with the working-tree
       coverage code (2026-11-03): 0.6216 with unincorporated none, 0.7426 with the CDP alternative; the session

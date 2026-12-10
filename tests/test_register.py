@@ -35,7 +35,7 @@ def test_every_entry_has_locator_url_grade_confidence():
 
 
 def test_ported_entries_are_marked():
-    ported = {pid for pid, e in load_entries().items() if e.get("ported_from") == "adam-v2.0"}
+    ported = {pid for pid, e in load_entries().items() if e.get("ported_from") == "v2.0"}
     assert {"builder_response_override", "new_home_price_ratio", "horizon_years"} <= ported
 
 

@@ -1,12 +1,12 @@
 # Vermont current-law register (ADU).
-# Entry seeded from Adam Ruege's v2.0 record (ported_from: adam-v2.0) and re-checked against the official text on 2026-11-03; changes from the
+# Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # (decisions 62 and 91); quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
 
 state: VT
 scenarios:
   adu:
-    ported_from: adam-v2.0
+    ported_from: v2.0
     rechecked: '2026-11-03'
     record:
       law: 24 V.S.A. 4412(1)(E) and 4303(38), as amended by S.237 (2020, Act 179), S.100 (2023, Act 47) and S.328
@@ -96,9 +96,9 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Two statuses changed from Adam''s record, raising the strength from 0.50 to 0.75. Size (Adam: unknown,
+    notes: 'Two statuses changed from the v2.0 record, raising the strength from 0.50 to 0.75. Size (v2.0: unknown,
       no source) is supported with limits: the definition in 24 V.S.A. 4303(38) protects units up to 900 square
-      feet or 30 percent of the house, whichever is greater. Parking (Adam: unknown) differs: 24 V.S.A. 4414(4)
+      feet or 30 percent of the house, whichever is greater. Parking (v2.0: unknown) differs: 24 V.S.A. 4414(4)
       lets towns require one space per dwelling unit in sewered districts and sets no cap elsewhere (the older one-space-per-bedroom
       ADU sentence in 4414(4) is no longer in the statute). Forms kept as supported with limits; ''appurtenant''
       is undefined. Coverage 1: 4412 applies ''in every municipality''; towns without bylaws do not restrict ADUs.'

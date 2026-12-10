@@ -1,11 +1,11 @@
-# Arizona: Maricopa County Assessor and Pinal County parcels. Ported from Adam Ruege's v2.0
-# parcel_sources records for AZ (ported_from: adam-v2.0) and re-checked against the live services
-# on 2026-11-03 (Maricopa 1,220,587 parcels, his 1,220,654; Pinal 161,927 distinct parcels, his
+# Arizona: Maricopa County Assessor and Pinal County parcels. Carried from the earlier build's v2.0
+# parcel_sources records for AZ (ported_from: v2.0) and re-checked against the live services
+# on 2026-11-03 (Maricopa 1,220,587 parcels, v2.0's 1,220,654; Pinal 161,927 distinct parcels, v2.0's
 # 161,932). Neither service states a licence (see license_text); counts only are published.
 state: AZ
 enabled: true
 tolerance: 0.30
-ported_from: adam-v2.0
+ported_from: v2.0
 rechecked: "2026-11-03"
 queries:
   - county: Maricopa

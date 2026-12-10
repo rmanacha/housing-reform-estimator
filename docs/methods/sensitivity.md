@@ -38,4 +38,4 @@ cost per space, price ratio, conversion factors, gamma) stays at mid there and i
 the tornado and the joint cases. So the three views nest: the tornado shows one assumption at a
 time, the band shows the evidence range, and the joint favorable and unfavorable cases show
 every assumption at its extreme at once (always at least as wide as the band; a property test
-checks it). Adam Ruege's v2.0 reads the same way (NH parking high 400, joint favorable 1,300).
+checks it). The earlier build (v2.0) reads the same way (NH parking high 400, joint favorable 1,300).

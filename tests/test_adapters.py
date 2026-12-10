@@ -56,7 +56,7 @@ def test_rules_files_declare_sources_and_request_counts_only():
     assert registry.states() == ["AZ", "NH", "UT"]
     for st in registry.states():
         r = yaml.safe_load((RULES_DIR / f"{st.lower()}.yaml").read_text())
-        assert r["state"] == st and r["ported_from"] == "adam-v2.0" and r["rechecked"]
+        assert r["state"] == st and r["ported_from"] == "v2.0" and r["rechecked"]
         for s in r["sources"]:
             assert all(s.get(k) for k in ("dataset", "area", "rule", "license_text", "documentation_url", "accessed"))
         text = json.dumps(r).lower()

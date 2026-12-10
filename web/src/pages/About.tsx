@@ -1,6 +1,6 @@
 import { useShared, useView } from '../app/context.tsx';
 import { StateResults } from '../components/StateResults.tsx';
-import { CREDITS, DOCS, REPO_URL, SITE_URL, TEAM, TEST_COUNTS, doc } from '../content/site.ts';
+import { DOCS, REPO_URL, SITE_URL, TEAM, TEST_COUNTS, doc } from '../content/site.ts';
 import { Term } from '../components/Term.tsx';
 
 export function AboutPage() {
@@ -22,11 +22,6 @@ export function AboutPage() {
           </li>
         ))}
       </ul>
-      {CREDITS.map((c) => (
-        <p key={c} className="small">
-          {c}
-        </p>
-      ))}
       <h2>This build</h2>
       <ul>
         <li>

@@ -318,13 +318,13 @@ def validate(
         dest = write or Path("docs/evidence/baseline_backtest.md")
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(bt.render_markdown(r, dt.date.today().isoformat()), encoding="utf-8")
-        o, a = r["ours"], r["adam"]["runs"]
+        o, a = r["ours"], r["swing"]["runs"]
         m = r["methods"]["mean3"]
         typer.echo(f"methods: 3-yr mean x 5, {m['n']} runs, median abs error {m['mdape']:.1%}")
         typer.echo(f"rule A (ours): P10 {o['p10']:.4f}, P90 {o['p90']:.4f}; estimation "
                    f"{o['estimation']['inside']}/{o['estimation']['n']} inside; test 2016-2020 "
                    f"{o['test']['inside']}/{o['test']['n']} inside")
-        typer.echo(f"rule B (Adam): {a['inside']}/{a['n']} inside, {a['above']} above, {a['below']} below")
+        typer.echo(f"rule B (v2.0): {a['inside']}/{a['n']} inside, {a['above']} above, {a['below']} below")
         typer.echo(f"wrote {dest}")
         if write_register:
             bt.write_register_band(r, PARAMETERS_PATH)

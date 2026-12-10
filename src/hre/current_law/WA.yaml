@@ -1,12 +1,12 @@
 # Washington current-law register (ADU).
-# Entry seeded from Adam Ruege's v2.0 record (ported_from: adam-v2.0) and re-checked against the official text on 2026-11-03; changes from the
+# Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # (decisions 62 and 91); quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
 
 state: WA
 scenarios:
   adu:
-    ported_from: adam-v2.0
+    ported_from: v2.0
     rechecked: '2026-11-03'
     record:
       law: RCW 36.70A.680 and 36.70A.681, enacted by H.B. 1337 (2023, chapter 334); RCW 36.70A.680 amended by S.S.B.
@@ -123,7 +123,7 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'All four statuses unchanged from Adam''s record. No in_effect_from set: most covered homes are in counties
+    notes: 'All four statuses unchanged from the v2.0 record. No in_effect_from set: most covered homes are in counties
       already bound before 2026; the 2026 and 2027 county groups should be handled in the coverage share (proposal
       in coverage_rule_why). Preliminary probe with the working-tree coverage code (2026-11-03): proposal 0.7499
       of the state''s detached homes, lower bound 0.5635; by update group with the CDP proxy, King-Kitsap-Pierce-Snohomish

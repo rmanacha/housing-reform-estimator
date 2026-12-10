@@ -1,12 +1,12 @@
 # Nevada current-law register (ADU).
-# Entry seeded from Adam Ruege's v2.0 record (ported_from: adam-v2.0) and re-checked against the official text on 2026-11-03; changes from the
+# Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # (decisions 62 and 91); quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
 
 state: NV
 scenarios:
   adu:
-    ported_from: adam-v2.0
+    ported_from: v2.0
     rechecked: '2026-11-03'
     record:
       law: NRS 278.257, added by A.B. 396 (2025, Statutes of Nevada chapter 365); the deadline and fallback are
@@ -127,7 +127,7 @@ scenarios:
       date: null
     notes: 'Re-verified 2026-11-03 from the official NRS chapter 278 page (codified as NRS 278.257, added by 2025
       page 2376) and the Statutes of Nevada 2025 page for chapter 365 (approved June 6, 2025; sections 11 and 14).
-      Nevada held no regular session in 2026; no later amendment found. Changes from Adam''s record: size changed
+      Nevada held no regular session in 2026; no later amendment found. Changes from the v2.0 record: size changed
       from unknown to differs (the statute is silent, so a cap below 600 square feet is allowed); in_effect_from
       2026-07-01 added to the two supported rows; record URL kept on the NRS page, which now loads. current_strength
       0.45 is the feature share (2 x 0.9009 / 4 = 0.4504); coverage pending.'

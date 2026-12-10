@@ -11,7 +11,7 @@ Rules, each applied at the same assumption set (low with low, high with high):
    this equals parking plus fees exactly; the rule is stated so nobody counts it twice.
 4. Totals only in permits (each scenario's converted increment); native units are not mixed.
 
-Result <= sum of the parts, asserted. Adam Ruege's v2.0 does not combine reforms ("the
+Result <= sum of the parts, asserted. The earlier build (v2.0) did not combine reforms ("the
 results cannot be added across reforms"); this view is labeled an illustration for that reason.
 """
 
@@ -38,7 +38,7 @@ RULES = (
 )
 LIMITS = (
     ("An illustration, not a forecast of a package: reforms interact in ways no study has measured "
-    "together. A teammate's earlier prototype does not combine them at all: \"the results cannot be "
+    "together. This tool's earlier build did not combine them at all: \"the results cannot be "
     "added across reforms.\""),
     "Results are statewide; the model does not say which places will build.",
 )

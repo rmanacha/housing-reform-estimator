@@ -1,9 +1,9 @@
 # Arizona current-law register (all five scenarios).
 #
-# ADU entry seeded from Adam Ruege's Housing Reform Estimator v2.0 record for AZ (payload
-# build v2.0-a3d61961fd76, his review as of 2026-10-21; ported_from: adam-v2.0) and re-checked
+# ADU entry seeded from the earlier build's (v2.0) record for AZ (payload
+# build v2.0-a3d61961fd76, its review as of 2026-10-21; ported_from: v2.0) and re-checked
 # against the official statute pages on 2026-11-03. One status changed on re-check: the size
-# feature (Adam: differs) is supported with limits, because the protected size of 75% of the
+# feature (v2.0: differs) is supported with limits, because the protected size of 75% of the
 # house or 1,000 square feet reaches 600 square feet whenever the house has at least 800.
 # Missing middle, transit, parking and fees: new entries, checked 2026-11-03.
 # Strength rule and coverage: docs/methods/current_law.md (decisions 62 and 91);
@@ -12,7 +12,7 @@
 state: AZ
 scenarios:
   adu:
-    ported_from: adam-v2.0
+    ported_from: v2.0
     rechecked: "2026-11-03"
     record:
       law: "A.R.S. 9-461.18 (cities and towns of more than 75,000 people), enacted by H.B. 2720 (2024, chapter 196) and amended by H.B. 2928 (2025, chapter 217); A.R.S. 11-810.01 (counties), added by H.B. 2928"
@@ -68,7 +68,7 @@ scenarios:
       hold 80% of the state's detached single-family homes. So 1 × 0.80 = 0.80 of the benchmark
       is already in law. The other 20% of homes, in smaller cities and towns, would be newly covered.
     human_review: {status: team_only, by: null, date: null}
-    notes: "Strength rule and coverage from decision 91; size status changed from Adam's record on re-check (decision 92)."
+    notes: "Strength rule and coverage from decision 91; size status changed from the v2.0 record on re-check (decision 92)."
 
   missing_middle:
     record:

@@ -93,8 +93,8 @@ def test_fees_by_hand(zz_results, ctx):
     assert d["stock_route"]["ratio_to_flow"] > 1
 
 
-def test_fees_reproduce_adams_nh_number(zz_state, params):
-    """Adam's NH fee mid with his inputs: 22,690 x 0.75 x 25,000 / (402,500 x 1.2546) = 842."""
+def test_fees_reproduce_v2_nh_number(zz_state, params):
+    """The earlier build's NH fee mid with its inputs: 22,690 x 0.75 x 25,000 / (402,500 x 1.2546) = 842."""
     s = copy.deepcopy(zz_state)
     s.counties = s.counties[:1]
     s.counties[0].median_value = 402500

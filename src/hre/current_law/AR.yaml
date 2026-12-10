@@ -1,12 +1,12 @@
 # Arkansas current-law register (ADU).
-# Entry seeded from Adam Ruege's v2.0 record (ported_from: adam-v2.0) and re-checked against the official text on 2026-11-03; changes from the
+# Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # (decisions 62 and 91); quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
 
 state: AR
 scenarios:
   adu:
-    ported_from: adam-v2.0
+    ported_from: v2.0
     rechecked: '2026-11-03'
     record:
       law: Arkansas Code 14-56-205, added by H.B. 1503 (2025, Act 313)
@@ -118,7 +118,7 @@ scenarios:
       clause). Effective date August 5, 2025 is the general date for 2025 acts without an emergency clause (Attorney
       General Opinion 2025-032: sine die May 5, 2025), not printed in the act. The act PDF prints a line number
       at the end of each line, so every quote is kept within one printed line. Codified Arkansas Code (LexisNexis)
-      not checked; no 2025 or 2026 amendment found. Changes from Adam''s record: size changed from differs to supported
+      not checked; no 2025 or 2026 amendment found. Changes from the v2.0 record: size changed from differs to supported
       with limits (75% of the house or 1,000 square feet, whichever is less, reaches 600 square feet for houses
       of 800 or more, the rule used for Arizona); in_effect_from 2026-01-01 added (the date conflicting local rules
       become invalid; horizon share 1.0). Note subsection (h) says the section does not supersede applicable regulatory

@@ -1,12 +1,12 @@
 # California current-law register (ADU).
-# Entry seeded from Adam Ruege's v2.0 record (ported_from: adam-v2.0) and re-checked against the official text on 2026-11-03; changes from the
+# Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # (decisions 62 and 91); quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
 
 state: CA
 scenarios:
   adu:
-    ported_from: adam-v2.0
+    ported_from: v2.0
     rechecked: '2026-11-03'
     record:
       law: California Government Code 66310 to 66342, mainly 66314, 66321, 66322 and 66323, renumbered by S.B. 477
@@ -140,7 +140,7 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'All four statuses unchanged from Adam''s record. Statute site (leginfo) blocked scripted access with
+    notes: 'All four statuses unchanged from the v2.0 record. Statute site (leginfo) blocked scripted access with
       a Cloudflare challenge on 2026-11-03; all quotes come from the HCD ADU Handbook (March 2026), an official
       state agency page that restates Government Code 66313, 66314, 66321 and 66323 with citations. Parking counted
       as supported because the benchmark unit (one detached ADU of 600 square feet or more) can always be built

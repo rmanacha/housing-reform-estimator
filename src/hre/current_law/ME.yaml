@@ -1,12 +1,12 @@
 # Maine current-law register (ADU).
-# Entry seeded from Adam Ruege's v2.0 record (ported_from: adam-v2.0) and re-checked against the official text on 2026-11-03; changes from the
+# Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # (decisions 62 and 91); quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
 
 state: ME
 scenarios:
   adu:
-    ported_from: adam-v2.0
+    ported_from: v2.0
     rechecked: '2026-11-03'
     record:
       law: 30-A M.R.S. 4364-B, enacted by L.D. 2003 (Public Law 2021, chapter 672, section 6, signed April 27, 2022);
@@ -101,8 +101,8 @@ scenarios:
       by: null
       date: null
     notes: 'Re-checked 2026-11-03 against the statute page (extracted 10/05/2026) and the chaptered laws PL 2025
-      c. 385 (LD 1829) and c. 733 (LD 2173). Statuses unchanged from Adam''s record (3 of 4, coverage 1). Resolved
-      Adam''s open question: c. 733 sec. 25 amends c. 385 sec. 23 so that c. 385 (owner-occupancy ban, density exemption
+      c. 385 (LD 1829) and c. 733 (LD 2173). Statuses unchanged from the v2.0 record (3 of 4, coverage 1). Resolved
+      the v2.0 record''s open question: c. 733 sec. 25 amends c. 385 sec. 23 so that c. 385 (owner-occupancy ban, density exemption
       limited to one ADU, plumbing-inspector sign-off) applies to all municipalities from July 1, 2027; c. 733''s
       own changes (2- and 3-unit buildings, no planning board approval, flood and dune exemptions) also apply from
       July 1, 2027 (c. 733 sec. 26; committee amendment C-A H-1041 summary item 14). The PDF text extraction does

@@ -46,7 +46,7 @@ ids stable when you edit a definition.
 - **Backtest** (`backtest`): Rerunning today's baseline rule on past years and comparing it with what was actually permitted.
 - **Coverage by period** (`coverage-by-period`): The share of past five-year periods whose actual total fell inside the range, counted separately for calm years, the 2005-2010 bust and the 2011-2015 recovery.
 - **Real-time test** (`real-time-test`): Redrawing the range each past year using only the years already known then, and checking it against what happened next.
-- **20-year swing range** (`swing-band`): A second way to draw the baseline range, from a teammate's earlier prototype: the last five years of permits stretched by the state's own slowest and fastest five-year stretches of the past 20 years.
+- **20-year swing range** (`swing-band`): A second way to draw the baseline range, from this tool's earlier build: the last five years of permits stretched by the state's own slowest and fastest five-year stretches of the past 20 years.
 - **Validation ledger** (`validation-ledger`): The list of every check of the model, hits and misses, each with its evidence class, the prediction, what actually happened and where the outcome came from.
 - **Evidence class** (`evidence-class`): How much a check can prove. A frozen holdout tests the model; a calibration check is where a number came from, so it cannot also test it; an external check whose outcome was known beforehand is a scale check, not a blind test.
 - **Frozen holdout** (`frozen-holdout`): A check whose prediction (place, years, outcome, the model's range) was written down and fingerprinted (hashed) and the fingerprint committed before anyone fetched the outcome, so the prediction cannot be adjusted after the fact.

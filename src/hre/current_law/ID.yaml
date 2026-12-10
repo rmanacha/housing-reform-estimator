@@ -1,12 +1,12 @@
 # Idaho current-law register (ADU).
-# Entry seeded from Adam Ruege's v2.0 record (ported_from: adam-v2.0) and re-checked against the official text on 2026-11-03; changes from the
+# Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # (decisions 62 and 91); quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
 
 state: ID
 scenarios:
   adu:
-    ported_from: adam-v2.0
+    ported_from: v2.0
     rechecked: '2026-11-03'
     record:
       law: Idaho Code 67-6541, added by S.B. 1354 (2026, Session Law chapter 265)
@@ -115,7 +115,7 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Adam''s record had the law and dates but no feature rows (all unknown); every row is new, from the official
+    notes: 'the v2.0 record had the law and dates but no feature rows (all unknown); every row is new, from the official
       codified page (history note: added 2026, ch. 265, sec. 2, p. 1118) and the bill page (signed by the Governor
       March 31, 2026; Session Law chapter 265; effective July 1, 2026). in_effect_from is the city deadline of February
       1, 2027, not the act''s July 1, 2026 date, because subsection (2) gives cities until then and nothing self-executes

@@ -82,7 +82,7 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Checked 2026-11-03. Adam''s MO file is empty, so nothing was ported. Official full-text search of the
+    notes: 'Checked 2026-11-03. The v2.0 MO file is empty, so nothing was ported. Official full-text search of the
       Revised Statutes of Missouri (revisor.mo.gov home page search, run 2026-11-03; the results list sections effective
       as late as 2026-08-28) for ''accessory dwelling'' returned ''No matches''; the controls ''accessory'', ''dwelling
       unit'' and ''zoning'' returned 22, 26 and 188 sections. The Missouri House bill lists for the 2023, 2024,

@@ -1,10 +1,10 @@
 # Utah current-law register (all five scenarios).
 #
-# ADU entry seeded from Adam Ruege's Housing Reform Estimator v2.0 record for UT (payload
-# build v2.0-a3d61961fd76, his review as of 2026-10-21; ported_from: adam-v2.0) and re-checked
+# ADU entry seeded from the earlier build's (v2.0) record for UT (payload
+# build v2.0-a3d61961fd76, its review as of 2026-10-21; ported_from: v2.0) and re-checked
 # against le.utah.gov on 2026-11-03. Section numbers changed in the 2025 First Special Session
 # recodification (chapter 15, effective November 6, 2025): 10-9a-530 is now 10-21-303 and
-# 17-27a-526 is now 17-80-303. The size feature (Adam: unknown) is supported with limits: the
+# 17-27a-526 is now 17-80-303. The size feature (v2.0: unknown) is supported with limits: the
 # statute bars any size rule relative to the house. Detached ADUs (10-21-304, 2026 chapter 166,
 # effective October 1, 2026) are recorded under forms and still differ (large lots only).
 # Missing middle, transit, parking and fees: new entries, checked 2026-11-03.
@@ -13,7 +13,7 @@
 state: UT
 scenarios:
   adu:
-    ported_from: adam-v2.0
+    ported_from: v2.0
     rechecked: "2026-11-03"
     record:
       law: "Utah Code 10-21-303 (cities and towns) and 17-80-303 (counties), internal ADUs, first enacted by H.B. 82 (2021); detached ADUs on large lots, Utah Code 10-21-304, enacted by S.B. 284 (2026, chapter 166)"
@@ -68,7 +68,7 @@ scenarios:
       Detached ADUs required on large lots since October 2026 are noted but do not meet the
       benchmark's form on most lots.
     human_review: {status: team_only, by: null, date: null}
-    notes: "Strength rule from decision 91; size status changed from Adam's record on re-check (decision 92)."
+    notes: "Strength rule from decision 91; size status changed from the v2.0 record on re-check (decision 92)."
 
   missing_middle:
     record:

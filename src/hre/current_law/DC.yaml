@@ -1,12 +1,12 @@
 # District of Columbia current-law register (ADU).
-# Entry seeded from Adam Ruege's v2.0 record (ported_from: adam-v2.0) and re-checked against the official text on 2026-11-03; changes from the
+# Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # (decisions 62 and 91); quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
 
 state: DC
 scenarios:
   adu:
-    ported_from: adam-v2.0
+    ported_from: v2.0
     rechecked: '2026-11-03'
     record:
       law: Zoning Regulations of 2016, 11-U DCMR section 253 (accessory apartments), adopted by Z.C. Order No. 08-06A
@@ -121,8 +121,8 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Changed from Adam: size differs to supported_with_limits and parking unknown to supported_with_limits,
-      raising DC from 0.50 (Adam''s two supported) to 1.0. The size call is a judgment worth a reviewer''s eye:
+    notes: 'Changed from v2.0: size differs to supported_with_limits and parking unknown to supported_with_limits,
+      raising DC from 0.50 (the v2.0 record''s two supported) to 1.0. The size call is a judgment worth a reviewer''s eye:
       the internal route (35% of the house, R-2/R-3 house minimum 1,200 square feet, so as little as 420) falls
       short of 600 for houses under about 1,715 square feet, while the detached route (D 5003.1 footprint of 450
       square feet or 30% of the required rear yard, D 5002.1 two stories) allows 600+ as a matter of right where

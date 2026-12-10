@@ -108,7 +108,7 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Checked 2026-11-03. Adam''s NE file is empty, so nothing was ported. Statute pages are from nebraskalegislature.gov;
+    notes: 'Checked 2026-11-03. The v2.0 NE file is empty, so nothing was ported. Statute pages are from nebraskalegislature.gov;
       19-901 itself says first-class cities of 20,000 or more must comply with the Municipal Density and Missing
       Middle Housing Act (sections 19-5501 to 19-5506, Laws 2020 LB866; amended Laws 2022 LB800 and Laws 2023 LB531).
       That act: 19-5503(1) defines ADU; 19-5504(1)(g) makes cities of 20,000 or more report whether zoning allows

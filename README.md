@@ -92,7 +92,7 @@ This product uses Census Bureau data but is neither endorsed nor certified by th
 
 ## Team
 
-Rishabh Manacha (Team Leader; Policy & Evaluation Strategy Lead), Adam Ruege (Principal, Policy & Evaluation) and Maxine Webster (Manager, Strategic Partnerships), all at Community Solutions. The tool is one team's work across two builds: Adam's Housing Reform Estimator (v2.0, October 2026) came first, and this build grew out of it and the notes the team shared. All contributors agree to the license and the challenge's [Official Rules](https://housingchallenge.turnout.rocks/rules.html).
+Rishabh Manacha (Team Leader; Policy & Evaluation Strategy Lead), Adam Ruege (Principal, Policy & Evaluation) and Maxine Webster (Manager, Strategic Partnerships), all at Community Solutions. All contributors agree to the license and the challenge's [Official Rules](https://housingchallenge.turnout.rocks/rules.html).
 
 ## License
 

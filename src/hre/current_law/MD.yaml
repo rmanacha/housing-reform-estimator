@@ -1,12 +1,12 @@
 # Maryland current-law register (ADU).
-# Entry seeded from Adam Ruege's v2.0 record (ported_from: adam-v2.0) and re-checked against the official text on 2026-11-03; changes from the
+# Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # (decisions 62 and 91); quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
 
 state: MD
 scenarios:
   adu:
-    ported_from: adam-v2.0
+    ported_from: v2.0
     rechecked: '2026-11-03'
     record:
       law: Maryland Land Use Article 4-501 to 4-504, added by H.B. 1466 (2025, chapter 197) and applied to charter
@@ -90,7 +90,7 @@ scenarios:
       date: null
     notes: 'Re-checked 2026-11-03 on mgaleg.maryland.gov (Land Use 4-501 to 4-504, 1-401, 10-103; HB 1466 bill page:
       Approved by the Governor, Chapter 197, effective October 1, 2025; chapter PDF CH_197_hb1466t.pdf; DLS fiscal
-      and policy note, Third Reader - Revised). Codified sections stop at 4-504. MAJOR CHANGE from Adam''s record
+      and policy note, Third Reader - Revised). Codified sections stop at 4-504. MAJOR CHANGE from the v2.0 record
       (0.50 implied: per-lot and forms supported): per-lot and forms now differs, strength 0. Reason: the enacted
       text requires only ''a local law authorizing the development of ADUs'', keeps local zoning power (4-503(b)(1)),
       and sets no lots, approval process or forms. The chaptered PDF shows that passage struck the bill''s ''shall

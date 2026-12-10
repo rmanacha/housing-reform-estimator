@@ -1,12 +1,12 @@
 # Colorado current-law register (ADU).
-# Entry seeded from Adam Ruege's v2.0 record (ported_from: adam-v2.0) and re-checked against the official text on 2026-11-03; changes from the
+# Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # (decisions 62 and 91); quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
 
 state: CO
 scenarios:
   adu:
-    ported_from: adam-v2.0
+    ported_from: v2.0
     rechecked: '2026-11-03'
     record:
       law: C.R.S. title 29, article 35 (accessory dwelling units; the requirements are at 29-35-403 as codified),
@@ -145,8 +145,8 @@ scenarios:
       read by a web fetch) shows Session Laws chapter 167, approved and effective May 13, 2024, and no later amendment;
       no 2025 or 2026 amending bill found. The act prints new law in capitals, so quotes are in capitals exactly
       as printed. Codified numbering (part 4: 29-35-402 definitions, 29-35-403 requirements) comes from the Department
-      of Local Affairs page and FindLaw, not from official codified text (LexisNexis only). Changes from Adam''s
-      record: county coverage is census places of 40,000 or more (Adam right; the brief''s pointer of 1,000 was
+      of Local Affairs page and FindLaw, not from official codified text (LexisNexis only). Changes from the v2.0 record''s
+      record: county coverage is census places of 40,000 or more (v2.0 right; the brief''s pointer of 1,000 was
       for municipalities); parking changed from differs to supported with limits because the exception requires
       all three narrow conditions and designating an existing space adds no parking; reviewer may prefer differs.
       current_strength 1.0 is the feature share; coverage pending.'

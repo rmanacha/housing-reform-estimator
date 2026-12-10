@@ -37,9 +37,9 @@ uv run hre build --state UT     # applies it: "parcel adapter: 7 counties from p
 | Arizona | Maricopa County Assessor parcels; Pinal County TaxParcels | Arizona Department of Revenue use codes 0100 to 0179, distinct parcel numbers | none stated ("free to download" is not a licence; Maricopa bars commercial resale) | used, county totals only |
 | New Hampshire | NH Parcel Mosaic CAMA table (DRA via GRANIT) | state land use code 11, Single Family Home | none stated; "estimation/planning purposes only" | **disabled** until GRANIT confirms that county counts may be published |
 
-All three rules are ported from Adam Ruege's v2.0 `parcel_sources` records and were re-run against
-the live services on 2026-11-03; his county counts reproduce (Utah exactly; Maricopa 1,220,587
-against his 1,220,654 and Pinal 161,927 against 161,932, the services having been updated since).
+All three rules are carried from the earlier build's v2.0 `parcel_sources` records and were re-run against
+the live services on 2026-11-03; its county counts reproduce (Utah exactly; Maricopa 1,220,587
+against its 1,220,654 and Pinal 161,927 against 161,932, the services having been updated since).
 
 ## The 30% rule, re-derived on these states
 
@@ -60,7 +60,7 @@ against his 1,220,654 and Pinal 161,927 against 161,932, the services having bee
 
 Every county the source covers in full lies within 15% of the ACS (0.89 to 1.14); every partly
 covered county is at 0.54 or below. Any threshold between 15% and 46% sorts them the same way, so
-30%, in the middle of that gap, is kept. Adam's New Hampshire counts (his payload, not re-run here
+30%, in the middle of that gap, is kept. The earlier build's New Hampshire counts (its payload, not re-run here
 because of the terms question) ran 0.82 to 0.96, inside the rule.
 
 ## Why New Hampshire is not used yet

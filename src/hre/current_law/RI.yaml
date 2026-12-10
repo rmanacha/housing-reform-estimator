@@ -1,12 +1,12 @@
 # Rhode Island current-law register (ADU).
-# Entry seeded from Adam Ruege's v2.0 record (ported_from: adam-v2.0) and re-checked against the official text on 2026-11-03; changes from the
+# Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # (decisions 62 and 91); quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
 
 state: RI
 scenarios:
   adu:
-    ported_from: adam-v2.0
+    ported_from: v2.0
     rechecked: '2026-11-03'
     record:
       law: R.I. Gen. Laws 45-24-37(e) and 45-24-73, as amended by H 7062 Sub A and S 2998 Sub A (2024, Public Laws
@@ -107,7 +107,7 @@ scenarios:
       and 285). Searched all 427 posted 2026 public laws (law26001 to law26449) for ''accessory dwelling'' and ''45-24-73'':
       chapters 327 and 328 (SAFE units) and 352 (title 45 reenactment) mention ADUs but do not change 45-24-73 or
       the ADU definition; H 7779 (2026, local owner-residency and 1,000 sq ft options) passed the House but is not
-      among the public laws. Strength unchanged (0.50) but two statuses changed from Adam''s record: forms moved
+      among the public laws. Strength unchanged (0.50) but two statuses changed from the v2.0 record: forms moved
       to differs (new detached units only on lots of 20,000 sq ft or more, following the Utah precedent where detached
       ADUs only on large lots count as differs); size moved to supported_with_limits under the brief''s size rule
       (the floor min(900, 60% of the house) reaches 600 at a 1,000 sq ft house). Coverage 1: binds every city and

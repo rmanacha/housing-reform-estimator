@@ -14,8 +14,8 @@ of past five-year periods the actual total fell inside this band": a statement
 about history, not a probability.
 
 Alongside the headline band, ``alternative_band`` shows the second rule from the
-backtest (decision 69): Adam Ruege's v2.0 20-year swing rule, computed exactly as
-he tested it on the state's own permit history (``state_permits_history``):
+backtest (decision 69): the earlier build's (v2.0) 20-year swing rule, computed exactly as
+it was tested there on the state's own permit history (``state_permits_history``):
 point = the last five years' total; low and high = that point x the slowest and
 fastest rolling five-year totals of the last ``baseline_alt_band_history_years``
 years, each divided by their average. It is state-level only and is shown in its
@@ -64,7 +64,7 @@ def baseline_point(cube: np.ndarray, window: int, horizon: int) -> np.ndarray:
 
 
 def swing_band(history: dict[str, int], history_years: int, horizon: int) -> dict[str, Any] | None:
-    """Adam's 20-year swing rule on one state's annual totals; None if the history is too short."""
+    """The earlier build's 20-year swing rule on one state's annual totals; None if the history is too short."""
     if not history:
         return None
     last = max(int(y) for y in history)
@@ -133,15 +133,15 @@ def baseline(state: StateInputs, params: Params) -> dict[str, Any]:
     hist_years = int(params["baseline_alt_band_history_years"])
     swing = swing_band(state.state_permits_history, hist_years, horizon)
     if swing is None:
-        alternative = {"name": "adam_20yr_swing", "available": False,
+        alternative = {"name": "swing_20yr", "available": False,
                        "reason": f"needs {hist_years} years of state permit history; the input has "
                                  f"{len(state.state_permits_history)}"}
     else:
         alternative = {
-            "name": "adam_20yr_swing",
+            "name": "swing_20yr",
             "available": True,
             "outcome": "permits",
-            "credit": "Rule from Adam Ruege's Housing Reform Estimator v2.0 (a teammate's prototype).",
+            "credit": "Rule from this tool's earlier build (Housing Reform Estimator v2.0, October 2026).",
             "low": swing["low"], "mid": swing["point"], "high": swing["high"],
             **{k: v for k, v in swing.items() if k not in ("low", "high", "point")},
             "how_built": (f"Point = permits in {swing['point_years'][0]}-{swing['point_years'][1]}. "
@@ -187,7 +187,7 @@ def baseline(state: StateInputs, params: Params) -> dict[str, Any]:
             "coverage_realtime": realtime,
             "reading_history": band_period_reading(by_period) + " " + band_realtime_reading(realtime),
             "source": "docs/evidence/baseline_backtest.md",
-            "alternative": "see the 20-year swing range (Adam Ruege's rule), shown separately",
+            "alternative": "see the 20-year swing range (the earlier build's rule), shown separately",
         },
         "alternative_band": alternative,
         "method": (f"Mean of {win_years[0]}-{win_years[-1]} Census BPS units authorised "

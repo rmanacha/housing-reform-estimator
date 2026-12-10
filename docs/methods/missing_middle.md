@@ -32,7 +32,7 @@ result; dearer: it lowers it); the tornado swings it from 0 to 1 (decision 71).
 - Diagnostics on the same chain, never in the band: Minneapolis gross 430, the
   Spokane/Austin/Charlotte cluster 1,302, Arlington 178; all metropolitan counties as the
   exposure (adds Strafford): benchmark 1,359.
-- Adam's v2.0 NH: 0 / 1,600 / 3,800 (190,319 × 0.001705 × 5 = 1,622, without a single-family-only
+- The earlier build's (v2.0) NH: 0 / 1,600 / 3,800 (190,319 × 0.001705 × 5 = 1,622, without a single-family-only
   share, code penalty or market adjustment).
 
 ## Limits shown with the result

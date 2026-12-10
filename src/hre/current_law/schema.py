@@ -15,7 +15,7 @@ shows every field. Per scenario (adu, missing_middle, tod, parking, fees):
     human_review:    {status: team_only | reviewed, by, date}
     notes:           optional; kept in the bundle, never shown on the page
 
-Feature status values (Adam Ruege's v2.0 schema): ``supported_with_limits``,
+Feature status values (the earlier build's v2.0 schema): ``supported_with_limits``,
 ``differs``, ``not_yet_effective``, ``unknown``. A feature enacted with an effective
 date inside the 2026-2030 horizon carries its substantive status and ``in_effect_from``;
 ``not_yet_effective`` is for dates after the horizon or not yet fixed.

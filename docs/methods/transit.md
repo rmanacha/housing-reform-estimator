@@ -81,7 +81,7 @@ removes any shapefile dependency (decision 36).
 
 The exposure for the scenario is the sum of `housing_units` (ACS 2020-2024)
 over block groups within half a mile. For New Hampshire the build finds eight
-such block groups holding 6,371 homes, the same figure Adam Ruege's
+such block groups holding 6,371 homes, the same figure the earlier build's
 independent build reached, which is a useful check that two implementations
 of the same definition agree.
 

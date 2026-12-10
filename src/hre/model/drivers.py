@@ -1,6 +1,6 @@
 """Narrative drivers: fixed templates that turn a factor decomposition into 2-3 sentences.
 
-No language model is used; all text comes from these templates. Each sentence is
+No language model runs inside the tool; every result sentence comes from these templates. Each sentence is
 filled from numbers the engine already computed, so the words can never say
 something the numbers do not.
 
@@ -13,7 +13,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
-NO_LLM_STATEMENT = "No language model is used; all text comes from fixed templates in src/hre/model/drivers.py."
+NO_LLM_STATEMENT = "No language model runs inside this tool: every result sentence is a fixed template filled with the engine's numbers (src/hre/model/drivers.py). AI tools helped the team build it, as docs/DISCLOSURES.md describes."
 TYPE_WORDS = {"u1": "single-family homes", "u2": "two-unit buildings", "u34": "three- and four-unit buildings",
               "u5": "buildings with five or more homes"}
 
@@ -63,7 +63,7 @@ def baseline_narrative(b: dict[str, Any], state_name: str) -> list[str]:
 
 
 def alternative_band_narrative(alt: dict[str, Any], state_name: str) -> list[str]:
-    """Sentences for the separate "another way to draw the range" section (Adam's swing rule)."""
+    """Sentences for the separate "another way to draw the range" section (the earlier build's swing rule)."""
     if not alt.get("available"):
         return [f"The 20-year swing range is not available for {state_name}: {alt['reason']}."]
     p0, p1 = alt["point_years"]
@@ -71,7 +71,7 @@ def alternative_band_narrative(alt: dict[str, Any], state_name: str) -> list[str
     s0, s1, _ = alt["slowest_window"]
     f0, f1, _ = alt["fastest_window"]
     return [
-        (f"Another way to draw the range, from a teammate's earlier prototype: start from "
+        (f"Another way to draw the range, from this tool's earlier build: start from "
          f"{state_name}'s {p0}-{p1} permits ({round_display(alt['mid'])}) and stretch them by the "
          f"state's own slowest five years ({s0}-{s1}, {alt['low_ratio']:.2f} times the {h0}-{h1} "
          f"average) and fastest ({f0}-{f1}, {alt['high_ratio']:.2f} times): "

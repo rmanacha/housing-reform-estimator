@@ -1,8 +1,8 @@
 # New Hampshire current-law register (all five scenarios).
 #
-# ADU entry seeded from Adam Ruege's Housing Reform Estimator v2.0 current-law record for NH
-# (payload build v2.0-a3d61961fd76; his review as of 2026-10-21, official text checked, human
-# review pending; ported_from: adam-v2.0, decision 43). Re-checked against the official statute
+# ADU entry seeded from the earlier build's (v2.0) current-law record for NH
+# (payload build v2.0-a3d61961fd76; its review as of 2026-10-21, official text checked, human
+# review pending; ported_from: v2.0, decision 43). Re-checked against the official statute
 # pages on 2026-11-03 twice: by the Phase 2 session (paragraphs I, IV, VI and VII and the source
 # note match) and in the Phase 5 re-review (RSA 674:72 as amended by 2026 chapter 210, which adds
 # paragraph XI on converting existing structures; RSA 674:73 detached ADUs). Feature statuses
@@ -13,7 +13,7 @@
 state: NH
 scenarios:
   adu:
-    ported_from: adam-v2.0
+    ported_from: v2.0
     rechecked: "2026-11-03"
     record:
       law: "RSA 674:71 to 674:73, as amended by H.B. 577 (2025, chapter 197) and H.B. 1079 (2026, chapter 210); first enacted by S.B. 146 (2016, chapter 6)"

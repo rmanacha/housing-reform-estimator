@@ -76,7 +76,7 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Checked 2026-11-03. Adam''s AL file is empty (no law, every feature unknown), so nothing was ported.
+    notes: 'Checked 2026-11-03. The v2.0 AL file is empty (no law, every feature unknown), so nothing was ported.
       The Legislature''s Code of Alabama page (ALISON) is a JavaScript page, so a plain download of the url returns
       no statute text; the text was read from the site''s own data service, which a script can call with this GET
       (it returns the section as JSON): https://alison.legislature.state.al.us/graphql?query=query%28%24d%3AString%21%29%7B+codesOfAlabama%28where%3A%7Btype%3A%7Beq%3ASection%7D%2CdisplayId%3A%7Beq%3A%24d%7D%7D%29%7B+data%7B+displayId+title+content+history+%7D+%7D+%7D&variables=%7B%22d%22%3A%2211-52-70%22%7D
