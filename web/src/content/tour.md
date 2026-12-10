@@ -26,14 +26,14 @@ between the low, middle and high assumption sets: a ranking that flips isn't one
 
 Under each bar, one sentence says what the reform asks for and what New Hampshire already has: its ADU
 law carries three of the four parts, so only the fourth would be new here. The chip "How we got this
-number" opens the page that defends the bar, with the arithmetic, the statute and every quote.
+number" opens the page behind the bar, with its arithmetic, the statute and the quotes.
 
 ## What's already law (`law`, scenario)
 
 The tour opened the reform page at its law check. One line per benchmark part says whether it is in
 New Hampshire law, then the limits of the reading, the statute's own words with a link, and the tag that
-says who checked it: the team, not a lawyer. Each part counts an equal share of the reform; that is an
-assumption, said out loud.
+says who checked it: the team read the law, and no lawyer has checked the reading. Each part counts the
+same; that is an assumption we chose.
 
 ## Every check, including the misses (`ledger`, validation)
 
