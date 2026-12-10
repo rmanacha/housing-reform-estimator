@@ -96,7 +96,6 @@ function Shell() {
       <header className="site-header no-print">
         <div className="site-header-inner">
           <div className="site-brand">
-            <p className="ds-eyebrow site-tagline">Five reforms, every state, with the assumptions showing</p>
             <p className="site-title">
               <a href={href({ page: 'explore' })}>Housing Reform Estimator</a>
             </p>
