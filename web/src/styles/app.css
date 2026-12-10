@@ -361,6 +361,7 @@ section[id] { scroll-margin-top: var(--space-4); }
 .close .band-inner > div { display: flex; flex-direction: column; gap: var(--space-3); }
 .close h2 { font-size: var(--fs-h3); }
 .close p { font-size: var(--fs-text); }
+.close ul { margin: var(--space-0); padding-left: var(--space-5); font-size: var(--fs-text); }
 .close .ds-button { align-self: flex-start; }
 
 @media (max-width: 760px) {

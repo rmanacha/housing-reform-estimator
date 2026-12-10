@@ -30,7 +30,7 @@ export const DOCS = [
 // The three limits the state page and the landing both list, in the state page's words.
 export const THREE_LIMITS = [
   'Which towns will build.',
-  'How likely any one number is. Low and high are what the evidence supports, not odds.',
+  'How likely any one number is. Low and high are the ends the evidence supports. They are not odds.',
   'What happens to prices, rents or who moves in.',
 ];
 

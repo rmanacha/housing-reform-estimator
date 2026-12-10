@@ -2,7 +2,7 @@
 // chart of the five reforms in permits with a plain reading line under each bar and a chip to the
 // reform page, one line for all five together, two columns (what moves the numbers, what the tool
 // can't say), four buttons and a footer line. No tags, no model vocabulary, no unit but permits;
-// everything that defends a number is one click down on the reform page. Without a state, the
+// everything that defends a number is on the reform page. Without a state, the
 // landing: the hero with the state picker, the five reforms on Navy, every state's baseline, the close.
 import { useMemo, useState } from 'react';
 import { useShared, useView } from '../app/context.tsx';
@@ -33,7 +33,7 @@ function Landing() {
           </h1>
           <p className="hero-lead">
             Pick a state. For five housing reforms, the estimator shows how many more homes would get permitted over 2026 to 2030
-            than if nothing changes, with every assumption showing.
+            than if nothing changes. The assumptions behind each number are on the page.
           </p>
           <div className="hero-actions">
             <Select
@@ -59,7 +59,7 @@ function Landing() {
             <div className="motif" aria-hidden="true" />
             <div>
               <p className="ds-eyebrow">The five reforms</p>
-              <h2 id="five-h">Five reforms, every state.</h2>
+              <h2 id="five-h">What each reform allows</h2>
             </div>
           </div>
           <div className="five">
@@ -78,8 +78,8 @@ function Landing() {
       </section>
       <section className="band glance" aria-labelledby="glance-h">
         <div className="band-inner">
-          <p className="ds-eyebrow">Every state at a glance</p>
-          <h2 id="glance-h">If nothing changes.</h2>
+          <p className="ds-eyebrow">Every state</p>
+          <h2 id="glance-h">If nothing changes</h2>
           <p>
             New homes each state would permit over 2026 to 2030 if its rules stay as they are: the last three years, averaged and
             carried forward. Pick a row to see what each reform would add.
@@ -106,11 +106,11 @@ function Landing() {
           </div>
         </div>
       </section>
-      <section className="band band--sand-50 close" aria-label="How it's built, and what it can't tell you">
+      <section className="band band--sand-50 close" aria-label="Where the numbers come from, and what it can't tell you">
         <div className="band-inner">
           <div>
             <p className="ds-eyebrow">How it's built</p>
-            <h2>Three sentences.</h2>
+            <h2>Where the numbers come from</h2>
             <p>
               Each estimate starts from a real place that passed the reform: California for backyard homes, Portland for two to four
               homes on a lot. That activity is moved onto your state's homes and lots. The part your state already has in law is
@@ -121,12 +121,16 @@ function Landing() {
             </Button>
           </div>
           <div>
-            <p className="ds-eyebrow">What it can't tell you</p>
-            <h2>Three limits.</h2>
-            <p>{THREE_LIMITS.join(' ')}</p>
+            <p className="ds-eyebrow">Its limits</p>
+            <h2>What it can't tell you</h2>
+            <ul className="limits-list">
+              {THREE_LIMITS.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
             <p className="small muted">
-              Open source under Apache-2.0. Every number has its sources and arithmetic one click down. The site sets no cookies and
-              tracks nothing.
+              Open source under Apache-2.0. The sources and arithmetic behind each number are on its reform page. The site sets no
+              cookies and tracks nothing.
             </p>
           </div>
         </div>
