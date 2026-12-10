@@ -50,7 +50,7 @@ function Register({ r }: { r: Results }) {
       <p className="ds-eyebrow">
         The assumption <Term term="register">register</Term>
       </p>
-      <h2 id="reg-h">Every input, with its source.</h2>
+      <h2 id="reg-h">Every assumption and its source</h2>
       <p className="small muted">
         Every assumption the model uses: {registers.assumptions.length} entries, each with its low, middle and high values, source,{' '}
         <Term term="locator">locator</Term>, arithmetic and <Term term="grade">grade</Term>. For the {accepts.size} that move a
@@ -122,8 +122,8 @@ function Sources({ r }: { r: Results }) {
   return (
     <>
     <section aria-labelledby="src-h" className="sec">
-      <p className="ds-eyebrow">Data in this build</p>
-      <h2 id="src-h">Public, keyless, dated.</h2>
+      <p className="ds-eyebrow">Sources</p>
+      <h2 id="src-h">The data in this build</h2>
       <p className="small muted">
         Every dataset behind {st}'s numbers, with its <Term term="vintage">vintage</Term>, licence and access date, from the
         download manifests committed in the repository (<code>data/manifests/</code>).
@@ -169,8 +169,7 @@ function Sources({ r }: { r: Results }) {
       </div>
     </section>
     <section aria-labelledby="out-h" className="sec">
-      <p className="ds-eyebrow">What was left out</p>
-      <h2 id="out-h">And why.</h2>
+      <h2 id="out-h">What was left out, and why</h2>
       <h3>Parcel data</h3>
       <p>{EXCLUDED_PARCELS}</p>
       <h3>Downloaded, checked and left out</h3>
@@ -250,7 +249,7 @@ function DataBody({ r }: { r: Results }) {
       <section className="band band--sand hero hero--page" aria-labelledby="data-h">
         <div className="band-inner">
           <p className="ds-eyebrow">{name}</p>
-          <h1 id="data-h">Assumptions and data.</h1>
+          <h1 id="data-h">Assumptions and data</h1>
           <p className="hero-lead">
             What the model assumes, where every input comes from, and what was left out. Build{' '}
             <Term term="build-id">

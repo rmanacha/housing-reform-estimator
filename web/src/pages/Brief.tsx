@@ -79,7 +79,7 @@ function BriefBody({ r }: { r: Results }) {
       </table>
       </div>
       <p className="small">
-        Low, middle and high are assumption sets, not probabilities. All five together is shown at the register default with overlaps
+        Low, middle and high are assumption sets; they are not probabilities. All five together is shown at the register default with overlaps
         removed, so it is less than the sum; it is not a forecast of a package. Each reform's law check, benchmark and case are on its
         page at {SITE_URL}.
       </p>
@@ -99,7 +99,8 @@ function BriefBody({ r }: { r: Results }) {
       </ul>
       <h2>What this cannot tell you</h2>
       <p className="small">
-        Which places will build; prices, rents or affordability; how likely each number is. {b.band_rule.reading_history}
+        It does not say which places will build, what happens to prices, rents or affordability, or how likely each number is.{' '}
+        {b.band_rule.reading_history}
       </p>
       <h2>Sources</h2>
       <p className="small">

@@ -7,7 +7,7 @@
   },
   {
    "title": "How likely each number is",
-   "text": "Low, middle and high are named assumption sets, not probabilities. Nobody can say that the middle is twice as likely as the low."
+   "text": "Low, middle and high are named assumption sets; they are not probabilities. Nobody can say that the middle is twice as likely as the low."
   },
   {
    "title": "A turn in the market",
@@ -39,7 +39,7 @@
   },
   {
    "title": "Reforms together",
-   "text": "The combined package is an illustration. No study has measured the five reforms passed together, so the overlaps are removed by stated rules, not by evidence."
+   "text": "The combined package is an illustration. No study has measured the five reforms passed together, so the overlaps are removed by rules the team set, and no evidence sets their size."
   },
   {
    "title": "Bus rapid transit",
@@ -47,7 +47,7 @@
   },
   {
    "title": "Small numbers",
-   "text": "Increments of a few dozen permits are within the uncertainty of the inputs; read them as \"about zero\", not as a precise count."
+   "text": "Increments of a few dozen permits are within the uncertainty of the inputs; read them as \"about zero\"."
   },
   {
    "title": "The data's date",
