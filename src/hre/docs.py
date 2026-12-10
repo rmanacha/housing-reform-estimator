@@ -52,7 +52,7 @@ PERMISSIVE = frozenset({"MIT", "ISC", "BSD-2-Clause", "BSD-3-Clause", "0BSD", "A
 ACTION_LICENCES = {"actions/checkout": "MIT", "actions/setup-python": "MIT", "actions/setup-node": "MIT",
                    "actions/upload-pages-artifact": "MIT", "actions/deploy-pages": "MIT",
                    "astral-sh/setup-uv": "MIT"}
-PROJECT_NAMES = {"housing-reform-estimator", "com.github.rmanacha/permit-horizon", "rmanacha/permit-horizon"}
+PROJECT_NAMES = {"housing-reform-estimator", "com.github.rmanacha/housing-reform-estimator", "rmanacha/housing-reform-estimator"}
 
 SHOWCASE = ("UT", "NH", "AZ")
 REFORMS = ("adu", "missing_middle", "tod", "parking", "fees")

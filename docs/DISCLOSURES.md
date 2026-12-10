@@ -112,7 +112,7 @@ Each dataset keeps its own terms; the code licence doesn't change them. The ones
 | actions/setup-python | 7.*.* | MIT (licence from the action's repository) | CI only (GitHub's machines); not shipped |
 | actions/upload-pages-artifact | 5.*.* | MIT (licence from the action's repository) | CI only (GitHub's machines); not shipped |
 | astral-sh/setup-uv | 10.3.3 | MIT (licence from the action's repository) | CI only (GitHub's machines); not shipped |
-| com.github.rmanacha/permit-horizon | main | Apache-2.0 | this repository |
+| com.github.rmanacha/housing-reform-estimator | main | Apache-2.0 | this repository |
 
 124 packages in docs/sbom/sbom.spdx.json (1 github, 6 githubactions, 94 npm, 23 pypi). Licences: MIT 89; Apache-2.0 24; BSD-3-Clause 4; ISC 2; 0BSD AND BSD-3-Clause AND MIT AND Python-2.0 1; Apache-2.0 OR BSD-2-Clause 1; BSD-2-Clause 1; BSD-2-Clause AND BSD-3-Clause 1; BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 1. Every licence is permissive.
 <!-- END generated:dependencies -->

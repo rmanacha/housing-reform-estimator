@@ -16,7 +16,7 @@ pytestmark = pytest.mark.skipif(not docs.SBOM_PATH.exists(), reason="no stored S
 def test_sbom_is_github_spdx_for_this_repository():
     doc = json.loads(docs.SBOM_PATH.read_text(encoding="utf-8"))
     assert doc["spdxVersion"] == "SPDX-2.3"
-    assert doc["name"] == "com.github.rmanacha/permit-horizon"
+    assert doc["name"] == "com.github.rmanacha/housing-reform-estimator"
     assert "GitHub.com-Dependency-Graph" in " ".join(doc["creationInfo"]["creators"])
 
 
