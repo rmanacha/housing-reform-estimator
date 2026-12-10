@@ -169,8 +169,6 @@
   --color-warning-bg: var(--cs-sand);
   --color-warning-border: var(--status-warning);
   --color-danger-text: var(--status-danger);
-  --color-inverse-bg: var(--surface-inverse);
-  --color-inverse-text: var(--text-on-dark);
 
   /* tags (badges): fill and text pairs from the system's Tag tones */
   --tag-sky-bg: var(--cs-sky);

@@ -47,7 +47,7 @@ function StatePicker() {
 
 function Shell() {
   const { view, href, update } = useView();
-  const { index, meta } = useShared();
+  const { index } = useShared();
   const stateName = index.states.find((s) => s.state === view.state)?.name;
   useEffect(() => {
     document.title = `${TITLES[view.page]}${stateName ? `: ${stateName}` : ''} · Permit Horizon`;
@@ -119,16 +119,6 @@ function Shell() {
         {page}
       </main>
       <Tour />
-      <footer className="site-footer no-print">
-        <div className="site-footer-inner">
-          <p>{meta.no_llm}</p>
-          <p>
-            Results bundle exported {meta.export_date} from commit <code>{meta.git_shas.map((s) => s.slice(0, 7)).join(', ')}</code>,
-            results schema {meta.results_schema_version}, {meta.jurisdictions} jurisdictions. Open source under
-            Apache-2.0.
-          </p>
-        </div>
-      </footer>
     </>
   );
 }
