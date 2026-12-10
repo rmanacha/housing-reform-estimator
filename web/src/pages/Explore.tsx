@@ -218,7 +218,7 @@ function Chart({ r, views, name }: { r: Results; views: ScenarioView[]; name: st
   const caseOn = views[0]?.caseKey !== 'register_default';
   const combined = r.combined;
   return (
-    <section aria-labelledby="chart-h" data-tour="compare">
+    <section aria-labelledby="chart-h" data-tour="compare" className="sec">
       <h2 id="chart-h">Which reform adds the most?</h2>
       <p className="small muted">
         More homes permitted over {y[0]} to {y[y.length - 1]} than under today's law. The bar is the middle estimate; the thin
@@ -256,7 +256,7 @@ function Columns({ r, order }: { r: Results; order: ScenarioView['name'][] }) {
   const { href } = useView();
   return (
     <div className="columns">
-      <section aria-labelledby="movers-h">
+      <section aria-labelledby="movers-h" className="sec">
         <h2 id="movers-h">What moves these numbers most</h2>
         {order.map((n) => {
           const top = r.scenarios[n].tornado[0];
@@ -268,7 +268,7 @@ function Columns({ r, order }: { r: Results; order: ScenarioView['name'][] }) {
           );
         })}
       </section>
-      <section aria-labelledby="cant-h">
+      <section aria-labelledby="cant-h" className="sec">
         <h2 id="cant-h">What this can't tell you</h2>
         {THREE_LIMITS.map((t) => (
           <p key={t}>{t}</p>
@@ -367,7 +367,7 @@ function ExploreState({ r }: { r: Results }) {
   return (
     <>
       <Banner r={r} name={name} />
-      <div className="page">
+      <div className="page sections">
         <Chart r={r} views={views} name={name} />
         <Columns r={r} order={order} />
         <Actions r={r} views={views} />

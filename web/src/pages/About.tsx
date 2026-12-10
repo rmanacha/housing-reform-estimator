@@ -7,14 +7,18 @@ export function AboutPage() {
   const { meta } = useShared();
   const { view } = useView();
   return (
-    <div className="page">
-      <h1>About Housing Reform Estimator</h1>
-      <p className="lead">
-        Housing Reform Estimator was built for the Housing Data and Technology Innovation Challenge, for state legislators and their
-        staff. It estimates how five benchmark reforms change building permits over 2026-2030 against a no-change baseline, for every
-        state and DC, with the assumptions, sources and limits behind every number.
-      </p>
-      <h2>Team</h2>
+    <div className="page sections">
+      <div className="page-head">
+        <h1>About Housing Reform Estimator</h1>
+        <p className="lead">
+          Housing Reform Estimator was built for the Housing Data and Technology Innovation Challenge, for state legislators and their
+          staff. It estimates how five benchmark reforms change building permits over 2026-2030 against a no-change baseline, for every
+          state and DC, with the assumptions, sources and limits behind every number.
+        </p>
+      </div>
+      <section className="sec" aria-labelledby="team-h">
+      <p className="ds-eyebrow">Who built it</p>
+      <h2 id="team-h">Team</h2>
       <ul>
         {TEAM.map((t) => (
           <li key={t.name}>
@@ -22,7 +26,10 @@ export function AboutPage() {
           </li>
         ))}
       </ul>
-      <h2>This build</h2>
+      </section>
+      <section className="sec" aria-labelledby="build-h">
+      <p className="ds-eyebrow">The numbers on this site</p>
+      <h2 id="build-h">This build</h2>
       <ul>
         <li>
           Results bundle exported {meta.export_date} from commit <code>{meta.git_shas.join(', ')}</code> (
@@ -59,7 +66,10 @@ export function AboutPage() {
           </tbody>
         </table>
       </div>
-      <h2>Run it yourself</h2>
+      </section>
+      <section className="sec" aria-labelledby="run-h">
+      <p className="ds-eyebrow">On your own machine</p>
+      <h2 id="run-h">Run it yourself</h2>
       <p>From a copy of the repository, with <code>make</code>, <code>uv</code> and Node 22.18 or newer:</p>
       <pre>{`make setup   # the exact Python environment from uv.lock
 make run     # build this website and serve it at http://localhost:8080
@@ -69,7 +79,10 @@ make test    # the automated tests (offline)`}</pre>
         not compute runs exactly with <code>uv run hre run --state UT --set builder_response_override=1.2</code>. The public copy of
         this site: <a href={SITE_URL}>{SITE_URL}</a>.
       </p>
-      <h2>Documents</h2>
+      </section>
+      <section className="sec" aria-labelledby="docs-h">
+      <p className="ds-eyebrow">Read more</p>
+      <h2 id="docs-h">Documents</h2>
       <ul>
         {DOCS.map((d) => (
           <li key={d.path}>
@@ -80,13 +93,17 @@ make test    # the automated tests (offline)`}</pre>
           <a href={REPO_URL}>Source code on GitHub</a>
         </li>
       </ul>
-      <h2>Licence, AI use and privacy</h2>
+      </section>
+      <section className="sec" aria-labelledby="licence-h">
+      <p className="ds-eyebrow">The terms</p>
+      <h2 id="licence-h">Licence, AI use and privacy</h2>
       <p>
         The code is open source under Apache-2.0; each dataset keeps its own terms (Assumptions and data page). AI coding assistants
         helped write the code; {TEST_COUNTS.python} Python tests and {TEST_COUNTS.web} website tests check it on every change, and
         the <a href={doc('docs/DISCLOSURES.md')}>disclosures</a> list the tools. {meta.no_llm}
       </p>
       <p>This site is static: it sends nothing anywhere, sets no cookies and has no tracking. Downloads are built in your browser.</p>
+      </section>
     </div>
   );
 }

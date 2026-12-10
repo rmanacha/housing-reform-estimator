@@ -12,7 +12,8 @@ function Backtest({ r }: { r: Results }) {
   const b = r.baseline.band_rule;
   const rt = b.coverage_realtime;
   return (
-    <section aria-labelledby="bt-h">
+    <section aria-labelledby="bt-h" className="sec">
+      <p className="ds-eyebrow">The baseline range</p>
       <h2 id="bt-h">
         How the baseline range did on history (<Term term="backtest">backtest</Term>)
       </h2>
@@ -92,7 +93,8 @@ function CrossCheck({ r }: { r: Results }) {
 function SwingBand({ r, name }: { r: Results; name: string }) {
   const a = r.baseline.alternative_band;
   return (
-    <section aria-labelledby="alt-h" className="swing-section">
+    <section aria-labelledby="alt-h" className="sec swing-section">
+      <p className="ds-eyebrow">A second range</p>
       <h2 id="alt-h">
         Another way to draw the range (<Term term="swing-band">20-year swing range</Term>)
       </h2>
@@ -142,7 +144,8 @@ function Ledger() {
   const l = registers.validation_ledger;
   const classes = l.classes ?? {};
   return (
-    <section aria-labelledby="ledger-h" data-tour="ledger">
+    <section aria-labelledby="ledger-h" data-tour="ledger" className="sec">
+      <p className="ds-eyebrow">Every check</p>
       <h2 id="ledger-h">
         The <Term term="validation-ledger">validation ledger</Term>: the model against real reforms
       </h2>
@@ -243,9 +246,11 @@ export function ValidationPage() {
   const st = view.state ?? 'NH';
   const name = index.states.find((s) => s.state === st)?.name ?? st;
   return (
-    <div className="page">
-      <h1>Validation</h1>
-      <p className="lead">How the baseline rule did on 35 years of permits, where it failed, and the checks of the reforms.</p>
+    <div className="page sections">
+      <div className="page-head">
+        <h1>Validation</h1>
+        <p className="lead">How the baseline rule did on 35 years of permits, where it failed, and the checks of the reforms.</p>
+      </div>
       <StateResults state={st}>
         {(r) => (
           <>

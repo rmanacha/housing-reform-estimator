@@ -43,6 +43,7 @@ function BriefBody({ r }: { r: Results }) {
         {b.band_rule.reading}
       </p>
       <h2>What each reform adds over current law, permits {years}</h2>
+      <div className="table-wrap">
       <table className="data-table brief-table">
         <thead>
           <tr>
@@ -76,6 +77,7 @@ function BriefBody({ r }: { r: Results }) {
           )}
         </tbody>
       </table>
+      </div>
       <p className="small">
         Low, middle and high are assumption sets, not probabilities. All five together is shown at the register default with overlaps
         removed, so it is less than the sum; it is not a forecast of a package. Each reform's law check, benchmark and case are on its

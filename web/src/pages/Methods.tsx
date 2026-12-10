@@ -9,7 +9,8 @@ import { SCENARIOS, type Results } from '../types/results.ts';
 
 function Formulas({ r }: { r: Results }) {
   return (
-    <section aria-labelledby="f-h">
+    <section aria-labelledby="f-h" className="sec">
+      <p className="ds-eyebrow">The formulas</p>
       <h2 id="f-h">How each estimate is computed</h2>
       <p className="small muted">One line per estimate; the formulas are the same for every state, only the inputs differ.</p>
       <dl className="formula-list">
@@ -43,7 +44,8 @@ function Formulas({ r }: { r: Results }) {
 
 function Rescale() {
   return (
-    <section aria-labelledby="rescale-h">
+    <section aria-labelledby="rescale-h" className="sec">
+      <p className="ds-eyebrow">In the browser</p>
       <h2 id="rescale-h">How this page changes an estimate without running the model</h2>
       <p>
         The model runs in Python ahead of time; this page only reads its results. When you change an assumption, the page
@@ -80,7 +82,8 @@ function Package({ r }: { r: Results }) {
   const c = r.combined;
   if (!c) return null;
   return (
-    <section id="package" aria-labelledby="pkg-h">
+    <section id="package" aria-labelledby="pkg-h" className="sec">
+      <p className="ds-eyebrow">All five together</p>
       <h2 id="pkg-h">Why all five together is less than the sum</h2>
       <p>
         The <Term term="combined">"All five together"</Term> line on the state page ({c.label.replace(/ \(illustration\)$/, '')}) removes
@@ -102,7 +105,8 @@ function Limits() {
   const { registers } = useShared();
   const lawStates = Object.keys(registers.current_law).sort();
   return (
-    <section id="limits" aria-labelledby="lim-h">
+    <section id="limits" aria-labelledby="lim-h" className="sec">
+      <p className="ds-eyebrow">Limits</p>
       <h2 id="lim-h">What this tool cannot tell you</h2>
       <ul className="limits-list">
         {limits.limits.map((l) => (
@@ -122,7 +126,8 @@ function Limits() {
 function Glossary() {
   const sections = [...new Set(GLOSSARY.map((t) => t.section))];
   return (
-    <section aria-labelledby="g-h">
+    <section aria-labelledby="g-h" className="sec">
+      <p className="ds-eyebrow">The terms</p>
       <h2 id="g-h">Glossary</h2>
       {sections.map((sec) => (
         <div key={sec}>
@@ -145,11 +150,13 @@ export function MethodsPage() {
   const { view } = useView();
   const { meta } = useShared();
   return (
-    <div className="page">
-      <h1>Methods and limits</h1>
-      <p className="note">
-        <Term term="templates">{meta.no_llm}</Term>
-      </p>
+    <div className="page sections">
+      <div className="page-head">
+        <h1>Methods and limits</h1>
+        <p className="note">
+          <Term term="templates">{meta.no_llm}</Term>
+        </p>
+      </div>
       <StateResults state={view.state ?? 'NH'}>
         {(r) => (
           <>
