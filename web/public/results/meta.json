@@ -1,17 +1,17 @@
 {
  "results_schema_version": "1",
  "jurisdictions": 51,
- "export_date": "2026-12-07",
+ "export_date": "2026-12-10",
  "run_dates": [
-  "2026-12-07"
+  "2026-12-10"
  ],
  "git_shas": [
-  "182fd17ec6fec5eb48be2b16abaf891733798cd3"
+  "1462d100baef92da52c6c424f7cffba53015345d"
  ],
  "input_schema_versions": [
   "3"
  ],
- "parameters_sha256": "7b97e697240d368251257f73f97bc2fe58b2235a3660cb54c6a51bec4118d602",
+ "parameters_sha256": "8c064d4cb94bff901b0e694e9a029e67a2014d9a053c7f38beb9bc89175c9088",
  "vintages": {
   "aclf": "excluded",
   "acs": "ACS 5-year 2020-2024 (2024 release)",
@@ -27,5 +27,5 @@
   "hcd_adu_tiers": "HCD APR Table A2, resource last modified 2026-10-30 (tier rates in the register)",
   "nrc": "Census New Residential Construction, annual series through 2025, as posted 2026 (completions per permit in the register)"
  },
- "no_llm": "No language model is used; all text comes from fixed templates in src/hre/model/drivers.py."
+ "no_llm": "No language model runs inside this tool: every result sentence is a fixed template filled with the engine's numbers (src/hre/model/drivers.py). AI tools helped the team build it, as docs/DISCLOSURES.md describes."
 }

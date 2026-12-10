@@ -31,7 +31,7 @@
     "mid": "5 years",
     "high": "5 years"
    },
-   "ported_from": "adam-v2.0"
+   "ported_from": "v2.0"
   },
   {
    "id": "baseline_window_years",
@@ -232,7 +232,7 @@
   {
    "id": "baseline_alt_band_history_years",
    "label": "Years of history for the 20-year swing band (shown beside the headline)",
-   "description": "Adam Ruege's v2.0 band rule, shown in its own section next to the headline band: point = the state's last five years of permits; low and high = point x the slowest and fastest rolling five-year totals of the last this-many years, each divided by their average. Coverage below is from docs/evidence/baseline_backtest.md, band rule B.",
+   "description": "The earlier build's (v2.0) band rule, shown in its own section next to the headline band: point = the state's last five years of permits; low and high = point x the slowest and fastest rolling five-year totals of the last this-many years, each divided by their average. Coverage below is from docs/evidence/baseline_backtest.md, band rule B.",
    "unit": "years of Building Permits Survey state history",
    "low": 10,
    "mid": 20,
@@ -258,7 +258,7 @@
      "accessed": "2026-11-03"
     }
    ],
-   "citation": "Adam's register: \"Census Building Permits Survey annual state files, 1980 to 2025\", 20 years, tested from 10 to 30. Reproduced in docs/evidence/baseline_backtest.md: 181 of 255 state forecasts inside (37 above, 37 below), as in his payload; NH today: 2021-2025 permits 24,225 x 0.67 and 1.31 (slowest and fastest five-year totals of 2006-2025 over their average) = 16,174 to 31,632.",
+   "citation": "The v2.0 register: \"Census Building Permits Survey annual state files, 1980 to 2025\", 20 years, tested from 10 to 30. Reproduced in docs/evidence/baseline_backtest.md: 181 of 255 state forecasts inside (37 above, 37 below), as in the v2.0 payload; NH today: 2021-2025 permits 24,225 x 0.67 and 1.31 (slowest and fastest five-year totals of 2006-2025 over their average) = 16,174 to 31,632.",
    "rationale": "Long enough to include past slow and fast building periods; each state's band reflects its own swings.",
    "transferability": "Each state's own history.",
    "levels": {
@@ -266,7 +266,7 @@
     "mid": "20 years",
     "high": "30 years"
    },
-   "ported_from": "adam-v2.0",
+   "ported_from": "v2.0",
    "coverage": {
     "runs": 255,
     "inside": 181,
@@ -440,7 +440,7 @@
      "accessed": "2026-10-15"
     }
    ],
-   "citation": "Middle: Mayer and Somerville (2000), p. 651: a 1 percent increase in house prices results in a temporary 15 percent increase in new construction over six quarters; read as 15% of one quarter's construction spread over 20 quarters, 0.15 / 20 = 0.75% of 5 years' construction. Low: the same paper, p. 653, finds the impact fee coefficient not statistically different from zero. High: Baum-Snow and Han (2024) housing unit supply elasticity 0.3, half assumed to arrive within 5 years, divided by U.S. housing unit growth of 5.29% from July 2020 to July 2025: 0.3 x 0.5 / 0.0529 = 2.84. What the team re-read: the 5.29% growth, 148,260,882 / 140,817,690 - 1 = 0.0529 (United States row of the Census county housing-unit file CO-EST2025-HU.xlsx, July 1 2020 and 2025, re-read 2026-11-03); Albouy et al.'s demand elasticity and the Census new-home prices used beside this entry. Carried from Adam Ruege's v2.0 record and not yet re-read: the Mayer and Somerville quotes on pp. 651 and 653 (paywalled) and Baum-Snow and Han's 0.3 (the publisher returned HTTP 403 and no open abstract was found on 2026-11-03).",
+   "citation": "Middle: Mayer and Somerville (2000), p. 651: a 1 percent increase in house prices results in a temporary 15 percent increase in new construction over six quarters; read as 15% of one quarter's construction spread over 20 quarters, 0.15 / 20 = 0.75% of 5 years' construction. Low: the same paper, p. 653, finds the impact fee coefficient not statistically different from zero. High: Baum-Snow and Han (2024) housing unit supply elasticity 0.3, half assumed to arrive within 5 years, divided by U.S. housing unit growth of 5.29% from July 2020 to July 2025: 0.3 x 0.5 / 0.0529 = 2.84. What the team re-read: the 5.29% growth, 148,260,882 / 140,817,690 - 1 = 0.0529 (United States row of the Census county housing-unit file CO-EST2025-HU.xlsx, July 1 2020 and 2025, re-read 2026-11-03); Albouy et al.'s demand elasticity and the Census new-home prices used beside this entry. Carried from the v2.0 record and not yet re-read: the Mayer and Somerville quotes on pp. 651 and 653 (paywalled) and Baum-Snow and Han's 0.3 (the publisher returned HTTP 403 and no open abstract was found on 2026-11-03).",
    "rationale": "No study measures a cut near $25,000 per unit; the range runs from no response to a long-run supply response.",
    "transferability": "National; no state-specific estimate exists.",
    "levels": {
@@ -448,7 +448,7 @@
     "mid": "0.75% per 1%",
     "high": "2.84% per 1%"
    },
-   "ported_from": "adam-v2.0"
+   "ported_from": "v2.0"
   },
   {
    "id": "supply_elasticity_metro_default",
@@ -653,7 +653,7 @@
     "mid": "1.25",
     "high": "1.57"
    },
-   "ported_from": "adam-v2.0"
+   "ported_from": "v2.0"
   },
   {
    "id": "stock_supply_elasticity",
@@ -678,7 +678,7 @@
      "accessed": "2026-10-15"
     }
    ],
-   "citation": "The Microgeography of Housing Supply reports average predicted housing-unit supply elasticity 0.3 across urban neighborhoods. Carried from Adam Ruege's v2.0 record and not yet re-read by the team: the publisher returned HTTP 403 and no open abstract or working paper was found on 2026-11-03.",
+   "citation": "The Microgeography of Housing Supply reports average predicted housing-unit supply elasticity 0.3 across urban neighborhoods. Carried from the v2.0 record and not yet re-read by the team: the publisher returned HTTP 403 and no open abstract or working paper was found on 2026-11-03.",
    "rationale": "Use a stock elasticity with a stock denominator in the diagnostic.",
    "transferability": "Urban neighborhoods; national.",
    "levels": {
@@ -686,7 +686,7 @@
     "mid": "0.3",
     "high": "0.3"
    },
-   "ported_from": "adam-v2.0"
+   "ported_from": "v2.0"
   },
   {
    "id": "stock_realization_share",
@@ -705,7 +705,7 @@
    "direction": 0,
    "sources": [
     {
-     "title": "Adam Ruege, Housing Reform Estimator v2.0, assumptions/fees.yaml (inherited assumption)",
+     "title": "Housing Reform Estimator v2.0 (this tool's earlier build), assumptions/fees.yaml (inherited assumption)",
      "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/methods/builder_response.md",
      "locator": "register entry stock_realization_share (payload, build v2.0-a3d61961fd76)",
      "accessed": "2026-11-03"
@@ -719,7 +719,7 @@
     "mid": "0.5",
     "high": "0.5"
    },
-   "ported_from": "adam-v2.0"
+   "ported_from": "v2.0"
   },
   {
    "id": "us_housing_growth_5yr",
@@ -752,7 +752,7 @@
     "mid": "5.29%",
     "high": "5.29%"
    },
-   "ported_from": "adam-v2.0"
+   "ported_from": "v2.0"
   },
   {
    "id": "total_fee_per_unit",
@@ -785,7 +785,7 @@
     "mid": "$50,000",
     "high": "$50,000"
    },
-   "ported_from": "adam-v2.0"
+   "ported_from": "v2.0"
   },
   {
    "id": "fee_cut_share",
@@ -818,7 +818,7 @@
     "mid": "50%",
     "high": "50%"
    },
-   "ported_from": "adam-v2.0"
+   "ported_from": "v2.0"
   },
   {
    "id": "value_ratio_exponent",
@@ -948,13 +948,13 @@
    "direction": 0,
    "sources": [
     {
-     "title": "Adam Ruege, Housing Reform Estimator v2.0, policy cases",
+     "title": "Housing Reform Estimator v2.0 (this tool's earlier build), policy cases",
      "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/methods/cases.md",
      "locator": "case text: 'no activity during the delay, then a constant rate from the source evidence'",
      "accessed": "2026-11-03"
     }
    ],
-   "citation": "Design choice from Adam's cases: no activity during the delay, then the source rate; a 1-year delay keeps 4/5 of the benchmark (NH ADU middle 2,046 x 4/5 = 1,637).",
+   "citation": "Design choice from the v2.0 cases: no activity during the delay, then the source rate; a 1-year delay keeps 4/5 of the benchmark (NH ADU middle 2,046 x 4/5 = 1,637).",
    "rationale": "The simplest case a legislator can check by hand.",
    "transferability": "Not applicable.",
    "levels": {
@@ -962,7 +962,7 @@
     "mid": "100% from year 1",
     "high": "100% from year 1"
    },
-   "ported_from": "adam-v2.0"
+   "ported_from": "v2.0"
   },
   {
    "id": "adu_value_bound_1",
@@ -1175,7 +1175,7 @@
      "accessed": "2026-11-03"
     }
    ],
-   "citation": "92 cities, 1,424 ADU completions 2023-2025 over 767,389 detached homes: 1,424 / (3 x 767,389) = 0.000619 per year (mid). City rates: first quartile 0.000054, median 0.000319, third quartile 0.000683; low = 0.000619 x 0.000054 / 0.000319 = 0.000105; high = 0.000619 x 0.000683 / 0.000319 = 0.001324. Los Angeles (0.914% a year) is left out because it alone would set its tier's rate. Adam Ruege's v2.0 value for this tier: 0.000828 (raw completions, 403 cities).",
+   "citation": "92 cities, 1,424 ADU completions 2023-2025 over 767,389 detached homes: 1,424 / (3 x 767,389) = 0.000619 per year (mid). City rates: first quartile 0.000054, median 0.000319, third quartile 0.000683; low = 0.000619 x 0.000054 / 0.000319 = 0.000105; high = 0.000619 x 0.000683 / 0.000319 = 0.001324. Los Angeles (0.914% a year) is left out because it alone would set its tier's rate. The earlier build's (v2.0) value for this tier: 0.000828 (raw completions, 403 cities).",
    "rationale": "Under the same state law, California cities where homes are worth more completed more ADUs per detached home.",
    "transferability": "California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it.",
    "levels": {
@@ -1219,7 +1219,7 @@
      "accessed": "2026-11-03"
     }
    ],
-   "citation": "91 cities, 6,126 ADU completions 2023-2025 over 1,283,516 detached homes: 6,126 / (3 x 1,283,516) = 0.001591 per year (mid). City rates: first quartile 0.000310, median 0.000882, third quartile 0.002525; low = 0.001591 x 0.000310 / 0.000882 = 0.000560; high = 0.001591 x 0.002525 / 0.000882 = 0.004554. Los Angeles (0.914% a year) is left out because it alone would set its tier's rate. Adam Ruege's v2.0 value for this tier: 0.001601 (raw completions, 403 cities).",
+   "citation": "91 cities, 6,126 ADU completions 2023-2025 over 1,283,516 detached homes: 6,126 / (3 x 1,283,516) = 0.001591 per year (mid). City rates: first quartile 0.000310, median 0.000882, third quartile 0.002525; low = 0.001591 x 0.000310 / 0.000882 = 0.000560; high = 0.001591 x 0.002525 / 0.000882 = 0.004554. Los Angeles (0.914% a year) is left out because it alone would set its tier's rate. The earlier build's (v2.0) value for this tier: 0.001601 (raw completions, 403 cities).",
    "rationale": "Under the same state law, California cities where homes are worth more completed more ADUs per detached home.",
    "transferability": "California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it.",
    "levels": {
@@ -1263,7 +1263,7 @@
      "accessed": "2026-11-03"
     }
    ],
-   "citation": "91 cities, 10,548 ADU completions 2023-2025 over 1,439,836 detached homes: 10,548 / (3 x 1,439,836) = 0.002442 per year (mid). City rates: first quartile 0.000879, median 0.001798, third quartile 0.003100; low = 0.002442 x 0.000879 / 0.001798 = 0.001193; high = 0.002442 x 0.003100 / 0.001798 = 0.004211. Los Angeles (0.914% a year) is left out because it alone would set its tier's rate. Adam Ruege's v2.0 value for this tier: 0.002773 (raw completions, 403 cities).",
+   "citation": "91 cities, 10,548 ADU completions 2023-2025 over 1,439,836 detached homes: 10,548 / (3 x 1,439,836) = 0.002442 per year (mid). City rates: first quartile 0.000879, median 0.001798, third quartile 0.003100; low = 0.002442 x 0.000879 / 0.001798 = 0.001193; high = 0.002442 x 0.003100 / 0.001798 = 0.004211. Los Angeles (0.914% a year) is left out because it alone would set its tier's rate. The earlier build's (v2.0) value for this tier: 0.002773 (raw completions, 403 cities).",
    "rationale": "Under the same state law, California cities where homes are worth more completed more ADUs per detached home.",
    "transferability": "California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it.",
    "levels": {
@@ -1307,7 +1307,7 @@
      "accessed": "2026-11-03"
     }
    ],
-   "citation": "91 cities, 10,739 ADU completions 2023-2025 over 1,399,267 detached homes: 10,739 / (3 x 1,399,267) = 0.002558 per year (mid). City rates: first quartile 0.001096, median 0.001792, third quartile 0.003379; low = 0.002558 x 0.001096 / 0.001792 = 0.001565; high = 0.002558 x 0.003379 / 0.001792 = 0.004825. Los Angeles (0.914% a year) is left out because it alone would set its tier's rate. Adam Ruege's v2.0 value for this tier: 0.002492 (raw completions, 403 cities).",
+   "citation": "91 cities, 10,739 ADU completions 2023-2025 over 1,399,267 detached homes: 10,739 / (3 x 1,399,267) = 0.002558 per year (mid). City rates: first quartile 0.001096, median 0.001792, third quartile 0.003379; low = 0.002558 x 0.001096 / 0.001792 = 0.001565; high = 0.002558 x 0.003379 / 0.001792 = 0.004825. Los Angeles (0.914% a year) is left out because it alone would set its tier's rate. The earlier build's (v2.0) value for this tier: 0.002492 (raw completions, 403 cities).",
    "rationale": "Under the same state law, California cities where homes are worth more completed more ADUs per detached home.",
    "transferability": "California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it.",
    "levels": {
@@ -1351,7 +1351,7 @@
      "accessed": "2026-11-03"
     }
    ],
-   "citation": "92 cities, 8,437 ADU completions 2023-2025 over 1,036,236 detached homes: 8,437 / (3 x 1,036,236) = 0.002714 per year (mid). City rates: first quartile 0.001530, median 0.003156, third quartile 0.004403; low = 0.002714 x 0.001530 / 0.003156 = 0.001316; high = 0.002714 x 0.004403 / 0.003156 = 0.003786. Los Angeles (0.914% a year) is left out because it alone would set its tier's rate. Adam Ruege's v2.0 value for this tier: 0.002905 (raw completions, 403 cities).",
+   "citation": "92 cities, 8,437 ADU completions 2023-2025 over 1,036,236 detached homes: 8,437 / (3 x 1,036,236) = 0.002714 per year (mid). City rates: first quartile 0.001530, median 0.003156, third quartile 0.004403; low = 0.002714 x 0.001530 / 0.003156 = 0.001316; high = 0.002714 x 0.004403 / 0.003156 = 0.003786. Los Angeles (0.914% a year) is left out because it alone would set its tier's rate. The earlier build's (v2.0) value for this tier: 0.002905 (raw completions, 403 cities).",
    "rationale": "Under the same state law, California cities where homes are worth more completed more ADUs per detached home.",
    "transferability": "California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it.",
    "levels": {
@@ -1421,7 +1421,7 @@
      "accessed": "2026-11-02"
     }
    ],
-   "citation": "988 / 169,497 = 0.00583 and 987 / 169,497 = 0.00582 permits per single-family home in 2022 and 2023, years 3 and 4 after the reform: 5.8 per 1,000. As completions: 0.0058 / 1.18 = 0.0049 per home per year. Adam's frozen Seattle holdout under-predicted Seattle by 59%, which is why this sets the high in places like Seattle.",
+   "citation": "988 / 169,497 = 0.00583 and 987 / 169,497 = 0.00582 permits per single-family home in 2022 and 2023, years 3 and 4 after the reform: 5.8 per 1,000. As completions: 0.0058 / 1.18 = 0.0049 per home per year. The earlier build's frozen Seattle holdout under-predicted Seattle by 59%, which is why this sets the high in places like Seattle.",
    "rationale": "A dense central city with pre-approved plans and an active program; the upper end of measured uptake.",
    "transferability": "Applied only to central counties of metropolitan areas; rural counties keep their tier high.",
    "levels": {
@@ -1502,7 +1502,7 @@
     "mid": "0.17 per 100 lots (Portland net)",
     "high": "0.40 per 100 lots (Portland R2.5 gross)"
    },
-   "ported_from": "adam-v2.0"
+   "ported_from": "v2.0"
   },
   {
    "id": "mm_sf_only_share",
@@ -1802,7 +1802,7 @@
     "mid": "0.012 per 100 homes (Kestelman LA)",
     "high": "0.133 per 100 homes (Stacy et al.)"
    },
-   "ported_from": "adam-v2.0"
+   "ported_from": "v2.0"
   },
   {
    "id": "tod_distance_miles",
@@ -1841,7 +1841,7 @@
     "mid": "0.5 miles",
     "high": "0.5 miles"
    },
-   "ported_from": "adam-v2.0"
+   "ported_from": "v2.0"
   },
   {
    "id": "ramp_tod",
@@ -1924,7 +1924,7 @@
     "mid": "1 per home",
     "high": "1 per home"
    },
-   "ported_from": "adam-v2.0"
+   "ported_from": "v2.0"
   },
   {
    "id": "parking_built_share",
@@ -1957,7 +1957,7 @@
     "mid": "79%",
     "high": "100%"
    },
-   "ported_from": "adam-v2.0"
+   "ported_from": "v2.0"
   },
   {
    "id": "parking_cost_per_space",
@@ -1990,7 +1990,7 @@
     "mid": "$52,000",
     "high": "$73,000"
    },
-   "ported_from": "adam-v2.0"
+   "ported_from": "v2.0"
   },
   {
    "id": "parking_low_density_factor",
@@ -2080,7 +2080,7 @@
      "accessed": "2026-10-15"
     }
    ],
-   "citation": "Portland's first year: 271 units / 81 lots = 3.35 units per lot (Adam's ported numerator, Residential Infill Project Year-One Report PDF p. 28).",
+   "citation": "Portland's first year: 271 units / 81 lots = 3.35 units per lot (the numerator carried from v2.0, Residential Infill Project Year-One Report PDF p. 28).",
    "rationale": "A lot redeveloped as a triplex or fourplex is no longer a candidate for a backyard ADU.",
    "transferability": "Portland's mix of duplexes to sixplexes.",
    "levels": {
@@ -2120,7 +2120,7 @@
     "mid": "0.000628",
     "high": "0.000628"
    },
-   "ported_from": "adam-v2.0"
+   "ported_from": "v2.0"
   },
   {
    "id": "mm_diag_cluster",
@@ -2223,7 +2223,7 @@
     "mid": "0.003378",
     "high": "0.003378"
    },
-   "ported_from": "adam-v2.0"
+   "ported_from": "v2.0"
   }
  ],
  "current_law": {
@@ -2321,7 +2321,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Checked 2026-11-03. Adam's AK file is empty, so nothing was ported. The url is the statute's print view on akleg.gov (the usual link, statutes.asp#29.40.040, only loads the table of contents for a script). Alaska has boroughs rather than counties; AS 29.35.180(a)-(b) (first, second class and home rule boroughs must provide for planning, platting and land use regulation) was also fetched and read: https://www.akleg.gov/basis/statutes.asp?media=print&secStart=29.35.180&secEnd=29.35.180 . ADU search: akleg.gov lists bills by subject for each Legislature. The 33rd (2023-24) lists (ZONING and LAND USE have no bills; HOUSING and BUILDINGS were read; no PLANNING list exists) show no bill that concerns ADUs; the 34th (2025-26) ZONING subject has two bills (HB 321 wildlife refuges, HB 346 airport zoning buffers), and the HOUSING, PLANNING and BUILDINGS lists have none on ADUs. I did not find a keyword search of statutes or bill text on akleg.gov, so a bill that mentions ADUs without a subject heading could be missed. Enacted but not ADU rules: SB 50 (2025, chapter 19 SLA 25) adds 'a housing development plan' to the list of things a first or second class borough comprehensive plan may include (AS 29.40.030(a)), an enabling change only; HB 184 (2026, chapter 8 SLA 26) is AIDEA workforce housing financing."
+     "notes": "Checked 2026-11-03. The v2.0 AK file is empty, so nothing was ported. The url is the statute's print view on akleg.gov (the usual link, statutes.asp#29.40.040, only loads the table of contents for a script). Alaska has boroughs rather than counties; AS 29.35.180(a)-(b) (first, second class and home rule boroughs must provide for planning, platting and land use regulation) was also fetched and read: https://www.akleg.gov/basis/statutes.asp?media=print&secStart=29.35.180&secEnd=29.35.180 . ADU search: akleg.gov lists bills by subject for each Legislature. The 33rd (2023-24) lists (ZONING and LAND USE have no bills; HOUSING and BUILDINGS were read; no PLANNING list exists) show no bill that concerns ADUs; the 34th (2025-26) ZONING subject has two bills (HB 321 wildlife refuges, HB 346 airport zoning buffers), and the HOUSING, PLANNING and BUILDINGS lists have none on ADUs. I did not find a keyword search of statutes or bill text on akleg.gov, so a bill that mentions ADUs without a subject heading could be missed. Enacted but not ADU rules: SB 50 (2025, chapter 19 SLA 25) adds 'a housing development plan' to the list of things a first or second class borough comprehensive plan may include (AS 29.40.030(a)), an enabling change only; HB 184 (2026, chapter 8 SLA 26) is AIDEA workforce housing financing."
     }
    }
   },
@@ -2419,7 +2419,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Checked 2026-11-03. Adam's AL file is empty (no law, every feature unknown), so nothing was ported. The Legislature's Code of Alabama page (ALISON) is a JavaScript page, so a plain download of the url returns no statute text; the text was read from the site's own data service, which a script can call with this GET (it returns the section as JSON): https://alison.legislature.state.al.us/graphql?query=query%28%24d%3AString%21%29%7B+codesOfAlabama%28where%3A%7Btype%3A%7Beq%3ASection%7D%2CdisplayId%3A%7Beq%3A%24d%7D%7D%29%7B+data%7B+displayId+title+content+history+%7D+%7D+%7D&variables=%7B%22d%22%3A%2211-52-70%22%7D . Full-text search of the whole Code of Alabama for the exact phrase 'accessory dwelling' returned 0 sections (control phrases such as 'accessory after the fact' returned their sections). Full-text search of every bill in the Legislature's bill database (sessions 1997 to 2026) returned 0 bills for 'accessory dwelling', 'accessory dwelling unit', 'accessory apartment', 'granny flat', 'ADU' and 'missing middle'. 2023-2026 zoning-related bills that passed were unrelated to ADUs (2025 HB 281 and 2024 SB 291 on zoning boards and municipal officials; 2026 HB 404, community land trusts in Class 1 municipalities, enacted, no zoning rule). No 2025-2026 bill passed that enables or studies ADUs."
+     "notes": "Checked 2026-11-03. The v2.0 AL file is empty (no law, every feature unknown), so nothing was ported. The Legislature's Code of Alabama page (ALISON) is a JavaScript page, so a plain download of the url returns no statute text; the text was read from the site's own data service, which a script can call with this GET (it returns the section as JSON): https://alison.legislature.state.al.us/graphql?query=query%28%24d%3AString%21%29%7B+codesOfAlabama%28where%3A%7Btype%3A%7Beq%3ASection%7D%2CdisplayId%3A%7Beq%3A%24d%7D%7D%29%7B+data%7B+displayId+title+content+history+%7D+%7D+%7D&variables=%7B%22d%22%3A%2211-52-70%22%7D . Full-text search of the whole Code of Alabama for the exact phrase 'accessory dwelling' returned 0 sections (control phrases such as 'accessory after the fact' returned their sections). Full-text search of every bill in the Legislature's bill database (sessions 1997 to 2026) returned 0 bills for 'accessory dwelling', 'accessory dwelling unit', 'accessory apartment', 'granny flat', 'ADU' and 'missing middle'. 2023-2026 zoning-related bills that passed were unrelated to ADUs (2025 HB 281 and 2024 SB 291 on zoning boards and municipal officials; 2026 HB 404, community land trusts in Class 1 municipalities, enacted, no zoning rule). No 2025-2026 bill passed that enables or studies ADUs."
     }
    }
   },
@@ -2427,7 +2427,7 @@
    "state": "AR",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "Arkansas Code 14-56-205, added by H.B. 1503 (2025, Act 313)",
@@ -2560,7 +2560,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Re-verified 2026-11-03 against the Act 313 PDF on arkleg.state.ar.us (approved March 18, 2025; no emergency clause). Effective date August 5, 2025 is the general date for 2025 acts without an emergency clause (Attorney General Opinion 2025-032: sine die May 5, 2025), not printed in the act. The act PDF prints a line number at the end of each line, so every quote is kept within one printed line. Codified Arkansas Code (LexisNexis) not checked; no 2025 or 2026 amendment found. Changes from Adam's record: size changed from differs to supported with limits (75% of the house or 1,000 square feet, whichever is less, reaches 600 square feet for houses of 800 or more, the rule used for Arizona); in_effect_from 2026-01-01 added (the date conflicting local rules become invalid; horizon share 1.0). Note subsection (h) says the section does not supersede applicable regulatory requirements, which the act defines to include local zoning and design standards; read with (b)(1) and (c)(8) it does not undo the by-right rule, but a reviewer may wish to note it. current_strength 1.0 is the feature share; coverage pending.",
+     "notes": "Re-verified 2026-11-03 against the Act 313 PDF on arkleg.state.ar.us (approved March 18, 2025; no emergency clause). Effective date August 5, 2025 is the general date for 2025 acts without an emergency clause (Attorney General Opinion 2025-032: sine die May 5, 2025), not printed in the act. The act PDF prints a line number at the end of each line, so every quote is kept within one printed line. Codified Arkansas Code (LexisNexis) not checked; no 2025 or 2026 amendment found. Changes from the v2.0 record: size changed from differs to supported with limits (75% of the house or 1,000 square feet, whichever is less, reaches 600 square feet for houses of 800 or more, the rule used for Arizona); in_effect_from 2026-01-01 added (the date conflicting local rules become invalid; horizon share 1.0). Note subsection (h) says the section does not supersede applicable regulatory requirements, which the act defines to include local zoning and design standards; read with (b)(1) and (c)(8) it does not undo the by-right rule, but a reviewer may wish to note it. current_strength 1.0 is the feature share; coverage pending.",
      "coverage": {
       "share": 0.6515,
       "rule": {
@@ -2576,7 +2576,7 @@
    "state": "AZ",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "A.R.S. 9-461.18 (cities and towns of more than 75,000 people), enacted by H.B. 2720 (2024, chapter 196) and amended by H.B. 2928 (2025, chapter 217); A.R.S. 11-810.01 (counties), added by H.B. 2928",
@@ -2691,7 +2691,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Strength rule and coverage from decision 91; size status changed from Adam's record on re-check (decision 92)."
+     "notes": "Strength rule and coverage from decision 91; size status changed from the v2.0 record on re-check (decision 92)."
     },
     "missing_middle": {
      "record": {
@@ -2999,7 +2999,7 @@
    "state": "CA",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "California Government Code 66310 to 66342, mainly 66314, 66321, 66322 and 66323, renumbered by S.B. 477 (2024, chapter 7) and amended by A.B. 2533 (2024, chapter 834), S.B. 1211 (2024, chapter 296) and S.B. 543 (2025, chapter 520), among others",
@@ -3148,7 +3148,7 @@
       "by": null,
       "date": null
      },
-     "notes": "All four statuses unchanged from Adam's record. Statute site (leginfo) blocked scripted access with a Cloudflare challenge on 2026-11-03; all quotes come from the HCD ADU Handbook (March 2026), an official state agency page that restates Government Code 66313, 66314, 66321 and 66323 with citations. Parking counted as supported because the benchmark unit (one detached ADU of 600 square feet or more) can always be built under 66323(a)(2) with no parking; general-rule ADUs can still face one space. Coverage 1: binds every city, county and city and county, charter cities included (66313(g)). Statute text for 66322 and 66323 read on leginfo in a browser on 2026-11-03 (leginfo refuses scripted requests); the HCD handbook sources are the machine-checked ones."
+     "notes": "All four statuses unchanged from the v2.0 record. Statute site (leginfo) blocked scripted access with a Cloudflare challenge on 2026-11-03; all quotes come from the HCD ADU Handbook (March 2026), an official state agency page that restates Government Code 66313, 66314, 66321 and 66323 with citations. Parking counted as supported because the benchmark unit (one detached ADU of 600 square feet or more) can always be built under 66323(a)(2) with no parking; general-rule ADUs can still face one space. Coverage 1: binds every city, county and city and county, charter cities included (66313(g)). Statute text for 66322 and 66323 read on leginfo in a browser on 2026-11-03 (leginfo refuses scripted requests); the HCD handbook sources are the machine-checked ones."
     }
    }
   },
@@ -3156,7 +3156,7 @@
    "state": "CO",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "C.R.S. title 29, article 35 (accessory dwelling units; the requirements are at 29-35-403 as codified), added by H.B. 24-1152 (2024, Session Laws chapter 167), which numbers the sections 29-35-101 to 29-35-105",
@@ -3301,7 +3301,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Re-verified 2026-11-03 against the signed act PDF (leg.colorado.gov); the bill page (blocked to curl, read by a web fetch) shows Session Laws chapter 167, approved and effective May 13, 2024, and no later amendment; no 2025 or 2026 amending bill found. The act prints new law in capitals, so quotes are in capitals exactly as printed. Codified numbering (part 4: 29-35-402 definitions, 29-35-403 requirements) comes from the Department of Local Affairs page and FindLaw, not from official codified text (LexisNexis only). Changes from Adam's record: county coverage is census places of 40,000 or more (Adam right; the brief's pointer of 1,000 was for municipalities); parking changed from differs to supported with limits because the exception requires all three narrow conditions and designating an existing space adds no parking; reviewer may prefer differs. current_strength 1.0 is the feature share; coverage pending.",
+     "notes": "Re-verified 2026-11-03 against the signed act PDF (leg.colorado.gov); the bill page (blocked to curl, read by a web fetch) shows Session Laws chapter 167, approved and effective May 13, 2024, and no later amendment; no 2025 or 2026 amending bill found. The act prints new law in capitals, so quotes are in capitals exactly as printed. Codified numbering (part 4: 29-35-402 definitions, 29-35-403 requirements) comes from the Department of Local Affairs page and FindLaw, not from official codified text (LexisNexis only). Changes from the v2.0 record's record: county coverage is census places of 40,000 or more (v2.0 right; the brief's pointer of 1,000 was for municipalities); parking changed from differs to supported with limits because the exception requires all three narrow conditions and designating an existing space adds no parking; reviewer may prefer differs. current_strength 1.0 is the feature share; coverage pending.",
      "coverage": {
       "share": 0.6255,
       "rule": {
@@ -3333,7 +3333,7 @@
    "state": "CT",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "General Statutes 8-2o, enacted by Public Act 21-29, section 6 (H.B. 6107, 2021) and amended by November Special Session Public Act 25-1 (H.B. 8002, 2025) and Public Act 26-7 (H.B. 5288, 2026); parking: General Statutes 8-3n, enacted by November Special Session Public Act 25-1, section 19",
@@ -3447,7 +3447,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Re-checked 2026-11-03 on cga.ct.gov: 2026 Supplement chapter 124 (8-2o with Nov. Sp. Sess. PA 25-1 subsection (g); 8-3n effective July 1, 2026), PA 26-7 (signed May 7, 2026, effective October 1, 2026: renames to 'accessory dwelling unit', extends 8-2o(a) to special-act zoning, keeps the opt-out language), OLR summaries of PA 25-1 (sections 18, 19 and 53) and PA 26-7. HB 5507 (2026), which would have voided opt-outs, died on the House calendar (tabled April 15, 2026). Change from Adam's record: parking moved from differs to supported_with_limits from 2026-07-01, because 8-3n bars rejecting any residential development of 16 or fewer units solely for parking nonconformity (OLR: 'fewer than 17 units'), which in practice removes the one-space option outside conservation and traffic mitigation districts; this is a judgment call and could be argued as differs (8-2o still says a town may require one space; the health-and-safety finding is discretionary). If the reviewer prefers differs, strength becomes 0.50. Strength shown is the feature share only; coverage pending (town-level, list above). Horizon share for July 1, 2026: 1645/1826 = 0.9009.",
+     "notes": "Re-checked 2026-11-03 on cga.ct.gov: 2026 Supplement chapter 124 (8-2o with Nov. Sp. Sess. PA 25-1 subsection (g); 8-3n effective July 1, 2026), PA 26-7 (signed May 7, 2026, effective October 1, 2026: renames to 'accessory dwelling unit', extends 8-2o(a) to special-act zoning, keeps the opt-out language), OLR summaries of PA 25-1 (sections 18, 19 and 53) and PA 26-7. HB 5507 (2026), which would have voided opt-outs, died on the House calendar (tabled April 15, 2026). Change from the v2.0 record: parking moved from differs to supported_with_limits from 2026-07-01, because 8-3n bars rejecting any residential development of 16 or fewer units solely for parking nonconformity (OLR: 'fewer than 17 units'), which in practice removes the one-space option outside conservation and traffic mitigation districts; this is a judgment call and could be argued as differs (8-2o still says a town may require one space; the health-and-safety finding is discretionary). If the reviewer prefers differs, strength becomes 0.50. Strength shown is the feature share only; coverage pending (town-level, list above). Horizon share for July 1, 2026: 1645/1826 = 0.9009.",
      "coverage": {
       "share": 0.2899,
       "rule": {
@@ -3581,7 +3581,7 @@
    "state": "DC",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "Zoning Regulations of 2016, 11-U DCMR section 253 (accessory apartments), adopted by Z.C. Order No. 08-06A (63 DCR 2447, March 4, 2016) and amended by Z.C. Order No. 18-16/19-27 (70 DCR 11297, August 25, 2023); with 11-D DCMR 201.1, 5002 and 5003 and 11-C DCMR 701.5",
@@ -3703,7 +3703,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Changed from Adam: size differs to supported_with_limits and parking unknown to supported_with_limits, raising DC from 0.50 (Adam's two supported) to 1.0. The size call is a judgment worth a reviewer's eye: the internal route (35% of the house, R-2/R-3 house minimum 1,200 square feet, so as little as 420) falls short of 600 for houses under about 1,715 square feet, while the detached route (D 5003.1 footprint of 450 square feet or 30% of the required rear yard, D 5002.1 two stories) allows 600+ as a matter of right where the 253.8 access conditions are met. If the reviewer reads the typical home as an internal-apartment rowhouse, size should be differs and the strength 0.75. Parking: C 701.5 'Residential, single dwelling unit: 1 per principal dwelling' (C 701.2: minimums apply when a new building is constructed). Official text check: dcregs.dc.gov SectionList 11-U253 lists adopted rule R0052760 (effective 8/25/2023; source 63 DCR 2447, 3338; 70 DCR 011297); its View Text download matches the dcoz PDF; the PDF prints the hyphen in 'R-3/GT' in 253.2 as a non-breaking hyphen, so quotes avoid the zone names. One discrepancy: Table U 253.7(a) in the dcregs adopted-rule download lists 'R-1 2,000 sq. ft.' and 'R-2 1,200 sq. ft.', while the dcoz compilation lists 'R-2, R-3 1,200 sq. ft.'; the limitation names only R-1 and R-2. N146931 (Z.C. Order 08-06R, 10/16/2026) changes only DCRA to Department of Buildings in 253.13. The dcoz PDF is labelled an unofficial compilation on the Office of Zoning site; if the session requires dcregs URLs, the official section page is https://www.dcregs.dc.gov/Common/DCMR/SectionList.aspx?SectionNumber=11-U253 (text in the download only)."
+     "notes": "Changed from v2.0: size differs to supported_with_limits and parking unknown to supported_with_limits, raising DC from 0.50 (the v2.0 record's two supported) to 1.0. The size call is a judgment worth a reviewer's eye: the internal route (35% of the house, R-2/R-3 house minimum 1,200 square feet, so as little as 420) falls short of 600 for houses under about 1,715 square feet, while the detached route (D 5003.1 footprint of 450 square feet or 30% of the required rear yard, D 5002.1 two stories) allows 600+ as a matter of right where the 253.8 access conditions are met. If the reviewer reads the typical home as an internal-apartment rowhouse, size should be differs and the strength 0.75. Parking: C 701.5 'Residential, single dwelling unit: 1 per principal dwelling' (C 701.2: minimums apply when a new building is constructed). Official text check: dcregs.dc.gov SectionList 11-U253 lists adopted rule R0052760 (effective 8/25/2023; source 63 DCR 2447, 3338; 70 DCR 011297); its View Text download matches the dcoz PDF; the PDF prints the hyphen in 'R-3/GT' in 253.2 as a non-breaking hyphen, so quotes avoid the zone names. One discrepancy: Table U 253.7(a) in the dcregs adopted-rule download lists 'R-1 2,000 sq. ft.' and 'R-2 1,200 sq. ft.', while the dcoz compilation lists 'R-2, R-3 1,200 sq. ft.'; the limitation names only R-1 and R-2. N146931 (Z.C. Order 08-06R, 10/16/2026) changes only DCRA to Department of Buildings in 253.13. The dcoz PDF is labelled an unofficial compilation on the Office of Zoning site; if the session requires dcregs URLs, the official section page is https://www.dcregs.dc.gov/Common/DCMR/SectionList.aspx?SectionNumber=11-U253 (text in the download only)."
     }
    }
   },
@@ -3711,7 +3711,7 @@
    "state": "DE",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "29 Del. C. 9220 to 9224 (Affordable Housing Act), added by Senate Substitute 2 for Senate Bill 23 (2026), the Housing for Every Delawarean Act, 85 Del. Laws chapter 343",
@@ -3810,7 +3810,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Re-checked 2026-11-03 on legis.delaware.gov (SS 2 for SB 23: signed and effective 7/13/26, 85 Del. Laws c. 343) and the codified text on delcode.delaware.gov (29 Del. C. ch. 92, subch. III). Same conclusion as Adam (gate fails, strength 0); Adam's forms, size and parking rows were 'unknown' with no sources, now 'differs' with sources because the codified text plainly sets nothing on them. The only ADU references in the act are 9222(b)(2) and the 'rental unit' definition in 9202. Timing: plans follow each jurisdiction's comprehensive plan cycle, so there is no single binding date; this would matter only if a later law made the authorization parcel-level. SB 87 (2025), a direct ADU mandate (Title 25), stalled 'Out of Committee 5/7/25' and was not enacted. Strength 0 needs no coverage block."
+     "notes": "Re-checked 2026-11-03 on legis.delaware.gov (SS 2 for SB 23: signed and effective 7/13/26, 85 Del. Laws c. 343) and the codified text on delcode.delaware.gov (29 Del. C. ch. 92, subch. III). Same conclusion as v2.0 (gate fails, strength 0); the v2.0 record's forms, size and parking rows were 'unknown' with no sources, now 'differs' with sources because the codified text plainly sets nothing on them. The only ADU references in the act are 9222(b)(2) and the 'rental unit' definition in 9202. Timing: plans follow each jurisdiction's comprehensive plan cycle, so there is no single binding date; this would matter only if a later law made the authorization parcel-level. SB 87 (2025), a direct ADU mandate (Title 25), stalled 'Out of Committee 5/7/25' and was not enacted. Strength 0 needs no coverage block."
     }
    }
   },
@@ -3818,7 +3818,7 @@
    "state": "FL",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "Florida Statutes 163.31771 (accessory dwelling units), first enacted by chapter 2004-372, Laws of Florida, last amended by chapter 2020-27",
@@ -3910,7 +3910,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Enabling only, zero by the gate. Changed from Adam: forms, size, parking unknown to differs (enabling-only law requires nothing). Adam's record URL was leg.state.fl.us over http; replaced with the flsenate.gov 2026 statute page. Bill searches (flsenate.gov, phrase 'accessory dwelling', current versions) for 2023 to 2026 listed in the header comment; S.B. 48 (2026) page: https://www.flsenate.gov/Session/Bill/2026/48 ; H.B. 1389 enrolled text checked for 'accessory dwelling': none."
+     "notes": "Enabling only, zero by the gate. Changed from v2.0: forms, size, parking unknown to differs (enabling-only law requires nothing). the v2.0 record URL was leg.state.fl.us over http; replaced with the flsenate.gov 2026 statute page. Bill searches (flsenate.gov, phrase 'accessory dwelling', current versions) for 2023 to 2026 listed in the header comment; S.B. 48 (2026) page: https://www.flsenate.gov/Session/Bill/2026/48 ; H.B. 1389 enrolled text checked for 'accessory dwelling': none."
     }
    }
   },
@@ -4008,7 +4008,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Checked 2026-11-03. Adam's GA file is empty, so nothing was ported. SOURCE LIMITS: (1) The Constitution's zoning grant (Art. IX, Sec. II, Par. IV) is cited in the law line but no quote is given: the only official PDF found, https://sos.ga.gov/sites/default/files/2022-02/state_constitution.pdf, answers scripted downloads with HTTP 403, and the Legislature's Georgia Code pages are a token-gated JavaScript app. (2) The source url is the Governor's site copy of the enrolled act H.B. 1405 (2022), which prints O.C.G.A. 36-66-2; the PDF text has bill line numbers glued to line ends (the quote runs 'exercise19' then 'zoning power' in the extracted text), so a verifying script must strip those digits. The sentence quoted is unchanged by the 2025 act. ADU search: the Georgia Legislative Counsel's 'Summary of General Statutes Enacted' for 2024, 2025 and 2026 (legis.ga.gov) has no act on ADUs or accessory units; the 2023 session summary could not be text-extracted; the House composite status reports (2023 session final; 2025 preliminary final; 2026 session final dated 2026-05-14) and the Senate composite (2025 session final) list no bill captioned on ADUs other than the one below (2023 S.B. 188, on residential rental restrictions, is not an ADU bill and never left committee). 2026 H.B. 1166 (the small-dwelling bill described in press as allowing ADUs of 400 square feet or less; caption in the final composite: 'County and municipal corporations; zoning procedures; provisions') passed the House on 2026-03-06 (committee substitute, 111-50 per the House status sheet) and was assigned to a Senate committee (State and Local Governmental Operations) on 2026-03-09; it was not passed by the Senate and is not among the acts enacted in 2026. 2026 H.B. 400 (CHOICE Act, a menu of local housing options) and S.B. 508 did not pass. 2025 Act 128 (H.B. 155) only changes zoning appeal procedures. Nothing passed that enables or studies ADUs, as far as the Georgia Legislative Counsel summaries and composite status reports show."
+     "notes": "Checked 2026-11-03. The v2.0 GA file is empty, so nothing was ported. SOURCE LIMITS: (1) The Constitution's zoning grant (Art. IX, Sec. II, Par. IV) is cited in the law line but no quote is given: the only official PDF found, https://sos.ga.gov/sites/default/files/2022-02/state_constitution.pdf, answers scripted downloads with HTTP 403, and the Legislature's Georgia Code pages are a token-gated JavaScript app. (2) The source url is the Governor's site copy of the enrolled act H.B. 1405 (2022), which prints O.C.G.A. 36-66-2; the PDF text has bill line numbers glued to line ends (the quote runs 'exercise19' then 'zoning power' in the extracted text), so a verifying script must strip those digits. The sentence quoted is unchanged by the 2025 act. ADU search: the Georgia Legislative Counsel's 'Summary of General Statutes Enacted' for 2024, 2025 and 2026 (legis.ga.gov) has no act on ADUs or accessory units; the 2023 session summary could not be text-extracted; the House composite status reports (2023 session final; 2025 preliminary final; 2026 session final dated 2026-05-14) and the Senate composite (2025 session final) list no bill captioned on ADUs other than the one below (2023 S.B. 188, on residential rental restrictions, is not an ADU bill and never left committee). 2026 H.B. 1166 (the small-dwelling bill described in press as allowing ADUs of 400 square feet or less; caption in the final composite: 'County and municipal corporations; zoning procedures; provisions') passed the House on 2026-03-06 (committee substitute, 111-50 per the House status sheet) and was assigned to a Senate committee (State and Local Governmental Operations) on 2026-03-09; it was not passed by the Senate and is not among the acts enacted in 2026. 2026 H.B. 400 (CHOICE Act, a menu of local housing options) and S.B. 508 did not pass. 2025 Act 128 (H.B. 155) only changes zoning appeal procedures. Nothing passed that enables or studies ADUs, as far as the Georgia Legislative Counsel summaries and composite status reports show."
     }
    }
   },
@@ -4016,7 +4016,7 @@
    "state": "HI",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "HRS 46-4.8, added by S.B. 3202 (2024), Act 39, Session Laws of Hawaii 2024",
@@ -4125,7 +4125,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Re-verified 2026-11-03 against the official HRS 46-4.8 page (data.capitol.hawaii.gov; history note L 2024, c 39, section 1) and the Act 39 session-law PDF (approved May 28, 2024). Checked for amendments: 2025 and 2026 bills that would amend or repeal the section (H.B. 516 repeal, H.B. 541, S.B. 2423) never passed their first committees; no 2025 or 2026 conference draft mentions accessory dwelling units or section 46-4.8. Changes from Adam's record: forms, size and parking changed from unknown to differs, because subsection (e) leaves them to county standards (the statute settles that they are not required); in_effect_from 2026-12-31 added (county deadline). No coverage block: the law binds all four counties, but it reaches only urban-district residential zones and lets a county pick districts instead, which the place-based coverage rule cannot measure; the reviewer may want a coverage discount. current_strength 0.20 = 0.8007 / 4."
+     "notes": "Re-verified 2026-11-03 against the official HRS 46-4.8 page (data.capitol.hawaii.gov; history note L 2024, c 39, section 1) and the Act 39 session-law PDF (approved May 28, 2024). Checked for amendments: 2025 and 2026 bills that would amend or repeal the section (H.B. 516 repeal, H.B. 541, S.B. 2423) never passed their first committees; no 2025 or 2026 conference draft mentions accessory dwelling units or section 46-4.8. Changes from the v2.0 record: forms, size and parking changed from unknown to differs, because subsection (e) leaves them to county standards (the statute settles that they are not required); in_effect_from 2026-12-31 added (county deadline). No coverage block: the law binds all four counties, but it reaches only urban-district residential zones and lets a county pick districts instead, which the place-based coverage rule cannot measure; the reviewer may want a coverage discount. current_strength 0.20 = 0.8007 / 4."
     }
    }
   },
@@ -4133,7 +4133,7 @@
    "state": "IA",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "Iowa Code 364.3(23) (cities) and 331.301(29) (counties), added by S.F. 592 (2025 Iowa Acts chapter 38) and amended by S.F. 2369 (2026 Iowa Acts chapter 1013)",
@@ -4255,7 +4255,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Re-verified 2026-11-03 against the Iowa Code 2026 section PDFs (which include S.F. 592) and the 2026 Iowa Acts chapter 1013 PDF (S.F. 2369, approved April 9, 2026). The official acts-amended tables show S.F. 592 effective July 1, 2025 (signed May 1, 2025) and S.F. 2369 sections 1 and 3 effective July 1, 2026; no other 2026 act touches 364.3(23) or 331.301(29). S.F. 592 numbered the county paragraph 331.301(27); the 2026 Code numbers it (29). The code PDFs print some spaces before punctuation, so quotes stop short of those spots. Changes from Adam's record: the county paragraphs are now cross-checked (the parking and attached-or-detached rules match the city text); record URL moved to chapter 1013 to show the current wording. Coverage 1: binds every city and county. All features in force before 2026, so no in-effect dates."
+     "notes": "Re-verified 2026-11-03 against the Iowa Code 2026 section PDFs (which include S.F. 592) and the 2026 Iowa Acts chapter 1013 PDF (S.F. 2369, approved April 9, 2026). The official acts-amended tables show S.F. 592 effective July 1, 2025 (signed May 1, 2025) and S.F. 2369 sections 1 and 3 effective July 1, 2026; no other 2026 act touches 364.3(23) or 331.301(29). S.F. 592 numbered the county paragraph 331.301(27); the 2026 Code numbers it (29). The code PDFs print some spaces before punctuation, so quotes stop short of those spots. Changes from the v2.0 record: the county paragraphs are now cross-checked (the parking and attached-or-detached rules match the city text); record URL moved to chapter 1013 to show the current wording. Coverage 1: binds every city and county. All features in force before 2026, so no in-effect dates."
     }
    }
   },
@@ -4263,7 +4263,7 @@
    "state": "ID",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "Idaho Code 67-6541, added by S.B. 1354 (2026, Session Law chapter 265)",
@@ -4381,7 +4381,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Adam's record had the law and dates but no feature rows (all unknown); every row is new, from the official codified page (history note: added 2026, ch. 265, sec. 2, p. 1118) and the bill page (signed by the Governor March 31, 2026; Session Law chapter 265; effective July 1, 2026). in_effect_from is the city deadline of February 1, 2027, not the act's July 1, 2026 date, because subsection (2) gives cities until then and nothing self-executes earlier (subsection (1), which bars outright bans, applies from July 1, 2026 but requires nothing per lot). Forms read 'allow for either' as letting the owner choose internal or detached. Parking is differs because the quarter-mile exception is broad. Section 1 of the act also amends Idaho Code 55-3212 on homeowner association rules (not counted). current_strength 0.59 = 3 x 0.7831 / 4 = 0.5873, the feature share; coverage pending.",
+     "notes": "the v2.0 record had the law and dates but no feature rows (all unknown); every row is new, from the official codified page (history note: added 2026, ch. 265, sec. 2, p. 1118) and the bill page (signed by the Governor March 31, 2026; Session Law chapter 265; effective July 1, 2026). in_effect_from is the city deadline of February 1, 2027, not the act's July 1, 2026 date, because subsection (2) gives cities until then and nothing self-executes earlier (subsection (1), which bars outright bans, applies from July 1, 2026 but requires nothing per lot). Forms read 'allow for either' as letting the owner choose internal or detached. Parking is differs because the quarter-mile exception is broad. Section 1 of the act also amends Idaho Code 55-3212 on homeowner association rules (not counted). current_strength 0.59 = 3 x 0.7831 / 4 = 0.5873, the feature share; coverage pending.",
      "coverage": {
       "share": 0.5345,
       "rule": {
@@ -4487,7 +4487,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Checked 2026-11-03. Adam's IL file is empty, so nothing was ported. Official bill pages on ilga.gov (read 2026-11-03): every Illinois ADU bill of the 104th General Assembly stopped before passing a chamber. HB 1709 (Buckner, Local Accessory Dwelling Unit Act): re-referred to Rules under Rule 19(a) on 2025-03-21, no action since. HB 1813 (Rita): House Housing Committee do pass 18-0 on 2025-03-20, held on second reading, re-referred to Rules under Rule 19(a) on 2025-04-11 (one outside tracker says it passed the House; ilga.gov shows it did not). HB 3552 (Buckner) and HB 3553 (Croke): re-referred to Rules 2025-03-21 and 2025-04-11. HB 5626 (Buckner, 2026, the House BUILD bill) and SB 4071 (Martwick, 2026): introduced and referred, no committee vote. SB 3726 (Stadelman, 2026): re-referred to Assignments under Rule 3-9(a) on 2026-04-24. SB 640 (Hunter, middle housing): floor amendments filed in May 2026, never called, re-referred under Rule 3-9(a) on 2026-06-01. HB 5791 (2026, ADU for a parent only): introduced 2026-05-25, referred to Rules. Governor Pritzker's BUILD package (February 2026) did not pass. ilga.gov's own keyword search (Search page, ILCS and Public Acts) could not be scripted (its data call answers 'Not authorized'), so enacted Public Acts were not keyword-searched; no Illinois ADU Public Act turned up in the bill pages above, the press, or ilga.gov searches by web search. No 2025-2026 bill passed that enables or studies ADUs. A second exact quote on residential use, from the same page: to classify, regulate and restrict the location of trades and industries and the location of buildings designed for specified industrial, business, residential, and other uses"
+     "notes": "Checked 2026-11-03. The v2.0 IL file is empty, so nothing was ported. Official bill pages on ilga.gov (read 2026-11-03): every Illinois ADU bill of the 104th General Assembly stopped before passing a chamber. HB 1709 (Buckner, Local Accessory Dwelling Unit Act): re-referred to Rules under Rule 19(a) on 2025-03-21, no action since. HB 1813 (Rita): House Housing Committee do pass 18-0 on 2025-03-20, held on second reading, re-referred to Rules under Rule 19(a) on 2025-04-11 (one outside tracker says it passed the House; ilga.gov shows it did not). HB 3552 (Buckner) and HB 3553 (Croke): re-referred to Rules 2025-03-21 and 2025-04-11. HB 5626 (Buckner, 2026, the House BUILD bill) and SB 4071 (Martwick, 2026): introduced and referred, no committee vote. SB 3726 (Stadelman, 2026): re-referred to Assignments under Rule 3-9(a) on 2026-04-24. SB 640 (Hunter, middle housing): floor amendments filed in May 2026, never called, re-referred under Rule 3-9(a) on 2026-06-01. HB 5791 (2026, ADU for a parent only): introduced 2026-05-25, referred to Rules. Governor Pritzker's BUILD package (February 2026) did not pass. ilga.gov's own keyword search (Search page, ILCS and Public Acts) could not be scripted (its data call answers 'Not authorized'), so enacted Public Acts were not keyword-searched; no Illinois ADU Public Act turned up in the bill pages above, the press, or ilga.gov searches by web search. No 2025-2026 bill passed that enables or studies ADUs. A second exact quote on residential use, from the same page: to classify, regulate and restrict the location of trades and industries and the location of buildings designed for specified industrial, business, residential, and other uses"
     }
    }
   },
@@ -4495,7 +4495,7 @@
    "state": "IN",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "IC 36-7-4.3-3 (public hearing to review local zoning for more housing) and IC 36-7-1-1.5 (definition of accessory dwelling unit), added by House Enrolled Act 1001 (2026), Public Law 73-2026; no statewide requirement to allow ADUs",
@@ -4593,7 +4593,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Hearing-only law; zero by the gate. Changed from Adam: per lot unknown to differs (the enacted text is now read: IC 36-7-4.3-3 requires a hearing, not ADUs); forms, size, parking unknown to differs. 'unit' = county, city, or town (IC 36-7-4.3-1). IC 36-7-4.3-3 also shows 'Amended by P.L.152-2026, SEC.498' (technical corrections). Quote check caveat: iga.in.gov serves only a JavaScript shell to scripts; the checker needs a browser, or the underlying file https://iga.in.gov/ic/2026/Title_36.html fetched from within the site. Adam's 'effective July 1, 2026' for the act was not verified (enrolled PDF not read)."
+     "notes": "Hearing-only law; zero by the gate. Changed from v2.0: per lot unknown to differs (the enacted text is now read: IC 36-7-4.3-3 requires a hearing, not ADUs); forms, size, parking unknown to differs. 'unit' = county, city, or town (IC 36-7-4.3-1). IC 36-7-4.3-3 also shows 'Amended by P.L.152-2026, SEC.498' (technical corrections). Quote check caveat: iga.in.gov serves only a JavaScript shell to scripts; the checker needs a browser, or the underlying file https://iga.in.gov/ic/2026/Title_36.html fetched from within the site. the v2.0 record's 'effective July 1, 2026' for the act was not verified (enrolled PDF not read)."
     }
    }
   },
@@ -4601,7 +4601,7 @@
    "state": "KS",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "K.S.A. 2026 Supp. 12-776 (the by-right housing development act), enacted by S.B. 418 (2026, Session Laws chapter 76), section 1",
@@ -4700,7 +4700,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Procedural law only; zero by the gate. Changed from Adam: K.S.A. 12-776 and chapter 76 confirmed from the Revisor's composite list (Adam: number not found); effective 7/1/2026 confirmed there (act: 'from and after its publication in the statute book'); approval 2026-04-07 confirmed on the measure page; forms, size, parking unknown to differs. Adam's enrolled-PDF URL (b2025_26/bills/download/?apn=...) replaced by the measures/documents URL that served the PDF to curl. Other sections of S.B. 418 (third-party review, small-house building rules, 12-758(c) treating residential land as zoned for single-family use) do not touch ADUs."
+     "notes": "Procedural law only; zero by the gate. Changed from v2.0: K.S.A. 12-776 and chapter 76 confirmed from the Revisor's composite list (v2.0: number not found); effective 7/1/2026 confirmed there (act: 'from and after its publication in the statute book'); approval 2026-04-07 confirmed on the measure page; forms, size, parking unknown to differs. the v2.0 record's enrolled-PDF URL (b2025_26/bills/download/?apn=...) replaced by the measures/documents URL that served the PDF to curl. Other sections of S.B. 418 (third-party review, small-house building rules, 12-758(c) treating residential land as zoned for single-family use) do not touch ADUs."
     }
    }
   },
@@ -4798,7 +4798,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Checked 2026-11-03. Adam's KY file is empty, so nothing was ported. The url serves the section as a PDF. The General Assembly's own subject indexes (apps.legislature.ky.gov/record/{23RS,24RS,25RS,26RS}/4600.html, 5100.html and 6480.html: Housing, Land Use, Planning and Zoning) list one bill under 'Local regulation of accessory dwelling units' in each of 2025 and 2026 and none in 2023 or 2024: 2025 HB 576 (N. Kulkarni), last action 2025-02-25 'to Local Government (H)'; 2026 HB 203 (same sponsor), last action 2026-01-14 'to Local Government (H)', page updated 2026-08-19. Neither got a hearing vote; both died with the session. Companion bills 2026 HB 204 (duplexes) and HB 205 (multi-unit and mixed-use) also stopped in House Local Government. 2026 SB 321 (affordable housing loan funds) is not an ADU bill. 2026 SB 9 (housing and infrastructure districts, plus a short-term-rental preemption) passed the Senate 35-2 and the House 71-21 but the Senate refused to concur and the last action is a conference committee report filed 2026-04-15 (the last day of the session), so it did not become law; it mentions 'accessory dwelling unit' only in its short-term-rental provisions. No 2025-2026 bill passed that enables or studies ADUs. I did not run a keyword search of the Kentucky Revised Statutes."
+     "notes": "Checked 2026-11-03. The v2.0 KY file is empty, so nothing was ported. The url serves the section as a PDF. The General Assembly's own subject indexes (apps.legislature.ky.gov/record/{23RS,24RS,25RS,26RS}/4600.html, 5100.html and 6480.html: Housing, Land Use, Planning and Zoning) list one bill under 'Local regulation of accessory dwelling units' in each of 2025 and 2026 and none in 2023 or 2024: 2025 HB 576 (N. Kulkarni), last action 2025-02-25 'to Local Government (H)'; 2026 HB 203 (same sponsor), last action 2026-01-14 'to Local Government (H)', page updated 2026-08-19. Neither got a hearing vote; both died with the session. Companion bills 2026 HB 204 (duplexes) and HB 205 (multi-unit and mixed-use) also stopped in House Local Government. 2026 SB 321 (affordable housing loan funds) is not an ADU bill. 2026 SB 9 (housing and infrastructure districts, plus a short-term-rental preemption) passed the Senate 35-2 and the House 71-21 but the Senate refused to concur and the last action is a conference committee report filed 2026-04-15 (the last day of the session), so it did not become law; it mentions 'accessory dwelling unit' only in its short-term-rental provisions. No 2025-2026 bill passed that enables or studies ADUs. I did not run a keyword search of the Kentucky Revised Statutes."
     }
    }
   },
@@ -4896,7 +4896,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Checked 2026-11-03. Adam's LA file is empty, so nothing was ported. Official bill-text search on legis.la.gov (Bill Search > Search Bill Text, all versions of the text) for the phrase 'accessory dwelling' returned 0 instruments in each of the 2023, 2024, 2025 and 2026 regular sessions; the same search for 'zoning' returned bills in each session (control). The only Louisiana ADU bill found by web search is 2022 HB 737 (contractor licensing definition), outside 2023-2026. No 2025-2026 bill passed that enables or studies ADUs. Parish zoning power (a parish's own authority) was not separately quoted; R.S. 33:4721 covers municipalities."
+     "notes": "Checked 2026-11-03. the v2.0 record's LA file is empty, so nothing was ported. Official bill-text search on legis.la.gov (Bill Search > Search Bill Text, all versions of the text) for the phrase 'accessory dwelling' returned 0 instruments in each of the 2023, 2024, 2025 and 2026 regular sessions; the same search for 'zoning' returned bills in each session (control). The only Louisiana ADU bill found by web search is 2022 HB 737 (contractor licensing definition), outside 2023-2026. No 2025-2026 bill passed that enables or studies ADUs. Parish zoning power (a parish's own authority) was not separately quoted; R.S. 33:4721 covers municipalities."
     }
    }
   },
@@ -4904,7 +4904,7 @@
    "state": "MA",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "General Laws chapter 40A, section 3 (protected ADU use) and section 1A (definition), as amended by sections 7 and 8 of Chapter 150 of the Acts of 2024 (H. 4977, the Affordable Homes Act)",
@@ -5011,7 +5011,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Re-checked 2026-11-03 on malegislature.gov (40A s. 3, s. 1A, Acts 2024 c. 150, which has an emergency preamble, so the act took effect August 6, 2024 and section 8 on February 2, 2025). Change from Adam's record: size moved from differs to supported_with_limits under the brief's size rule (min(half the house, 900) reaches 600 at 1,200 sq ft of gross floor area, below a typical house; the AZ precedent is 800 sq ft). Basis for treating 900/half as a protected floor: 760 CMR 71.00 and the EOHLC ADU FAQ ('A city/town cannot restrict the size of a Protected Use ADU below 900sqft but may allow for larger Protected Use ADUs'), read in a copy printed from mass.gov on 12/15/25 and posted by the Town of Wellesley; mass.gov returned HTTP 403 to scripted requests, so neither is cited as a source. Same FAQ copy confirms detached ADUs must be allowed by right and that Boston is excluded. Coverage pending: Boston removed.",
+     "notes": "Re-checked 2026-11-03 on malegislature.gov (40A s. 3, s. 1A, Acts 2024 c. 150, which has an emergency preamble, so the act took effect August 6, 2024 and section 8 on February 2, 2025). Change from the v2.0 record: size moved from differs to supported_with_limits under the brief's size rule (min(half the house, 900) reaches 600 at 1,200 sq ft of gross floor area, below a typical house; the AZ precedent is 800 sq ft). Basis for treating 900/half as a protected floor: 760 CMR 71.00 and the EOHLC ADU FAQ ('A city/town cannot restrict the size of a Protected Use ADU below 900sqft but may allow for larger Protected Use ADUs'), read in a copy printed from mass.gov on 12/15/25 and posted by the Town of Wellesley; mass.gov returned HTTP 403 to scripted requests, so neither is cited as a source. Same FAQ copy confirms detached ADUs must be allowed by right and that Boston is excluded. Coverage pending: Boston removed.",
      "coverage": {
       "share": 0.9762,
       "rule": {
@@ -5030,7 +5030,7 @@
    "state": "MD",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "Maryland Land Use Article 4-501 to 4-504, added by H.B. 1466 (2025, chapter 197) and applied to charter counties by Land Use 1-401(b) and to Baltimore City by Land Use 10-103(b)",
@@ -5124,7 +5124,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Re-checked 2026-11-03 on mgaleg.maryland.gov (Land Use 4-501 to 4-504, 1-401, 10-103; HB 1466 bill page: Approved by the Governor, Chapter 197, effective October 1, 2025; chapter PDF CH_197_hb1466t.pdf; DLS fiscal and policy note, Third Reader - Revised). Codified sections stop at 4-504. MAJOR CHANGE from Adam's record (0.50 implied: per-lot and forms supported): per-lot and forms now differs, strength 0. Reason: the enacted text requires only 'a local law authorizing the development of ADUs', keeps local zoning power (4-503(b)(1)), and sets no lots, approval process or forms. The chaptered PDF shows that passage struck the bill's 'shall apply to all land in the local jurisdiction zoned for single-family residential use', ministerial approval within 90 days (4-505), the transit-area no-parking rule and the impact-fee limits; the DLS note on the final bill lists only health and safety standards, density exclusion, setbacks and optional parking. Applies to every county (charter counties via 1-401(b)(19); Montgomery and Prince George's are charter counties, and 1-401(c) supersedes Division II), Baltimore City (10-103(b)(18)) and municipalities. 2026 session: HB 1236 and HB 1538 (Generational Housing Act) got hearings only; no 2026 change. If the reviewer reads 4-504 as a per-lot mandate, per-lot and forms would be supported from 2026-10-01 and strength 0.43 (2 x 1553/1826 / 4 = 0.425)."
+     "notes": "Re-checked 2026-11-03 on mgaleg.maryland.gov (Land Use 4-501 to 4-504, 1-401, 10-103; HB 1466 bill page: Approved by the Governor, Chapter 197, effective October 1, 2025; chapter PDF CH_197_hb1466t.pdf; DLS fiscal and policy note, Third Reader - Revised). Codified sections stop at 4-504. MAJOR CHANGE from the v2.0 record (0.50 implied: per-lot and forms supported): per-lot and forms now differs, strength 0. Reason: the enacted text requires only 'a local law authorizing the development of ADUs', keeps local zoning power (4-503(b)(1)), and sets no lots, approval process or forms. The chaptered PDF shows that passage struck the bill's 'shall apply to all land in the local jurisdiction zoned for single-family residential use', ministerial approval within 90 days (4-505), the transit-area no-parking rule and the impact-fee limits; the DLS note on the final bill lists only health and safety standards, density exclusion, setbacks and optional parking. Applies to every county (charter counties via 1-401(b)(19); Montgomery and Prince George's are charter counties, and 1-401(c) supersedes Division II), Baltimore City (10-103(b)(18)) and municipalities. 2026 session: HB 1236 and HB 1538 (Generational Housing Act) got hearings only; no 2026 change. If the reviewer reads 4-504 as a per-lot mandate, per-lot and forms would be supported from 2026-10-01 and strength 0.43 (2 x 1553/1826 / 4 = 0.425)."
     }
    }
   },
@@ -5132,7 +5132,7 @@
    "state": "ME",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "30-A M.R.S. 4364-B, enacted by L.D. 2003 (Public Law 2021, chapter 672, section 6, signed April 27, 2022); amended by L.D. 1706 (Public Law 2023, chapter 192), L.D. 1829 (Public Law 2025, chapter 385) and L.D. 2173 (Public Law 2025, chapter 733, signed April 16, 2026)",
@@ -5230,7 +5230,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Re-checked 2026-11-03 against the statute page (extracted 10/05/2026) and the chaptered laws PL 2025 c. 385 (LD 1829) and c. 733 (LD 2173). Statuses unchanged from Adam's record (3 of 4, coverage 1). Resolved Adam's open question: c. 733 sec. 25 amends c. 385 sec. 23 so that c. 385 (owner-occupancy ban, density exemption limited to one ADU, plumbing-inspector sign-off) applies to all municipalities from July 1, 2027; c. 733's own changes (2- and 3-unit buildings, no planning board approval, flood and dune exemptions) also apply from July 1, 2027 (c. 733 sec. 26; committee amendment C-A H-1041 summary item 14). The PDF text extraction does not show strike-through, so the July 1, 2027 date rests on the committee amendment summary; check the printed chapter. The 'Title 12, chapter 423-A' carve-out in subsection 1 is the minimum lot size law for septic systems (12 MRSA 4807-A), not the Land Use Planning Commission. Unorganized territory is outside any municipality; its share of homes is small and cannot be separated with Census places, so no coverage rule is proposed."
+     "notes": "Re-checked 2026-11-03 against the statute page (extracted 10/05/2026) and the chaptered laws PL 2025 c. 385 (LD 1829) and c. 733 (LD 2173). Statuses unchanged from the v2.0 record (3 of 4, coverage 1). Resolved the v2.0 record's open question: c. 733 sec. 25 amends c. 385 sec. 23 so that c. 385 (owner-occupancy ban, density exemption limited to one ADU, plumbing-inspector sign-off) applies to all municipalities from July 1, 2027; c. 733's own changes (2- and 3-unit buildings, no planning board approval, flood and dune exemptions) also apply from July 1, 2027 (c. 733 sec. 26; committee amendment C-A H-1041 summary item 14). The PDF text extraction does not show strike-through, so the July 1, 2027 date rests on the committee amendment summary; check the printed chapter. The 'Title 12, chapter 423-A' carve-out in subsection 1 is the minimum lot size law for septic systems (12 MRSA 4807-A), not the Land Use Planning Commission. Unorganized territory is outside any municipality; its share of homes is small and cannot be separated with Census places, so no coverage rule is proposed."
     }
    }
   },
@@ -5335,7 +5335,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Checked 2026-11-03. Adam's MI file is empty, so nothing was ported. The statute PDF footer reads 'Michigan Compiled Laws Complete Through PA 114 of 2026'. The whole Zoning Enabling Act as a PDF (https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-110-of-2006.pdf, 34 pages, same footer) contains no use of the word 'accessory', so no ADU rule was ever added to it. The Legislature's HTML pages (legislature.mi.gov/Laws/..., /Bills/...) timed out from my machine; the PDF endpoint worked, and bill pages were read with a web fetch tool that summarises the page, so the bill statuses below are summaries of the official pages, not saved copies. 2026 ADU bills, all introduced in the House and referred to the Committee on Government Operations with no committee vote and no floor action (last actions are dated 2026-05-14 for the 5581-5585 package and 2026-06-17 for the 6082-6085 package): HB 5585 (Meerman; amends the Zoning Enabling Act to make one ADU a permitted use with administrative review, up to the lesser of 800 square feet or 75% of the main dwelling, no parking or owner-occupancy requirement; 180 days after enactment), with HB 5581 (minimum home size) and HB 5582 (parking) read; HB 5583 and HB 5584 were not opened; HB 6082 (frost protection for ADUs), HB 6083 (windows), HB 6084 (income tax credit for installing an ADU), HB 6085 (sewer connection). No Senate ADU bill was found by web searches of legislature.mi.gov. No bill passed that enables or studies ADUs."
+     "notes": "Checked 2026-11-03. The v2.0 MI file is empty, so nothing was ported. The statute PDF footer reads 'Michigan Compiled Laws Complete Through PA 114 of 2026'. The whole Zoning Enabling Act as a PDF (https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-110-of-2006.pdf, 34 pages, same footer) contains no use of the word 'accessory', so no ADU rule was ever added to it. The Legislature's HTML pages (legislature.mi.gov/Laws/..., /Bills/...) timed out from my machine; the PDF endpoint worked, and bill pages were read with a web fetch tool that summarises the page, so the bill statuses below are summaries of the official pages, not saved copies. 2026 ADU bills, all introduced in the House and referred to the Committee on Government Operations with no committee vote and no floor action (last actions are dated 2026-05-14 for the 5581-5585 package and 2026-06-17 for the 6082-6085 package): HB 5585 (Meerman; amends the Zoning Enabling Act to make one ADU a permitted use with administrative review, up to the lesser of 800 square feet or 75% of the main dwelling, no parking or owner-occupancy requirement; 180 days after enactment), with HB 5581 (minimum home size) and HB 5582 (parking) read; HB 5583 and HB 5584 were not opened; HB 6082 (frost protection for ADUs), HB 6083 (windows), HB 6084 (income tax credit for installing an ADU), HB 6085 (sewer connection). No Senate ADU bill was found by web searches of legislature.mi.gov. No bill passed that enables or studies ADUs."
     }
    }
   },
@@ -5448,7 +5448,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Checked 2026-11-03. Adam's MN file is empty, so nothing was ported. Official full-text search of the Revisor's site (https://www.revisor.mn.gov/search/doc_result.php with keyword_type=exact, keyword 'accessory dwelling', 2026 Statutes and session laws 2023-2026) found only: Minnesota Statutes 462A.05 (subd. 14, sentence added by Laws 2023, chapter 37, article 4, section 1, kept by Laws 2024, chapter 127, article 15, section 4); Laws 2025, chapter 32 (S.F. 2298), article 3, section 13 (bonus points up to 5% in competitive Housing Finance Agency capital programs for projects in jurisdictions meeting any of eight criteria, one being ADUs/duplexes/townhomes on 50% of single-family land; effective the day after enactment, expires 2029-12-31; ADU appears in clause (2)); Laws 2025, 1st Special Session, chapter 9 (a human services long-term-care study item that lists tax incentives for ADUs among the topics; study only); and the 2023 session law index. A control search ('Housing Finance Agency') returned 2026 session laws, so 2026 laws were covered and none mentions ADUs. ADU zoning bills never passed: 2025 HF 1987 (Starter Homes Act; referred to Housing Finance and Policy 2025-03-06), 2026 HF 3895 (referred 2026-03-02; press reports it failed 5-7 in committee), 2025 SF 3418 (referred 2025-04-23) and 2026 SF 4123 (referred 2026-03-04); revisor.mn.gov shows only introduction and referral for each. No bill passed that requires cities to allow ADUs; the enabling-only items are the funding bonus and loan power above."
+     "notes": "Checked 2026-11-03. The v2.0 MN file is empty, so nothing was ported. Official full-text search of the Revisor's site (https://www.revisor.mn.gov/search/doc_result.php with keyword_type=exact, keyword 'accessory dwelling', 2026 Statutes and session laws 2023-2026) found only: Minnesota Statutes 462A.05 (subd. 14, sentence added by Laws 2023, chapter 37, article 4, section 1, kept by Laws 2024, chapter 127, article 15, section 4); Laws 2025, chapter 32 (S.F. 2298), article 3, section 13 (bonus points up to 5% in competitive Housing Finance Agency capital programs for projects in jurisdictions meeting any of eight criteria, one being ADUs/duplexes/townhomes on 50% of single-family land; effective the day after enactment, expires 2029-12-31; ADU appears in clause (2)); Laws 2025, 1st Special Session, chapter 9 (a human services long-term-care study item that lists tax incentives for ADUs among the topics; study only); and the 2023 session law index. A control search ('Housing Finance Agency') returned 2026 session laws, so 2026 laws were covered and none mentions ADUs. ADU zoning bills never passed: 2025 HF 1987 (Starter Homes Act; referred to Housing Finance and Policy 2025-03-06), 2026 HF 3895 (referred 2026-03-02; press reports it failed 5-7 in committee), 2025 SF 3418 (referred 2025-04-23) and 2026 SF 4123 (referred 2026-03-04); revisor.mn.gov shows only introduction and referral for each. No bill passed that requires cities to allow ADUs; the enabling-only items are the funding bonus and loan power above."
     }
    }
   },
@@ -5546,7 +5546,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Checked 2026-11-03. Adam's MO file is empty, so nothing was ported. Official full-text search of the Revised Statutes of Missouri (revisor.mo.gov home page search, run 2026-11-03; the results list sections effective as late as 2026-08-28) for 'accessory dwelling' returned 'No matches'; the controls 'accessory', 'dwelling unit' and 'zoning' returned 22, 26 and 188 sections. The Missouri House bill lists for the 2023, 2024, 2025 and 2026 regular sessions (house.mo.gov/BillList.aspx?year=YYYY&code=R, bill summaries) show no bill on accessory dwelling units; the zoning-related entries are a 2025 and a 2026 bill on local zoning changes in certain home rule cities and a 2026 bill on zoning for manufactured housing, none on ADUs. I could not script a search of Missouri Senate bills; web search found no Senate ADU bill (St. Louis city's Board Bill 60 of 2025 is a local ordinance). Enacted in 2022 and unrelated to ADUs: home-based work limits on zoning (RSMo 64.008, 65.710, 89.500). No 2025-2026 bill passed that enables or studies ADUs."
+     "notes": "Checked 2026-11-03. The v2.0 MO file is empty, so nothing was ported. Official full-text search of the Revised Statutes of Missouri (revisor.mo.gov home page search, run 2026-11-03; the results list sections effective as late as 2026-08-28) for 'accessory dwelling' returned 'No matches'; the controls 'accessory', 'dwelling unit' and 'zoning' returned 22, 26 and 188 sections. The Missouri House bill lists for the 2023, 2024, 2025 and 2026 regular sessions (house.mo.gov/BillList.aspx?year=YYYY&code=R, bill summaries) show no bill on accessory dwelling units; the zoning-related entries are a 2025 and a 2026 bill on local zoning changes in certain home rule cities and a 2026 bill on zoning for manufactured housing, none on ADUs. I could not script a search of Missouri Senate bills; web search found no Senate ADU bill (St. Louis city's Board Bill 60 of 2025 is a local ordinance). Enacted in 2022 and unrelated to ADUs: home-based work limits on zoning (RSMo 64.008, 65.710, 89.500). No 2025-2026 bill passed that enables or studies ADUs."
     }
    }
   },
@@ -5644,7 +5644,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Checked 2026-11-03. Adam's MS file is empty, so nothing was ported. SOURCE LIMITS: the Mississippi Code is published by LexisNexis (linked from legislature.ms.gov at http://www.lexisnexis.com/hottopics/mscode/), a script-gated page, so no code page could be downloaded. The url is the enrolled act S.B. 2095 (2022, chapter 303, per the Legislature's bill history), which brings forward Code section 17-1-3 in full; the Legislature's bill-status pages show no later amendment of 17-1-3 (the 2023, 2024 and 2025 code-section pages list no bill; 2026 S.B. 2756 and S.B. 2757 on disabled citizens' residential access died in committee on 2026-02-03). Section 17-1-1 (definition of governing authority) was not fetched. ADU search: the Legislature's Report of All Measures XML for 2023, 2024, 2025 and 2026 (3,525, 3,882, 3,811 and 4,116 measures; billstatus.ls.state.ms.us/{year}/pdf/all_measures/allmsrs.xml) has no short title mentioning accessory dwelling, ADU, granny flat, guest house, zoning density reform or similar; only housing-adjacent items (2023 H.B. 894, chapter 348, zoning-violation penalties; died: 2024 H.B. 827 zoning updates every 10 years, 2026 S.B. 2893 land-use procedure). The Legislature's text search is an outside form that could not be scripted, so bill text was not searched. No 2025-2026 bill passed that enables or studies ADUs."
+     "notes": "Checked 2026-11-03. The v2.0 MS file is empty, so nothing was ported. SOURCE LIMITS: the Mississippi Code is published by LexisNexis (linked from legislature.ms.gov at http://www.lexisnexis.com/hottopics/mscode/), a script-gated page, so no code page could be downloaded. The url is the enrolled act S.B. 2095 (2022, chapter 303, per the Legislature's bill history), which brings forward Code section 17-1-3 in full; the Legislature's bill-status pages show no later amendment of 17-1-3 (the 2023, 2024 and 2025 code-section pages list no bill; 2026 S.B. 2756 and S.B. 2757 on disabled citizens' residential access died in committee on 2026-02-03). Section 17-1-1 (definition of governing authority) was not fetched. ADU search: the Legislature's Report of All Measures XML for 2023, 2024, 2025 and 2026 (3,525, 3,882, 3,811 and 4,116 measures; billstatus.ls.state.ms.us/{year}/pdf/all_measures/allmsrs.xml) has no short title mentioning accessory dwelling, ADU, granny flat, guest house, zoning density reform or similar; only housing-adjacent items (2023 H.B. 894, chapter 348, zoning-violation penalties; died: 2024 H.B. 827 zoning updates every 10 years, 2026 S.B. 2893 land-use procedure). The Legislature's text search is an outside form that could not be scripted, so bill text was not searched. No 2025-2026 bill passed that enables or studies ADUs."
     }
    }
   },
@@ -5652,7 +5652,7 @@
    "state": "MT",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "MCA 76-2-345 (cities and towns), enacted by S.B. 528 (2023, chapter 502); MCA 76-2-215 (counties with zoning), enacted by S.B. 532 (2025, chapter 619)",
@@ -5765,7 +5765,7 @@
       "by": null,
       "date": null
      },
-     "notes": "One status changed from Adam's record: size (Adam: differs) is supported with limits under the method's size rule, because the protected size of 75% of the house or 1,000 square feet reaches 600 square feet for houses of 800 or more (as for Arizona). Strength before coverage rises from 0.75 to 1.00. Litigation checked (see header): injunction reversed 2024 MT 200; law upheld 2026 MT 53. The official juddocumentservice.mt.gov copy of 2026 MT 53 was not located by script (the Supreme Court docket site is a JavaScript app); the court-stamped copy read was hosted by Montana Free Press. Coverage pending; preliminary probe with the working-tree coverage code (2026-11-03): 0.4864 with places all, unincorporated none.",
+     "notes": "One status changed from the v2.0 record: size (v2.0: differs) is supported with limits under the method's size rule, because the protected size of 75% of the house or 1,000 square feet reaches 600 square feet for houses of 800 or more (as for Arizona). Strength before coverage rises from 0.75 to 1.00. Litigation checked (see header): injunction reversed 2024 MT 200; law upheld 2026 MT 53. The official juddocumentservice.mt.gov copy of 2026 MT 53 was not located by script (the Supreme Court docket site is a JavaScript app); the court-stamped copy read was hosted by Montana Free Press. Coverage pending; preliminary probe with the working-tree coverage code (2026-11-03): 0.4864 with places all, unincorporated none.",
      "coverage": {
       "share": 0.4864,
       "rule": {
@@ -5781,7 +5781,7 @@
    "state": "NC",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "G.S. 160D-917 (accessory dwelling units), enacted by S.B. 445 (2025 session), Session Law 2026-59, section 44, ratified August 6, 2026 and signed August 11, 2026",
@@ -5908,7 +5908,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Adam marked all four not yet effective; the brief's horizon rule gives each its substantive status with in_effect_from 2027-01-15 (feature share 4 x 0.7924 / 4 = 0.79). current_strength is the feature share only; coverage pending (cities of 50,000+ outside the 20 CAMA counties). Ratified 2026-08-06, approved 2026-08-11 (PDF signature page). Checked S.L. 2026-61 (H268, technical changes): it does not touch 160D-917. Codified page GS_160D-917 shows 'Reserved for future codification purposes' as of 2026-11-03. Quotes are from the pypdf text of the PDF; whitespace differs from the PDF line breaks.",
+     "notes": "The v2.0 record marked all four not yet effective; the brief's horizon rule gives each its substantive status with in_effect_from 2027-01-15 (feature share 4 x 0.7924 / 4 = 0.79). current_strength is the feature share only; coverage pending (cities of 50,000+ outside the 20 CAMA counties). Ratified 2026-08-06, approved 2026-08-11 (PDF signature page). Checked S.L. 2026-61 (H268, technical changes): it does not touch 160D-917. Codified page GS_160D-917 shows 'Reserved for future codification purposes' as of 2026-11-03. Quotes are from the pypdf text of the PDF; whitespace differs from the PDF line breaks.",
      "coverage": {
       "share": 0.2722,
       "rule": {
@@ -6145,7 +6145,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Checked 2026-11-03. Adam's NE file is empty, so nothing was ported. Statute pages are from nebraskalegislature.gov; 19-901 itself says first-class cities of 20,000 or more must comply with the Municipal Density and Missing Middle Housing Act (sections 19-5501 to 19-5506, Laws 2020 LB866; amended Laws 2022 LB800 and Laws 2023 LB531). That act: 19-5503(1) defines ADU; 19-5504(1)(g) makes cities of 20,000 or more report whether zoning allows ADUs (every odd-numbered July 1); 19-5505(4) default for cities that skip the action plan covers middle housing and a duplex per lot, not ADUs. Official bill pages (search_by_number.php) show ADU bills ended: 2024 LB 1166 (Lowe, ADU by right) indefinitely postponed 2024-04-18; 2025 LB 458 (Bostar, By-Right Housing Development Act with ADU by right and no added parking) indefinitely postponed 2026-04-17, the bill's history recording parts of it as amended into LB 650 (approved by the Governor 2025-05-06; the LB 650 slip law has no mention of accessory units); 2026 LB 1041 (Rountree, ADU by right in cities, villages and counties) had a committee amendment AM2172 that would only have added ADU reporting items to 19-5504, then was indefinitely postponed 2026-04-17; 2026 LB 1094 (Ballard, By-Right Housing Development Act) indefinitely postponed 2026-04-17. The Urban Affairs Committee session summaries for 2023 and 2024 list no ADU bill that passed (the 2025 and 2026 summaries were not found online). No 2025-2026 bill passed that enables or studies ADUs; the only ADU wording in law is the 2020 definition and reporting duty above."
+     "notes": "Checked 2026-11-03. The v2.0 NE file is empty, so nothing was ported. Statute pages are from nebraskalegislature.gov; 19-901 itself says first-class cities of 20,000 or more must comply with the Municipal Density and Missing Middle Housing Act (sections 19-5501 to 19-5506, Laws 2020 LB866; amended Laws 2022 LB800 and Laws 2023 LB531). That act: 19-5503(1) defines ADU; 19-5504(1)(g) makes cities of 20,000 or more report whether zoning allows ADUs (every odd-numbered July 1); 19-5505(4) default for cities that skip the action plan covers middle housing and a duplex per lot, not ADUs. Official bill pages (search_by_number.php) show ADU bills ended: 2024 LB 1166 (Lowe, ADU by right) indefinitely postponed 2024-04-18; 2025 LB 458 (Bostar, By-Right Housing Development Act with ADU by right and no added parking) indefinitely postponed 2026-04-17, the bill's history recording parts of it as amended into LB 650 (approved by the Governor 2025-05-06; the LB 650 slip law has no mention of accessory units); 2026 LB 1041 (Rountree, ADU by right in cities, villages and counties) had a committee amendment AM2172 that would only have added ADU reporting items to 19-5504, then was indefinitely postponed 2026-04-17; 2026 LB 1094 (Ballard, By-Right Housing Development Act) indefinitely postponed 2026-04-17. The Urban Affairs Committee session summaries for 2023 and 2024 list no ADU bill that passed (the 2025 and 2026 summaries were not found online). No 2025-2026 bill passed that enables or studies ADUs; the only ADU wording in law is the 2020 definition and reporting duty above."
     }
    }
   },
@@ -6153,7 +6153,7 @@
    "state": "NH",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "RSA 674:71 to 674:73, as amended by H.B. 577 (2025, chapter 197) and H.B. 1079 (2026, chapter 210); first enacted by S.B. 146 (2016, chapter 6)",
@@ -6761,7 +6761,7 @@
    "state": "NV",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "NRS 278.257, added by A.B. 396 (2025, Statutes of Nevada chapter 365); the deadline and fallback are in section 11 of the act",
@@ -6888,7 +6888,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Re-verified 2026-11-03 from the official NRS chapter 278 page (codified as NRS 278.257, added by 2025 page 2376) and the Statutes of Nevada 2025 page for chapter 365 (approved June 6, 2025; sections 11 and 14). Nevada held no regular session in 2026; no later amendment found. Changes from Adam's record: size changed from unknown to differs (the statute is silent, so a cap below 600 square feet is allowed); in_effect_from 2026-07-01 added to the two supported rows; record URL kept on the NRS page, which now loads. current_strength 0.45 is the feature share (2 x 0.9009 / 4 = 0.4504); coverage pending.",
+     "notes": "Re-verified 2026-11-03 from the official NRS chapter 278 page (codified as NRS 278.257, added by 2025 page 2376) and the Statutes of Nevada 2025 page for chapter 365 (approved June 6, 2025; sections 11 and 14). Nevada held no regular session in 2026; no later amendment found. Changes from the v2.0 record: size changed from unknown to differs (the statute is silent, so a cap below 600 square feet is allowed); in_effect_from 2026-07-01 added to the two supported rows; record URL kept on the NRS page, which now loads. current_strength 0.45 is the feature share (2 x 0.9009 / 4 = 0.4504); coverage pending.",
      "coverage": {
       "share": 0.8528,
       "rule": {
@@ -7229,7 +7229,7 @@
    "state": "OR",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "ORS 197A.425 (formerly ORS 197.312(5) and (6)), enacted by S.B. 1051 (2017, chapter 745) and amended by H.B. 2001 (2019, chapter 639) and H.B. 2347 (2025, chapter 38)",
@@ -7328,7 +7328,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Statuses unchanged from Adam's record except size: Adam had unknown with no source; now differs, because 197A.425 contains no size rule and the method counts a feature no statute addresses as differs. Strength unchanged at 0.75 before coverage. Coverage pending: proposal and alternative above; preliminary probe with the working-tree coverage code (2026-11-03): 0.6216 with unincorporated none, 0.7426 with the CDP alternative; the session should compute and write the real block.",
+     "notes": "Statuses unchanged from the v2.0 record except size: v2.0 had unknown with no source; now differs, because 197A.425 contains no size rule and the method counts a feature no statute addresses as differs. Strength unchanged at 0.75 before coverage. Coverage pending: proposal and alternative above; preliminary probe with the working-tree coverage code (2026-11-03): 0.6216 with unincorporated none, 0.7426 with the CDP alternative; the session should compute and write the real block.",
      "coverage": {
       "share": 0.7441,
       "rule": {
@@ -7443,7 +7443,7 @@
    "state": "RI",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "R.I. Gen. Laws 45-24-37(e) and 45-24-73, as amended by H 7062 Sub A and S 2998 Sub A (2024, Public Laws chapters 284 and 285); 45-24-73 first enacted by Public Laws 2022, chapters 437 and 440",
@@ -7555,7 +7555,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Re-checked 2026-11-03 on webserver.rilegislature.gov (45-24-73, 45-24-37 and P.L. 2024 chapters 284 and 285). Searched all 427 posted 2026 public laws (law26001 to law26449) for 'accessory dwelling' and '45-24-73': chapters 327 and 328 (SAFE units) and 352 (title 45 reenactment) mention ADUs but do not change 45-24-73 or the ADU definition; H 7779 (2026, local owner-residency and 1,000 sq ft options) passed the House but is not among the public laws. Strength unchanged (0.50) but two statuses changed from Adam's record: forms moved to differs (new detached units only on lots of 20,000 sq ft or more, following the Utah precedent where detached ADUs only on large lots count as differs); size moved to supported_with_limits under the brief's size rule (the floor min(900, 60% of the house) reaches 600 at a 1,000 sq ft house). Coverage 1: binds every city and town."
+     "notes": "Re-checked 2026-11-03 on webserver.rilegislature.gov (45-24-73, 45-24-37 and P.L. 2024 chapters 284 and 285). Searched all 427 posted 2026 public laws (law26001 to law26449) for 'accessory dwelling' and '45-24-73': chapters 327 and 328 (SAFE units) and 352 (title 45 reenactment) mention ADUs but do not change 45-24-73 or the ADU definition; H 7779 (2026, local owner-residency and 1,000 sq ft options) passed the House but is not among the public laws. Strength unchanged (0.50) but two statuses changed from the v2.0 record: forms moved to differs (new detached units only on lots of 20,000 sq ft or more, following the Utah precedent where detached ADUs only on large lots count as differs); size moved to supported_with_limits under the brief's size rule (the floor min(900, 60% of the house) reaches 600 at a 1,000 sq ft house). Coverage 1: binds every city and town."
     }
    }
   },
@@ -7563,7 +7563,7 @@
    "state": "SC",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "No statewide ADU law found. Local zoning authority: S.C. Code 6-29-720. The planning law lists accessory dwellings among market-based incentives a housing plan must consider (S.C. Code 6-29-1110(3)(e) and 6-29-510(D)(6), 2007 Act No. 31).",
@@ -7661,7 +7661,7 @@
       "by": null,
       "date": null
      },
-     "notes": "No statewide requirement; zero by the gate. Changed from Adam: record moved to the no-statewide-law form (Adam: 'allows only' citing 6-29-1110(3)); forms, size, parking unknown to differs. 2007 Act No. 31 section 4 confirmed from the 6-29-1110 history note ('1994 Act No. 355, SECTION 1; 2007 Act No. 31, SECTION 4, eff May 23, 2007'); bill number of Act 31 not confirmed. Enacted acts 2023 to 2026 checked by title on scstatehouse.gov/listofacts.php; ADU bills found by full-text search (H. 5372 of 2024, H. 3469 of 2025-2026) are property tax incentives and were not enacted."
+     "notes": "No statewide requirement; zero by the gate. Changed from v2.0: record moved to the no-statewide-law form (v2.0: 'allows only' citing 6-29-1110(3)); forms, size, parking unknown to differs. 2007 Act No. 31 section 4 confirmed from the 6-29-1110 history note ('1994 Act No. 355, SECTION 1; 2007 Act No. 31, SECTION 4, eff May 23, 2007'); bill number of Act 31 not confirmed. Enacted acts 2023 to 2026 checked by title on scstatehouse.gov/listofacts.php; ADU bills found by full-text search (H. 5372 of 2024, H. 3469 of 2025-2026) are property tax incentives and were not enacted."
     }
    }
   },
@@ -7970,7 +7970,7 @@
    "state": "UT",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "Utah Code 10-21-303 (cities and towns) and 17-80-303 (counties), internal ADUs, first enacted by H.B. 82 (2021); detached ADUs on large lots, Utah Code 10-21-304, enacted by S.B. 284 (2026, chapter 166)",
@@ -8082,7 +8082,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Strength rule from decision 91; size status changed from Adam's record on re-check (decision 92)."
+     "notes": "Strength rule from decision 91; size status changed from the v2.0 record on re-check (decision 92)."
     },
     "missing_middle": {
      "record": {
@@ -8377,7 +8377,7 @@
    "state": "VA",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "Va. Code 15.2-2292.4 (development and use of accessory dwelling units), enacted by S.B. 531 (2026, chapter 895)",
@@ -8483,7 +8483,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Adam marked all four not yet effective; brief's horizon rule gives per lot and forms supported_with_limits with in_effect_from 2027-07-01 (0.7010 each), size and parking differs: 2 x 0.7010 / 4 = 0.3505, stored 0.35. Coverage pending and hard: subsection I exempts every locality with a pre-2026 ADU ordinance; needs a list. Bill number S.B. 531 confirmed only through the official code page's history link (lis.virginia.gov/bill-details/20261/SB531/text/CHAP0895); the LIS app and legacylis did not return the chapter text to a script, so the approval date (Adam: April 13, 2026) is unverified. Related but not counted: Va. Code 15.2-2292.1 requires localities to allow one temporary family health care structure for a caregiver as a permitted accessory use. Coverage: subsection I exempts localities with an ADU ordinance adopted before 2026; no inventory of them was made, so coverage is left at 1 (an upper bound). Va. Code 15.2-2292.4 binds every locality (county, city and town) with single-family zoning, subsection B, except, under subsection I, 'a locality that adopted an ADU ordinance prior to January 1, 2026.' No population threshold, so no census year. The exemption cannot be written with the population keys: the rule above is an upper bound, and the true share needs an inventory of Virginia localities with an ADU ordinance adopted before 2026 (many large counties and cities have one), removed from both places and unincorporated county areas. Until that inventory exists, treat coverage as unknown and possibly small."
+     "notes": "The v2.0 record marked all four not yet effective; brief's horizon rule gives per lot and forms supported_with_limits with in_effect_from 2027-07-01 (0.7010 each), size and parking differs: 2 x 0.7010 / 4 = 0.3505, stored 0.35. Coverage pending and hard: subsection I exempts every locality with a pre-2026 ADU ordinance; needs a list. Bill number S.B. 531 confirmed only through the official code page's history link (lis.virginia.gov/bill-details/20261/SB531/text/CHAP0895); the LIS app and legacylis did not return the chapter text to a script, so the approval date (v2.0: April 13, 2026) is unverified. Related but not counted: Va. Code 15.2-2292.1 requires localities to allow one temporary family health care structure for a caregiver as a permitted accessory use. Coverage: subsection I exempts localities with an ADU ordinance adopted before 2026; no inventory of them was made, so coverage is left at 1 (an upper bound). Va. Code 15.2-2292.4 binds every locality (county, city and town) with single-family zoning, subsection B, except, under subsection I, 'a locality that adopted an ADU ordinance prior to January 1, 2026.' No population threshold, so no census year. The exemption cannot be written with the population keys: the rule above is an upper bound, and the true share needs an inventory of Virginia localities with an ADU ordinance adopted before 2026 (many large counties and cities have one), removed from both places and unincorporated county areas. Until that inventory exists, treat coverage as unknown and possibly small."
     }
    }
   },
@@ -8491,7 +8491,7 @@
    "state": "VT",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "24 V.S.A. 4412(1)(E) and 4303(38), as amended by S.237 (2020, Act 179), S.100 (2023, Act 47) and S.328 (2026, Act 179)",
@@ -8590,7 +8590,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Two statuses changed from Adam's record, raising the strength from 0.50 to 0.75. Size (Adam: unknown, no source) is supported with limits: the definition in 24 V.S.A. 4303(38) protects units up to 900 square feet or 30 percent of the house, whichever is greater. Parking (Adam: unknown) differs: 24 V.S.A. 4414(4) lets towns require one space per dwelling unit in sewered districts and sets no cap elsewhere (the older one-space-per-bedroom ADU sentence in 4414(4) is no longer in the statute). Forms kept as supported with limits; 'appurtenant' is undefined. Coverage 1: 4412 applies 'in every municipality'; towns without bylaws do not restrict ADUs."
+     "notes": "Two statuses changed from the v2.0 record, raising the strength from 0.50 to 0.75. Size (v2.0: unknown, no source) is supported with limits: the definition in 24 V.S.A. 4303(38) protects units up to 900 square feet or 30 percent of the house, whichever is greater. Parking (v2.0: unknown) differs: 24 V.S.A. 4414(4) lets towns require one space per dwelling unit in sewered districts and sets no cap elsewhere (the older one-space-per-bedroom ADU sentence in 4414(4) is no longer in the statute). Forms kept as supported with limits; 'appurtenant' is undefined. Coverage 1: 4412 applies 'in every municipality'; towns without bylaws do not restrict ADUs."
     }
    }
   },
@@ -8598,7 +8598,7 @@
    "state": "WA",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "RCW 36.70A.680 and 36.70A.681, enacted by H.B. 1337 (2023, chapter 334); RCW 36.70A.680 amended by S.S.B. 5558 (2025, chapter 148)",
@@ -8719,7 +8719,7 @@
       "by": null,
       "date": null
      },
-     "notes": "All four statuses unchanged from Adam's record. No in_effect_from set: most covered homes are in counties already bound before 2026; the 2026 and 2027 county groups should be handled in the coverage share (proposal in coverage_rule_why). Preliminary probe with the working-tree coverage code (2026-11-03): proposal 0.7499 of the state's detached homes, lower bound 0.5635; by update group with the CDP proxy, King-Kitsap-Pierce-Snohomish 0.4675, the 2025 group 0.1387, the 2026 group 0.1288, the 2027 group 0.0150, so horizon weighting would give about 0.72. Parking: 2025 c 204 (E.S.S.B. 5184) sections 2 to 4 bar minimum parking for 'Residences under 1,200 square feet' in cities and counties over 30,000 (by January 27, 2027 for 50,000 or more, July 27, 2028 for 30,000 to 50,000); whether that reaches ADUs is an interpretation question for the parking scenario, not counted here. Rural detached ADUs outside urban growth areas (2026 c 231) are a county option and not counted.",
+     "notes": "All four statuses unchanged from the v2.0 record. No in_effect_from set: most covered homes are in counties already bound before 2026; the 2026 and 2027 county groups should be handled in the coverage share (proposal in coverage_rule_why). Preliminary probe with the working-tree coverage code (2026-11-03): proposal 0.7499 of the state's detached homes, lower bound 0.5635; by update group with the CDP proxy, King-Kitsap-Pierce-Snohomish 0.4675, the 2025 group 0.1387, the 2026 group 0.1288, the 2027 group 0.0150, so horizon weighting would give about 0.72. Parking: 2025 c 204 (E.S.S.B. 5184) sections 2 to 4 bar minimum parking for 'Residences under 1,200 square feet' in cities and counties over 30,000 (by January 27, 2027 for 50,000 or more, July 27, 2028 for 30,000 to 50,000); whether that reaches ADUs is an interpretation question for the parking scenario, not counted here. Rural detached ADUs outside urban growth areas (2026 c 231) are a county option and not counted.",
      "coverage": {
       "share": 0.7198,
       "rule": {
@@ -8879,7 +8879,7 @@
    "state": "WV",
    "scenarios": {
     "adu": {
-     "ported_from": "adam-v2.0",
+     "ported_from": "v2.0",
      "rechecked": "2026-11-03",
      "record": {
       "law": "W. Va. Code 8-42-1 to 8-42-3 (enacted as 8-40-1 to 8-40-3 and redesignated), by S.B. 659 (2026, chapter 241, Acts of the Regular Session)",
@@ -8997,7 +8997,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Changed from Adam: section numbers 8-40 to 8-42 (redesignated per the bill history 'Code Affected' list and the code site); size differs to supported_with_limits (75%/1,000 rule, same as Arizona's decision 92 reading); in_effect_from 2027-01-01 per the brief (act effective 2026-06-04, conflicting rules invalid 2027-01-01). Feature share 4 x 0.8001 / 4 = 0.80; coverage pending (municipalities only). Doubt worth a reviewer's eye: 8-42-1(a) defines an ADU as a unit that 'complies with ... any applicable regulatory requirements', which 8-42-1(d)(2)(C) says include 'Applicable zoning ordinances and conditions', and 8-42-3(e)(1) says the article does not 'Supersede applicable regulatory requirements'; read literally this could let local zoning narrow the mandate. Chapter 241 and approval date 3/14/2026 from the bill history page: https://www.wvlegislature.gov/Bill_Status/bills_history.cfm?input=659&year=2026&sessiontype=RS&btype=bill ; enrolled text: https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb659+sub1+enr.htm&i=659&sesstype=RS&yr=2026",
+     "notes": "Changed from v2.0: section numbers 8-40 to 8-42 (redesignated per the bill history 'Code Affected' list and the code site); size differs to supported_with_limits (75%/1,000 rule, same as Arizona's decision 92 reading); in_effect_from 2027-01-01 per the brief (act effective 2026-06-04, conflicting rules invalid 2027-01-01). Feature share 4 x 0.8001 / 4 = 0.80; coverage pending (municipalities only). Doubt worth a reviewer's eye: 8-42-1(a) defines an ADU as a unit that 'complies with ... any applicable regulatory requirements', which 8-42-1(d)(2)(C) says include 'Applicable zoning ordinances and conditions', and 8-42-3(e)(1) says the article does not 'Supersede applicable regulatory requirements'; read literally this could let local zoning narrow the mandate. Chapter 241 and approval date 3/14/2026 from the bill history page: https://www.wvlegislature.gov/Bill_Status/bills_history.cfm?input=659&year=2026&sessiontype=RS&btype=bill ; enrolled text: https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb659+sub1+enr.htm&i=659&sesstype=RS&yr=2026",
      "coverage": {
       "share": 0.3553,
       "rule": {
@@ -9234,17 +9234,17 @@
    },
    {
     "id": "baseline_rule_b_comparison",
-    "title": "The 20-year swing range (Adam Ruege's rule), side by side",
+    "title": "The 20-year swing range (the earlier build's rule), side by side",
     "evidence_class": "internal_historical_check",
     "place": "50 states and DC",
-    "years": "Adam's 255 runs; and forecast origins 2016-2020",
+    "years": "the earlier build's 255 runs; and forecast origins 2016-2020",
     "outcome": "five-year permit totals inside the slowest-to-fastest range of each state's prior 20 years",
     "unit": "runs inside, of 255",
     "prediction": null,
     "actual": 181,
     "actual_text": "181 of 255 (71%); 87% on origins 2016-2020",
     "result": "not_a_test",
-    "result_text": "Reproduced exactly from Adam's design: 181 of 255 inside, 37 above, 37 below. It promises no fixed coverage, so it is shown beside the headline range rather than scored against a promise.",
+    "result_text": "Reproduced exactly from the earlier build's design: 181 of 255 inside, 37 above, 37 below. It promises no fixed coverage, so it is shown beside the headline range rather than scored against a promise.",
     "source": {
      "title": "Baseline backtest, rule B",
      "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/baseline_backtest.md"
@@ -9253,7 +9253,7 @@
     "supports": "The trade-off between a wide range that rarely misses and a tight one that follows each state's own swings.",
     "does_not_support": "Choosing between them on one test window.",
     "next_check": "Both rules on the 2026 totals.",
-    "credit": "Rule designed by Adam Ruege (Housing Reform Estimator v2.0); his counts reproduced in this repository."
+    "credit": "Rule from this tool's earlier build (Housing Reform Estimator v2.0); its counts reproduced in this repository."
    },
    {
     "id": "adu_california_splits",
@@ -9276,11 +9276,11 @@
     "supports": "The tier rates are stable across random halves of California.",
     "does_not_support": "Accuracy in other states, or how many ADUs a new law adds.",
     "next_check": "A frozen holdout outside California.",
-    "credit": "Split design from Adam Ruege's v2.0 (953 of 1,000 with Los Angeles in his version)."
+    "credit": "Split design from the earlier build (v2.0; 953 of 1,000 with Los Angeles in that version)."
    },
    {
-    "id": "adu_seattle_adam_v2",
-    "title": "Seattle ADU completions, Adam Ruege's frozen check",
+    "id": "adu_seattle_v2",
+    "title": "Seattle ADU completions, the earlier build's frozen check",
     "evidence_class": "frozen_holdout",
     "place": "Seattle, Washington",
     "years": "2023-2025",
@@ -9297,18 +9297,18 @@
     "result_text": "Seattle completed more than twice the middle estimate in each of the three years, and above the high every year (pooled 2,641 against 619 to 1,931). A city with Seattle's program outruns California's typical rate; this miss is why the high set now takes Seattle's plateau in central metropolitan counties, so Seattle is a calibration source from then on.",
     "frozen": {
      "sha256": "b2a1649b5bc2c74c018321279f90dc866d4b89e88bb16f1fd554ee654dbf4259",
-     "protocol": "Adam Ruege's v2.0 archive: validation/seattle_adu_2023_2025/protocol.json (not in this repository)",
+     "protocol": "the earlier build's archive (v2.0): validation/seattle_adu_2023_2025/protocol.json (not in this repository)",
      "commit": null
     },
     "source": {
      "title": "City of Seattle, detached ADU layer (and the attached ADU layer)",
      "url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Detached_Accessory_Dwelling_Units_(DADUs)/FeatureServer/0"
     },
-    "independence": "Seattle outcomes were unused in Adam's calibration; his geography, years, outcome, denominator and predictions were frozen and hashed before he retrieved them. A convenience-selected retrospective holdout, not a pre-registered forecast.",
+    "independence": "Seattle outcomes were unused in the earlier build's calibration; the geography, years, outcome, denominator and predictions were frozen and hashed before the counts were retrieved. A convenience-selected retrospective holdout, not a pre-registered forecast.",
     "supports": "An honest transfer miss for a strong local ADU program.",
     "does_not_support": "A causal law effect, a statewide increment over current law, or a single correction factor.",
     "next_check": "A frozen holdout in a place neither model has used (below).",
-    "credit": "Designed, frozen and run by Adam Ruege (Housing Reform Estimator v2.0, October 2026). His archive is not in this repository, so the hash is recorded as he reported it."
+    "credit": "Designed, frozen and run in this tool's earlier build (Housing Reform Estimator v2.0, October 2026). That archive is not in this repository, so the hash is recorded as reported there."
    },
    {
     "id": "austin_adu_2023_2025",
@@ -9336,7 +9336,7 @@
      "title": "City of Austin, Issued Construction Permits (public domain)",
      "url": "https://data.austintexas.gov/Building-and-Development/Issued-Construction-Permits/3syk-w9eu"
     },
-    "independence": "Austin was used in no ADU number in the model or in Adam's version. The place, years, outcome rule and prediction (the ADU scenario's own code on Austin's ACS detached homes and median value) were hashed and published before the counts were fetched; only the dataset's column names and category lists were read beforehand.",
+    "independence": "Austin was used in no ADU number in the model or in the earlier build. The place, years, outcome rule and prediction (the ADU scenario's own code on Austin's ACS detached homes and median value) were hashed and published before the counts were fetched; only the dataset's column names and category lists were read beforehand.",
     "supports": "An honest record that a California-rate benchmark sits above what one Texas city permitted, at least in the frozen permit class.",
     "does_not_support": "A conclusion about Texas, a causal effect of a state law, or a new rate; the outcome definition itself is in doubt for 2024 and 2025.",
     "next_check": "A second frozen check in Austin with a definition that follows the 2024 code (all new units on lots with an existing house), and one in another state."
