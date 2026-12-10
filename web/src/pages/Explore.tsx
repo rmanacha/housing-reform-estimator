@@ -28,7 +28,6 @@ function Landing() {
     <>
       <section className="band band--sand hero" aria-labelledby="hero-h">
         <div className="band-inner">
-          <p className="ds-eyebrow">For state legislators and their staff</p>
           <h1 id="hero-h" className="hero-title">
             How many more homes would a reform add in your state?
           </h1>

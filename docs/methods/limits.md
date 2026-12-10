@@ -13,6 +13,7 @@ Each line is `- **Short title**: sentence`.
 - **Permits are not homes**: A permit is not a finished home; about 79 of every 100 apartment permits and nearly all house permits lead to a finished home. Where the page shows homes, it says how the conversion was made.
 - **Homes built without a permit count**: The Census permit survey misses homes built where no permit is required and many ADU conversions, so the baseline and the ADU increment are not measured the same way.
 - **After 2030**: Every estimate stops at five years; anything a reform produces after 2030 is outside it.
+- **Two to four homes, not six**: The challenge defines missing middle as two to six homes on a lot where one house is allowed today. This estimate counts two to four, because its rate comes from Portland's first year under a rule that allowed up to four, and the Census figures it uses are for buildings of two to four homes. Five- and six-home buildings on those lots are left out, so the missing-middle number errs low.
 - **Reforms together**: The combined package is an illustration. No study has measured the five reforms passed together, so the overlaps are removed by stated rules, not by evidence.
 - **Bus rapid transit**: Only rail, streetcar and ferry stops count for transit-oriented density, because the national stop map cannot identify bus rapid transit.
 - **Small numbers**: Increments of a few dozen permits are within the uncertainty of the inputs; read them as "about zero", not as a precise count.
