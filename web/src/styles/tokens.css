@@ -265,6 +265,7 @@
   --lockup-name: 19px;
   --nav-font: var(--fs-eyebrow);
   --nav-gap: 22px;
+  --nav-icon: 18px;
   --picker-min: 240px;
 
   /* the brand motif (web/public/brand/quarter-block.svg): a CSS mask, so it takes a token color */

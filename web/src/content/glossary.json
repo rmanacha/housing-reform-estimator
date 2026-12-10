@@ -358,7 +358,7 @@
   {
    "id": "header",
    "term": "Header",
-   "definition": "The strip at the top of every page: the Community Solutions wordmark, a hairline, the name Housing Reform Estimator (a link to the landing), the state picker on every page but the landing, and the six page links, with the page you are on underlined.",
+   "definition": "The strip at the top of every page: the Community Solutions wordmark, a hairline, the name Housing Reform Estimator (a link to the landing, with no state), the state picker on every page but the landing, and the page links: a house icon named Home that opens the landing, then the six pages, with the page you are on underlined.",
    "section": "The website"
   },
   {

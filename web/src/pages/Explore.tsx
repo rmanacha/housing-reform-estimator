@@ -22,8 +22,6 @@ import { SCENARIOS, type Results } from '../types/results.ts';
 function Landing() {
   const { index } = useShared();
   const { update, href } = useView();
-  // the hero's choice; "Show my state" opens the state page (the header's picker elsewhere opens it on change)
-  const [draft, setDraft] = useState('');
   return (
     <>
       <section className="band band--sand hero" aria-labelledby="hero-h">
@@ -40,13 +38,10 @@ function Landing() {
               className="state-picker"
               label="State"
               placeholder="Choose a state…"
-              value={draft}
+              value=""
               options={index.states.map((s) => ({ value: s.state, label: s.name }))}
-              onChange={(e) => setDraft(e.target.value)}
+              onChange={(e) => e.target.value && update({ state: e.target.value }, { push: true })}
             />
-            <Button variant="primary" disabled={!draft} onClick={() => update({ state: draft }, { push: true })}>
-              Show my state
-            </Button>
             <Button variant="outline" href={TOUR_START}>
               Show me around
             </Button>

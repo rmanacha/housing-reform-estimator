@@ -48,6 +48,8 @@ pre { background: var(--color-surface); border-left: var(--border-heavy) solid v
 .site-nav a { display: block; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--nav-font); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; text-decoration: none; color: var(--cs-navy); padding: var(--space-2) var(--space-0); border-bottom: var(--border-heavy) solid transparent; }
 .site-nav a:hover { color: var(--cs-sky-700); }
 .site-nav a[aria-current="page"] { border-bottom-color: var(--cs-sky); }
+.site-nav .nav-home { display: inline-flex; align-items: center; }
+.nav-home-icon { display: block; width: var(--nav-icon); height: var(--nav-icon); }
 
 main { padding: var(--space-0); }
 .page { max-width: var(--content-max); margin: var(--space-0) auto; padding: var(--space-2) var(--container-pad) var(--space-8); }

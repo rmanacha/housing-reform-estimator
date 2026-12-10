@@ -49,6 +49,9 @@ function Shell() {
   const { view, href, update } = useView();
   const { index } = useShared();
   const stateName = index.states.find((s) => s.state === view.state)?.name;
+  // the landing, with no state: the house icon's and the lockup name's target; current only when no state is chosen
+  const home = href({ page: 'explore', state: null });
+  const onLanding = view.page === 'explore' && !view.state;
   useEffect(() => {
     document.title = `${TITLES[view.page]}${stateName ? `: ${stateName}` : ''} · Housing Reform Estimator`;
   }, [view.page, stateName]);
@@ -99,15 +102,25 @@ function Shell() {
             <img className="site-wordmark" src={`${import.meta.env.BASE_URL}brand/cs-wordmark-sky.png`} alt="Community Solutions" width="1200" height="358" />
             <span className="site-hairline" aria-hidden="true" />
             <p className="site-title">
-              <a href={href({ page: 'explore' })}>Housing Reform Estimator</a>
+              <a href={home}>Housing Reform Estimator</a>
             </p>
           </div>
           {(view.page !== 'explore' || view.state) && <StatePicker />}
           <nav className="site-nav" aria-label="Pages">
             <ul>
+              <li>
+                <a className="nav-home" href={home} aria-label="Home" aria-current={onLanding ? 'page' : undefined}>
+                  <svg className="nav-home-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M3 11l9-8 9 8" />
+                    <path d="M5 10v11h14V10" />
+                    <path d="M10 21v-6h4v6" />
+                  </svg>
+                  <span className="sr-only">Home</span>
+                </a>
+              </li>
               {NAV.map((n) => (
                 <li key={n.page}>
-                  <a href={href({ page: n.page })} aria-current={view.page === n.page ? 'page' : undefined}>
+                  <a href={href({ page: n.page })} aria-current={view.page === n.page && !(n.page === 'explore' && onLanding) ? 'page' : undefined}>
                     {n.label}
                   </a>
                 </li>
