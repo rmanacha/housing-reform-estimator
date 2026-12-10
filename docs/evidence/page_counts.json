@@ -4,13 +4,13 @@
   "docs/MODEL_AND_ASSUMPTIONS.md": {
    "pages": 21,
    "limit": 25,
-   "counted_on": "2026-12-07",
-   "sha256": "a1df0e7e6f9de9d1406fb1141f0dd51c64bd60cdd8fa5b066ee82d307a8ca069"
+   "counted_on": "2026-12-10",
+   "sha256": "a549dfaa72d2c55793ea17b52cf274815aa684643e15b33e801d1240d7a00f5d"
   },
   "docs/POLICY_SCENARIO_COMPARISON.md": {
    "pages": 4,
    "limit": 4,
-   "counted_on": "2026-12-07",
+   "counted_on": "2026-12-10",
    "sha256": "fce0ca5796283dc88ab74599dac956cbdfa0e5d0159891d15b7d33ee0fa5ca5a"
   }
  }
