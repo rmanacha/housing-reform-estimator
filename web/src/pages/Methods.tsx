@@ -76,11 +76,33 @@ function Rescale() {
   );
 }
 
-function Limits({ r }: { r: Results }) {
+function Package({ r }: { r: Results }) {
+  const c = r.combined;
+  if (!c) return null;
+  return (
+    <section id="package" aria-labelledby="pkg-h">
+      <h2 id="pkg-h">Why all five together is less than the sum</h2>
+      <p>
+        The <Term term="combined">"All five together"</Term> line on the state page ({c.label.replace(/ \(illustration\)$/, '')}) removes
+        the overlaps between the five reforms, then adds the rest. The rules, then what the package cannot say:
+      </p>
+      <ul className="limits-list">
+        {c.rules.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+        {c.limits.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Limits() {
   const { registers } = useShared();
   const lawStates = Object.keys(registers.current_law).sort();
   return (
-    <section aria-labelledby="lim-h">
+    <section id="limits" aria-labelledby="lim-h">
       <h2 id="lim-h">What this tool cannot tell you</h2>
       <ul className="limits-list">
         {limits.limits.map((l) => (
@@ -88,7 +110,6 @@ function Limits({ r }: { r: Results }) {
             <strong>{l.title}.</strong> {l.text}
           </li>
         ))}
-        {r.combined?.limits.map((t) => <li key={t}>{t}</li>)}
       </ul>
       <p className="small">
         States with a <Term term="current-law">current-law</Term> file in this version: {lawStates.join(', ') || 'none'}. Every other
@@ -133,8 +154,9 @@ export function MethodsPage() {
         {(r) => (
           <>
             <Formulas r={r} />
+            <Package r={r} />
             <Rescale />
-            <Limits r={r} />
+            <Limits />
           </>
         )}
       </StateResults>

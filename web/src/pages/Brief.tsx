@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { useShared, useView } from '../app/context.tsx';
 import { NeedState, StateResults } from '../components/StateResults.tsx';
 import { cliCommand } from '../engine/rescale.ts';
-import { fmtCount, fmtShare, horizonText, outcomeLabel, statusLabel } from '../lib/format.ts';
+import { fmtCount, horizonText } from '../lib/format.ts';
 import { SHORT, stateName } from '../lib/names.ts';
 import { registerLookup, scenarioView } from '../lib/viewmodel.ts';
 import { SITE_URL } from '../content/site.ts';
@@ -50,8 +50,6 @@ function BriefBody({ r }: { r: Results }) {
             <th scope="col" className="num-col">Low, permits</th>
             <th scope="col" className="num-col">Middle, permits</th>
             <th scope="col" className="num-col">High, permits</th>
-            <th scope="col">Newly affected; status</th>
-            <th scope="col">Benchmark, in its own unit</th>
           </tr>
         </thead>
         <tbody>
@@ -66,12 +64,6 @@ function BriefBody({ r }: { r: Results }) {
                 )}
               </td>
               <td className="num-col">{fmtCount(v.increment.high)}</td>
-              <td className="small">
-                {fmtShare(v.share)}; {statusLabel(v.status)}
-              </td>
-              <td className="small">
-                {fmtCount(v.benchmark.mid)} {outcomeLabel(v.benchmark.outcome)}
-              </td>
             </tr>
           ))}
           {r.combined && (
@@ -80,16 +72,14 @@ function BriefBody({ r }: { r: Results }) {
               <td className="num-col">{fmtCount(r.combined.increment.estimate.low)}</td>
               <td className="num-col">{fmtCount(r.combined.increment.estimate.mid)}</td>
               <td className="num-col">{fmtCount(r.combined.increment.estimate.high)}</td>
-              <td className="small" colSpan={2}>
-                Register default; overlaps removed, so less than the sum. Not a forecast of a package.
-              </td>
             </tr>
           )}
         </tbody>
       </table>
       <p className="small">
-        Low, middle and high are assumption sets, not probabilities. Increments are all in permits and can be compared; benchmarks are
-        in different units and are not added.
+        Low, middle and high are assumption sets, not probabilities. All five together is shown at the register default with overlaps
+        removed, so it is less than the sum; it is not a forecast of a package. Each reform's law check, benchmark and case are on its
+        page at {SITE_URL}.
       </p>
       <h2>Key assumptions</h2>
       <ul className="small">

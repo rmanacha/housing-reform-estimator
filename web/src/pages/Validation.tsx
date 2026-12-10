@@ -2,6 +2,7 @@ import { useShared, useView } from '../app/context.tsx';
 import { StateResults } from '../components/StateResults.tsx';
 import { Num } from '../components/Num.tsx';
 import { Term } from '../components/Term.tsx';
+import { StatCallout } from '../components/ds/StatCallout.tsx';
 import { doc } from '../content/site.ts';
 import { fmtCount, fmtShare, joinWords } from '../lib/format.ts';
 import { Tag, type TagProps } from '../components/ds/Tag.tsx';
@@ -58,10 +59,33 @@ function Backtest({ r }: { r: Results }) {
       </p>
       <p>{b.reading_history}</p>
       <p className="small muted">
-        The range is the point times {b.low_ratio} and {b.high_ratio}. {b.applied_to_counties} Evidence:{' '}
+        {r.baseline.method} The range is the point times {b.low_ratio} and {b.high_ratio}. {b.applied_to_counties} Evidence:{' '}
         <a href={doc('docs/evidence/baseline_backtest.md')}>baseline backtest</a>.
       </p>
+      <CrossCheck r={r} />
     </section>
+  );
+}
+
+/** The Census housing-unit estimates beside the forecast: a count of homes added, from a different source, never added to it. */
+function CrossCheck({ r }: { r: Results }) {
+  const p = r.cross_check.housing_units_pep;
+  if (!p.available || !p.state) return null;
+  return (
+    <>
+      <h3>A cross-check from a different count</h3>
+      <StatCallout
+        tone="sand"
+        value={`+${fmtCount(p.state.net_change)}`}
+        label={
+          <>
+            homes added to the stock, April 2020 to July {p.end_year} (<Term term="pep">Census housing-unit estimates</Term>;{' '}
+            {fmtShare(p.state.change_share)} of the 2020 stock)
+          </>
+        }
+        source={<>Shown beside the forecast, never added to it. {p.caveat}</>}
+      />
+    </>
   );
 }
 
