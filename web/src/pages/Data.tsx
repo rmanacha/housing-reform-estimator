@@ -10,7 +10,6 @@ import { fmtCount, fmtShare } from '../lib/format.ts';
 import { SHORT, stateName } from '../lib/names.ts';
 import { EXCLUDED_PARCELS } from '../content/site.ts';
 import { Button } from '../components/ds/Button.tsx';
-import { Select } from '../components/ds/Select.tsx';
 import { SCENARIOS, type RegisterEntry, type Results, type ScenarioName } from '../types/results.ts';
 
 function levelsText(e: RegisterEntry): string {
@@ -41,11 +40,17 @@ function Register({ r }: { r: Results }) {
     return e.scenarios.includes(filter) || e.scenarios.includes('all');
   });
   const changed = Object.keys(view.settings).length;
+  const filters: Array<{ value: typeof filter; label: string }> = [
+    { value: 'all', label: 'All assumptions' },
+    { value: 'baseline', label: 'The baseline and global rules' },
+    ...SCENARIOS.map((n) => ({ value: n, label: SHORT[n] })),
+  ];
   return (
-    <section aria-labelledby="reg-h">
-      <h2 id="reg-h">
+    <section aria-labelledby="reg-h" className="sec">
+      <p className="ds-eyebrow">
         The assumption <Term term="register">register</Term>
-      </h2>
+      </p>
+      <h2 id="reg-h">Every input, with its source.</h2>
       <p className="small muted">
         Every assumption the model uses: {registers.assumptions.length} entries, each with its low, middle and high values, source,{' '}
         <Term term="locator">locator</Term>, arithmetic and <Term term="grade">grade</Term>. For the {accepts.size} that move a
@@ -56,25 +61,21 @@ function Register({ r }: { r: Results }) {
           </Button>
         )}
       </p>
-      <Select
-        className="filter"
-        label="Show"
-        value={filter}
-        onChange={(e) => setFilter(e.target.value as typeof filter)}
-        options={[
-          { value: 'all', label: 'All assumptions' },
-          { value: 'baseline', label: 'The baseline and global rules' },
-          ...SCENARIOS.map((n) => ({ value: n, label: SHORT[n] })),
-        ]}
-      />
+      <div className="pill-group" role="group" aria-label="Show">
+        {filters.map((f) => (
+          <button key={f.value} type="button" className={filter === f.value ? 'pill pill-on' : 'pill'} aria-pressed={filter === f.value} onClick={() => setFilter(f.value)}>
+            {f.label}
+          </button>
+        ))}
+      </div>
       <div className="table-wrap">
         <table className="data-table register-table">
           <thead>
             <tr>
               <th scope="col">Assumption</th>
               <th scope="col">Low / middle / high</th>
-              <th scope="col">Grade and confidence</th>
-              <th scope="col">Source and locator</th>
+              <th scope="col">Grade</th>
+              <th scope="col">Source</th>
             </tr>
           </thead>
           <tbody>
@@ -119,8 +120,10 @@ function Sources({ r }: { r: Results }) {
   const used = mine.filter((s) => s.in_model);
   const excluded = mine.filter((s) => !s.in_model);
   return (
-    <section aria-labelledby="src-h">
-      <h2 id="src-h">Data sources used for {st}</h2>
+    <>
+    <section aria-labelledby="src-h" className="sec">
+      <p className="ds-eyebrow">Data in this build</p>
+      <h2 id="src-h">Public, keyless, dated.</h2>
       <p className="small muted">
         Every dataset behind {st}'s numbers, with its <Term term="vintage">vintage</Term>, licence and access date, from the
         download manifests committed in the repository (<code>data/manifests/</code>).
@@ -164,6 +167,10 @@ function Sources({ r }: { r: Results }) {
           </tbody>
         </table>
       </div>
+    </section>
+    <section aria-labelledby="out-h" className="sec">
+      <p className="ds-eyebrow">What was left out</p>
+      <h2 id="out-h">And why.</h2>
       <h3>Parcel data</h3>
       <p>{EXCLUDED_PARCELS}</p>
       <h3>Downloaded, checked and left out</h3>
@@ -175,6 +182,7 @@ function Sources({ r }: { r: Results }) {
         ))}
       </ul>
     </section>
+    </>
   );
 }
 
@@ -182,7 +190,7 @@ function CrossCheck({ r }: { r: Results }) {
   const p = r.cross_check.housing_units_pep;
   const endKey = `july_${p.end_year}`;
   return (
-    <section aria-labelledby="pep-full-h">
+    <section aria-labelledby="pep-full-h" className="sec">
       <h2 id="pep-full-h">
         <Term term="pep">{p.label}</Term>
       </h2>
@@ -239,29 +247,39 @@ function DataBody({ r }: { r: Results }) {
   const name = stateName(index, r.meta.state);
   return (
     <>
-      <h1>{name}: assumptions and data</h1>
-      <p className="lead">
-        What the model assumes, where every input comes from, and what was left out. Build{' '}
-        <Term term="build-id">
-          <code>{r.meta.build_id}</code>
-        </Term>
-        ; input file fingerprint <code>{r.meta.input_sha256.slice(0, 12)}</code>; run {r.meta.run_date}.
-      </p>
-      <p>
-        Baseline for comparison: <Num value={r.baseline.state.mid} outcome="permits" /> over 2026-2030.
-      </p>
-      <Register r={r} />
-      <Sources r={r} />
-      <CrossCheck r={r} />
+      <section className="band band--sand hero hero--page" aria-labelledby="data-h">
+        <div className="band-inner">
+          <p className="ds-eyebrow">{name}</p>
+          <h1 id="data-h">Assumptions and data.</h1>
+          <p className="hero-lead">
+            What the model assumes, where every input comes from, and what was left out. Build{' '}
+            <Term term="build-id">
+              <code>{r.meta.build_id}</code>
+            </Term>
+            ; input file fingerprint <code>{r.meta.input_sha256.slice(0, 12)}</code>; run {r.meta.run_date}.
+          </p>
+          <p>
+            Baseline for comparison: <Num value={r.baseline.state.mid} outcome="permits" /> over 2026-2030.
+          </p>
+        </div>
+      </section>
+      <div className="page sections">
+        <Register r={r} />
+        <Sources r={r} />
+        <CrossCheck r={r} />
+      </div>
     </>
   );
 }
 
 export function DataPage() {
   const { view } = useView();
-  return (
-    <div className="page">
-      {!view.state ? <NeedState what="its assumptions and data sources" /> : <StateResults state={view.state}>{(r) => <DataBody r={r} />}</StateResults>}
-    </div>
-  );
+  if (!view.state) {
+    return (
+      <div className="page">
+        <NeedState what="its assumptions and data sources" />
+      </div>
+    );
+  }
+  return <StateResults state={view.state}>{(r) => <DataBody r={r} />}</StateResults>;
 }

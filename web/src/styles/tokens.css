@@ -288,6 +288,9 @@
   --pill-xs-pad: 5px 14px;
   --number-size: 72px;
   --layer-n: 32px;
+
+  /* the Sand page heads of the Assumptions page and the other document pages */
+  --page-hero-pad: 56px;
 }
 
 /* --- 5. Phone values (max-width 640px), last so they win over sections 2 and 4 ------------- */
@@ -305,5 +308,6 @@
     --hero-pad: 48px;
     --hero-title: 36px;
     --number-size: 48px;
+    --page-hero-pad: 32px;
   }
 }

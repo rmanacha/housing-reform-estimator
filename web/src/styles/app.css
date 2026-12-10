@@ -187,11 +187,12 @@ main { padding: var(--space-0); }
 .range-text { font-variant-numeric: lining-nums tabular-nums; }
 
 /* --- The reform page: the pills, the number block, the layers, the law columns, the editors ------ */
-.reform { display: flex; flex-direction: column; gap: var(--space-7); }
+.sections { display: flex; flex-direction: column; gap: var(--space-7); }
 .reform-pills { border-bottom: none; gap: var(--space-2); margin: var(--space-3) var(--space-0) var(--space-5); }
-.reform-pills .ds-tab { border: var(--border-thick) solid var(--cs-navy); border-radius: var(--radius-pill); margin: var(--space-0); padding: var(--pill-xs-pad); font-size: var(--pill-xs-font); letter-spacing: var(--ls-pill); color: var(--cs-navy); }
-.reform-pills .ds-tab:hover { background: var(--cs-sand-50); }
-.reform-pills .ds-tab--on, .reform-pills .ds-tab--on:hover { background: var(--cs-navy); color: var(--cs-white); }
+.pill-group { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.pill, .reform-pills .ds-tab { font-family: var(--font-display); font-weight: var(--fw-bold); text-transform: uppercase; cursor: pointer; background: var(--cs-white); border: var(--border-thick) solid var(--cs-navy); border-radius: var(--radius-pill); margin: var(--space-0); padding: var(--pill-xs-pad); font-size: var(--pill-xs-font); letter-spacing: var(--ls-pill); line-height: var(--lh-snug); color: var(--cs-navy); }
+.pill:hover, .reform-pills .ds-tab:hover { background: var(--cs-sand-50); }
+.pill-on, .pill-on:hover, .reform-pills .ds-tab--on, .reform-pills .ds-tab--on:hover { background: var(--cs-navy); color: var(--cs-white); }
 .number { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); align-items: stretch; }
 .number-block { background: var(--cs-navy); color: var(--cs-white); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2); }
 .number-block .ds-eyebrow { color: var(--cs-lime); }
@@ -342,6 +343,7 @@ section[id] { scroll-margin-top: var(--space-4); }
 
 /* --- The landing: the hero, the five reforms on Navy, every state at a glance, the close ----- */
 .hero .band-inner { padding-top: var(--hero-pad); padding-bottom: var(--hero-pad); }
+.hero--page .band-inner { padding-top: var(--page-hero-pad); padding-bottom: var(--page-hero-pad); gap: var(--space-3); }
 .hero-title { font-size: var(--hero-title); }
 .hero-lead { font-size: var(--fs-lead); line-height: var(--lh-snug); max-width: var(--hero-lead-max); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }

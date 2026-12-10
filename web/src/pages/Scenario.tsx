@@ -608,7 +608,7 @@ function ScenarioBody({ r, name }: { r: Results; name: ScenarioName }) {
   const stateLabel = stateName(index, r.meta.state);
   const y = r.baseline.forecast_years;
   return (
-    <div className="reform">
+    <div className="sections">
       <div className="page-head">
         <p className="ds-eyebrow">
           {stateLabel} · {y[0]} to {y[y.length - 1]}
