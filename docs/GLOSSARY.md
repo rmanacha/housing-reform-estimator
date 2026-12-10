@@ -9,7 +9,7 @@ ids stable when you edit a definition.
 ## The three layers and their units
 
 - **Baseline** (`baseline`): The number of building permits a state would issue over 2026-2030 if nothing changes: the average of the last three years (2023-2025) carried forward five years.
-- **Range from history** (`band`): The low and high ends around the baseline. In 80% of past five-year periods (every state, 1990-2015) the actual permit total fell inside a range this wide. It describes history, not a probability.
+- **Range from history** (`band`): The low and high ends around the baseline. In 80% of past five-year periods (every state, 1990-2015) the actual permit total fell inside a range this wide. It describes history and carries no probability.
 - **Benchmark** (`benchmark`): What the source policy produced where it was measured (a California city's ADUs, Portland's middle housing, Los Angeles near transit), moved to this state's homes and lots, in the source's own unit. It does not subtract what current law already allows.
 - **Increment over current law** (`increment`): The part of the benchmark that would be new in this state: the benchmark times the share of homes or lots the reform newly affects, phased in over the years, converted to building permits. This is the number to compare across reforms.
 - **Total** (`total`): Baseline plus increment, low with low, middle with middle, high with high.
@@ -19,26 +19,26 @@ ids stable when you edit a definition.
 - **Completed homes** (`outcome-completed-homes`): Homes finished and ready to live in (the unit of the ADU evidence from California).
 - **Homes added to the stock** (`outcome-stock-change`): The change in the number of homes in an area, after any losses (the unit of the transit-oriented density studies).
 - **Cost-response permits** (`outcome-cost-response-proxy`): Permits estimated from a cost saving and how strongly builders respond to costs, rather than from a place that passed the reform. The parking and fee scenarios use it.
-- **Completed-homes equivalent** (`completed-homes-equivalent`): A permit figure multiplied by how many homes get finished per permit. Shown beside ADU permits, because more permits per finished ADU raises permits, not homes.
+- **Completed-homes equivalent** (`completed-homes-equivalent`): A permit figure multiplied by how many homes get finished per permit. Shown beside ADU permits, because more permits per finished ADU raises the permit count and leaves the number of homes unchanged.
 
 ## Assumptions and cases
 
-- **Assumption set (low, middle, high)** (`assumption-set`): Three named choices for the assumptions that carry a scenario's evidence range. The low-to-high spread is a sensitivity range, not a probability.
+- **Assumption set (low, middle, high)** (`assumption-set`): Three named choices for the assumptions that carry a scenario's evidence range. The low-to-high spread shows how far the evidence reaches; it carries no probability.
 - **Register** (`register`): The table of every assumption the model uses, each with its low, middle and high values, its source, the page or table it comes from, and the arithmetic.
 - **Register default** (`register-default`): The headline case: the newly affected share comes from the state's current law, with the scenario's phase-in and no delay.
 - **User case** (`user-case`): A what-if you choose: 25%, 50% or 100% of homes or lots newly affected, starting after 0, 1 or 2 years.
 - **Newly affected share** (`newly-affected-share`): The fraction of the homes or lots in the benchmark whose rules the reform would change, given what the state's law already allows.
 - **Current strength** (`current-strength`): How much of the benchmark reform a state's law already provides, from 0 (nothing statewide) to 1 (the same). The newly affected share is 1 minus current strength.
 - **Current-law register** (`current-law`): The file for each state and reform that records the statute, a quote, the effective date and a feature-by-feature comparison with the benchmark reform. States without a file are treated as having no statewide law.
-- **Review status** (`human-review`): What was checked on a current-law record. "Team reading" means the quotes were checked against the statute's page, by script or by hand, and the feature reading is the team's, not a lawyer's; "Reviewed by" names the person who signed it after going through the review checklist.
+- **Review status** (`human-review`): What was checked on a current-law record. "Team reading" means the quotes were checked against the statute's page, by script or by hand, and the feature reading is the team's own, which no lawyer has checked; "Reviewed by" names the person who signed it after going through the review checklist.
 - **Coverage share** (`coverage-share`): The share of a state's detached single-family homes inside the cities, towns and counties a law binds. Arizona's ADU law binds cities of more than 75,000 people and the areas outside cities, which hold 80% of its homes.
 - **Core feature** (`gate-feature`): The one part of a reform without which nothing of it is in law: an ADU on every single-family lot, new rights for single-family lots, more density near transit, lower parking minimums, a fee cut. If a state's law lacks it, the current strength is 0 whatever else the law says.
 - **Delay** (`delay`): Years with no activity before the reform starts producing homes; "starts after the horizon" means nothing within the five years.
 - **Phase-in (ramp)** (`ramp`): The share of the full rate reached in each of the five years after a reform takes effect.
 - **Tornado** (`tornado`): A chart that moves one assumption at a time from its low to its high value and shows how far the middle result moves. The longest bar is the assumption that matters most.
-- **Joint favorable or unfavorable case** (`joint-case`): Every assumption at its most (or least) favorable end at once. An extreme for illustration, not a likely outcome.
+- **Joint favorable or unfavorable case** (`joint-case`): Every assumption at its most (or least) favorable end at once. An extreme, shown for illustration; it is not a likely outcome.
 - **Exact rescale** (`exact-rescale`): When an assumption multiplies the result, the page recomputes it from the engine's own numbers with the same arithmetic as the engine. A test checks it against the engine to one part in a billion.
-- **Interpolated** (`interpolated`): A value between two results the engine computed in advance (at the low, middle and high values), drawn on a straight line between them. Close, not exact; the command line gives the exact value.
+- **Interpolated** (`interpolated`): A value between two results the engine computed in advance (at the low, middle and high values), drawn on a straight line between them. Close to the engine's value; the command line gives the exact one.
 - **Combined package** (`combined`): If all five reforms passed together: the five increments added after removing the overlaps (lots near rail count once; parking and fee savings are one cost cut). An illustration; no study has measured the five together.
 
 ## Validation and data
@@ -48,7 +48,7 @@ ids stable when you edit a definition.
 - **Real-time test** (`real-time-test`): Redrawing the range each past year using only the years already known then, and checking it against what happened next.
 - **20-year swing range** (`swing-band`): A second way to draw the baseline range, from this tool's earlier build: the last five years of permits stretched by the state's own slowest and fastest five-year stretches of the past 20 years.
 - **Validation ledger** (`validation-ledger`): The list of every check of the model, hits and misses, each with its evidence class, the prediction, what actually happened and where the outcome came from.
-- **Evidence class** (`evidence-class`): How much a check can prove. A frozen holdout tests the model; a calibration check is where a number came from, so it cannot also test it; an external check whose outcome was known beforehand is a scale check, not a blind test.
+- **Evidence class** (`evidence-class`): How much a check can prove. A frozen holdout tests the model; a calibration check is where a number came from, so it cannot also test it; an external check whose outcome was known beforehand tests the scale of a number and cannot be a blind test.
 - **Frozen holdout** (`frozen-holdout`): A check whose prediction (place, years, outcome, the model's range) was written down and fingerprinted (hashed) and the fingerprint committed before anyone fetched the outcome, so the prediction cannot be adjusted after the fact.
 - **Parcel adapter** (`parcel-adapter`): State-specific code that counts single-family parcels per county from a state or county parcel source, so the count can replace the national Census estimate. Counts only: no parcel rows, owner names or addresses.
 - **Tolerance rule** (`tolerance-rule`): A county's parcel count replaces the Census count only when the two are within 30% of each other; otherwise the Census count stays and the county is listed with its ratio, so one county's coding cannot drive a state result.
@@ -75,9 +75,9 @@ ids stable when you edit a definition.
 
 ## The website
 
-- **State page** (`state-page`): The page for one state, the simple tier: the baseline, one chart of the five reforms in permits with a plain line under each bar, what moves the numbers, what the tool cannot say, four buttons. It carries no tags and no unit but permits; every number on it is defended one click down on the reform page.
+- **State page** (`state-page`): The page for one state, the simple tier: the baseline, one chart of the five reforms in permits with a plain line under each bar, what moves the numbers, what the tool cannot say, four buttons. It carries no tags and no unit but permits; each number on it is explained on its reform page.
 - **Reform page** (`reform-page`): One page per reform and state, the detail tier, reached by "How we got this number": the number by year, the engine's sentences, how it's built, what's already law with the statute's quotes, what matters most, the reader's own assumptions, the limits.
 - **Reading line** (`reading-line`): The sentence under a reform's bar on the state page: a fixed description of the reform, then a clause written from the current-law register saying what the state already has ("already has 3 of the 4 parts", "None of this is New Hampshire law today", "We haven't checked Washington's law for this reform").
 - **Tour** (`tour`): Five stops on New Hampshire, about three minutes, opened by the Show me around button on the state page or by a link ending in tour=1. Each stop outlines one element and explains how to read it; Next, Done and the Escape key move through it, and nothing is stored in your browser.
 - **Header** (`header`): The strip at the top of every page: the Community Solutions wordmark, a hairline, the name Housing Reform Estimator (a link to the landing), the state picker on every page but the landing, and the six page links, with the page you are on underlined.
-- **Eyebrow** (`eyebrow`): The short uppercase label above a headline, such as "What's already law" above "3 of 4 parts are New Hampshire law." It names the section; the headline under it says what the section found.
+- **Eyebrow** (`eyebrow`): The short uppercase label above a headline, such as "What's already law" above "3 of 4 parts are New Hampshire law". It names the section; the headline under it says what the section holds.

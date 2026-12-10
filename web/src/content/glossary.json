@@ -10,7 +10,7 @@
   {
    "id": "band",
    "term": "Range from history",
-   "definition": "The low and high ends around the baseline. In 80% of past five-year periods (every state, 1990-2015) the actual permit total fell inside a range this wide. It describes history, not a probability.",
+   "definition": "The low and high ends around the baseline. In 80% of past five-year periods (every state, 1990-2015) the actual permit total fell inside a range this wide. It describes history and carries no probability.",
    "section": "The three layers and their units"
   },
   {
@@ -70,13 +70,13 @@
   {
    "id": "completed-homes-equivalent",
    "term": "Completed-homes equivalent",
-   "definition": "A permit figure multiplied by how many homes get finished per permit. Shown beside ADU permits, because more permits per finished ADU raises permits, not homes.",
+   "definition": "A permit figure multiplied by how many homes get finished per permit. Shown beside ADU permits, because more permits per finished ADU raises the permit count and leaves the number of homes unchanged.",
    "section": "The three layers and their units"
   },
   {
    "id": "assumption-set",
    "term": "Assumption set (low, middle, high)",
-   "definition": "Three named choices for the assumptions that carry a scenario's evidence range. The low-to-high spread is a sensitivity range, not a probability.",
+   "definition": "Three named choices for the assumptions that carry a scenario's evidence range. The low-to-high spread shows how far the evidence reaches; it carries no probability.",
    "section": "Assumptions and cases"
   },
   {
@@ -118,7 +118,7 @@
   {
    "id": "human-review",
    "term": "Review status",
-   "definition": "What was checked on a current-law record. \"Team reading\" means the quotes were checked against the statute's page, by script or by hand, and the feature reading is the team's, not a lawyer's; \"Reviewed by\" names the person who signed it after going through the review checklist.",
+   "definition": "What was checked on a current-law record. \"Team reading\" means the quotes were checked against the statute's page, by script or by hand, and the feature reading is the team's own, which no lawyer has checked; \"Reviewed by\" names the person who signed it after going through the review checklist.",
    "section": "Assumptions and cases"
   },
   {
@@ -154,7 +154,7 @@
   {
    "id": "joint-case",
    "term": "Joint favorable or unfavorable case",
-   "definition": "Every assumption at its most (or least) favorable end at once. An extreme for illustration, not a likely outcome.",
+   "definition": "Every assumption at its most (or least) favorable end at once. An extreme, shown for illustration; it is not a likely outcome.",
    "section": "Assumptions and cases"
   },
   {
@@ -166,7 +166,7 @@
   {
    "id": "interpolated",
    "term": "Interpolated",
-   "definition": "A value between two results the engine computed in advance (at the low, middle and high values), drawn on a straight line between them. Close, not exact; the command line gives the exact value.",
+   "definition": "A value between two results the engine computed in advance (at the low, middle and high values), drawn on a straight line between them. Close to the engine's value; the command line gives the exact one.",
    "section": "Assumptions and cases"
   },
   {
@@ -208,7 +208,7 @@
   {
    "id": "evidence-class",
    "term": "Evidence class",
-   "definition": "How much a check can prove. A frozen holdout tests the model; a calibration check is where a number came from, so it cannot also test it; an external check whose outcome was known beforehand is a scale check, not a blind test.",
+   "definition": "How much a check can prove. A frozen holdout tests the model; a calibration check is where a number came from, so it cannot also test it; an external check whose outcome was known beforehand tests the scale of a number and cannot be a blind test.",
    "section": "Validation and data"
   },
   {
@@ -334,7 +334,7 @@
   {
    "id": "state-page",
    "term": "State page",
-   "definition": "The page for one state, the simple tier: the baseline, one chart of the five reforms in permits with a plain line under each bar, what moves the numbers, what the tool cannot say, four buttons. It carries no tags and no unit but permits; every number on it is defended one click down on the reform page.",
+   "definition": "The page for one state, the simple tier: the baseline, one chart of the five reforms in permits with a plain line under each bar, what moves the numbers, what the tool cannot say, four buttons. It carries no tags and no unit but permits; each number on it is explained on its reform page.",
    "section": "The website"
   },
   {
@@ -364,7 +364,7 @@
   {
    "id": "eyebrow",
    "term": "Eyebrow",
-   "definition": "The short uppercase label above a headline, such as \"What's already law\" above \"3 of 4 parts are New Hampshire law.\" It names the section; the headline under it says what the section found.",
+   "definition": "The short uppercase label above a headline, such as \"What's already law\" above \"3 of 4 parts are New Hampshire law\". It names the section; the headline under it says what the section holds.",
    "section": "The website"
   }
  ]
