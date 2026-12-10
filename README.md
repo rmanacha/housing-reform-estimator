@@ -24,7 +24,7 @@ Where to click first: open the site, press **Show me around** (five stops on New
 
 Housing Reform Estimator works out how many more homes would get building permits over 2026-2030 if a state passed one of five reforms (accessory dwelling units by right, missing middle, transit-oriented density, no parking minimums, development fees cut in half), compared with the laws it has today. It covers all 50 states and DC, gives every number with its unit and a low-to-high range, and shows the source, the page and the arithmetic behind every assumption. Built for state legislators and their staff, for the Housing Data and Technology Innovation Challenge.
 
-**Open it:** https://rmanacha.github.io/permit-horizon/ (no account, nothing to install). Or run it yourself with the three commands below.
+**Open it:** https://rmanacha.github.io/housing-reform-estimator/ (no account, nothing to install). Or run it yourself with the three commands below.
 
 Every reform comes out in three layers, each with its unit (its outcome label):
 
@@ -35,12 +35,12 @@ Every reform comes out in three layers, each with its unit (its outcome label):
 ## A ten-minute tour for reviewers
 
 1. **Every state at once** (1 minute). Open the site: each state's no-change baseline.
-2. **Pick New Hampshire** (2 minutes): [#/explore?st=NH](https://rmanacha.github.io/permit-horizon/#/explore?st=NH). The baseline (24,250 permits over 2026-2030, with its range from history) in the banner, then the five reforms ranked in permits, one bar each with a plain line under it saying what the reform asks for and what New Hampshire already has.
+2. **Pick New Hampshire** (2 minutes): [#/explore?st=NH](https://rmanacha.github.io/housing-reform-estimator/#/explore?st=NH). The baseline (24,250 permits over 2026-2030, with its range from history) in the banner, then the five reforms ranked in permits, one bar each with a plain line under it saying what the reform asks for and what New Hampshire already has.
 3. **Compare** (1 minute). The same chart: a small line says where the order changes between the low, middle and high assumption sets, and "All five together" is less than the sum because the reforms overlap. "How we got this number" on any bar opens the reform's page.
-4. **Change an assumption** (2 minutes): [#/scenario?st=NH&sc=fees&set=builder_response_override:high](https://rmanacha.github.io/permit-horizon/#/scenario?st=NH&sc=fees&set=builder_response_override:high). The fee cut with the builder response at its high end: the increment recomputes exactly in the page (934 to 3,535 permits), the tornado shows which assumption matters most, and every assumption shows its source and arithmetic.
-5. **What the law already does** (1 minute): [#/scenario?st=NH&sc=adu](https://rmanacha.github.io/permit-horizon/#/scenario?st=NH&sc=adu). New Hampshire's ADU statute, quoted and linked, feature by feature against the benchmark: strength 0.75, so a quarter of the reform would be new.
-6. **Data** (1.5 minutes): [#/data?st=NH](https://rmanacha.github.io/permit-horizon/#/data?st=NH). The full assumption register, every source with its release and licence, and the source we downloaded and then excluded.
-7. **Validation** (1.5 minutes): [#/validation](https://rmanacha.github.io/permit-horizon/#/validation). The baseline backtest by period, and every check of the model with hits and misses, including two checks frozen and published before their outcomes were fetched.
+4. **Change an assumption** (2 minutes): [#/scenario?st=NH&sc=fees&set=builder_response_override:high](https://rmanacha.github.io/housing-reform-estimator/#/scenario?st=NH&sc=fees&set=builder_response_override:high). The fee cut with the builder response at its high end: the increment recomputes exactly in the page (934 to 3,535 permits), the tornado shows which assumption matters most, and every assumption shows its source and arithmetic.
+5. **What the law already does** (1 minute): [#/scenario?st=NH&sc=adu](https://rmanacha.github.io/housing-reform-estimator/#/scenario?st=NH&sc=adu). New Hampshire's ADU statute, quoted and linked, feature by feature against the benchmark: strength 0.75, so a quarter of the reform would be new.
+6. **Data** (1.5 minutes): [#/data?st=NH](https://rmanacha.github.io/housing-reform-estimator/#/data?st=NH). The full assumption register, every source with its release and licence, and the source we downloaded and then excluded.
+7. **Validation** (1.5 minutes): [#/validation](https://rmanacha.github.io/housing-reform-estimator/#/validation). The baseline backtest by period, and every check of the model with hits and misses, including two checks frozen and published before their outcomes were fetched.
 
 Each link restores the exact view, so it can go in an email or a hearing memo. The site is static: it sends nothing anywhere and runs no model in the browser beyond the exact rescaling it labels.
 

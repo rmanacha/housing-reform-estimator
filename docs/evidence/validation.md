@@ -30,7 +30,7 @@ Totals: 1 hit, 5 miss, 1 pending, 6 not a test.
 - Supports: The range holds the size of a typical five-year surprise in recent years.
 - Does not support: That the range will hold through a turn in the market (see the 2005-2010 row), or anything about the reforms.
 - Next check: The 2026 permit totals, frozen before they are published.
-- Source: [Baseline backtest (docs/evidence/baseline_backtest.md)](https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/baseline_backtest.md)
+- Source: [Baseline backtest (docs/evidence/baseline_backtest.md)](https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md)
 
 ### Baseline range, forecasts made in the 2005 to 2010 bust
 
@@ -40,7 +40,7 @@ Only 56% of the forecasts made in the bust held the real total; 125 of the 134 m
 - Supports: A plain warning shown beside every baseline: in a downturn the real total can fall below the range.
 - Does not support: A probability that 2026-2030 lands inside the range.
 - Next check: Watch the 2026 totals against the range.
-- Source: [Baseline backtest, coverage by period](https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/baseline_backtest.md)
+- Source: [Baseline backtest, coverage by period](https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md)
 
 ### Baseline range, forecasts made in the 2011 to 2015 recovery
 
@@ -50,7 +50,7 @@ Only 56% of the forecasts made in the bust held the real total; 125 of the 134 m
 - Supports: The range errs in both directions when the market turns.
 - Does not support: A probability for the forecast period.
 - Next check: The 2026 totals.
-- Source: [Baseline backtest, coverage by period](https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/baseline_backtest.md)
+- Source: [Baseline backtest, coverage by period](https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md)
 
 ### Baseline range refitted each year with only the data available then
 
@@ -60,7 +60,7 @@ Built the way a forecaster in each year could have built it, the range held 61% 
 - Supports: A sober reading of the headline range: it describes past surprises, and a forecaster without hindsight would have been surprised more often.
 - Does not support: A coverage promise for 2026-2030.
 - Next check: The 2026 totals.
-- Source: [Baseline backtest, real-time test](https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/baseline_backtest.md)
+- Source: [Baseline backtest, real-time test](https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md)
 
 ### The 20-year swing range (the earlier build's rule), side by side
 
@@ -70,7 +70,7 @@ Reproduced exactly from the earlier build's design: 181 of 255 inside, 37 above,
 - Supports: The trade-off between a wide range that rarely misses and a tight one that follows each state's own swings.
 - Does not support: Choosing between them on one test window.
 - Next check: Both rules on the 2026 totals.
-- Source: [Baseline backtest, rule B](https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/baseline_backtest.md)
+- Source: [Baseline backtest, rule B](https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md)
 - Credit: Rule from this tool's earlier build (Housing Reform Estimator v2.0); its counts reproduced in this repository.
 
 ### ADU rates by home value, California city splits
@@ -81,7 +81,7 @@ The range holds a held-out half of California's cities every time without Los An
 - Supports: The tier rates are stable across random halves of California.
 - Does not support: Accuracy in other states, or how many ADUs a new law adds.
 - Next check: A frozen holdout outside California.
-- Source: [ADU tiers and city-split check (docs/evidence/adu_tiers.md)](https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md)
+- Source: [ADU tiers and city-split check (docs/evidence/adu_tiers.md)](https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md)
 - Credit: Split design from the earlier build (v2.0; 953 of 1,000 with Los Angeles in that version).
 
 ### Seattle ADU completions, the earlier build's frozen check
@@ -146,7 +146,7 @@ The middle rate is Portland's first year net of demolitions (1.7 per 1,000 a yea
 - Supports: The range spans the outcomes measured so far.
 - Does not support: A test of transfer, or completions.
 - Next check: A city whose 2026-2027 middle-housing permits are frozen before they are published.
-- Source: [Missing-middle method (docs/methods/missing_middle.md)](https://github.com/rmanacha/permit-horizon/blob/main/docs/methods/missing_middle.md)
+- Source: [Missing-middle method (docs/methods/missing_middle.md)](https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/methods/missing_middle.md)
 
 ### Parking, fees and transit density: borrowed responses
 
@@ -156,7 +156,7 @@ These three reforms use responses measured in other settings; no statewide outco
 - Supports: A transparent mechanism with its sensitivity shown.
 - Does not support: A validated statewide effect of any of the three reforms.
 - Next check: A measured fee or parking change with a comparison group.
-- Source: [Builder response method (docs/methods/builder_response.md)](https://github.com/rmanacha/permit-horizon/blob/main/docs/methods/builder_response.md)
+- Source: [Builder response method (docs/methods/builder_response.md)](https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/methods/builder_response.md)
 
 <!-- narrative below is written by hand; hre validate --ledger keeps it -->
 ## Narrative (written 2026-11-04, Phase 5)

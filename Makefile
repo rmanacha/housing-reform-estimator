@@ -91,6 +91,6 @@ test-web: ## Web checks: unit tests, style and licence rules, the rescale equali
 run:     ## Build the site when Node is installed, then serve web/dist at http://localhost:8080
 	@if command -v npm >/dev/null 2>&1; then $(MAKE) web; \
 	elif [ -f web/dist/index.html ]; then echo "Node not found: serving the web/dist already built"; \
-	else echo "Node is not installed and web/dist does not exist: install Node 22.18+ (https://nodejs.org), or run 'docker compose up', or open https://rmanacha.github.io/permit-horizon/"; exit 1; fi
+	else echo "Node is not installed and web/dist does not exist: install Node 22.18+ (https://nodejs.org), or run 'docker compose up', or open https://rmanacha.github.io/housing-reform-estimator/"; exit 1; fi
 	@echo "Housing Reform Estimator: open http://localhost:$(PORT)/ (Ctrl-C stops the server)"
 	uv run python -m http.server $(PORT) --bind 127.0.0.1 --directory web/dist

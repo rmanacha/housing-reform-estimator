@@ -9,7 +9,7 @@ Phase 6 if it is not done before then).
 
 1. Pick a tester who has not seen Housing Reform Estimator: a teammate, a policy colleague or a friend
    who reads the news. No housing expertise needed. Do not explain the tool first.
-2. Open https://rmanacha.github.io/permit-horizon/ (or `make run` and http://localhost:8080) and
+2. Open https://rmanacha.github.io/housing-reform-estimator/ (or `make run` and http://localhost:8080) and
    choose the tester's own state, or New Hampshire.
 3. Read each question aloud, one at a time. Let them click anywhere. Do not answer for them; if
    they ask a question, write it down and say "what would you look for?".

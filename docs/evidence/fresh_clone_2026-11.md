@@ -6,7 +6,7 @@ A stranger's first run: clone the public repository into an empty folder and use
 
 | Step | Command | Exit | Seconds | What it printed |
 |---|---|---|---|---|
-| Clone | `git clone https://github.com/rmanacha/permit-horizon.git` | 0 | 1 | |
+| Clone | `git clone https://github.com/rmanacha/housing-reform-estimator.git` | 0 | 1 | |
 | Setup | `make setup` | 0 | 2 | downloaded cpython 3.12.13 (23.8 MiB); installed 22 packages |
 | Test | `make test` | 0 | 31 | `322 passed, 2 skipped in 30.13s` |
 | Demo | `make demo` | 0 | 2 | the synthetic state ZZ built from fixtures and run through the baseline and all five reforms |
@@ -32,7 +32,7 @@ ROOT=/path/to/an/empty/folder
 export UV_CACHE_DIR="$ROOT/cache/uv" UV_PYTHON_INSTALL_DIR="$ROOT/cache/python" UV_PYTHON_PREFERENCE=only-managed
 export npm_config_cache="$ROOT/cache/npm"
 cd "$ROOT"
-git clone https://github.com/rmanacha/permit-horizon.git repo
+git clone https://github.com/rmanacha/housing-reform-estimator.git repo
 cd repo
 make setup
 make test
@@ -49,9 +49,9 @@ This Mac has no Docker, so the container path is verified on GitHub's Ubuntu mac
 
 | Job | Result | Started, finished (UTC) | Run |
 |---|---|---|---|
-| test: `scripts/setup.sh`, `uv lock --check`, lint, `scripts/test.sh`, `make demo`, `make web`, `make test-web` on a clean Ubuntu runner | success | 14:39:24, 14:40:11 | https://github.com/rmanacha/permit-horizon/actions/runs/41849728457/job/126642488403 |
-| docker: `docker compose up --build`, requests for the site, the bundle and New Hampshire's results, the engine run inside the container | success | 14:39:25, 14:40:10 | https://github.com/rmanacha/permit-horizon/actions/runs/41849728457/job/126642489050 |
-| CodeQL (Python, JavaScript and TypeScript, Actions) | success | 14:39:26, 14:40:52 | https://github.com/rmanacha/permit-horizon/actions/runs/41849728015 |
+| test: `scripts/setup.sh`, `uv lock --check`, lint, `scripts/test.sh`, `make demo`, `make web`, `make test-web` on a clean Ubuntu runner | success | 14:39:24, 14:40:11 | https://github.com/rmanacha/housing-reform-estimator/actions/runs/41849728457/job/126642488403 |
+| docker: `docker compose up --build`, requests for the site, the bundle and New Hampshire's results, the engine run inside the container | success | 14:39:25, 14:40:10 | https://github.com/rmanacha/housing-reform-estimator/actions/runs/41849728457/job/126642489050 |
+| CodeQL (Python, JavaScript and TypeScript, Actions) | success | 14:39:26, 14:40:52 | https://github.com/rmanacha/housing-reform-estimator/actions/runs/41849728015 |
 
 ## What this does and does not show
 

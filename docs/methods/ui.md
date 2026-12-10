@@ -3,7 +3,7 @@
 The website in `web/` is a static site (Vite 7, React 19, TypeScript, in the Community Solutions design system) that reads the precomputed
 results bundle committed in `web/public/results/` (decisions 25 and 74). It has no server and no
 Python: the model runs ahead of time (`make results-all export`), and the page only reads its
-output. Live copy: https://rmanacha.github.io/permit-horizon/ (deployed by
+output. Live copy: https://rmanacha.github.io/housing-reform-estimator/ (deployed by
 `.github/workflows/pages.yml` on every push to `main`).
 
 ## Run it

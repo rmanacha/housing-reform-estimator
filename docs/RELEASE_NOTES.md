@@ -4,7 +4,7 @@ The build submitted to the Housing Data and Technology Innovation Challenge (spo
 
 Housing Reform Estimator works out how many more homes would get building permits over 2026-2030 if a state passed one of five reforms (ADUs by right, missing middle, transit-oriented density, no parking minimums, fees cut in half), compared with the laws it has today, for every state and DC. Every number carries its unit, its range, its sources and what current state law already provides.
 
-**Open the tool:** https://rmanacha.github.io/permit-horizon/ (no account; nothing to install).
+**Open the tool:** https://rmanacha.github.io/housing-reform-estimator/ (no account; nothing to install).
 
 ## What's in this release
 
@@ -16,7 +16,7 @@ Housing Reform Estimator works out how many more homes would get building permit
 ## Check it yourself
 
 ```bash
-git clone https://github.com/rmanacha/permit-horizon.git && cd permit-horizon
+git clone https://github.com/rmanacha/housing-reform-estimator.git && cd housing-reform-estimator
 make setup     # the exact Python environment from uv.lock
 make test      # the automated tests, offline
 make run       # build the website and serve it at http://localhost:8080

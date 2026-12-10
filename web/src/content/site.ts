@@ -1,6 +1,6 @@
 // Fixed site text that is not a model result (edit freely; numbers never live here).
-export const REPO_URL = 'https://github.com/rmanacha/permit-horizon';
-export const SITE_URL = 'https://rmanacha.github.io/permit-horizon/';
+export const REPO_URL = 'https://github.com/rmanacha/housing-reform-estimator';
+export const SITE_URL = 'https://rmanacha.github.io/housing-reform-estimator/';
 export const doc = (path: string) => `${REPO_URL}/blob/main/${path}`;
 
 export const TEAM = [

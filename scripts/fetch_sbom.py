@@ -6,7 +6,7 @@ GitHub builds the SBOM from the lock files it finds in the repository (uv.lock,
 web/package-lock.json and the workflow files). The "Export SBOM" button on the repository's
 Insights > Dependency graph page downloads exactly this SPDX 2.3 JSON document; for a public
 repository the same document is served without a sign-in at
-https://api.github.com/repos/rmanacha/permit-horizon/dependency-graph/sbom (wrapped in
+https://api.github.com/repos/rmanacha/housing-reform-estimator/dependency-graph/sbom (wrapped in
 {"sbom": ...}). This script saves the inner document to docs/sbom/sbom.spdx.json.
 
 Run it after the dependency graph has caught up with the latest push (the repository's
@@ -26,7 +26,7 @@ sys.path.insert(0, str(REPO / "src"))
 
 from hre.data import net
 
-API = "https://api.github.com/repos/rmanacha/permit-horizon/dependency-graph/sbom"
+API = "https://api.github.com/repos/rmanacha/housing-reform-estimator/dependency-graph/sbom"
 OUT = REPO / "docs" / "sbom" / "sbom.spdx.json"
 
 

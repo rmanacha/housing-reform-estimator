@@ -34,8 +34,8 @@ from hre.current_law.schema import REVIEW_STATUSES
 from hre.data import net
 from hre.model.run import OUTCOMES, validate_results
 
-SITE = "https://rmanacha.github.io/permit-horizon/"
-RELEASE_API = "https://api.github.com/repos/rmanacha/permit-horizon/releases/tags/v1.0.0-submission"
+SITE = "https://rmanacha.github.io/housing-reform-estimator/"
+RELEASE_API = "https://api.github.com/repos/rmanacha/housing-reform-estimator/releases/tags/v1.0.0-submission"
 # The seven documents a reviewer reads, with the headings each must keep (the starter template's).
 DOCS = {
     "README.md": ["Command contract", "Documentation", "Team", "License"],

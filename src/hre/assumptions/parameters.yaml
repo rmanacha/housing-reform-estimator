@@ -73,7 +73,7 @@ parameters:
     direction: 0
     sources:
       - title: Housing Reform Estimator baseline backtest (docs/evidence/baseline_backtest.md)
-        url: https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/baseline_backtest.md
+        url: https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md
         locator: "Method comparison table (origins 1999-2020, 1,122 state-origin runs)"
         accessed: "2026-11-03"
     citation: >-
@@ -106,7 +106,7 @@ parameters:
     direction: 1
     sources:
       - title: Housing Reform Estimator baseline backtest (docs/evidence/baseline_backtest.md, this document)
-        url: https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/baseline_backtest.md
+        url: https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md
         locator: "Band rule A: estimation table, origins 1990-2015 (1,326 state-origin runs)"
         accessed: "2026-11-03"
       - title: Census Building Permits Survey, state annual files 1980-2025
@@ -146,7 +146,7 @@ parameters:
     direction: 0
     sources:
       - title: Housing Reform Estimator baseline backtest (docs/evidence/baseline_backtest.md), band rule B
-        url: https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/baseline_backtest.md
+        url: https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md
         locator: "Section 3 (origins 2000, 2005, 2010, 2015, 2020) and section 4 (origins 2016-2020)"
         accessed: "2026-11-03"
       - title: Census Building Permits Survey, state annual files 1980-2025
@@ -522,7 +522,7 @@ parameters:
     direction: 0
     sources:
       - title: Housing Reform Estimator v2.0 (this tool's earlier build), assumptions/fees.yaml (inherited assumption)
-        url: https://github.com/rmanacha/permit-horizon/blob/main/docs/methods/builder_response.md
+        url: https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/methods/builder_response.md
         locator: "register entry stock_realization_share (payload, build v2.0-a3d61961fd76)"
         accessed: "2026-11-03"
     citation: >-
@@ -686,7 +686,7 @@ parameters:
     direction: 0
     sources:
       - title: Housing Reform Estimator v2.0 (this tool's earlier build), policy cases
-        url: https://github.com/rmanacha/permit-horizon/blob/main/docs/methods/cases.md
+        url: https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/methods/cases.md
         locator: "case text: 'no activity during the delay, then a constant rate from the source evidence'"
         accessed: "2026-11-03"
     citation: >-
@@ -720,7 +720,7 @@ parameters:
         locator: "place summary level 160, B25077_E001 and B25024_E002"
         accessed: "2026-11-03"
       - title: Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)
-        url: https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md
+        url: https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md
         locator: "tier table and city-split check"
         accessed: "2026-11-03"
     citation: >-
@@ -752,7 +752,7 @@ parameters:
         locator: "place summary level 160, B25077_E001 and B25024_E002"
         accessed: "2026-11-03"
       - title: Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)
-        url: https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md
+        url: https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md
         locator: "tier table and city-split check"
         accessed: "2026-11-03"
     citation: >-
@@ -784,7 +784,7 @@ parameters:
         locator: "place summary level 160, B25077_E001 and B25024_E002"
         accessed: "2026-11-03"
       - title: Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)
-        url: https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md
+        url: https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md
         locator: "tier table and city-split check"
         accessed: "2026-11-03"
     citation: >-
@@ -816,7 +816,7 @@ parameters:
         locator: "place summary level 160, B25077_E001 and B25024_E002"
         accessed: "2026-11-03"
       - title: Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)
-        url: https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md
+        url: https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md
         locator: "tier table and city-split check"
         accessed: "2026-11-03"
     citation: >-
@@ -848,7 +848,7 @@ parameters:
         locator: "place summary level 160, B25077_E001 and B25024_E002"
         accessed: "2026-11-03"
       - title: Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)
-        url: https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md
+        url: https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md
         locator: "tier table and city-split check"
         accessed: "2026-11-03"
     citation: >-
@@ -884,7 +884,7 @@ parameters:
         locator: "place summary level 160, B25077_E001 and B25024_E002"
         accessed: "2026-11-03"
       - title: Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)
-        url: https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md
+        url: https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md
         locator: "tier table and city-split check"
         accessed: "2026-11-03"
     citation: >-
@@ -920,7 +920,7 @@ parameters:
         locator: "place summary level 160, B25077_E001 and B25024_E002"
         accessed: "2026-11-03"
       - title: Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)
-        url: https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md
+        url: https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md
         locator: "tier table and city-split check"
         accessed: "2026-11-03"
     citation: >-
@@ -956,7 +956,7 @@ parameters:
         locator: "place summary level 160, B25077_E001 and B25024_E002"
         accessed: "2026-11-03"
       - title: Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)
-        url: https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md
+        url: https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md
         locator: "tier table and city-split check"
         accessed: "2026-11-03"
     citation: >-
@@ -992,7 +992,7 @@ parameters:
         locator: "place summary level 160, B25077_E001 and B25024_E002"
         accessed: "2026-11-03"
       - title: Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)
-        url: https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md
+        url: https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md
         locator: "tier table and city-split check"
         accessed: "2026-11-03"
     citation: >-
@@ -1289,7 +1289,7 @@ parameters:
     direction: 0
     sources:
       - title: Housing Reform Estimator method note, missing middle (market adjustment, a team convention)
-        url: https://github.com/rmanacha/permit-horizon/blob/main/docs/methods/missing_middle.md
+        url: https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/methods/missing_middle.md
         locator: "market adjustment = clip((county_value / source_city_value) ^ gamma, 0.5, 1.5)"
         accessed: "2026-11-03"
     citation: >-
