@@ -332,9 +332,27 @@
    "section": "The five reforms"
   },
   {
+   "id": "state-page",
+   "term": "State page",
+   "definition": "The page for one state, the simple tier: the baseline, one chart of the five reforms in permits with a plain line under each bar, what moves the numbers, what the tool cannot say, four buttons. It carries no tags and no unit but permits; every number on it is defended one click down on the reform page.",
+   "section": "The website"
+  },
+  {
+   "id": "reform-page",
+   "term": "Reform page",
+   "definition": "One page per reform and state, the detail tier, reached by \"How we got this number\": the number by year, the engine's sentences, how it's built, what's already law with the statute's quotes, what matters most, the reader's own assumptions, the limits.",
+   "section": "The website"
+  },
+  {
+   "id": "reading-line",
+   "term": "Reading line",
+   "definition": "The sentence under a reform's bar on the state page: a fixed description of the reform, then a clause written from the current-law register saying what the state already has (\"already has 3 of the 4 parts\", \"None of this is New Hampshire law today\", \"We haven't checked Washington's law for this reform\").",
+   "section": "The website"
+  },
+  {
    "id": "tour",
    "term": "Tour",
-   "definition": "Five stops on New Hampshire, about three minutes, opened by the Take the tour button on the Explore page or by a link ending in tour=1. Each stop outlines one element and explains how to read it; Next, Done and the Escape key move through it, and nothing is stored in your browser.",
+   "definition": "Five stops on New Hampshire, about three minutes, opened by the Show me around button on the state page or by a link ending in tour=1. Each stop outlines one element and explains how to read it; Next, Done and the Escape key move through it, and nothing is stored in your browser.",
    "section": "The website"
   }
  ]

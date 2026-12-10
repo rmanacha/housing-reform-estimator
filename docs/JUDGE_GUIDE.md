@@ -31,8 +31,8 @@ Where each part of the challenge is answered: a file in this repository, a secti
 
 | What a judge looks for | Where it is answered |
 |---|---|
-| A clear interface | The website's [Explore page](https://rmanacha.github.io/permit-horizon/#/explore?st=NH), a scan page: one state, its baseline, the ranked table, then one slim card per reform with its law check; the [five-stop tour](https://rmanacha.github.io/permit-horizon/#/explore?st=NH&tour=1) (about three minutes) explains how to read it |
-| Easy comparison of scenarios | The ranked compare table and range chart at the top of the scan page (increments in permits over 2026-2030, flip warnings); the [one-page brief](https://rmanacha.github.io/permit-horizon/#/brief?st=NH); the Policy Scenario Comparison |
+| A clear interface | The website reads in two tiers. The [state page](https://rmanacha.github.io/permit-horizon/#/explore?st=NH), written for a reader with no training: the baseline, one chart of the five reforms in permits with a plain line under each bar, what moves the numbers, what the tool cannot say; the [reform page](https://rmanacha.github.io/permit-horizon/#/scenario?st=NH&sc=adu) behind each bar's "How we got this number" holds the arithmetic, the law check with its quotes and the controls; the [five-stop tour](https://rmanacha.github.io/permit-horizon/#/explore?st=NH&tour=1) (about three minutes) walks both |
+| Easy comparison of scenarios | The ranked chart on the state page (five bars in permits over 2026-2030 on one scale, the range as a line, one small line when the order flips between assumption sets, "All five together" with its overlap rule one click away); the [one-page brief](https://rmanacha.github.io/permit-horizon/#/brief?st=NH); the Policy Scenario Comparison |
 | Clear labels, instructions and outputs | Every number carries its outcome label; CSV and JSON downloads with an outcome column; [the website note](methods/ui.md) |
 | Fast and stable | A static site with no server and no model in the browser; phone width supported; the equality test in `make test-web` |
 | Plain-language terms | The glossary beside each term and on the [Methods and limits page](https://rmanacha.github.io/permit-horizon/#/methods); [docs/GLOSSARY.md](GLOSSARY.md) |
@@ -51,7 +51,7 @@ Where each part of the challenge is answered: a file in this repository, a secti
 
 | What a judge looks for | Where it is answered |
 |---|---|
-| What drives the differences | Policy Scenario Comparison, "What Drives the Differences"; "the assumption that moves this most" on every reform card |
+| What drives the differences | Policy Scenario Comparison, "What Drives the Differences"; "What moves these numbers most" on the state page and the tornado on every reform page |
 | Which assumptions matter most, with evidence | Policy Scenario Comparison, "Which Assumptions Matter Most" (every single assumption that reorders the top two reforms in each state); the tornado |
 | What the model can't say, and where it applies | [Limits](methods/limits.md) on the website's Methods and limits page; Policy Scenario Comparison, "What the Tool Cannot Say"; Overview, "Intended Users and Appropriate Use Cases" |
 | Works for states with thin data | All 50 states and DC run from national public data; New Hampshire, with no usable parcel data and little transit, is a showcase state on the national path; state parcel data are optional and used only within 30% of the Census count |
@@ -62,7 +62,7 @@ Where each part of the challenge is answered: a file in this repository, a secti
 |---|---|
 | Outcome labels | Every number in `web/public/results/` carries one (permits, net permits, completed homes, homes added to the stock, cost-response permits); [the website note](methods/ui.md), "Rules the code enforces"; `make check` verifies the bundle |
 | The register-default increment | The headline case: the newly affected share comes from the state's current law, with the reform's phase-in and no delay ([cases](methods/cases.md); the case picker on Explore) |
-| The current-law register | `src/hre/current_law/{ST}.yaml` (51 files, 63 entries); [how a strength is set](methods/current_law.md); the generated tables in the Overview; the law card on each [scenario page](https://rmanacha.github.io/permit-horizon/#/scenario?st=AZ&sc=adu) |
+| The current-law register | `src/hre/current_law/{ST}.yaml` (51 files, 63 entries); [how a strength is set](methods/current_law.md); the generated tables in the Overview; "What's already law" on each [reform page](https://rmanacha.github.io/permit-horizon/#/scenario?st=AZ&sc=adu) |
 | Frozen check: Austin ADU permits, 2023-2025 | `validation/austin_adu_2023_2025/`: `protocol.json`, its SHA-256 in `protocol.sha256` (`a936174a1f8b321806c6fc648d6610a1ac82350c47db9a13e1d29db232fcfce9`, committed in `199a908`), and `result.json` (a miss: 117 permits a year against 139 to 1,217) |
 | Frozen check: every state's 2026 permits | `validation/bps_2026_states/`: `protocol.json` and its SHA-256 (`d54a5013e7fb771f87e978a94f70cc636023bb77b339d476c7208cb40ccf85fc`, committed in `199a908`); pending until the Census posts the 2026 file in 2027 |
 | Frozen check: Seattle ADU completions (a teammate's prototype) | The hash as reported, `b2a1649b5bc2c74c018321279f90dc866d4b89e88bb16f1fd554ee654dbf4259`; the protocol lives in that prototype's archive, which isn't in this repository |

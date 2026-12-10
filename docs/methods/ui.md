@@ -16,40 +16,55 @@ output. Live copy: https://rmanacha.github.io/permit-horizon/ (deployed by
 | `make test-web` | The web tests (below), then the equality test against `hre run --set`. |
 | `docker compose up` | Builds the image (Node builds the site, Python serves it, the engine is installed) and serves http://localhost:8080. Verified in CI on every push (job `docker`). |
 
+## Two tiers
+
+The site reads in two tiers. The **state page** (`#/explore?st=XX`) is the simple tier, written for an
+entry-level employee in any field: one baseline, one chart of the five reforms in permits, one plain
+line under each bar, one line for all five together, what moves the numbers, what the tool cannot say,
+four buttons. It carries no status tags, no law chips, no unit but permits and no model vocabulary. The
+**reform page** (`#/scenario?st=XX&sc=YY`) is the detail tier, one page per reform, where every number
+on the state page is defended: the year-by-year chart, the formula and the three layers, the law check
+with the statute's quotes, the tornado, the reader's own assumptions, the limits. Nothing was deleted
+in the move from one page to two tiers; everything that defends a number sits one click down, behind
+the chip "How we got this number".
+
 ## The six pages
 
 Every page reads the same view from the address bar, so a copied link restores it:
-`#/<page>?st=NH&sc=adu&case=50-1&set=builder_response_override:high,fee_cut_share:0.3&show=adu,fees`
-(state, reform, case, assumption choices, reforms shown).
+`#/<page>?st=NH&sc=adu&case=50-1&set=builder_response_override:high,fee_cut_share:0.3`
+(state, reform, case, assumption choices); `at=<section>` scrolls to a section of the reform or Methods
+page once it has rendered and is then dropped from the link.
 
 | Page | What it shows | Bundle keys |
 |---|---|---|
-| **Explore** (the scan page) | Without a state: every state's baseline and package (from `index.json`). With a state, top to bottom: the baseline card (middle, range, `band_rule.reading` and `reading_history`) with the Census housing-unit cross-check (never added); the compare table and its range chart (increments ranked, all in permits over 2026-2030; a warning row for every pair whose order flips at the low or high end; the package as an unranked illustration with its rules); the case picker; then one slim card per reform: the increment in permits with its years, range, status badge and share of the baseline; the law check (a lead sentence from the register's feature statuses, coverage share and strength, one line per benchmark feature with its status in words, the limits on the features not in law, the review tag; "No law check on file" where the register has no entry); and a fold holding the three layers (benchmark in its own unit, increment, total, the ADU completed-homes equivalent), the assumption that moves the result most (`tornado[0]`) and the result under the user's assumptions; and downloads. | `baseline`, `cross_check.housing_units_pep`, `scenarios.*.{benchmark, increment, total, cases, tornado, factors.notes}`, `combined`, `registers.json` `current_law` |
-| **Scenario detail** | The formula and exposure; every assumption that moves the result, with low/middle/high controls, a value box where the page can compute any value, its source, locator, grade, confidence and arithmetic; the result under the user's assumptions and how it was computed; the increment by year; the cases table (25/50/100% by 0/1/2-year delay, plus "starts after the five years" and "no change") with each case's assumption sentences; joint favorable and unfavorable cases; the tornado (ADU permits per completion labeled as a unit conversion); what the law already allows (statute, quote, effective date, link, the law-check lead sentence and the equal-weights assumption, the feature table with status words and sources, strength, review status); the parking and fee geography check; diagnostics; limits. | `scenarios.*`, `registers.json` `assumptions` and `current_law` |
+| **Explore** (the state page) | Without a state: two sentences, the tour and every state's baseline (from `index.json`). With a state, top to bottom: a navy banner with the baseline (`baseline.state`, the range, a link to Validation); "Which reform adds the most?", the five reforms ranked by their middle increment (`rankIncrements`), each a bar on one shared scale with a thin low-to-high line, "+middle" ("about 0" below 50 permits), the range, and the chip "How we got this number" to the reform page; under each bar a reading line: the reform's fixed description from `web/src/content/readings.md` plus a law clause written from the register's feature statuses, coverage share and strength (`lawClause`: "We haven't checked Washington's law for this reform..." where no file covers the reform, "None of this is Indiana law today", "... but not the main one ...", "already has 3 of the 4 parts", "... in the 72% of the state its law reaches"), plus a note where a bundle field supports it (the widest range for fees; very few or no transit stops); one small line when the ranking flips between the low, middle and high sets; "All five together" with a link to the Methods page's package section; "What moves these numbers most" (each reform's `tornado[0]` as a plain phrase from `web/src/content/movers.md`); "What this can't tell you" (three fixed lines and a link to the full list); four buttons (Assumptions and data, the brief, the downloads, the tour); a footer line. If the reader changed an assumption or chose a case on another page, one note above the chart says so with a reset, and the bars show the adjusted middle where the page can compute it. | `baseline`, `scenarios.*.{increment, tornado, factors.exposure, diagnostics}`, `combined`, `registers.json` `current_law` |
+| **Scenario detail** (the reform page) | A breadcrumb back to the state page, the reform tabs, an "On this page" list, then in order: the number ("277 more homes permitted over 2026-2030 (41 to 1,556)", the case, the increment by year); in words (the engine's narrative sentences, unchanged); how it's built (the formula, exposure, years, the three layers: benchmark in its own unit, increment with its status tag and the ADU completed-homes equivalent, total, the conversion to permits); what's already law (the lead sentence, the checklist with status tags, the limitation lines, the review tag, then the statute card with its quote, effective date, the equal-weights sentence, the feature table with every quote and source, and the strength; "No law check on file" where the register has no entry); what matters most (the tornado); try your own assumptions (every assumption with low/middle/high controls and a value box where the page can compute any value, with source, locator, grade, confidence and arithmetic; the result under the reader's assumptions and how it was computed; the cases table, 25/50/100% by 0/1/2-year delay plus "starts after the five years" and "no change", with each case's assumption sentences; the joint favorable and unfavorable cases); this reform's limits, with the share of the baseline; the parking and fee geography check and other diagnostics. | `scenarios.*`, `registers.json` `assumptions` and `current_law` |
 | **Assumptions and data** | The full register with level selectors; every data source for the state (vintage, licence, access date, download folders, manifest); parcel data (the Utah and Arizona county counts and the New Hampshire terms question, `docs/methods/adapters.md`); sources downloaded and excluded (the Address Count Listing Files); the county housing-unit estimates with their caveat. | `registers.json` `assumptions`, `sources`; `meta.vintages`; `cross_check` |
-| **Methods and limits** | The no-language-model statement (read from `meta.json`), one formula line per estimate, how the page computes changes, what the tool cannot tell you (`docs/methods/limits.md`), the states with current-law files, and the glossary (`docs/GLOSSARY.md`). | `no_llm`, `baseline.method`, `scenarios.*.formula` |
-| **Validation** | The backtest: coverage by period (hits, above, below), the real-time test, the history reading; the 20-year swing range under its own heading, never on the headline (decision 69); the validation ledger (every check, its evidence class, prediction and result, `docs/evidence/validation.md`). | `band_rule.coverage_by_period`, `coverage_realtime`, `baseline.alternative_band`, `registers.json` `validation_ledger` |
+| **Methods and limits** | The no-language-model statement (read from `meta.json`), one formula line per estimate, why all five together is less than the sum (the package's rules and limits; the state page's "Why" lands here), how the page computes changes, what the tool cannot tell you (`docs/methods/limits.md`; the state page's "full list of limits" lands here), the states with current-law files, and the glossary (`docs/GLOSSARY.md`). | `no_llm`, `baseline.method`, `scenarios.*.formula`, `combined.rules`, `combined.limits` |
+| **Validation** | The backtest: coverage by period (hits, above, below), the real-time test, the history reading, the baseline's method line, and the Census housing-unit cross-check (homes added since April 2020, shown beside the forecast, never added to it); the 20-year swing range under its own heading, never on the headline (decision 69); the validation ledger (every check, its evidence class, prediction and result, `docs/evidence/validation.md`). | `band_rule.coverage_by_period`, `coverage_realtime`, `baseline.method`, `cross_check.housing_units_pep`, `baseline.alternative_band`, `registers.json` `validation_ledger` |
 | **About** | Team and credits, the build (commit, schema versions, register fingerprint, the state's build id, vintages), how to run it, links to the documents, licence and privacy. | `meta.json`, `meta.build_id` |
 
-A printable one-page brief (`#/brief`) and three downloads (the view as CSV and JSON; the county
-table in long form with `outcome` and `caveats` columns) sit on Explore. Downloads are built in
-the browser; nothing is sent anywhere.
+A printable one-page brief (`#/brief`: the baseline, the five increments with their ranges and the
+package, the key assumptions, the cannot-say list, the sources) and three downloads (the page's
+numbers as CSV and JSON; the county table in long form with `outcome` and `caveats` columns) sit
+behind the state page's buttons. Downloads are built in the browser; nothing is sent anywhere.
 
 ## The tour
 
-Five stops on New Hampshire, about three minutes, in the order the Explore page reads: the baseline
-and its range; the compare table and its flip warning; one card's law check (the feature checklist
-and its review tag); the same card's three layers, in the fold the tour opens; the validation ledger
-with a miss and a link to the limits. **Take the tour** on the
-Explore page opens `#/explore?st=NH&tour=1`. The stop lives in the address bar (`tour=N`), never in
-cookies or browser storage, so a link opens the tour at any stop, and closing it (Done or Escape)
-drops the parameter. Each stop outlines one element (`data-tour="..."` in the page markup), scrolls
-to it and moves focus to a dialog with the stop's title and text, so screen readers read it; Next,
-Done and Escape work from the keyboard. On phones the panel is a sheet at the bottom of the screen,
-under the outlined element. The tour explains how to read the tool and never argues for a reform;
-the result sentences on the cards stay the engine's. The text is `web/src/content/tour.md`
-(`cd web && npm run content` turns it into `tour.json`), and `scripts/content.test.mjs` checks that
-every stop's element exists on its page and that the text carries no internal wording.
+Five stops on New Hampshire, about three minutes, in the order the state page reads and then one
+step down: the banner and its range; the chart of five bars and the line about the order; one
+reform's reading line and its chip (ADUs); the reform page's "What's already law" section (a
+cross-page stop); the validation ledger with a miss and a link to the limits. **Show me around** on
+the landing and the state page opens `#/explore?st=NH&tour=1`. The stop lives in the address bar
+(`tour=N`), never in cookies or browser storage, so a link opens the tour at any stop, and closing it
+(Done or Escape) drops the parameter. Each stop outlines one element (`data-tour="..."` in the page
+markup), scrolls to it and moves focus to a dialog with the stop's title and text, so screen readers
+read it; Next, Done and Escape work from the keyboard. On phones the panel is a sheet at the bottom
+of the screen, under the outlined element. The tour explains how to read the tool and never argues
+for a reform; the result sentences on the reform page stay the engine's. The text is
+`web/src/content/tour.md` (`cd web && npm run content` turns it into `tour.json`), and
+`scripts/content.test.mjs` checks that every stop's element exists on its page, that the stops follow
+the page order, and that the text carries no internal wording.
 
 ## Rules the code enforces
 
@@ -74,7 +89,9 @@ every stop's element exists on its page and that the text carries no internal wo
   Sky, range lines in Navy, a solid baseline), the value as text on every bar, a hover readout,
   and a table view. The palette was checked with the dataviz validator: Sky is 2.3:1 on white and
   Lime too light to read as a mark, so the text labels and table carry the numbers and the
-  combined package is tagged in the compare table rather than drawn as a bar (decision 89).
+  combined package is a line of text rather than a bar (decision 89). The state page's five bars
+  are one small SVG per row on a shared scale, with the number, the range and the reading line as
+  text in the same row, so the row is the table view.
 - **Licences**: every npm package, on every platform, must be MIT, ISC, BSD or Apache-2.0
   (`scripts/licenses.test.mjs` reads `package-lock.json`). `npx license-checker --summary` on the
   installed tree on 2026-11-03: MIT 19, Apache-2.0 2, ISC 1, BSD-3-Clause 1 (23 packages, plus the
@@ -126,10 +143,14 @@ it writes `results/XX.json` with the same layout.
 
 Results sentences come from the bundle (fixed templates in `src/hre/model/drivers.py`). Site
 text that is not a result lives in Markdown: the glossary in `docs/GLOSSARY.md`, the limits in
-`docs/methods/limits.md` and the tour's stops in `web/src/content/tour.md`, turned into
-`web/src/content/*.json` by `cd web && npm run content` (`scripts/content.test.mjs` fails when they
-drift). Team, credits and document links are in
-`web/src/content/site.ts`.
+`docs/methods/limits.md`, the tour's stops in `web/src/content/tour.md`, the benchmark features'
+labels in `web/src/content/features.md`, the state page's reading line per reform in
+`web/src/content/readings.md` and the plain phrase for each assumption that tops a tornado in
+`web/src/content/movers.md`, turned into `web/src/content/*.json` by `cd web && npm run content`
+(`scripts/content.test.mjs` fails when they drift, when a reform has no reading line, or when a
+top-mover id in the bundle has no phrase). The law clause under each bar is templated in
+`web/src/lib/viewmodel.ts` from the register's fields, never written by hand. Team, credits and
+document links are in `web/src/content/site.ts`.
 
 ## Tests (`make test-web`)
 
@@ -137,7 +158,7 @@ drift). Team, credits and document links are in
 |---|---|
 | `src/engine/rescale.test.ts` | the rescale reproduces every tornado bar and grid cell in all 51 states; interpolation, typed values, cases, the county-scoped factor, the command text |
 | `src/data/bundle.test.ts` | every committed bundle file has the keys and types the site reads |
-| `src/lib/viewmodel.test.ts`, `route.test.ts`, `format.test.ts`, `downloads.test.ts` | cases, rankings and flip warnings; share links round-trip and the tour link opens the tour; number formats and labels; every download row has an outcome |
-| `scripts/style_rules.test.mjs`, `licenses.test.mjs`, `content.test.mjs` | no inline styles or stray colors; permissive licences only; glossary, limits and tour in step with their Markdown, every tour stop's element on its page |
+| `src/lib/viewmodel.test.ts`, `route.test.ts`, `format.test.ts`, `downloads.test.ts` | cases, rankings, the flips line, the state page's law clause on five register branches and its reading notes; share links round-trip, the tour link opens the tour and `at=` names a section; number formats and labels; every download row has an outcome |
+| `scripts/style_rules.test.mjs`, `licenses.test.mjs`, `content.test.mjs` | no inline styles or stray colors; permissive licences only; glossary, limits, tour, features, readings and movers in step with their Markdown, every tour stop's element on its page and the stops in page order, a reading line per reform and a phrase per top mover, and the state page free of the detail tier's tags and controls |
 | `scripts/ds_props.test.mjs`, `fonts.test.mjs` | the design-system port keeps the system's props; the fonts are the manifest's files with their licences |
 | `scripts/rescale_equality.mjs` | the page's arithmetic against `hre run --set` |

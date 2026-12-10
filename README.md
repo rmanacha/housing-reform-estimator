@@ -14,13 +14,13 @@ The five reforms, as the challenge defines them:
 
 Pick a state and you get a baseline first: the permits it would issue over 2026-2030 if nothing changes. New Hampshire's is 24,250, with a range of 12,991 to 38,616. The range is as wide as history says it should be: in 80% of past five-year periods, the actual total landed inside a range that wide. It comes from history and carries no probability.
 
-Then one card per reform, each in three layers. The **benchmark** is what the reform produced where it was tried, scaled to your state (for ADUs, California's rate on New Hampshire's homes: about 1,700 finished homes). The **increment** is how much of that would be new, given what your state's law already allows: 277 permits for New Hampshire. The **total** is the baseline plus the increment. Every number carries its unit and its own low and high.
+Then one bar per reform, ranked, with how many more homes it would get permitted and one plain line under it. Behind each bar, "How we got this number" opens the reform's own page, where the number comes in three layers. The **benchmark** is what the reform produced where it was tried, scaled to your state (for ADUs, California's rate on New Hampshire's homes: about 1,700 finished homes). The **increment** is how much of that would be new, given what your state's law already allows: 277 permits for New Hampshire. The **total** is the baseline plus the increment. Every number carries its unit and its own low and high.
 
-Current law works like a dimmer switch. New Hampshire's ADU law already has three of the four features of the benchmark reform, so only a quarter of it would be new, and the card says so, with the statute quoted and linked. A state with no law gets the full reform. A state with the same law gets zero.
+Current law works like a dimmer switch. New Hampshire's ADU law already has three of the four features of the benchmark reform, so only a quarter of it would be new; the line under the bar says so, and the reform page quotes and links the statute. A state with no law gets the full reform. A state with the same law gets zero.
 
 What the tool can't tell you: which towns will build, what happens to prices or rents, or how likely any one number is. Permits aren't finished homes, and every estimate stops at 2030. The Validation page lists every check we ran against real places, including the one that missed.
 
-Where to click first: open the site, press **Take the tour** (five stops on New Hampshire, about three minutes), then pick your own state at the top of the page.
+Where to click first: open the site, press **Show me around** (five stops on New Hampshire, about three minutes), then pick your own state at the top of the page.
 
 A statewide housing reform estimator. Permit Horizon estimates how many more homes would get building permits over 2026-2030 if a state passed one of five reforms (accessory dwelling units by right, missing middle, transit-oriented density, no parking minimums, development fees cut in half), compared with the laws it has today. It covers all 50 states and DC, gives every number with its unit and a low-to-high range, and shows the source, the page and the arithmetic behind every assumption. Built for state legislators and their staff, for the Housing Data and Technology Innovation Challenge.
 
@@ -34,9 +34,9 @@ Every reform comes out in three layers, each with its unit (its outcome label):
 
 ## A ten-minute tour for reviewers
 
-1. **Every state at once** (1 minute). Open the site: each state's no-change baseline and the five reforms together.
-2. **Pick New Hampshire** (2 minutes): [#/explore?st=NH](https://rmanacha.github.io/permit-horizon/#/explore?st=NH). The baseline (24,250 permits over 2026-2030, with its range from history and the Census housing-unit estimates beside it) and a card per reform in three layers.
-3. **Compare** (1 minute). Further down the same page, the five increments ranked in permits, with a warning wherever the order changes between the low, middle and high assumption sets.
+1. **Every state at once** (1 minute). Open the site: each state's no-change baseline.
+2. **Pick New Hampshire** (2 minutes): [#/explore?st=NH](https://rmanacha.github.io/permit-horizon/#/explore?st=NH). The baseline (24,250 permits over 2026-2030, with its range from history) in the banner, then the five reforms ranked in permits, one bar each with a plain line under it saying what the reform asks for and what New Hampshire already has.
+3. **Compare** (1 minute). The same chart: a small line says where the order changes between the low, middle and high assumption sets, and "All five together" is less than the sum because the reforms overlap. "How we got this number" on any bar opens the reform's page.
 4. **Change an assumption** (2 minutes): [#/scenario?st=NH&sc=fees&set=builder_response_override:high](https://rmanacha.github.io/permit-horizon/#/scenario?st=NH&sc=fees&set=builder_response_override:high). The fee cut with the builder response at its high end: the increment recomputes exactly in the page (934 to 3,535 permits), the tornado shows which assumption matters most, and every assumption shows its source and arithmetic.
 5. **What the law already does** (1 minute): [#/scenario?st=NH&sc=adu](https://rmanacha.github.io/permit-horizon/#/scenario?st=NH&sc=adu). New Hampshire's ADU statute, quoted and linked, feature by feature against the benchmark: strength 0.75, so a quarter of the reform would be new.
 6. **Data** (1.5 minutes): [#/data?st=NH](https://rmanacha.github.io/permit-horizon/#/data?st=NH). The full assumption register, every source with its release and licence, and the source we downloaded and then excluded.
