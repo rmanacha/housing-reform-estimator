@@ -1,0 +1,23 @@
+{
+ "what": "Brand assets of Community Solutions shown on the site: the wordmark in the header lockup on every page, and one geometric motif (the quarter-circle block, in Lemon, on the Navy fields of the landing and the reform page). Served from the site itself so the page makes no third-party request.",
+ "source": "The Community Solutions Design System, 2026 brand refresh: project/assets/logos/cs-wordmark-sky.png and project/assets/graphics/motifs/quarter-block.svg, supplied by the Comms team.",
+ "permission": "Cleared for this site by Rishabh Manacha, Team Leader, Community Solutions, 2026-12-10.",
+ "license": "These files are brand assets of Community Solutions and are not licensed under the Apache License, Version 2.0 (its section 6 grants no trademark licence); see NOTICE at the repository root. They are committed byte for byte as supplied: not re-exported, cropped, minified or reformatted.",
+ "added": "2026-12-10",
+ "files": {
+  "cs-wordmark-sky.png": {
+   "what": "The stacked COMMUNITY SOLUTIONS wordmark in Sky on a transparent background.",
+   "bytes": 53310,
+   "sha256": "4c3949f4ce7a86fb34fbb42f7eebc9e8826531fefdff5fab7690bedca473b91b",
+   "pixels": "1200 x 358",
+   "shown": "32 px tall in the header, as an <img> with alt text; not a link."
+  },
+  "quarter-block.svg": {
+   "what": "The quarter-circle block from the motif sheet, clipped by its viewBox; every fill is currentColor, so a CSS mask gives it a token color. It carries a content-credential <metadata> block and ends without a trailing newline.",
+   "bytes": 25985,
+   "sha256": "509278d3484d7f91bf98a963f81922df5489121d906393d5c9d2e0e15a07277f",
+   "viewBox": "1170.2 95.6 101.3 99.9",
+   "shown": "As a CSS mask filled with Lemon, 56 px on the landing's Navy band and 44 px in the reform page's number block; nowhere else."
+  }
+ }
+}

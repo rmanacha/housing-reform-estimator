@@ -4,6 +4,15 @@ Copyright 2026 Community Solutions
 This product includes software developed for the Housing Data and Technology
 Innovation Challenge.
 
+Trademarks and brand assets. The name Community Solutions, the Community
+Solutions wordmark (web/public/brand/cs-wordmark-sky.png) and the geometric
+motif (web/public/brand/quarter-block.svg) are brand assets of Community
+Solutions. They are included so the published site carries the organization's
+mark. They are not licensed under the Apache License, Version 2.0 (see its
+section 6), and nothing in this repository grants a right to use them in other
+work or to suggest Community Solutions' endorsement. Everything else in this
+repository is under the Apache License, Version 2.0.
+
 This NOTICE file is required by the Apache License, Version 2.0. If you keep
 the default Apache-2.0 license, list here any third-party attributions that
 their licenses require you to reproduce (for example, code you adapted from

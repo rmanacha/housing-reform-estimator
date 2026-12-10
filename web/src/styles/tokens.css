@@ -266,4 +266,17 @@
   --bar-name-w: 200px;
   --bar-num-w: 190px;
   --bar-h: 28px;
+
+  /* the header lockup (the wordmark, a hairline, the name) and the nav */
+  --header-pad: 14px;
+  --wordmark-h: 32px;
+  --hairline-h: 30px;
+  --lockup-gap: 20px;
+  --lockup-name: 19px;
+  --nav-font: var(--fs-eyebrow);
+  --nav-gap: 22px;
+  --picker-min: 240px;
+
+  /* the brand motif (web/public/brand/quarter-block.svg): a CSS mask, so it takes a token color */
+  --motif-url: url("/brand/quarter-block.svg");
 }

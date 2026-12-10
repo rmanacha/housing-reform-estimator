@@ -96,6 +96,8 @@ function Shell() {
       <header className="site-header no-print">
         <div className="site-header-inner">
           <div className="site-brand">
+            <img className="site-wordmark" src={`${import.meta.env.BASE_URL}brand/cs-wordmark-sky.png`} alt="Community Solutions" width="1200" height="358" />
+            <span className="site-hairline" aria-hidden="true" />
             <p className="site-title">
               <a href={href({ page: 'explore' })}>Housing Reform Estimator</a>
             </p>
