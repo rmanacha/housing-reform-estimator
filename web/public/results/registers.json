@@ -51,7 +51,7 @@
    "sources": [
     {
      "title": "Housing Reform Estimator baseline backtest (docs/evidence/baseline_backtest.md)",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/baseline_backtest.md",
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md",
      "locator": "Method comparison table (origins 1999-2020, 1,122 state-origin runs)",
      "accessed": "2026-11-03"
     }
@@ -83,7 +83,7 @@
    "sources": [
     {
      "title": "Housing Reform Estimator baseline backtest (docs/evidence/baseline_backtest.md, this document)",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/baseline_backtest.md",
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md",
      "locator": "Band rule A: estimation table, origins 1990-2015 (1,326 state-origin runs)",
      "accessed": "2026-11-03"
     },
@@ -247,7 +247,7 @@
    "sources": [
     {
      "title": "Housing Reform Estimator baseline backtest (docs/evidence/baseline_backtest.md), band rule B",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/baseline_backtest.md",
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md",
      "locator": "Section 3 (origins 2000, 2005, 2010, 2015, 2020) and section 4 (origins 2016-2020)",
      "accessed": "2026-11-03"
     },
@@ -706,7 +706,7 @@
    "sources": [
     {
      "title": "Housing Reform Estimator v2.0 (this tool's earlier build), assumptions/fees.yaml (inherited assumption)",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/methods/builder_response.md",
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/methods/builder_response.md",
      "locator": "register entry stock_realization_share (payload, build v2.0-a3d61961fd76)",
      "accessed": "2026-11-03"
     }
@@ -949,7 +949,7 @@
    "sources": [
     {
      "title": "Housing Reform Estimator v2.0 (this tool's earlier build), policy cases",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/methods/cases.md",
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/methods/cases.md",
      "locator": "case text: 'no activity during the delay, then a constant rate from the source evidence'",
      "accessed": "2026-11-03"
     }
@@ -994,7 +994,7 @@
     },
     {
      "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md",
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
      "accessed": "2026-11-03"
     }
@@ -1038,7 +1038,7 @@
     },
     {
      "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md",
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
      "accessed": "2026-11-03"
     }
@@ -1082,7 +1082,7 @@
     },
     {
      "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md",
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
      "accessed": "2026-11-03"
     }
@@ -1126,7 +1126,7 @@
     },
     {
      "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md",
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
      "accessed": "2026-11-03"
     }
@@ -1170,7 +1170,7 @@
     },
     {
      "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md",
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
      "accessed": "2026-11-03"
     }
@@ -1214,7 +1214,7 @@
     },
     {
      "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md",
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
      "accessed": "2026-11-03"
     }
@@ -1258,7 +1258,7 @@
     },
     {
      "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md",
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
      "accessed": "2026-11-03"
     }
@@ -1302,7 +1302,7 @@
     },
     {
      "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md",
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
      "accessed": "2026-11-03"
     }
@@ -1346,7 +1346,7 @@
     },
     {
      "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md",
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
      "accessed": "2026-11-03"
     }
@@ -1695,7 +1695,7 @@
    "sources": [
     {
      "title": "Housing Reform Estimator method note, missing middle (market adjustment, a team convention)",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/methods/missing_middle.md",
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/methods/missing_middle.md",
      "locator": "market adjustment = clip((county_value / source_city_value) ^ gamma, 0.5, 1.5)",
      "accessed": "2026-11-03"
     }
@@ -9147,7 +9147,7 @@
     "result_text": "251 of 255 five-year totals fell inside the range, against the 80% it promises; 3 were above it and 1 below.",
     "source": {
      "title": "Baseline backtest (docs/evidence/baseline_backtest.md)",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/baseline_backtest.md"
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md"
     },
     "independence": "The range's two numbers were fitted on forecasts made in 1990 to 2015; these later forecasts were never used in the fit. Their outcomes were already published, so this is a historical holdout, not a blind one.",
     "supports": "The range holds the size of a typical five-year surprise in recent years.",
@@ -9173,7 +9173,7 @@
     "result_text": "Only 56% of the forecasts made in the bust held the real total; 125 of the 134 misses were below the range, because a range fitted on history does not foresee a collapse.",
     "source": {
      "title": "Baseline backtest, coverage by period",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/baseline_backtest.md"
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md"
     },
     "independence": "These forecasts are inside the period the range was fitted on, so this measures how coverage moves with the market, not an out-of-sample test.",
     "supports": "A plain warning shown beside every baseline: in a downturn the real total can fall below the range.",
@@ -9199,7 +9199,7 @@
     "result_text": "75% of the forecasts made in the recovery held the real total, just short of the promise; 63 of the 65 misses were above the range.",
     "source": {
      "title": "Baseline backtest, coverage by period",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/baseline_backtest.md"
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md"
     },
     "independence": "In the fitting period; shown for how coverage moves with the market.",
     "supports": "The range errs in both directions when the market turns.",
@@ -9225,7 +9225,7 @@
     "result_text": "Built the way a forecaster in each year could have built it, the range held 61% of totals, and under 5% of the forecasts made in 2005 to 2008.",
     "source": {
      "title": "Baseline backtest, real-time test",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/baseline_backtest.md"
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md"
     },
     "independence": "Each year's range uses only five-year windows that had closed by then.",
     "supports": "A sober reading of the headline range: it describes past surprises, and a forecaster without hindsight would have been surprised more often.",
@@ -9247,7 +9247,7 @@
     "result_text": "Reproduced exactly from the earlier build's design: 181 of 255 inside, 37 above, 37 below. It promises no fixed coverage, so it is shown beside the headline range rather than scored against a promise.",
     "source": {
      "title": "Baseline backtest, rule B",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/baseline_backtest.md"
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md"
     },
     "independence": "A second way to draw the range on the same history.",
     "supports": "The trade-off between a wide range that rarely misses and a tight one that follows each state's own swings.",
@@ -9270,7 +9270,7 @@
     "result_text": "The range holds a held-out half of California's cities every time without Los Angeles; when Los Angeles, about three times its tier's rate, lands in the held-out half, the total can exceed the high.",
     "source": {
      "title": "ADU tiers and city-split check (docs/evidence/adu_tiers.md)",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/evidence/adu_tiers.md"
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md"
     },
     "independence": "The rates come from these cities, so this checks stability inside California, not transfer to other states.",
     "supports": "The tier rates are stable across random halves of California.",
@@ -9431,7 +9431,7 @@
     "result_text": "The middle rate is Portland's first year net of demolitions (1.7 per 1,000 a year) and the high is Portland's ceiling, so these cities are where the numbers came from; Minneapolis and Arlington show how low the outcome can be when other rules bind.",
     "source": {
      "title": "Missing-middle method (docs/methods/missing_middle.md)",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/methods/missing_middle.md"
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/methods/missing_middle.md"
     },
     "independence": "Calibration sources and their neighbors; no frozen test yet.",
     "supports": "The range spans the outcomes measured so far.",
@@ -9452,7 +9452,7 @@
     "result_text": "These three reforms use responses measured in other settings; no statewide outcome exists to test them against, and the tornado shows how much each assumption moves the result.",
     "source": {
      "title": "Builder response method (docs/methods/builder_response.md)",
-     "url": "https://github.com/rmanacha/permit-horizon/blob/main/docs/methods/builder_response.md"
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/methods/builder_response.md"
     },
     "independence": "None: borrowed estimates.",
     "supports": "A transparent mechanism with its sensitivity shown.",
