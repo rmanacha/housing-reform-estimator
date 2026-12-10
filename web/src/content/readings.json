@@ -1,0 +1,30 @@
+{
+ "source": "web/src/content/readings.md",
+ "readings": [
+  {
+   "id": "adu",
+   "label": "ADUs by right",
+   "text": "A small second home on any house lot."
+  },
+  {
+   "id": "missing_middle",
+   "label": "Missing middle",
+   "text": "Two to four homes on lots zoned for one."
+  },
+  {
+   "id": "tod",
+   "label": "Transit-oriented density",
+   "text": "Taller buildings near train and ferry stops."
+  },
+  {
+   "id": "parking",
+   "label": "No parking minimums",
+   "text": "No required parking spaces for new homes."
+  },
+  {
+   "id": "fees",
+   "label": "Fees cut in half",
+   "text": "Builder fees cut from $50,000 to $25,000 per home."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "source": "web/src/content/movers.md",
+ "movers": [
+  {
+   "id": "adu_rate_tier_1",
+   "label": "ADU completions per home, tier 1",
+   "text": "how many homeowners build one each year"
+  },
+  {
+   "id": "adu_rate_tier_2",
+   "label": "ADU completions per home, tier 2",
+   "text": "how many homeowners build one each year"
+  },
+  {
+   "id": "adu_rate_tier_3",
+   "label": "ADU completions per home, tier 3",
+   "text": "how many homeowners build one each year"
+  },
+  {
+   "id": "adu_rate_tier_4",
+   "label": "ADU completions per home, tier 4",
+   "text": "how many homeowners build one each year"
+  },
+  {
+   "id": "mm_rate_per_lot",
+   "label": "Missing-middle units per lot",
+   "text": "how many eligible lots get redeveloped each year"
+  },
+  {
+   "id": "builder_response_override",
+   "label": "Builder response to lower costs",
+   "text": "how strongly builders respond when building gets cheaper"
+  },
+  {
+   "id": "tod_rate_per_home",
+   "label": "Housing response near transit",
+   "text": "how much new housing follows a zoning change near a stop"
+  }
+ ]
+}

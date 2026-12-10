@@ -1,8 +1,9 @@
-// The site's glossary, limits, tour and feature labels come from Markdown; these tests keep the
-// JSON the site imports in step with it, make sure every term the components link to is defined,
-// that every tour stop points at an element on its page and reads like the rest of the site, and
-// that the law-check checklist has a label for every feature in the register and words for every
-// status the engine's schema allows.
+// The site's glossary, limits, tour, feature labels, reading lines and mover phrases come from
+// Markdown; these tests keep the JSON the site imports in step with it, make sure every term the
+// components link to is defined, that every tour stop points at an element on its page and reads
+// like the rest of the site, that the law-check checklist has a label for every feature in the
+// register and words for every status the engine's schema allows, and that the state page has a
+// reading line for every reform and a phrase for every assumption that tops a tornado.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -10,6 +11,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { render } from './build_content.mjs';
 import { PAGES } from '../src/lib/route.ts';
+import { SCENARIOS } from '../src/types/results.ts';
 
 const REPO = fileURLToPath(new URL('../../', import.meta.url));
 const SRC = join(REPO, 'web', 'src');
@@ -23,7 +25,7 @@ function sourceFiles(dir, out = []) {
   return out;
 }
 
-test('glossary.json, limits.json, tour.json and features.json match their Markdown sources (fix: cd web && npm run content)', () => {
+test('every content JSON (glossary, limits, tour, features, readings, movers) matches its Markdown source (fix: cd web && npm run content)', () => {
   for (const [path, text] of Object.entries(render())) {
     assert.equal(readFileSync(join(REPO, path), 'utf8'), text, `${path} is out of date`);
   }
@@ -42,12 +44,13 @@ test('every glossary id the site links to is defined in docs/GLOSSARY.md', () =>
   assert.deepEqual(missing, []);
 });
 
+// decision numbers, phase names, results keys and register ids never reach a reader (as tests/test_bundle.py checks the bundle)
+const internal = /\bdecisions? \d|\bPhase \d|\b[a-z]+_[a-z_]+\b/;
+
 test('every tour stop targets an element on a real page, with no internal wording', () => {
   const { stops } = JSON.parse(readFileSync(join(SRC, 'content', 'tour.json'), 'utf8'));
   assert.equal(stops.length, 5);
   const code = sourceFiles(SRC).map((f) => readFileSync(f, 'utf8')).join('\n');
-  // decision numbers, phase names, results keys and register ids never reach a reader (as tests/test_bundle.py checks the bundle)
-  const internal = /\bdecisions? \d|\bPhase \d|\b[a-z]+_[a-z_]+\b/;
   for (const s of stops) {
     assert.ok(code.includes(`data-tour="${s.target}"`), `stop "${s.title}": no element carries data-tour="${s.target}"`);
     assert.ok(PAGES.includes(s.page), `stop "${s.title}": unknown page ${s.page}`);
@@ -95,4 +98,22 @@ test('the tour reads the Explore page from top to bottom: baseline, the ranked t
   assert.ok(card.indexOf('<LawCheck') < card.indexOf('data-tour="layers"'), 'the card shows the law check before the folded layers');
   const pageOrder = ['baseline', 'compare', 'law-note', 'layers'];
   assert.deepEqual(stops.filter((s) => s.page === 'explore').map((s) => s.target), pageOrder);
+});
+
+test('the state page has a reading line for every reform and a phrase for every assumption that tops a tornado, with no internal wording', () => {
+  const { readings } = JSON.parse(readFileSync(join(SRC, 'content', 'readings.json'), 'utf8'));
+  assert.deepEqual(readings.map((r) => r.id).sort(), [...SCENARIOS].sort(), 'web/src/content/readings.md needs one line per reform');
+  const { movers } = JSON.parse(readFileSync(join(SRC, 'content', 'movers.json'), 'utf8'));
+  const phrases = new Set(movers.map((m) => m.id));
+  const dir = join(REPO, 'web', 'public', 'results');
+  const missing = new Set();
+  for (const f of readdirSync(dir).filter((n) => /^[A-Z]{2}\.json$/.test(n))) {
+    const r = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+    for (const s of Object.values(r.scenarios)) if (s.tornado[0] && !phrases.has(s.tornado[0].id)) missing.add(s.tornado[0].id);
+  }
+  assert.deepEqual([...missing], [], 'top-mover ids with no line in web/src/content/movers.md');
+  for (const l of [...readings, ...movers]) {
+    assert.equal(internal.exec(`${l.label} ${l.text}`), null, `"${l.label}" uses internal wording`);
+    assert.ok(l.text.length > 0 && l.text.split('. ').length <= 2, `"${l.label}": one sentence or phrase`);
+  }
 });

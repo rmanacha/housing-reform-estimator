@@ -4,6 +4,8 @@
 //   docs/methods/limits.md  -> web/src/content/limits.json     lines "- **Title**: sentence"
 //   web/src/content/tour.md -> web/src/content/tour.json       stops "## Title (`target`, page)" and their text
 //   web/src/content/features.md -> web/src/content/features.json  lines "- **Label** (`feature_id`[, core]): requirement"
+//   web/src/content/readings.md -> web/src/content/readings.json  lines "- **Reform** (`scenario`): sentence"
+//   web/src/content/movers.md   -> web/src/content/movers.json    lines "- **Label** (`register_id`): phrase"
 // `npm run content` writes the JSON; scripts/content.test.mjs fails when the JSON is out of date.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -61,16 +63,32 @@ export function parseFeatures(md) {
   return out;
 }
 
+/** Plain lines keyed by an id: the reading under each bar (by reform) and the top mover's phrase (by register id). */
+export function parseLines(md) {
+  const out = [];
+  for (const line of md.split('\n')) {
+    const m = /^- \*\*(.+?)\*\* \(`([a-z0-9_]+)`\): (.+)$/.exec(line);
+    if (m) out.push({ id: m[2], label: m[1], text: m[3].trim() });
+    else if (/^- \*\*/.test(line)) throw new Error(`line not in the "- **Label** (\`id\`): text" form: ${line}`);
+  }
+  if (new Set(out.map((l) => l.id)).size !== out.length) throw new Error('duplicate id');
+  return out;
+}
+
 export function render() {
   const glossary = parseGlossary(readFileSync(`${REPO}docs/GLOSSARY.md`, 'utf8'));
   const limits = parseLimits(readFileSync(`${REPO}docs/methods/limits.md`, 'utf8'));
   const tour = parseTour(readFileSync(`${REPO}web/src/content/tour.md`, 'utf8'));
   const features = parseFeatures(readFileSync(`${REPO}web/src/content/features.md`, 'utf8'));
+  const readings = parseLines(readFileSync(`${REPO}web/src/content/readings.md`, 'utf8'));
+  const movers = parseLines(readFileSync(`${REPO}web/src/content/movers.md`, 'utf8'));
   return {
     'web/src/content/glossary.json': `${JSON.stringify({ source: 'docs/GLOSSARY.md', terms: glossary }, null, 1)}\n`,
     'web/src/content/limits.json': `${JSON.stringify({ source: 'docs/methods/limits.md', limits }, null, 1)}\n`,
     'web/src/content/tour.json': `${JSON.stringify({ source: 'web/src/content/tour.md', stops: tour }, null, 1)}\n`,
     'web/src/content/features.json': `${JSON.stringify({ source: 'web/src/content/features.md', features }, null, 1)}\n`,
+    'web/src/content/readings.json': `${JSON.stringify({ source: 'web/src/content/readings.md', readings }, null, 1)}\n`,
+    'web/src/content/movers.json': `${JSON.stringify({ source: 'web/src/content/movers.md', movers }, null, 1)}\n`,
   };
 }
 
