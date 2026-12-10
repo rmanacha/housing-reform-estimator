@@ -4,13 +4,14 @@ export const SITE_URL = 'https://rmanacha.github.io/permit-horizon/';
 export const doc = (path: string) => `${REPO_URL}/blob/main/${path}`;
 
 export const TEAM = [
-  { name: 'Rishabh Manacha', role: 'Team Leader and main engineer', org: 'Community Solutions' },
+  { name: 'Rishabh Manacha', role: 'Team Leader; Policy & Evaluation Strategy Lead', org: 'Community Solutions' },
+  { name: 'Adam Ruege', role: 'Principal, Policy & Evaluation', org: 'Community Solutions' },
+  { name: 'Maxine Webster', role: 'Manager, Strategic Partnerships', org: 'Community Solutions' },
 ];
-export const TEAM_NOTE = 'Teammates to be listed.';
 // Test counts shown on the About page; scripts/check_submission.py fails when they differ from a run.
 export const TEST_COUNTS = { python: 332, web: 43 };
 export const CREDITS = [
-  'Adam Ruege, a teammate, built an earlier prototype (Housing Reform Estimator v2.0). The 20-year swing range, the ADU home-value tiers, several register entries and the New Hampshire ADU law record are ported from it with attribution, marked in place.',
+  "This tool is one team's work across two builds. Adam Ruege's Housing Reform Estimator (v2.0, October 2026) came first, and this build grew out of it and the notes the team shared along the way. The 20-year swing range, the ADU home-value tiers, several assumption entries and the New Hampshire ADU law record carry over from the first build; each is marked in the assumption register file and in the methods notes, so a reader can trace it.",
 ];
 
 export const DOCS = [
