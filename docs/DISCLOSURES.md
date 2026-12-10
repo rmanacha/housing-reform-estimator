@@ -130,6 +130,6 @@ Each dataset keeps its own terms; the code licence doesn't change them. The ones
 
 **The organizers' starter template** (`theturnout/housing-challenge-starter-template`, Apache-2.0) supplied the initial repository layout, the document headings, the CI skeleton and the security guidance.
 
-**The Community Solutions design system** (2026 brand refresh) supplied the website's color, spacing and type tokens and the props of eight components, rewritten in TypeScript (`web/src/components/ds/`, `web/src/styles/tokens.css`), with the organization's permission. No logos, photography, slogans or the commercial Biro Script typeface are used.
+**The Community Solutions design system** (2026 brand refresh) supplied the website's color, spacing and type tokens and the props of eight components, rewritten in TypeScript (`web/src/components/ds/`, `web/src/styles/tokens.css`), with the organization's permission. Two of its brand assets are shown on the site with the organization's permission (cleared by Rishabh Manacha, Team Leader, on 2026-12-10): the Community Solutions wordmark in the header and one geometric motif, committed byte for byte under `web/public/brand/` with a manifest and a test. They are trademarks and brand assets of Community Solutions, outside the Apache-2.0 licence, under the terms in `NOTICE`. No photography, slogans or the commercial Biro Script typeface are used.
 
 Apart from these, the code was written for this repository.

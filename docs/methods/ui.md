@@ -37,7 +37,7 @@ page once it has rendered and is then dropped from the link.
 
 | Page | What it shows | Bundle keys |
 |---|---|---|
-| **Explore** (the state page) | Without a state: two sentences, the tour and every state's baseline (from `index.json`). With a state, top to bottom: a navy banner with the baseline (`baseline.state`, the range, a link to Validation); "Which reform adds the most?", the five reforms ranked by their middle increment (`rankIncrements`), each a bar on one shared scale with a thin low-to-high line, "+middle" ("about 0" below 50 permits), the range, and the chip "How we got this number" to the reform page; under each bar a reading line: the reform's fixed description from `web/src/content/readings.md` plus a law clause written from the register's feature statuses, coverage share and strength (`lawClause`: "We haven't checked Washington's law for this reform..." where no file covers the reform, "None of this is Indiana law today", "... but not the main one ...", "already has 3 of the 4 parts", "... in the 72% of the state its law reaches"), plus a note where a bundle field supports it (the widest range for fees; very few or no transit stops); one small line when the ranking flips between the low, middle and high sets; "All five together" with a link to the Methods page's package section; "What moves these numbers most" (each reform's `tornado[0]` as a plain phrase from `web/src/content/movers.md`); "What this can't tell you" (three fixed lines and a link to the full list); four buttons (Assumptions and data, the brief, the downloads, the tour); a footer line. If the reader changed an assumption or chose a case on another page, one note above the chart says so with a reset, and the bars show the adjusted middle where the page can compute it. | `baseline`, `scenarios.*.{increment, tornado, factors.exposure, diagnostics}`, `combined`, `registers.json` `current_law` |
+| **Explore** (the state page) | Without a state, the landing: a Sand hero with the question, the state picker and two pills ("Show my state" opens the state page; "Show me around" the tour); a Navy band with the five reforms' reading lines (from `readings.json`) beside the brand motif; every state's baseline (from `index.json`) as a table; a close with three sentences on how it's built, the three limits the state page lists (one constant in `site.ts`) and a link to Methods. With a state, top to bottom: a navy banner with the baseline (`baseline.state`, the range, a link to Validation); "Which reform adds the most?", the five reforms ranked by their middle increment (`rankIncrements`), each a bar on one shared scale with a thin low-to-high line, "+middle" ("about 0" below 50 permits), the range, and the chip "How we got this number" to the reform page; under each bar a reading line: the reform's fixed description from `web/src/content/readings.md` plus a law clause written from the register's feature statuses, coverage share and strength (`lawClause`: "We haven't checked Washington's law for this reform..." where no file covers the reform, "None of this is Indiana law today", "... but not the main one ...", "already has 3 of the 4 parts", "... in the 72% of the state its law reaches"), plus a note where a bundle field supports it (the widest range for fees; very few or no transit stops); one small line when the ranking flips between the low, middle and high sets; "All five together" with a link to the Methods page's package section; "What moves these numbers most" (each reform's `tornado[0]` as a plain phrase from `web/src/content/movers.md`); "What this can't tell you" (three fixed lines and a link to the full list); four buttons (Assumptions and data, the brief, the downloads, the tour); a footer line. If the reader changed an assumption or chose a case on another page, one note above the chart says so with a reset, and the bars show the adjusted middle where the page can compute it. | `baseline`, `scenarios.*.{increment, tornado, factors.exposure, diagnostics}`, `combined`, `registers.json` `current_law` |
 | **Reform detail** (the reform page) | A breadcrumb back to the state page, the reform tabs, an "On this page" list, then in order: the number ("277 more homes permitted over 2026-2030 (41 to 1,556)", the case, the increment by year); in words (the engine's narrative sentences, unchanged); how it's built (the formula, exposure, years, the three layers: benchmark in its own unit, increment with its status tag and the ADU completed-homes equivalent, total, the conversion to permits); what's already law (the lead sentence, the checklist with status tags, the limitation lines, the review tag, then the statute card with its quote, effective date, the equal-weights sentence, the feature table with every quote and source, and the strength; "No law check on file" where the register has no entry); what matters most (the tornado); try your own assumptions (every assumption with low/middle/high controls and a value box where the page can compute any value, with source, locator, grade, confidence and arithmetic; the result under the reader's assumptions and how it was computed; the cases table, 25/50/100% by 0/1/2-year delay plus "starts after the five years" and "no change", with each case's assumption sentences; the joint favorable and unfavorable cases); this reform's limits, with the share of the baseline; the parking and fee geography check and other diagnostics. | `scenarios.*`, `registers.json` `assumptions` and `current_law` |
 | **Assumptions and data** | The full register with level selectors; every data source for the state (vintage, licence, access date, download folders, manifest); parcel data (the Utah and Arizona county counts and the New Hampshire terms question, `docs/methods/adapters.md`); sources downloaded and excluded (the Address Count Listing Files); the county housing-unit estimates with their caveat. | `registers.json` `assumptions`, `sources`; `meta.vintages`; `cross_check` |
 | **Methods and limits** | The no-language-model statement (read from `meta.json`), one formula line per estimate, why all five together is less than the sum (the package's rules and limits; the state page's "Why" lands here), how the page computes changes, what the tool cannot tell you (`docs/methods/limits.md`; the state page's "full list of limits" lands here), the states with current-law files, and the glossary (`docs/GLOSSARY.md`). | `no_llm`, `baseline.method`, `scenarios.*.formula`, `combined.rules`, `combined.limits` |
@@ -74,17 +74,26 @@ the page order, and that the text carries no internal wording.
   label only, because it reads high in states that build slowly.
 - **One place for styling**: colors, spacing and fonts live only in `web/src/styles/tokens.css`;
   components carry class names, never inline styles (`scripts/style_rules.test.mjs`).
-- **The Community Solutions design system** (2026 brand refresh, decision 76): `tokens.css` holds
-  its tokens, with the site's own names mapped onto them; Raleway (headings 900, body 400) and
-  Asap Condensed Bold (eyebrows, buttons, tags, labels) are self-hosted in `web/public/fonts/`
-  from the official Google Fonts files, with their SIL Open Font License texts and a manifest
-  (`scripts/fonts.test.mjs` checks every file's SHA-256); the components the pages use (Button, Tag,
-  Card, StatCallout, Tabs, Select, Input, Checkbox) are ported to TypeScript in
+- **The Community Solutions design system** (2026 brand refresh, decision 76; applied to every
+  page in 6f): `tokens.css` holds its tokens, with the site's own names mapped onto them; Raleway
+  (headings 900, body 400) and Asap Condensed Bold (eyebrows, buttons, tags, labels) are self-hosted
+  in `web/public/fonts/` from the official Google Fonts files, with their SIL Open Font License texts
+  and a manifest (`scripts/fonts.test.mjs` checks every file's SHA-256); the components the pages
+  use (Button, Tag, Card, StatCallout, Tabs, Select, Input, Checkbox) are ported to TypeScript in
   `web/src/components/ds/` with their props checked against the system's own declarations
-  (`scripts/ds-reference/index.d.ts`, `scripts/ds_props.test.mjs`). Square corners, flat surfaces,
-  2px navy form borders, 4px sky rules on section tops and the active tab, a 1200px container.
-  Contrast rule: running text is Charcoal or Navy; Sky is for fills, rules and large headings;
-  text on bright fills is Navy. No logos, slogans, photography or Biro Script.
+  (`scripts/ds-reference/index.d.ts`, `scripts/ds_props.test.mjs`). The look: the header lockup on
+  every page (the wordmark, a hairline, the name, the nav in Asap Condensed with the current page on a
+  4px Sky rule); full-bleed Sand, Sand 50 and Navy fields with the 1200px container inside (`.band`,
+  `.band-inner`; plain pages sit in `.page`); every section an eyebrow, a headline and a 4px Navy rule
+  (`.sec`); pills for buttons, tabs and filters; square corners and flat surfaces; 2px navy form
+  borders. Contrast rule: running text is Charcoal or Navy; Sky is for fills, rules and large
+  headings; text on bright fills is Navy; on Navy, text is white or Sand and eyebrows Lime. The two
+  brand assets in `web/public/brand/` (the wordmark as an `<img>` with alt text in the header, the
+  quarter-circle motif as a CSS mask filled with Lemon, 56px on the landing's Navy band and 44px in
+  the reform page's number block, nowhere else) are committed byte for byte with a manifest;
+  `scripts/brand.test.mjs` checks their SHA-256s, that nothing else from the brand kit is shipped
+  (no Biro Script, moodboard, photography or program marks) and that `NOTICE` names them as brand
+  assets outside Apache-2.0. No photography, slogans or Biro Script.
 - **Charts** (`web/src/components/charts.tsx`): plain SVG, one series per chart (increments in
   Sky, range lines in Navy, a solid baseline), the value as text on every bar, a hover readout,
   and a table view. The palette was checked with the dataviz validator: Sky is 2.3:1 on white and
@@ -148,9 +157,10 @@ labels in `web/src/content/features.md`, the state page's reading line per refor
 `web/src/content/readings.md` and the plain phrase for each assumption that tops a tornado in
 `web/src/content/movers.md`, turned into `web/src/content/*.json` by `cd web && npm run content`
 (`scripts/content.test.mjs` fails when they drift, when a reform has no reading line, or when a
-top-mover id in the bundle has no phrase). The law clause under each bar is templated in
-`web/src/lib/viewmodel.ts` from the register's fields, never written by hand. Team, credits and
-document links are in `web/src/content/site.ts`.
+top-mover id in the bundle has no phrase). The law clause under each bar and the reform page's law headline are templated in
+`web/src/lib/viewmodel.ts` from the register's fields, never written by hand. Team, credits,
+document links and the three limits the state page and the landing share are in
+`web/src/content/site.ts`.
 
 ## Tests (`make test-web`)
 
@@ -158,7 +168,7 @@ document links are in `web/src/content/site.ts`.
 |---|---|
 | `src/engine/rescale.test.ts` | the rescale reproduces every tornado bar and grid cell in all 51 states; interpolation, typed values, cases, the county-scoped factor, the command text |
 | `src/data/bundle.test.ts` | every committed bundle file has the keys and types the site reads |
-| `src/lib/viewmodel.test.ts`, `route.test.ts`, `format.test.ts`, `downloads.test.ts` | cases, rankings, the flips line, the state page's law clause on five register branches and its reading notes; share links round-trip, the tour link opens the tour and `at=` names a section; number formats and labels; every download row has an outcome |
-| `scripts/style_rules.test.mjs`, `licenses.test.mjs`, `content.test.mjs` | no inline styles or stray colors; permissive licences only; glossary, limits, tour, features, readings and movers in step with their Markdown, every tour stop's element on its page and the stops in page order, a reading line per reform and a phrase per top mover, and the state page free of the detail tier's tags and controls |
-| `scripts/ds_props.test.mjs`, `fonts.test.mjs` | the design-system port keeps the system's props; the fonts are the manifest's files with their licences |
+| `src/lib/viewmodel.test.ts`, `route.test.ts`, `format.test.ts`, `downloads.test.ts` | cases, rankings, the flips line, the state page's law clause and the reform page's law headline on the same five register branches, the reading notes; share links round-trip, the tour link opens the tour and `at=` names a section; number formats and labels; every download row has an outcome |
+| `scripts/style_rules.test.mjs`, `licenses.test.mjs`, `content.test.mjs` | no inline styles or stray colors; permissive licences only; glossary, limits, tour, features, readings and movers in step with their Markdown, every tour stop's element on its page and the stops in page order, a reading line per reform and a phrase per top mover, the state page free of the detail tier's tags and controls, and the landing reading its limits and reading lines from the same sources as the state page |
+| `scripts/ds_props.test.mjs`, `fonts.test.mjs`, `brand.test.mjs` | the design-system port keeps the system's props; the fonts are the manifest's files with their licences; the brand folder holds exactly the manifest's two files at their SHA-256s, nothing else from the kit, and NOTICE names them |
 | `scripts/rescale_equality.mjs` | the page's arithmetic against `hre run --set` |
