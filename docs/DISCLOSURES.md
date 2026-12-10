@@ -61,6 +61,7 @@ Each dataset keeps its own terms; the code licence doesn't change them. The ones
 | annotated-doc | 0.0.5 | MIT | runtime (engine and command line) |
 | colorama | 0.4.6 | BSD-2-Clause AND BSD-3-Clause | runtime (engine and command line) |
 | et-xmlfile | 2.0.0 | 0BSD AND BSD-3-Clause AND MIT AND Python-2.0 | runtime (engine and command line) |
+| housing-reform-estimator | 0.1.0 | Apache-2.0 | this project |
 | iniconfig | 2.3.1 | MIT | development only (tests, lint) |
 | markdown-it-py | 4.2.0 | MIT | runtime (engine and command line) |
 | mdurl | 0.1.2 | MIT | runtime (engine and command line) |
@@ -68,7 +69,6 @@ Each dataset keeps its own terms; the code licence doesn't change them. The ones
 | openpyxl | 3.1.5 | MIT | runtime (engine and command line) |
 | packaging | 26.3 | Apache-2.0 OR BSD-2-Clause | development only (tests, lint) |
 | pandas | 3.1.0 | BSD-3-Clause | optional extra `pipeline` |
-| permit-horizon | 0.1.0 | Apache-2.0 | not in uv.lock |
 | pluggy | 1.7.0 | MIT | development only (tests, lint) |
 | pygments | 2.21.0 | BSD-2-Clause | runtime (engine and command line) |
 | pypdf | 6.21.4 | BSD-3-Clause | optional extra `law` |
