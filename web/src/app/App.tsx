@@ -46,12 +46,30 @@ function StatePicker() {
 }
 
 function Shell() {
-  const { view, href } = useView();
+  const { view, href, update } = useView();
   const { index, meta } = useShared();
   const stateName = index.states.find((s) => s.state === view.state)?.name;
   useEffect(() => {
     document.title = `${TITLES[view.page]}${stateName ? `: ${stateName}` : ''} · Permit Horizon`;
   }, [view.page, stateName]);
+  // `at=` names a section to scroll to (the reform page's "On this page" list, the state page's links into
+  // Methods). The section may render after the state's results load, so watch until it exists, then drop
+  // the parameter so the link is clean and the same jump works again.
+  useEffect(() => {
+    const id = view.at;
+    if (!id) return;
+    const find = () => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      watcher.disconnect();
+      el.scrollIntoView({ block: 'start' });
+      update({ at: null });
+    };
+    const watcher = new MutationObserver(find);
+    watcher.observe(document.body, { childList: true, subtree: true });
+    find();
+    return () => watcher.disconnect();
+  }, [view.at, update]);
   const page = (() => {
     switch (view.page) {
       case 'explore':

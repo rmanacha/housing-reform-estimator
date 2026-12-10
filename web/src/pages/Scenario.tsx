@@ -1,3 +1,8 @@
+// One reform for one state, the detail tier: a breadcrumb back to the state page, an "On this page"
+// list, then the number and its years, the engine's sentences, how it's built (formula and the three
+// layers), what's already law (the checklist, the statute and every quote), what matters most (the
+// tornado), the reader's own assumptions (editors, cases, joint cases, the adjusted result), the
+// reform's limits and any diagnostics. Everything a reader needs to defend a state-page number.
 import { useMemo, type ReactElement } from 'react';
 import { useShared, useView } from '../app/context.tsx';
 import { NeedState, StateResults } from '../components/StateResults.tsx';
@@ -8,17 +13,27 @@ import { Button } from '../components/ds/Button.tsx';
 import { Card } from '../components/ds/Card.tsx';
 import { Tabs, tabId } from '../components/ds/Tabs.tsx';
 import { AdjustedResult } from '../components/AdjustedResult.tsx';
-import { FeatureStatusTag } from '../components/LawCheck.tsx';
+import { FeatureList, FeatureStatusTag } from '../components/LawCheck.tsx';
 import { LevelControl } from '../components/Controls.tsx';
 import { ChartTable } from '../components/Figure.tsx';
 import { TornadoChart, YearChart } from '../components/charts.tsx';
 import { GradeLine, SourceList } from '../components/Sources.tsx';
 import { acceptsValue, isMultiplicative, relevantIds } from '../engine/rescale.ts';
-import { fmtCount, fmtNumber, fmtShare, outcomeLabel } from '../lib/format.ts';
+import { fmtCount, fmtNumber, fmtShare, horizonText, outcomeLabel } from '../lib/format.ts';
 import { SCENARIO_TERM, SHORT, stateName } from '../lib/names.ts';
 import { DELAYS, SHARES, caseKey, type CaseSel } from '../lib/route.ts';
-import { equalWeightsText, humanReviewText, lawCheckLead, registerLookup, scenarioView } from '../lib/viewmodel.ts';
+import { cardLimitations, equalWeightsText, humanReviewText, lawCheckLead, registerLookup, scenarioView, type ScenarioView } from '../lib/viewmodel.ts';
 import { SCENARIOS, type Results, type Scenario, type ScenarioName } from '../types/results.ts';
+
+const ON_PAGE: Array<{ id: string; label: string }> = [
+  { id: 'number', label: 'the number' },
+  { id: 'words', label: 'in words' },
+  { id: 'built', label: "how it's built" },
+  { id: 'law', label: "what's already law" },
+  { id: 'matters', label: 'what matters most' },
+  { id: 'assumptions', label: 'your assumptions' },
+  { id: 'limits', label: 'limits' },
+];
 
 function ReformTabs() {
   const { view, update } = useView();
@@ -33,23 +48,79 @@ function ReformTabs() {
   );
 }
 
-function routeText(s: Scenario, id: string): string {
-  if (isMultiplicative(s, id)) {
-    const scoped = s.components.linear_counties?.[id];
-    return scoped ? 'Multiplies the result in the counties it applies to: exact in the browser, any value.' : 'Multiplies the result: exact in the browser, any value.';
-  }
-  if (s.grid?.params.includes(id)) return 'Precomputed for every low, middle and high combination: exact at those levels, interpolated between them.';
-  return 'Moves the result in a way that is not a simple multiple: low and high are exact (precomputed one at a time); other values need the command line.';
+function OnThisPage() {
+  const { href } = useView();
+  return (
+    <nav className="on-page" aria-label="On this page">
+      On this page:{' '}
+      {ON_PAGE.map((s, i) => (
+        <span key={s.id}>
+          {i > 0 && ' · '}
+          <a href={href({ at: s.id })}>{s.label}</a>
+        </span>
+      ))}
+    </nav>
+  );
 }
 
-function Chain({ r, s }: { r: Results; s: Scenario }) {
-  const { registers } = useShared();
-  const byId = useMemo(() => new Map(registers.assumptions.map((e) => [e.id, e])), [registers]);
-  const order = [...s.tornado.map((b) => b.id), ...relevantIds(s).filter((id) => !s.tornado.some((b) => b.id === id))];
+function Headline({ r, s, v }: { r: Results; s: Scenario; v: ScenarioView }) {
+  const cs = s.cases[v.caseKey] ?? s.cases.register_default;
+  const byYear = v.caseKey === 'register_default' ? s.increment.by_year : cs.by_year;
+  const conv = s.increment.conversion.factor;
+  const years = s.increment.years;
+  const yearsPermits =
+    v.caseKey === 'register_default'
+      ? byYear
+      : { low: byYear.low.map((x) => x * conv.low), mid: byYear.mid.map((x) => x * conv.mid), high: byYear.high.map((x) => x * conv.high) };
+  return (
+    <section id="number" aria-labelledby="number-h">
+      <h2 id="number-h">The number</h2>
+      <p className="headline-number">
+        <span className="num-value">{fmtCount(v.increment.mid)}</span> more homes permitted {horizonText(years)}{' '}
+        <span className="muted">
+          ({fmtCount(v.increment.low)} to {fmtCount(v.increment.high)})
+        </span>
+      </p>
+      <p className="small muted">
+        {cs.label}. The <Term term="increment">increment over current law</Term> in{' '}
+        <Term term="outcome-permits">permits</Term>; low and high are <Term term="assumption-set">assumption sets</Term>, not odds. The
+        baseline is {fmtCount(r.baseline.state.mid)} permits {horizonText(r.baseline.forecast_years)}.
+      </p>
+      <ChartTable
+        title={`Increment by year, permits (${cs.label})`}
+        chart={<YearChart years={years} low={yearsPermits.low} mid={yearsPermits.mid} high={yearsPermits.high} unit="permits" ariaLabel={`Increment by year in permits: ${years.map((y, i) => `${y} ${fmtCount(yearsPermits.mid[i])}`).join(', ')}`} />}
+        table={
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Year</th>
+                <th scope="col" className="num-col">Low, permits</th>
+                <th scope="col" className="num-col">Middle, permits</th>
+                <th scope="col" className="num-col">High, permits</th>
+              </tr>
+            </thead>
+            <tbody>
+              {years.map((y, i) => (
+                <tr key={y}>
+                  <th scope="row">{y}</th>
+                  <td className="num-col">{fmtCount(yearsPermits.low[i])}</td>
+                  <td className="num-col">{fmtCount(yearsPermits.mid[i])}</td>
+                  <td className="num-col">{fmtCount(yearsPermits.high[i])}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        }
+      />
+    </section>
+  );
+}
+
+function Built({ r, s, v }: { r: Results; s: Scenario; v: ScenarioView }) {
   const exposure = s.factors.exposure;
   return (
-    <section aria-labelledby="chain-h">
-      <h2 id="chain-h">How the estimate is built</h2>
+    <section id="built" aria-labelledby="built-h">
+      <h2 id="built-h">How it's built</h2>
       <p>
         <code className="formula">{s.formula}</code>
       </p>
@@ -64,6 +135,70 @@ function Chain({ r, s }: { r: Results; s: Scenario }) {
         {r.baseline.forecast_years[r.baseline.forecast_years.length - 1]}).{' '}
         <strong>Newly affected share at the register default:</strong> {fmtShare(s.increment.newly_affected_share)}.
       </p>
+      <h3>The three layers</h3>
+      <p className="small muted">
+        The only place a reader meets a unit other than permits: the <Term term="benchmark">benchmark</Term> is what the source
+        policy produced, in the source's own unit; the <Term term="increment">increment</Term> is the part that would be new here,
+        in permits; the <Term term="total">total</Term> adds it to the baseline. Numbers with different units are never added.
+      </p>
+      <dl className="layers">
+        <div className="layer">
+          <dt>
+            <Term term="benchmark">Benchmark</Term> ({outcomeLabel(s.benchmark.outcome)})
+          </dt>
+          <dd>
+            <Num value={s.benchmark.mid} outcome={s.benchmark.outcome} /> (<RangeText v={s.benchmark} outcome={s.benchmark.outcome} />).{' '}
+            <span className="small">{s.benchmark.interpretation}</span>
+          </dd>
+        </div>
+        <div className="layer layer-main">
+          <dt>
+            <Term term="increment">Increment over current law</Term> <StatusBadge status={v.status} />
+          </dt>
+          <dd>
+            <span className="headline-number">
+              <Num value={v.increment.mid} outcome="permits" years={v.years} />
+            </span>{' '}
+            (<RangeText v={v.increment} outcome="permits" />)
+            {v.name === 'adu' && (
+              <span className="small">
+                {' '}
+                About <Num value={v.homes.mid} outcome="completed_homes" linked={false} /> (
+                <Term term="completed-homes-equivalent">completed-homes equivalent</Term>; range {fmtCount(v.homes.low)} to{' '}
+                {fmtCount(v.homes.high)}).
+              </span>
+            )}
+          </dd>
+        </div>
+        <div className="layer">
+          <dt>
+            <Term term="total">Total</Term>
+          </dt>
+          <dd>
+            <Num value={v.total.mid} outcome="permits" years={v.years} /> (<RangeText v={v.total} outcome="permits" />). {s.total.pairing_rule}
+          </dd>
+        </div>
+      </dl>
+      <p className="small muted">The conversion to permits: {s.increment.conversion.text}</p>
+    </section>
+  );
+}
+
+function routeText(s: Scenario, id: string): string {
+  if (isMultiplicative(s, id)) {
+    const scoped = s.components.linear_counties?.[id];
+    return scoped ? 'Multiplies the result in the counties it applies to: exact in the browser, any value.' : 'Multiplies the result: exact in the browser, any value.';
+  }
+  if (s.grid?.params.includes(id)) return 'Precomputed for every low, middle and high combination: exact at those levels, interpolated between them.';
+  return 'Moves the result in a way that is not a simple multiple: low and high are exact (precomputed one at a time); other values need the command line.';
+}
+
+function Editors({ s }: { s: Scenario }) {
+  const { registers } = useShared();
+  const byId = useMemo(() => new Map(registers.assumptions.map((e) => [e.id, e])), [registers]);
+  const order = [...s.tornado.map((b) => b.id), ...relevantIds(s).filter((id) => !s.tornado.some((b) => b.id === id))];
+  return (
+    <>
       <p className="small muted">
         Choose low, middle or high for any assumption below, largest effect first. The published low and high{' '}
         <Term term="assumption-set">assumption sets</Term> move only the ones marked "band". The result under "With your
@@ -94,10 +229,7 @@ function Chain({ r, s }: { r: Results; s: Scenario }) {
           );
         })}
       </ol>
-      <p className="small muted">
-        The conversion to permits: {s.increment.conversion.text}
-      </p>
-    </section>
+    </>
   );
 }
 
@@ -119,11 +251,11 @@ function Cases({ s }: { s: Scenario }) {
   };
   return (
     <section aria-labelledby="cases-h">
-      <h2 id="cases-h">Cases: how much is new, and when it starts</h2>
+      <h3 id="cases-h">Cases: how much is new, and when it starts</h3>
       <p className="small muted">
         Middle increments in permits. The <Term term="register-default">register default</Term> takes the{' '}
         <Term term="newly-affected-share">newly affected share</Term> from current law; the others are{' '}
-        <Term term="user-case">user cases</Term>. Choosing one applies it on every page.
+        <Term term="user-case">user cases</Term>. Choosing one applies it on every page, the state page included.
       </p>
       <div className="table-wrap">
         <table className="data-table cases-table">
@@ -165,7 +297,7 @@ function Cases({ s }: { s: Scenario }) {
           </Button>
         </li>
       </ul>
-      <Card tone="sand" eyebrow="Selected case" title={sel.label} titleAs="h3">
+      <Card tone="sand" eyebrow="Selected case" title={sel.label} titleAs="h4">
         <p>
           <StatusBadge status={sel.status} />
         </p>
@@ -187,14 +319,14 @@ function Cases({ s }: { s: Scenario }) {
 function Joint({ s }: { s: Scenario }) {
   return (
     <section aria-labelledby="joint-h">
-      <h2 id="joint-h">
+      <h3 id="joint-h">
         <Term term="joint-case">Joint favorable and unfavorable cases</Term>
-      </h2>
+      </h3>
       <div className="two-col">
         {(['favorable', 'unfavorable'] as const).map((d) => {
           const j = s.joint[d];
           return (
-            <Card key={d} eyebrow={d === 'favorable' ? 'Joint favorable' : 'Joint unfavorable'} title={`Every assumption at its ${d === 'favorable' ? 'most' : 'least'} favorable end`} titleAs="h3">
+            <Card key={d} eyebrow={d === 'favorable' ? 'Joint favorable' : 'Joint unfavorable'} title={`Every assumption at its ${d === 'favorable' ? 'most' : 'least'} favorable end`} titleAs="h4">
               <p className="headline-number">
                 <Num value={j.value} outcome="permits" years={s.increment.years} />
               </p>
@@ -216,118 +348,129 @@ function Joint({ s }: { s: Scenario }) {
 }
 
 function Tornado({ s }: { s: Scenario }) {
-  if (!s.tornado.length) return null;
   const note = (id: string) =>
     id === 'adu_permits_per_completion' ? 'unit conversion: more permits per ADU, not more homes' : undefined;
   return (
-    <section aria-labelledby="tornado-h">
+    <section id="matters" aria-labelledby="tornado-h">
       <h2 id="tornado-h">
-        Which assumption matters most (<Term term="tornado">tornado</Term>)
+        What matters most (<Term term="tornado">tornado</Term>)
       </h2>
-      <ChartTable
-        title="Middle increment, permits over 2026-2030, with one assumption at a time at its low or high end"
-        chart={
-          <TornadoChart
-            rows={s.tornado.map((b) => ({ key: b.id, label: b.label, atLow: b.at_low, atHigh: b.at_high, base: b.base, lowText: b.low_text, highText: b.high_text, note: note(b.id) }))}
-            unit="permits"
-            ariaLabel={`Tornado: ${s.tornado.map((b) => `${b.label} ${fmtCount(b.at_low)} to ${fmtCount(b.at_high)} permits`).join('; ')}`}
-          />
-        }
-        table={
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th scope="col">Assumption</th>
-                <th scope="col">Low value</th>
-                <th scope="col" className="num-col">At low, permits</th>
-                <th scope="col">High value</th>
-                <th scope="col" className="num-col">At high, permits</th>
-                <th scope="col" className="num-col">Swing, permits</th>
-              </tr>
-            </thead>
-            <tbody>
-              {s.tornado.map((b) => (
-                <tr key={b.id}>
-                  <th scope="row">
-                    {b.label}
-                    {note(b.id) && <span className="small muted"> ({note(b.id)})</span>}
-                  </th>
-                  <td>{b.low_text}</td>
-                  <td className="num-col">{fmtCount(b.at_low)}</td>
-                  <td>{b.high_text}</td>
-                  <td className="num-col">{fmtCount(b.at_high)}</td>
-                  <td className="num-col">{fmtCount(b.swing)}</td>
+      {!s.tornado.length ? (
+        <p>No assumption moves this estimate here: it is the same under every assumption set.</p>
+      ) : (
+        <ChartTable
+          title="Middle increment, permits over 2026-2030, with one assumption at a time at its low or high end"
+          chart={
+            <TornadoChart
+              rows={s.tornado.map((b) => ({ key: b.id, label: b.label, atLow: b.at_low, atHigh: b.at_high, base: b.base, lowText: b.low_text, highText: b.high_text, note: note(b.id) }))}
+              unit="permits"
+              ariaLabel={`Tornado: ${s.tornado.map((b) => `${b.label} ${fmtCount(b.at_low)} to ${fmtCount(b.at_high)} permits`).join('; ')}`}
+            />
+          }
+          table={
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Assumption</th>
+                  <th scope="col">Low value</th>
+                  <th scope="col" className="num-col">At low, permits</th>
+                  <th scope="col">High value</th>
+                  <th scope="col" className="num-col">At high, permits</th>
+                  <th scope="col" className="num-col">Swing, permits</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        }
-      />
+              </thead>
+              <tbody>
+                {s.tornado.map((b) => (
+                  <tr key={b.id}>
+                    <th scope="row">
+                      {b.label}
+                      {note(b.id) && <span className="small muted"> ({note(b.id)})</span>}
+                    </th>
+                    <td>{b.low_text}</td>
+                    <td className="num-col">{fmtCount(b.at_low)}</td>
+                    <td>{b.high_text}</td>
+                    <td className="num-col">{fmtCount(b.at_high)}</td>
+                    <td className="num-col">{fmtCount(b.swing)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          }
+        />
+      )}
     </section>
   );
 }
 
 function CurrentLaw({ state, name, s, stateLabel }: { state: string; name: ScenarioName; s: Scenario; stateLabel: string }) {
   const { registers } = useShared();
-  const law = registers.current_law[state]?.scenarios?.[name];
+  const law = s.increment.current_law.source === 'register' ? registers.current_law[state]?.scenarios?.[name] : undefined;
   const review = humanReviewText(s.increment.current_law.human_review);
   return (
-    <section aria-labelledby="law-h">
-      <h2 id="law-h">
-        What the law already allows (<Term term="current-law">current-law register</Term>)
-      </h2>
+    <section id="law" aria-labelledby="law-h" data-tour="law">
+      <h2 id="law-h">What's already law</h2>
       {!law ? (
-        <p>{registers.current_law_default}</p>
+        <p>
+          <PlainTag tone="sunshine">No law check on file</PlainTag> {registers.current_law_default}
+        </p>
       ) : (
-        <Card eyebrow="Statute on file" title={law.record.law} titleAs="h3">
+        <>
+          <p>
+            <strong>
+              <Term term="current-law">Current law</Term>:
+            </strong>{' '}
+            {lawCheckLead(law, stateLabel, s.increment.years)}
+          </p>
+          <FeatureList features={law.features} />
+          {cardLimitations(law.features).length > 0 && <p className="small muted">{cardLimitations(law.features).join(' ')}</p>}
           {review && (
             <p className="small">
               <ReviewBadge review={review} />
             </p>
           )}
-          <p>{law.record.summary}</p>
-          <blockquote className="quote-block">
-            “{law.record.quote}” (<a href={law.record.url} target="_blank" rel="noreferrer">statute</a>, accessed {law.record.accessed})
-          </blockquote>
-          <p className="small">In effect: {law.record.in_effect}</p>
-          <p>
-            <strong>{lawCheckLead(law, stateLabel, s.increment.years)}</strong> {equalWeightsText(law.features.length)}
-          </p>
-          <div className="table-wrap">
-            <table className="data-table">
-              <caption>Benchmark features compared with this state's law</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Benchmark requirement</th>
-                  <th scope="col">What the law says</th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Source</th>
-                </tr>
-              </thead>
-              <tbody>
-                {law.features.map((f) => (
-                  <tr key={f.id}>
-                    <td>{f.challenge_requirement}</td>
-                    <td>
-                      {f.observed_position}
-                      {f.limitations?.length ? <span className="small muted"> Limits: {f.limitations.join(' ')}</span> : null}
-                    </td>
-                    <td>
-                      <FeatureStatusTag f={f} />
-                    </td>
-                    <td>
-                      <SourceList sources={f.sources} />
-                    </td>
+          <Card eyebrow="Statute on file" title={law.record.law} titleAs="h3">
+            <p>{law.record.summary}</p>
+            <blockquote className="quote-block">
+              “{law.record.quote}” (<a href={law.record.url} target="_blank" rel="noreferrer">statute</a>, accessed {law.record.accessed})
+            </blockquote>
+            <p className="small">In effect: {law.record.in_effect}</p>
+            <p>{equalWeightsText(law.features.length)}</p>
+            <div className="table-wrap">
+              <table className="data-table">
+                <caption>Benchmark features compared with this state's law</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Benchmark requirement</th>
+                    <th scope="col">What the law says</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Source</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p>
-            <Term term="current-strength">Current strength</Term> {fmtNumber(law.current_strength)}, so{' '}
-            {fmtShare(1 - law.current_strength)} is newly affected. {law.strength_rationale}
-          </p>
-        </Card>
+                </thead>
+                <tbody>
+                  {law.features.map((f) => (
+                    <tr key={f.id}>
+                      <td>{f.challenge_requirement}</td>
+                      <td>
+                        {f.observed_position}
+                        {f.limitations?.length ? <span className="small muted"> Limits: {f.limitations.join(' ')}</span> : null}
+                      </td>
+                      <td>
+                        <FeatureStatusTag f={f} />
+                      </td>
+                      <td>
+                        <SourceList sources={f.sources} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <Term term="current-strength">Current strength</Term> {fmtNumber(law.current_strength)}, so{' '}
+              {fmtShare(1 - law.current_strength)} is newly affected. {law.strength_rationale}
+            </p>
+          </Card>
+        </>
       )}
     </section>
   );
@@ -426,7 +569,7 @@ function Diagnostics({ r, s, name }: { r: Results; s: Scenario; name: ScenarioNa
   }
   if (!items.length) return null;
   return (
-    <section aria-labelledby="diag-h">
+    <section id="diagnostics" aria-labelledby="diag-h">
       <h2 id="diag-h">Diagnostics (outside every range)</h2>
       <p className="small muted">Shown for transparency; none of these enters the estimate for {r.meta.state}.</p>
       {items}
@@ -441,101 +584,32 @@ function ScenarioBody({ r, name }: { r: Results; name: ScenarioName }) {
   const s = r.scenarios[name];
   const v = scenarioView(r, name, reg, view.settings, view.caseSel);
   const stateLabel = stateName(index, r.meta.state);
-  const cs = s.cases[v.caseKey] ?? s.cases.register_default;
-  const byYear = v.caseKey === 'register_default' ? s.increment.by_year : cs.by_year;
-  const conv = s.increment.conversion.factor;
-  const years = s.increment.years;
-  const yearsPermits =
-    v.caseKey === 'register_default'
-      ? byYear
-      : { low: byYear.low.map((x) => x * conv.low), mid: byYear.mid.map((x) => x * conv.mid), high: byYear.high.map((x) => x * conv.high) };
   return (
     <>
       <h1>
         {stateLabel}: <Term term={SCENARIO_TERM[name]}>{s.label}</Term>
       </h1>
-      <ul className="narrative">
-        {s.narrative.map((t) => (
-          <li key={t}>{t}</li>
-        ))}
-      </ul>
-      <section className="ds-card ds-card--white layers-card" aria-labelledby="layers-h">
-        <div className="ds-card__content">
-        <div className="ds-eyebrow">{cs.label}</div>
-        <h2 id="layers-h" className="ds-card__title">Three layers</h2>
-        <dl className="layers">
-          <div className="layer">
-            <dt>
-              <Term term="benchmark">Benchmark</Term> ({outcomeLabel(s.benchmark.outcome)})
-            </dt>
-            <dd>
-              <Num value={s.benchmark.mid} outcome={s.benchmark.outcome} /> (<RangeText v={s.benchmark} outcome={s.benchmark.outcome} />).{' '}
-              <span className="small">{s.benchmark.interpretation}</span>
-            </dd>
-          </div>
-          <div className="layer layer-main">
-            <dt>
-              <Term term="increment">Increment over current law</Term> <StatusBadge status={v.status} />
-            </dt>
-            <dd>
-              <span className="headline-number">
-                <Num value={v.increment.mid} outcome="permits" years={v.years} />
-              </span>{' '}
-              (<RangeText v={v.increment} outcome="permits" />)
-              {name === 'adu' && (
-                <span className="small">
-                  {' '}
-                  About <Num value={v.homes.mid} outcome="completed_homes" linked={false} /> (
-                  <Term term="completed-homes-equivalent">completed-homes equivalent</Term>).
-                </span>
-              )}
-            </dd>
-          </div>
-          <div className="layer">
-            <dt>
-              <Term term="total">Total</Term>
-            </dt>
-            <dd>
-              <Num value={v.total.mid} outcome="permits" years={v.years} /> (<RangeText v={v.total} outcome="permits" />). {s.total.pairing_rule}
-            </dd>
-          </div>
-        </dl>
-        <AdjustedResult a={v.adjusted} state={r.meta.state} settings={view.settings} />
-        </div>
+      <OnThisPage />
+      <Headline r={r} s={s} v={v} />
+      <section id="words" aria-labelledby="words-h">
+        <h2 id="words-h">In words</h2>
+        <ul className="narrative">
+          {s.narrative.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
       </section>
-      <ChartTable
-        title={`Increment by year, permits (${cs.label})`}
-        chart={<YearChart years={years} low={yearsPermits.low} mid={yearsPermits.mid} high={yearsPermits.high} unit="permits" ariaLabel={`Increment by year in permits: ${years.map((y, i) => `${y} ${fmtCount(yearsPermits.mid[i])}`).join(', ')}`} />}
-        table={
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th scope="col">Year</th>
-                <th scope="col" className="num-col">Low, permits</th>
-                <th scope="col" className="num-col">Middle, permits</th>
-                <th scope="col" className="num-col">High, permits</th>
-              </tr>
-            </thead>
-            <tbody>
-              {years.map((y, i) => (
-                <tr key={y}>
-                  <th scope="row">{y}</th>
-                  <td className="num-col">{fmtCount(yearsPermits.low[i])}</td>
-                  <td className="num-col">{fmtCount(yearsPermits.mid[i])}</td>
-                  <td className="num-col">{fmtCount(yearsPermits.high[i])}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        }
-      />
-      <Chain r={r} s={s} />
-      <Cases s={s} />
-      <Joint s={s} />
-      <Tornado s={s} />
+      <Built r={r} s={s} v={v} />
       <CurrentLaw state={r.meta.state} name={name} s={s} stateLabel={stateLabel} />
-      <Diagnostics r={r} s={s} name={name} />
-      <section aria-labelledby="limits-h">
+      <Tornado s={s} />
+      <section id="assumptions" aria-labelledby="assumptions-h">
+        <h2 id="assumptions-h">Try your own assumptions</h2>
+        <Editors s={s} />
+        <AdjustedResult a={v.adjusted} state={r.meta.state} settings={view.settings} />
+        <Cases s={s} />
+        <Joint s={s} />
+      </section>
+      <section id="limits" aria-labelledby="limits-h">
         <h2 id="limits-h">This reform's limits</h2>
         <ul>
           {s.limits.map((t) => (
@@ -545,16 +619,25 @@ function ScenarioBody({ r, name }: { r: Results; name: ScenarioName }) {
             <li key={t}>{t}</li>
           ))}
         </ul>
+        <p className="small">
+          At the middle, this increment is {fmtShare(v.shareOfBaseline)} of the baseline's middle estimate; the share reads high in
+          states that build slowly for their size, so compare reforms by permits first.
+        </p>
       </section>
+      <Diagnostics r={r} s={s} name={name} />
     </>
   );
 }
 
 export function ScenarioPage() {
-  const { view } = useView();
+  const { view, href } = useView();
+  const { index } = useShared();
   if (!view.state) return <NeedState what="each reform in detail" />;
   return (
     <>
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <a href={href({ page: 'explore' })}>{stateName(index, view.state)}</a> › {SHORT[view.scenario]}
+      </nav>
       <ReformTabs />
       <div role="tabpanel" aria-labelledby={tabId('reform', view.scenario)}>
         <StateResults state={view.state}>{(r) => <ScenarioBody r={r} name={view.scenario} />}</StateResults>

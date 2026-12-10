@@ -1,6 +1,7 @@
 // The view lives in the URL hash, so a link restores it exactly (share links, step 5):
 //   #/<page>?st=NH&sc=adu&case=50-1&set=builder_response_override:high,fee_cut_share:0.3&show=adu,fees
-// `tour=N` opens the site tour at stop N (the tour keeps its place here, never in browser storage).
+// `tour=N` opens the site tour at stop N (the tour keeps its place here, never in browser storage);
+// `at=<section id>` scrolls to a section once the page has rendered and is then dropped from the link.
 // Hash routing needs no server rewrite rules, so it works on GitHub Pages, Docker and http.server.
 import type { Choice } from '../engine/rescale.ts';
 import { LEVELS, SCENARIOS, type Level, type ScenarioName } from '../types/results.ts';
@@ -31,6 +32,8 @@ export interface View {
   show: ScenarioName[];
   /** The open tour stop (1-based); 0 when the tour is closed. */
   tour: number;
+  /** A section id to scroll to once the page has rendered (the "On this page" list); cleared after the jump. */
+  at: string | null;
 }
 
 export const DEFAULT_VIEW: View = {
@@ -41,6 +44,7 @@ export const DEFAULT_VIEW: View = {
   settings: {},
   show: [...SCENARIOS],
   tour: 0,
+  at: null,
 };
 
 /** The key of a case in a scenario's `cases` block. */
@@ -117,6 +121,7 @@ export function parseHash(hash: string): View {
     settings: decodeSettings(q.get('set')),
     show: show.length ? show : [...SCENARIOS],
     tour: /^[1-9]$/.test(q.get('tour') ?? '') ? Number(q.get('tour')) : 0,
+    at: /^[a-z-]+$/.test(q.get('at') ?? '') ? q.get('at') : null,
   };
 }
 
@@ -130,6 +135,7 @@ export function buildHash(v: View): string {
   if (s) q.set('set', s);
   if (v.show.length && v.show.length < SCENARIOS.length) q.set('show', v.show.join(','));
   if (v.tour) q.set('tour', String(v.tour));
+  if (v.at) q.set('at', v.at);
   const qs = q.toString().replace(/%3A/g, ':').replace(/%2C/g, ',');
   return `#/${v.page}${qs ? `?${qs}` : ''}`;
 }

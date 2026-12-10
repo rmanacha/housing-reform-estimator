@@ -19,7 +19,7 @@ test('a share link restores the view', () => {
 });
 
 test('junk in the hash falls back to defaults', () => {
-  const v = parseHash('#/nowhere?st=new&sc=x&case=7-9&set=a:b,:1,Bad-Id:2&show=zz&tour=x');
+  const v = parseHash('#/nowhere?st=new&sc=x&case=7-9&set=a:b,:1,Bad-Id:2&show=zz&tour=x&at=Law_1');
   assert.deepEqual(v, DEFAULT_VIEW);
   assert.equal(buildHash(DEFAULT_VIEW), '#/explore');
 });
@@ -29,4 +29,11 @@ test('the tour share link opens the tour at its first stop; closing it leaves th
   assert.deepEqual(v, { ...DEFAULT_VIEW, state: 'NH', tour: 1 });
   assert.equal(buildHash(v), '#/explore?st=NH&tour=1');
   assert.equal(buildHash({ ...v, tour: 0 }), '#/explore?st=NH');
+});
+
+test('an on-this-page link names its section with at=, which the page drops once it has scrolled there', () => {
+  const v = parseHash('#/scenario?st=NH&sc=adu&at=law');
+  assert.deepEqual(v, { ...DEFAULT_VIEW, page: 'scenario', state: 'NH', at: 'law' });
+  assert.equal(buildHash(v), '#/scenario?st=NH&sc=adu&at=law');
+  assert.equal(buildHash({ ...v, at: null }), '#/scenario?st=NH&sc=adu');
 });

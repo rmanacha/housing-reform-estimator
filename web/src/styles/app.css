@@ -248,6 +248,9 @@ main section:not(.ds-card) > h2 { border-top: var(--border-heavy) solid var(--cs
 .chart-svg .chart-tooltip text { fill: var(--color-chart-tooltip-fg); font-size: var(--fs-caption); }
 
 /* --- Scenario detail, data, methods ---------------------------------------------------- */
+.crumbs { font-size: var(--fs-small); margin: var(--space-4) var(--space-0) var(--space-0); }
+.on-page { font-size: var(--fs-small); color: var(--color-text-muted); margin: var(--space-2) var(--space-0) var(--space-4); }
+section[id] { scroll-margin-top: var(--space-4); }
 .formula { display: block; white-space: pre-wrap; background: var(--color-surface); border-left: var(--border-heavy) solid var(--cs-navy); padding: var(--space-3) var(--space-4); }
 .narrative { padding-left: var(--space-5); max-width: var(--measure); }
 .narrative li { margin: var(--space-1) var(--space-0); }
