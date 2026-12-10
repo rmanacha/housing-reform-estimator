@@ -340,6 +340,7 @@ section[id] { scroll-margin-top: var(--space-4); }
 .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
 .columns .sec > h2 { font-size: var(--fs-h3); }
 .columns p { margin: var(--space-2) var(--space-0); font-size: var(--fs-small); }
+.columns ul { margin: var(--space-2) var(--space-0); padding-left: var(--space-5); font-size: var(--fs-small); }
 .page-actions { margin: var(--space-0); }
 .page-foot { border-top: var(--border-thin) solid var(--border-subtle); padding-top: var(--space-4); font-size: var(--fs-caption); }
 

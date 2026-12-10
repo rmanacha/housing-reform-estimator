@@ -91,8 +91,8 @@ function Headline({ r, s, v }: { r: Results; s: Scenario; v: ScenarioView }) {
         </p>
         <p className="small">
           {cs.label}. The <Term term="increment">increment over current law</Term> in{' '}
-          <Term term="outcome-permits">permits</Term>; low and high are <Term term="assumption-set">assumption sets</Term>, not odds. The
-          baseline is {fmtCount(r.baseline.state.mid)} permits {horizonText(r.baseline.forecast_years)}.
+          <Term term="outcome-permits">permits</Term>. Low and high are <Term term="assumption-set">assumption sets</Term>; they are not
+          odds. The baseline is {fmtCount(r.baseline.state.mid)} permits {horizonText(r.baseline.forecast_years)}.
         </p>
       </div>
       <div className="number-chart">
@@ -132,8 +132,8 @@ function Built({ r, s, v }: { r: Results; s: Scenario; v: ScenarioView }) {
   const exposure = s.factors.exposure;
   return (
     <section id="built" aria-labelledby="built-h" className="sec">
-      <p className="ds-eyebrow">How it's built</p>
-      <h2 id="built-h">Three layers, one formula.</h2>
+      <p className="ds-eyebrow">The arithmetic</p>
+      <h2 id="built-h">How the number is built</h2>
       <p>
         <code className="formula">{s.formula}</code>
       </p>
@@ -150,7 +150,7 @@ function Built({ r, s, v }: { r: Results; s: Scenario; v: ScenarioView }) {
       </p>
       <h3>The three layers</h3>
       <p className="small muted">
-        The only place a reader meets a unit other than permits: the <Term term="benchmark">benchmark</Term> is what the source
+        This is the one place on the site that shows a unit other than permits: the <Term term="benchmark">benchmark</Term> is what the source
         policy produced, in the source's own unit; the <Term term="increment">increment</Term> is the part that would be new here,
         in permits; the <Term term="total">total</Term> adds it to the baseline. Numbers with different units are never added.
       </p>
@@ -370,7 +370,7 @@ function Tornado({ s }: { s: Scenario }) {
       <p className="ds-eyebrow">
         What matters most (<Term term="tornado">tornado</Term>)
       </p>
-      <h2 id="tornado-h">One assumption at a time.</h2>
+      <h2 id="tornado-h">Which assumption moves it most</h2>
       {!s.tornado.length ? (
         <p>No assumption moves this estimate here: it is the same under every assumption set.</p>
       ) : (
@@ -514,9 +514,9 @@ function Diagnostics({ r, s, name }: { r: Results; s: Scenario; name: ScenarioNa
         </h3>
         <p>
           The headline uses the measured builder response, {fmtNumber(num(s.factors.response) ?? 0)}% more homes per 1% cost cut,
-          everywhere. Beside it, a composite built from how easily each metro's housing supply grows. The composite is a check, not
-          the headline: it applies elasticities measured on the whole housing stock over decades to five years of new building
-          (stock versus flow), and it cannot reach the measured low end of zero.
+          everywhere. Beside it is a composite built from how easily each metro's housing supply grows. The composite is a check
+          and does not enter the headline: it applies elasticities measured on the whole housing stock over decades to five years
+          of new building (stock versus flow), and it cannot reach the measured low end of zero.
         </p>
         <div className="table-wrap">
           <table className="data-table">
@@ -592,8 +592,8 @@ function Diagnostics({ r, s, name }: { r: Results; s: Scenario; name: ScenarioNa
   return (
     <section id="diagnostics" aria-labelledby="diag-h" className="sec">
       <p className="ds-eyebrow">Diagnostics</p>
-      <h2 id="diag-h">Outside every range.</h2>
-      <p className="small muted">Shown for transparency; none of these enters the estimate for {r.meta.state}.</p>
+      <h2 id="diag-h">Checks that do not enter the estimate</h2>
+      <p className="small muted">None of these numbers enters the estimate for {r.meta.state}.</p>
       {items}
     </section>
   );
@@ -614,14 +614,14 @@ function ScenarioBody({ r, name }: { r: Results; name: ScenarioName }) {
           {stateLabel} · {y[0]} to {y[y.length - 1]}
         </p>
         <h1>
-          <Term term={SCENARIO_TERM[name]}>{s.label}.</Term>
+          <Term term={SCENARIO_TERM[name]}>{s.label}</Term>
         </h1>
         <OnThisPage />
       </div>
       <Headline r={r} s={s} v={v} />
       <section id="words" aria-labelledby="words-h" className="sec">
-        <p className="ds-eyebrow">In words</p>
-        <h2 id="words-h">What the engine says.</h2>
+        <p className="ds-eyebrow">The engine's sentences</p>
+        <h2 id="words-h">The result, in words</h2>
         <ul className="narrative">
           {s.narrative.map((t) => (
             <li key={t}>{t}</li>
@@ -632,8 +632,8 @@ function ScenarioBody({ r, name }: { r: Results; name: ScenarioName }) {
       <CurrentLaw state={r.meta.state} name={name} s={s} stateLabel={stateLabel} />
       <Tornado s={s} />
       <section id="assumptions" aria-labelledby="assumptions-h" className="sec">
-        <p className="ds-eyebrow">Try your own assumptions</p>
-        <h2 id="assumptions-h">Change one thing, see the number move.</h2>
+        <p className="ds-eyebrow">Your own numbers</p>
+        <h2 id="assumptions-h">Try your own assumptions</h2>
         <div className="assume">
           <Editors s={s} />
           <div className="assume-side">
@@ -644,8 +644,8 @@ function ScenarioBody({ r, name }: { r: Results; name: ScenarioName }) {
         <Joint s={s} />
       </section>
       <section id="limits" aria-labelledby="limits-h" className="sec">
-        <p className="ds-eyebrow">This reform's limits</p>
-        <h2 id="limits-h">What this number can't say.</h2>
+        <p className="ds-eyebrow">Limits</p>
+        <h2 id="limits-h">This reform's limits</h2>
         <ul>
           {s.limits.map((t) => (
             <li key={t}>{t}</li>

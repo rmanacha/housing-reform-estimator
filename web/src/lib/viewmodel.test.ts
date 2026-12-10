@@ -53,11 +53,13 @@ test('the state page law clause takes one of five branches: no file, nothing in 
 
 test('the reform page law headline takes the same branches on the same five cases', () => {
   const cl = REGISTERS.current_law;
-  assert.equal(lawHeadline(cl.WA.scenarios.adu!, 'Washington'), '3 of 4 parts are Washington law.');
-  assert.equal(lawHeadline(cl.NH.scenarios.adu!, 'New Hampshire'), '3 of 4 parts are New Hampshire law.');
-  assert.equal(lawHeadline(cl.UT.scenarios.tod!, 'Utah'), '1 of 3 parts is Utah law, but not the main one.');
-  assert.equal(lawHeadline(cl.IN.scenarios.adu!, 'Indiana'), 'None of this is Indiana law today.');
-  assert.equal(lawHeadline(undefined, 'Washington'), "We haven't checked Washington's law for this reform.");
+  assert.equal(lawHeadline(cl.WA.scenarios.adu!, 'Washington'), '3 of 4 parts are Washington law');
+  assert.equal(lawHeadline(cl.NH.scenarios.adu!, 'New Hampshire'), '3 of 4 parts are New Hampshire law');
+  assert.equal(lawHeadline(cl.UT.scenarios.tod!, 'Utah'), '1 of 3 parts is Utah law, but not the main one');
+  assert.equal(lawHeadline(cl.IN.scenarios.adu!, 'Indiana'), 'None of this is Indiana law today');
+  assert.equal(lawHeadline(undefined, 'Washington'), "We haven't checked Washington's law for this reform");
+  // a headline never ends in a period (the plain-words rule)
+  for (const h of [lawHeadline(cl.WA.scenarios.adu!, 'Washington'), lawHeadline(cl.UT.scenarios.tod!, 'Utah'), lawHeadline(cl.IN.scenarios.adu!, 'Indiana'), lawHeadline(undefined, 'Washington')]) assert.doesNotMatch(h, /\.$/);
 });
 
 test('the reading notes fire only where a bundle field supports them', () => {
@@ -116,7 +118,7 @@ test('feature statuses have words, a date when in force later, and a card shows 
 test('a law record says what was checked: team reading, or who signed', () => {
   assert.deepEqual(humanReviewText({ status: 'team_only', by: null, date: null }), {
     tag: 'Team reading',
-    text: "Quotes checked against the statute's page; the feature reading is the team's, not a lawyer's.",
+    text: "Quotes checked against the statute's page; the feature reading is the team's own, and no lawyer has checked it.",
   });
   assert.deepEqual(humanReviewText({ status: 'reviewed', by: 'A. Name', date: '2026-12-20' }), { tag: 'Reviewed', text: 'Reviewed by A. Name on 2026-12-20.' });
   assert.equal(humanReviewText(null), null);

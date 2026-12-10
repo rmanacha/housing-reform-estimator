@@ -149,7 +149,7 @@ function Banner({ r, name }: { r: Results; name: string }) {
         <p className="ds-eyebrow">
           {name}, {y[0]} to {y[y.length - 1]}
         </p>
-        <h1 id="banner-h">If nothing changes, {fmtCount(b.state.mid)} new homes get permitted in the next five years.</h1>
+        <h1 id="banner-h">If nothing changes, {fmtCount(b.state.mid)} new homes get permitted in the next five years</h1>
         <p>
           Range {fmtCount(b.state.low)} to {fmtCount(b.state.high)}, as wide as{' '}
           <a href={href({ page: 'validation' })}>35 years of history</a> say it should be. A permit is a town's approval to build one
@@ -273,9 +273,11 @@ function Columns({ r, order }: { r: Results; order: ScenarioView['name'][] }) {
       </section>
       <section aria-labelledby="cant-h" className="sec">
         <h2 id="cant-h">What this can't tell you</h2>
-        {THREE_LIMITS.map((t) => (
-          <p key={t}>{t}</p>
-        ))}
+        <ul className="limits-list">
+          {THREE_LIMITS.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
         <p>
           <a href={href({ page: 'methods', at: 'limits' })}>The full list of limits</a>
         </p>
@@ -375,8 +377,8 @@ function ExploreState({ r }: { r: Results }) {
         <Columns r={r} order={order} />
         <Actions r={r} views={views} />
         <p className="small muted page-foot">
-          Every number has its sources, its arithmetic and its law check one click down. Law readings are the team's, not a
-          lawyer's. The site sets no cookies and tracks nothing.
+          The sources, arithmetic and law check behind each number are on its reform page. The team read each law; no lawyer has
+          checked the reading. The site sets no cookies and tracks nothing.
         </p>
       </div>
     </>

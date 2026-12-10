@@ -88,12 +88,12 @@ export function lawClause(law: LawScenario | undefined, stateName: string): stri
  * law, parts without the main one, or parts in law.
  */
 export function lawHeadline(law: LawScenario | undefined, stateName: string): string {
-  if (!law) return `We haven't checked ${stateName}'s law for this reform.`;
+  if (!law) return `We haven't checked ${stateName}'s law for this reform`;
   const total = law.features.length;
   const inLaw = law.features.filter((f) => f.status === 'supported_with_limits').length;
   const count = `${inLaw} of ${total} parts ${inLaw === 1 ? 'is' : 'are'} ${stateName} law`;
-  if (law.current_strength === 0) return inLaw > 0 ? `${count}, but not the main one.` : `None of this is ${stateName} law today.`;
-  return `${count}.`;
+  if (law.current_strength === 0) return inLaw > 0 ? `${count}, but not the main one` : `None of this is ${stateName} law today`;
+  return count;
 }
 
 /**
@@ -139,7 +139,7 @@ export function cardLimitations(features: LawFeature[]): string[] {
   return out;
 }
 
-/** The equal-weights assumption behind the feature share, said out loud. */
+/** The equal-weights assumption behind the feature share, stated on the page. */
 export function equalWeightsText(n: number): string {
   const share = ({ 2: 'half', 3: 'a third', 4: 'a quarter' } as Record<number, string>)[n] ?? `one ${n}th`;
   return `Each of the ${n} features counts ${share} of the reform; the model has no evidence on how much of the source policy's effect came from any one feature.`;
@@ -149,7 +149,7 @@ export function equalWeightsText(n: number): string {
 export function humanReviewText(h: HumanReview | null): { tag: string; text: string } | null {
   if (h === null) return null;
   if (h.status === 'reviewed') return { tag: 'Reviewed', text: `Reviewed${h.by ? ` by ${h.by}` : ''}${h.date ? ` on ${h.date}` : ''}.` };
-  return { tag: 'Team reading', text: "Quotes checked against the statute's page; the feature reading is the team's, not a lawyer's." };
+  return { tag: 'Team reading', text: "Quotes checked against the statute's page; the feature reading is the team's own, and no lawyer has checked it." };
 }
 
 export function scenarioView(
