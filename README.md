@@ -2,7 +2,7 @@
 
 ## What this tool tells you
 
-If your state passed one of five housing reforms, how many more homes would get building permits over the next five years? That's the question Housing Reform Estimator answers, for all 50 states and DC. We built it for state legislators and their staff, and you don't need a policy background to read it.
+If your state passed one of five housing reforms, how many more homes would get building permits over the next five years? That's the question Housing Reform Estimator answers, for all 50 states and DC. We built it for state legislators and their staff, and you don't need a policy background to read it. It's our entry to the Housing Data and Technology Innovation Challenge.
 
 The five reforms, as the challenge defines them:
 
@@ -21,8 +21,6 @@ Current law works like a dimmer switch. New Hampshire's ADU law already has thre
 What the tool can't tell you: which towns will build, what happens to prices or rents, or how likely any one number is. Permits aren't finished homes, and every estimate stops at 2030. The Validation page lists every check we ran against real places, including the ones that missed.
 
 Where to click first: open the site, press **Show me around** (five stops on New Hampshire, about three minutes), then pick your own state at the top of the page.
-
-Housing Reform Estimator works out how many more homes would get building permits over 2026-2030 if a state passed one of five reforms (accessory dwelling units by right, missing middle, transit-oriented density, no parking minimums, development fees cut in half), compared with the laws it has today. It covers all 50 states and DC, gives every number with its unit and a low-to-high range, and shows the source, the page and the arithmetic behind every assumption. Built for state legislators and their staff, for the Housing Data and Technology Innovation Challenge.
 
 **Open it:** https://rmanacha.github.io/housing-reform-estimator/ (no account, nothing to install). Or run it yourself with the three commands below.
 
