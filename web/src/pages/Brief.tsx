@@ -104,6 +104,8 @@ function BriefBody({ r }: { r: Results }) {
       </p>
       <h2>Sources</h2>
       <p className="small">
+        {/* the brief lists the data that went into its numbers; the address-count file (aclf) is excluded from
+            the engine, so its vintage reads "excluded" and is left out here (the About page lists every vintage) */}
         {Object.entries(r.meta.vintages)
           .filter(([k]) => k !== 'aclf')
           .map(([k, v]) => `${k}: ${v}`)
