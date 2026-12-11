@@ -11,7 +11,7 @@
    "title": "Which reform adds the most?",
    "target": "compare",
    "page": "explore",
-   "text": "Each bar is one reform's middle estimate of the homes it would add over 2026-2030, largest first; the thin line runs from its low to its high end. The small line under the bars says where the order changes between the low, middle and high assumption sets: a ranking that flips isn't one to repeat on its own. \"All five together\" is less than the sum, because the reforms overlap."
+   "text": "Each bar is one reform's middle estimate of the homes it would add over 2026-2030, largest first; the paler band behind it runs to its high end. The small line under the bars says where the order changes between the low, middle and high assumption sets: a ranking that flips isn't one to repeat on its own. \"All five together\" is less than the sum, because the reforms overlap."
   },
   {
    "title": "One line per reform",

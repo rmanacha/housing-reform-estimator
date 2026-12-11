@@ -160,7 +160,7 @@ function midText(mid: number): string {
   return Math.round(mid) < 50 ? 'about 0' : `+${fmtCount(mid)}`;
 }
 
-/** One bar on a shared scale: the middle as the bar, the low-to-high range as a thin line. */
+/** One bar on a shared scale: the middle as the bar, the low-to-high range as a paler band behind it. */
 function Bar({ low, mid, high, max }: { low: number; mid: number; high: number; max: number }) {
   const pct = (x: number) => (max > 0 ? (Math.max(0, x) / max) * 100 : 0);
   const w = mid > 0 ? Math.max(pct(mid), 0.3) : 0;
@@ -168,8 +168,8 @@ function Bar({ low, mid, high, max }: { low: number; mid: number; high: number; 
   return (
     <svg className="bar-track" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <rect className="bar-bg" x="0" y="0" width="100" height="14" />
+      <rect className="bar-high" x={pct(low)} y="0" width={span} height="14" />
       <rect className="bar-mid" x="0" y="0" width={w} height="14" />
-      <rect className="bar-range" x={pct(low)} y="6" width={span} height="2" />
     </svg>
   );
 }
@@ -219,8 +219,8 @@ function Chart({ r, views, name }: { r: Results; views: ScenarioView[]; name: st
     <section aria-labelledby="chart-h" data-tour="compare" className="sec">
       <h2 id="chart-h">Which reform adds the most?</h2>
       <p className="small muted">
-        More homes permitted over {y[0]} to {y[y.length - 1]} than under today's law. The bar is the middle estimate; the thin
-        line runs from the low to the high end of the evidence.
+        More homes permitted over {y[0]} to {y[y.length - 1]} than under today's law. The bar is the middle estimate; the paler
+        band behind it runs to the high end of the evidence.
       </p>
       {(nChanged > 0 || caseOn) && (
         <p className="note">

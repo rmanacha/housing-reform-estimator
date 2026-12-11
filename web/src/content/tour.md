@@ -17,8 +17,8 @@ landed inside a range this wide. It's a reading of history, with no probability 
 
 ## Which reform adds the most? (`compare`, explore)
 
-Each bar is one reform's middle estimate of the homes it would add over 2026-2030, largest first; the thin
-line runs from its low to its high end. The small line under the bars says where the order changes
+Each bar is one reform's middle estimate of the homes it would add over 2026-2030, largest first; the paler band
+behind it runs to its high end. The small line under the bars says where the order changes
 between the low, middle and high assumption sets: a ranking that flips isn't one to repeat on its own.
 "All five together" is less than the sum, because the reforms overlap.
 

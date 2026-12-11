@@ -179,10 +179,12 @@
   --button-ghost-hover: rgba(0, 49, 96, 0.06);
 
   /* charts (dataviz check: one series per chart, Sky marks with Navy range lines, every bar
-     labeled in text and a table view, because Sky is 2.3:1 on white) */
+     labeled in text and a table view, because Sky is 2.3:1 on white; the state page's bars
+     show the low-to-high range as a Sky 100 band behind the bar instead of a line) */
   --color-chart-bar: var(--cs-sky);
   --color-chart-bar-hover: var(--cs-sky-700);
   --color-chart-range: var(--cs-navy);
+  --color-chart-band: var(--cs-sky-100);
   --color-chart-base: var(--cs-navy);
   --color-chart-axis: var(--cs-gray-200);
   --color-chart-label: var(--text-body);

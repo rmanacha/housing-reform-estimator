@@ -330,7 +330,7 @@ section[id] { scroll-margin-top: var(--space-4); }
 .bar-track { display: block; width: 100%; height: var(--bar-h); }
 .bar-bg { fill: var(--color-surface); }
 .bar-mid { fill: var(--color-chart-bar); }
-.bar-range { fill: var(--color-chart-range); }
+.bar-high { fill: var(--color-chart-band); }
 .bar-num { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); }
 .bar-mid-n { font-family: var(--font-headline); font-weight: var(--fw-black); font-size: var(--fs-h4); color: var(--cs-navy); line-height: var(--lh-snug); font-variant-numeric: lining-nums tabular-nums; }
 .bar-range-n { font-size: var(--fs-caption); color: var(--color-text-muted); }
