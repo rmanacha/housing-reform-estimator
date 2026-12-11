@@ -2,8 +2,9 @@
 
 Purpose: the challenge scores Usability on interface clarity, ease of comparing scenarios, clear
 labels and plain-language terms. The test is whether someone who has never seen the site can
-answer four questions from it alone. Status: **form ready; not yet run** (an open item for
-Phase 6 if it is not done before then).
+answer four questions from it alone. Status: **a formal check was not recorded.** The Team Leader
+ran the four questions informally with one first-time reader; no form was kept. The form below
+stays for anyone who runs it.
 
 ## How to run it (about 15 minutes)
 
@@ -52,5 +53,6 @@ The three fixes, most important first:
 
 ## Results
 
-Not yet run. Record each tester's form here (initials, date, state, the four answers and the
-friction), then the three fixes and the commits that made them.
+A formal check was not recorded. The Team Leader ran the four questions informally with one
+first-time reader; no form was kept. Record each tester's form here (initials, date, state, the
+four answers and the friction), then the three fixes and the commits that made them.

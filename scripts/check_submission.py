@@ -354,11 +354,11 @@ def check_site(offline: bool) -> Item:
 
 def notes() -> list[Item]:
     usability = (REPO / "docs" / "evidence" / "usability_check.md").read_text(encoding="utf-8")
-    ran = "Not yet run" not in usability.split("## Results", 1)[-1]
+    ran = "A formal check was not recorded" not in usability.split("## Results", 1)[-1]
     pa = yaml.safe_load((REPO / "src" / "hre" / "current_law" / "PA.yaml").read_text(encoding="utf-8"))
     pa_date = pa["scenarios"]["adu"]["record"].get("accessed")
     return [
-        Item("NOTE", "Usability check", "recorded" if ran else "not yet run (docs/evidence/usability_check.md)"),
+        Item("NOTE", "Usability check", "recorded" if ran else "no formal check recorded; run informally once (docs/evidence/usability_check.md)"),
         Item("NOTE", "Pennsylvania ADU bill", f"PA.yaml last checked {pa_date}; recheck the statute before submitting"),
         Item("NOTE", "Deck and demo video", "separate deliverables; not checked here"),
     ]
