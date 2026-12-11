@@ -152,12 +152,9 @@ function Sources({ r }: { r: Results }) {
                 <td className="small">{s.accessed ? (s.accessed[0] === s.accessed[1] ? s.accessed[0] : `${s.accessed[0]} to ${s.accessed[1]}`) : ''}</td>
                 <td className="small">
                   <ul className="plain-list">
+                    {/* download folders, as text: several servers answer 404 for a folder (the files themselves are in the manifest) */}
                     {s.where.map((w) => (
-                      <li key={w}>
-                        <a href={w} target="_blank" rel="noreferrer">
-                          {w.replace(/^https:\/\//, '')}
-                        </a>
-                      </li>
+                      <li key={w}>{w.replace(/^https:\/\//, '')}</li>
                     ))}
                   </ul>
                   {s.files} file{s.files === 1 ? '' : 's'}; <code>{s.manifest}</code>
