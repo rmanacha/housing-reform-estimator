@@ -37,8 +37,6 @@ from hre.model.drivers import band_period_reading, band_realtime_reading
 from hre.model.params import Params
 from hre.schema import PERMIT_KEYS, StateInputs
 
-TYPE_LABELS = {"u1": "1 unit", "u2": "2 units", "u34": "3-4 units", "u5": "5+ units"}
-
 
 def permit_years(state: StateInputs) -> list[str]:
     """Every year with at least one county row, sorted."""

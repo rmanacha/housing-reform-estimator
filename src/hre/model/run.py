@@ -11,8 +11,7 @@ digests) and writes the file. Layout and field meanings: docs/methods/results_sc
                       joint{favorable,unfavorable}, narrative[]}},
      registers_used{...}, no_llm}
 
-Phase 2 filled the baseline; Phase 3 fills ``scenarios`` (one module per scenario under
-``hre.model.scenarios``) and the combined package.
+One module per scenario under ``hre.model.scenarios``; the package in ``hre.model.combine``.
 """
 
 from __future__ import annotations
@@ -59,15 +58,14 @@ def scenario_context(state: StateInputs, params: Params, b: dict[str, Any],
         "eps_s": None,
     }
     if elasticities is not None:
-        ctx["eps_s"], ctx["eps_origin"] = county_supply_elasticity(state, params, *elasticities)
+        ctx["eps_s"], _ = county_supply_elasticity(state, params, *elasticities)
     return ctx
 
 
 def run_state(state: StateInputs, params: Params, scenarios: list[str], meta: dict[str, Any],
               registers_used: dict[str, Any], state_name: str | None = None,
               law: dict[str, dict[str, Any]] | None = None,
-              elasticities: tuple[dict[str, float], dict[str, float]] | None = None,
-              combined: bool = True) -> dict[str, Any]:
+              elasticities: tuple[dict[str, float], dict[str, float]] | None = None) -> dict[str, Any]:
     """``law`` maps scenario -> current_law.loader.current_strength(...) (missing -> strength 0);
     ``elasticities`` is (saiz_by_cbsa, saiz_by_county) for the composite geography check."""
     unknown = [s for s in scenarios if s not in KNOWN_SCENARIOS]
@@ -84,7 +82,7 @@ def run_state(state: StateInputs, params: Params, scenarios: list[str], meta: di
         res["narrative"] = scenario_narrative(res, name)
         out_sc[sc] = res
     combo = None
-    if combined and all(sc in out_sc for sc in SPECS):
+    if all(sc in out_sc for sc in SPECS):
         combo = combined_package(state, params, ctx, {sc: (law or {}).get(sc, DEFAULT_LAW) for sc in SPECS})
     xc = pep_cross_check(state)
     xc["narrative"] = cross_check_narrative(xc, name)

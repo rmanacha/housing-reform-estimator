@@ -33,8 +33,7 @@ from typing import Any, Callable  # noqa: UP035 (decision 42: the engine imports
 import numpy as np
 
 from hre.model.cases import increment, named_cases
-from hre.model.params import LEVELS as LEVEL_KEYS
-from hre.model.params import Params
+from hre.model.params import LEVELS, Params
 from hre.model.sensitivity import joint_case, tornado
 from hre.schema import StateInputs
 
@@ -123,7 +122,7 @@ def evaluate(spec: Spec, state: StateInputs, params: Params, ctx: dict[str, Any]
 
 
 def _lv(d: dict[str, Any]) -> dict[str, float]:
-    return {k: float(d[k]) for k in LEVEL_KEYS}
+    return {k: float(d[k]) for k in LEVELS}
 
 
 def run_scenario(spec: Spec, state: StateInputs, params: Params, ctx: dict[str, Any],
@@ -131,27 +130,27 @@ def run_scenario(spec: Spec, state: StateInputs, params: Params, ctx: dict[str, 
     """One scenario's block of the results file (docs/methods/results_schema.md)."""
     strength = float(law.get("current_strength", 0.0))
     share = 1.0 - strength
-    sets = {lv: level_set(params, spec.band, lv) for lv in LEVEL_KEYS}
-    ev = {lv: evaluate(spec, state, sets[lv], ctx, share) for lv in LEVEL_KEYS}
+    sets = {lv: level_set(params, spec.band, lv) for lv in LEVELS}
+    ev = {lv: evaluate(spec, state, sets[lv], ctx, share) for lv in LEVELS}
     years = ctx["forecast_years"]
     names = [(c.fips, c.name) for c in state.counties]
 
     bench_county = [{"fips": f, "name": n, **{lv: float(ev[lv]["core"].benchmark_by_year[:, j].sum())
-                                              for lv in LEVEL_KEYS}}
+                                              for lv in LEVELS}}
                     for j, (f, n) in enumerate(names)]
     inc_county = [{"fips": f, "name": n, **{lv: float(ev[lv]["inc"][:, j].sum() * ev[lv]["core"].conversion)
-                                            for lv in LEVEL_KEYS}}
+                                            for lv in LEVELS}}
                   for j, (f, n) in enumerate(names)]
-    native = {lv: ev[lv]["native"] for lv in LEVEL_KEYS}
-    permits = {lv: ev[lv]["permits"] for lv in LEVEL_KEYS}
-    conv = {lv: ev[lv]["core"].conversion for lv in LEVEL_KEYS}
-    homes = {lv: permits[lv] * ev[lv]["core"].homes_per_permit for lv in LEVEL_KEYS}
+    native = {lv: ev[lv]["native"] for lv in LEVELS}
+    permits = {lv: ev[lv]["permits"] for lv in LEVELS}
+    conv = {lv: ev[lv]["core"].conversion for lv in LEVELS}
+    homes = {lv: permits[lv] * ev[lv]["core"].homes_per_permit for lv in LEVELS}
 
     cases = named_cases({lv: ev[lv]["core"].benchmark_by_year * ev[lv]["core"].market[None, :]
-                         for lv in LEVEL_KEYS}, params, strength, law.get("note", ""), spec.outcome,
+                         for lv in LEVELS}, params, strength, law.get("note", ""), spec.outcome,
                         spec.ramp_id)
     for cs in cases.values():
-        cs["estimate_permits"] = {lv: cs["estimate"][lv] * conv[lv] for lv in LEVEL_KEYS}
+        cs["estimate_permits"] = {lv: cs["estimate"][lv] * conv[lv] for lv in LEVELS}
         cs["can_add_to_baseline"] = True       # after conversion to permits
 
     run_fn = lambda p: evaluate(spec, state, p, ctx, share)["permits"]
@@ -161,10 +160,10 @@ def run_scenario(spec: Spec, state: StateInputs, params: Params, ctx: dict[str, 
     return {
         "label": spec.label,
         "formula": spec.formula,
-        "benchmark": {**_lv({lv: ev[lv]["benchmark"] for lv in LEVEL_KEYS}), "outcome": spec.outcome,
+        "benchmark": {**_lv({lv: ev[lv]["benchmark"] for lv in LEVELS}), "outcome": spec.outcome,
                       "interpretation": spec.interpretation, "by_county": bench_county,
                       "by_year": {lv: [float(x) for x in ev[lv]["core"].benchmark_by_year.sum(axis=1)]
-                                  for lv in LEVEL_KEYS}},
+                                  for lv in LEVELS}},
         "increment": {
             "status": "register_default",
             "estimate": _lv(permits),
@@ -175,13 +174,13 @@ def run_scenario(spec: Spec, state: StateInputs, params: Params, ctx: dict[str, 
             "completed_homes_equivalent": _lv(homes),
             "newly_affected_share": share,
             "current_law": {k: law.get(k) for k in ("current_strength", "source", "note", "human_review", "file")},
-            "ramp": {"id": spec.ramp_id, "years": {lv: list(sets[lv][spec.ramp_id]) for lv in LEVEL_KEYS}},
-            "by_year": {lv: [float(x) * conv[lv] for x in ev[lv]["inc"].sum(axis=1)] for lv in LEVEL_KEYS},
+            "ramp": {"id": spec.ramp_id, "years": {lv: list(sets[lv][spec.ramp_id]) for lv in LEVELS}},
+            "by_year": {lv: [float(x) * conv[lv] for x in ev[lv]["inc"].sum(axis=1)] for lv in LEVELS},
             "by_county": inc_county,
             "years": years,
             "assumptions": cases["register_default"]["assumptions"],
         },
-        "total": {"estimate": {lv: base[lv] + permits[lv] for lv in LEVEL_KEYS}, "outcome": "permits",
+        "total": {"estimate": {lv: base[lv] + permits[lv] for lv in LEVELS}, "outcome": "permits",
                   "pairing_rule": ("Baseline low plus increment low, mid plus mid, high plus high; no "
                                    "probability is assigned to this range.")},
         "cases": cases,
@@ -194,7 +193,7 @@ def run_scenario(spec: Spec, state: StateInputs, params: Params, ctx: dict[str, 
         "limits": list(spec.limits),
         "notes": list(mid["core"].factors.get("notes", [])),
         "band_ids": list(spec.band),
-        "levels_used": {lv: {pid: sets[lv].level_of(pid) for pid in spec.ids} for lv in LEVEL_KEYS},
+        "levels_used": {lv: {pid: sets[lv].level_of(pid) for pid in spec.ids} for lv in LEVELS},
     }
 
 
@@ -254,8 +253,8 @@ def grid(spec: Spec, state: StateInputs, params: Params, ctx: dict[str, Any], sh
             key = "|".join(f"{k}={v}" for k, v in chosen.items())
             cells[key] = evaluate(spec, state, params.all_at("mid").at(chosen), ctx, share)["permits"]
             return
-        for lv in LEVEL_KEYS:
+        for lv in LEVELS:
             rec(i + 1, {**chosen, ids[i]: lv})
 
     rec(0, {})
-    return {"params": ids, "levels": list(LEVEL_KEYS), "outcome": "permits", "cells": cells}
+    return {"params": ids, "levels": list(LEVELS), "outcome": "permits", "cells": cells}

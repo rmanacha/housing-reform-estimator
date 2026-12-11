@@ -180,8 +180,9 @@ def coverage_share(state_fips: str, rule: dict[str, Any], data_dir: Path | None 
     outside_covered = 0
     outside_total = 0
     late = {str(k)[-3:]: horizon_share(v) for k, v in (rule.get("county_in_effect_from") or {}).items()}
+    all_parts = _parts(state_fips, data_dir)
     for c in sorted(counties):
-        parts = [(g, v) for g, cc, v in _parts(state_fips, data_dir) if cc == c]
+        parts = [(g, v) for g, cc, v in all_parts if cc == c]
         inc_parts = sum(v for g, v in parts if g in ps and ps[g]["incorporated"])
         outside = counties[c] - inc_parts
         outside_total += outside
@@ -236,7 +237,7 @@ def coverage_share(state_fips: str, rule: dict[str, Any], data_dir: Path | None 
 
 
 def county_detached(state_fips: str, data_dir: Path | None = None) -> dict[str, int]:
-    """County FIPS -> detached homes (for per-county checks in the evidence page)."""
+    """County FIPS -> detached homes."""
     rows = _detached(PREFIX_COUNTY + state_fips, data_dir)
     return {g[len(PREFIX_COUNTY):]: v for g, v in rows.items()}
 

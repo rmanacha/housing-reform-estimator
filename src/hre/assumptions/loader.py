@@ -89,20 +89,17 @@ def load_entries(path: Path = PARAMETERS_PATH) -> dict[str, dict[str, Any]]:
     return entries
 
 
-def load_params(path: Path = PARAMETERS_PATH, overrides: dict[str, Any] | None = None,
-                levels: dict[str, str] | None = None) -> Params:
-    """The register as a Params object; ``overrides`` sets user values, ``levels`` moves ids."""
+def load_params(path: Path = PARAMETERS_PATH, overrides: dict[str, Any] | None = None) -> Params:
+    """The register as a Params object; ``overrides`` sets user values."""
     params = Params(load_entries(path))
-    if levels:
-        params = params.at(levels)
     if overrides:
         params = params.with_values(overrides)
     return params
 
 
-def load_elasticities(path: Path = ELASTICITIES_PATH) -> tuple[dict[str, float], dict[str, float]]:
+def load_elasticities() -> tuple[dict[str, float], dict[str, float]]:
     """(value by 2023 CBSA code, value by county FIPS) from the Saiz table."""
-    doc = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    doc = yaml.safe_load(ELASTICITIES_PATH.read_text(encoding="utf-8"))
     by_cbsa: dict[str, float] = {}
     by_county: dict[str, float] = {}
     for m in doc["metros"]:
@@ -121,9 +118,9 @@ def _fmt(v: Any) -> str:
     return str(v)
 
 
-def register_markdown(entries: dict[str, dict[str, Any]] | None = None) -> str:
+def register_markdown() -> str:
     """The register as a Markdown table (used by docs and `hre export --register-md`)."""
-    entries = entries if entries is not None else load_entries()
+    entries = load_entries()
     lines = [
         "# Assumption register",
         "",

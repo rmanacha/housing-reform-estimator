@@ -19,11 +19,10 @@ from __future__ import annotations
 
 from typing import Any
 
-import numpy as np
-
-from hre.model.params import Params
+from hre.model.params import LEVELS, Params
 from hre.model.scenarios import SPECS
-from hre.model.scenarios.common import LEVEL_KEYS, evaluate, level_set
+from hre.model.scenarios.common import evaluate, level_set
+from hre.model.scenarios.missing_middle import eligible
 from hre.model.scenarios.tod import near_homes
 from hre.schema import StateInputs
 
@@ -47,12 +46,11 @@ LIMITS = (
 def combined(state: StateInputs, params: Params, ctx: dict[str, Any], law: dict[str, dict[str, Any]]) -> dict[str, Any]:
     shares = {n: 1.0 - float(law.get(n, {}).get("current_strength", 0.0)) for n in SPECS}
     est, parts, solo, adj = {}, {}, {}, {}
-    for lv in LEVEL_KEYS:
+    for lv in LEVELS:
         p = {n: level_set(params, s.band, lv) for n, s in SPECS.items()}
         alone = {n: evaluate(s, state, p[n], ctx, shares[n])["permits"] for n, s in SPECS.items()}
         miles = float(p["tod"]["tod_distance_miles"])
-        central = np.array([c.metro_role == "central" for c in state.counties])
-        tod_sf = near_homes(state, miles, "sf_detached") * central
+        tod_sf = near_homes(state, miles, "sf_detached") * eligible(state)
         mm = evaluate(SPECS["missing_middle"], state, p["missing_middle"], {**ctx, "mm_exposure_removed": tod_sf},
                       shares["missing_middle"])
         lots = mm["inc"].sum(axis=0) / float(params["mm_units_per_lot"])
@@ -68,15 +66,15 @@ def combined(state: StateInputs, params: Params, ctx: dict[str, Any], law: dict[
     base = ctx["baseline_state"]
     return {
         "label": LABEL,
-        "outcome": "permits",     # every number in the block (parts, sums, overlaps) is in permits
+        "outcome": "permits",
         "increment": {"estimate": est, "outcome": "permits", "can_add_to_baseline": True,
                       "status": "register_default"},
-        "total": {"estimate": {lv: base[lv] + est[lv] for lv in LEVEL_KEYS}, "outcome": "permits",
+        "total": {"estimate": {lv: base[lv] + est[lv] for lv in LEVELS}, "outcome": "permits",
                   "pairing_rule": "Low with low, mid with mid, high with high; no probability is assigned."},
         "parts_in_package": parts,
         "parts_alone": solo,
-        "sum_of_parts": {lv: float(sum(solo[lv].values())) for lv in LEVEL_KEYS},
-        "overlap_removed": {lv: float(sum(solo[lv].values()) - est[lv]) for lv in LEVEL_KEYS},
+        "sum_of_parts": {lv: float(sum(solo[lv].values())) for lv in LEVELS},
+        "overlap_removed": {lv: float(sum(solo[lv].values()) - est[lv]) for lv in LEVELS},
         "adjustments": adj,
         "rules": list(RULES),
         "limits": list(LIMITS),

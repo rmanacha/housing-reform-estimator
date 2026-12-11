@@ -26,8 +26,7 @@ from typing import Any
 import numpy as np
 
 from hre.model.drivers import OUTCOME_WORDS
-from hre.model.params import LEVELS as LEVEL_KEYS
-from hre.model.params import Params
+from hre.model.params import LEVELS, Params
 
 
 def increment(benchmark_by_year: Any, newly_affected_share: float, delay_years: int, ramp: Any) -> np.ndarray:
@@ -96,7 +95,7 @@ def named_cases(benchmark_by_year: dict[str, Any], params: Params, current_stren
         share = (1.0 - float(current_strength)) if case["share"] is None else float(case["share"])
         delay = horizon if case["delay"] is None else int(case["delay"])
         est, by_year = {}, {}
-        for lv in LEVEL_KEYS:
+        for lv in LEVELS:
             ramp = params.level_value(case["ramp"], lv)
             inc = increment(benchmark_by_year[lv], share, delay, ramp)
             yearly = inc if inc.ndim == 1 else inc.sum(axis=1)

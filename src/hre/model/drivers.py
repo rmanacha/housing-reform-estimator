@@ -20,7 +20,7 @@ TYPE_WORDS = {"u1": "single-family homes", "u2": "two-unit buildings", "u34": "t
 
 def round_display(x: float) -> str:
     step = 10 if abs(x) < 1000 else 100
-    return f"{math.copysign(math.floor(abs(x) / step + 0.5) * step, x):,.0f}"   # halves round up
+    return f"{math.copysign(math.floor(abs(x) / step + 0.5) * step, x):,.0f}"   # halves away from zero
 
 
 def baseline_decomposition(b: dict[str, Any]) -> dict[str, Any]:
@@ -31,13 +31,10 @@ def baseline_decomposition(b: dict[str, Any]) -> dict[str, Any]:
     by_type = b["state"]["by_type"]
     lead_type = max(by_type, key=by_type.get) if by_type else None
     return {
-        "total": total,
         "top_county": top["name"] if top else None,
         "top_county_share": (top["mid"] / total) if top and total else 0.0,
-        "top3_share": (sum(c["mid"] for c in counties[:3]) / total) if total else 0.0,
         "lead_type": lead_type,
         "lead_type_share": (by_type[lead_type] / total) if lead_type and total else 0.0,
-        "five_plus_share": (by_type.get("u5", 0.0) / total) if total else 0.0,
     }
 
 

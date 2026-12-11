@@ -34,9 +34,6 @@ class Params:
             return self.values[pid]
         return self.entries[pid][self.levels.get(pid, "mid")]
 
-    def __contains__(self, pid: object) -> bool:
-        return pid in self.entries
-
     def level_value(self, pid: str, level: str) -> Any:
         """The register value at one named level, whatever level is selected."""
         if level not in LEVELS:
@@ -59,14 +56,13 @@ class Params:
         vals = {k: v for k, v in self.values.items() if k not in levels}
         return Params(self.entries, {**self.levels, **levels}, vals)
 
-    def all_at(self, level: str, ids: list[str] | None = None) -> Params:
-        """Every id (or the listed ids) at one level: the low, mid or high assumption set.
+    def all_at(self, level: str) -> Params:
+        """Every id at one level: the low, mid or high assumption set.
 
         A user value (``with_values``, ``hre run --set``) holds in every set: those ids keep it.
         Only ``at({id: level})`` for that id itself replaces it (a tornado swing, a joint case).
         """
-        chosen = ids if ids is not None else list(self.entries)
-        return self.at({pid: level for pid in chosen if pid not in self.values})
+        return self.at({pid: level for pid in self.entries if pid not in self.values})
 
     def with_values(self, values: dict[str, Any]) -> Params:
         """A copy with user values for some ids (shown as level ``user``)."""
@@ -75,7 +71,6 @@ class Params:
                 raise KeyError(f"parameter {pid!r} is not in the register")
         return Params(self.entries, dict(self.levels), {**self.values, **values})
 
-    def display(self, pid: str, level: str | None = None) -> str:
+    def display(self, pid: str, level: str) -> str:
         """The register's display text for one end (``levels`` field)."""
-        lv = level or self.levels.get(pid, "mid")
-        return str(self.entries[pid].get("levels", {}).get(lv, self.entries[pid][lv]))
+        return str(self.entries[pid].get("levels", {}).get(level, self.entries[pid][level]))

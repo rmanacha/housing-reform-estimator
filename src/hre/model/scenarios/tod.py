@@ -23,7 +23,7 @@ from hre.model.params import Params
 from hre.model.scenarios.common import Core, Spec, flat_years, market_adjustment
 from hre.schema import StateInputs
 
-IDS = ("tod_rate_per_home", "tod_distance_miles", "ramp_tod")   # conversion held at mid (see SPEC)
+IDS = ("tod_rate_per_home", "tod_distance_miles", "ramp_tod")
 
 
 def near_homes(state: StateInputs, miles: float, field: str = "housing_units") -> np.ndarray:
