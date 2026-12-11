@@ -88,6 +88,9 @@ test('the flips line names, for each end, the reform that rises above another', 
     ]),
     "The order isn't fixed: at the high end, Missing middle ranks above Fees cut in half and ADUs by right, and Fees cut in half above ADUs by right.",
   );
+  // the same flip at both ends is said once (Washington's line said it twice)
+  const wa = rankIncrements(Object.values(WA.scenarios).map((s, i) => ({ name: Object.keys(WA.scenarios)[i] as 'adu', increment: s.increment.estimate })));
+  assert.equal(flipsText(wa.flips), "The order isn't fixed: at both ends, ADUs by right ranks above Missing middle.");
 });
 
 test('the law-check lead sentence counts the features in law, the coverage and the strength', () => {

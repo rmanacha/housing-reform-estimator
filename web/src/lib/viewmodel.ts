@@ -228,14 +228,16 @@ export function rankIncrements(rows: Array<{ name: ScenarioName; increment: LMH 
  * another there although they rank below it at the middle.
  */
 export function flipsText(flips: Flip[]): string {
-  const parts: string[] = [];
-  for (const level of ['low', 'high'] as const) {
+  const clauses = (['low', 'high'] as const).map((level) => {
     const rises = new Map<ScenarioName, ScenarioName[]>();
     for (const f of flips) if (f.level === level) rises.set(f.below, [...(rises.get(f.below) ?? []), f.above]);
-    // one clause per end: "at the high end, A ranks above B, and C above D"
-    const each = [...rises].map(([b, above], i) => `${SHORT[b]}${i === 0 ? ' ranks' : ''} above ${joinWords(above.map((a) => SHORT[a]))}`);
-    if (each.length) parts.push(`at the ${level} end, ${each.join(', and ')}`);
-  }
+    // one clause per end: "A ranks above B, and C above D"
+    return [...rises].map(([b, above], i) => `${SHORT[b]}${i === 0 ? ' ranks' : ''} above ${joinWords(above.map((a) => SHORT[a]))}`).join(', and ');
+  });
+  const [low, high] = clauses;
+  // the same flip at both ends is said once (Washington's line said it twice)
+  if (low && low === high) return `The order isn't fixed: at both ends, ${low}.`;
+  const parts = [low && `at the low end, ${low}`, high && `at the high end, ${high}`].filter(Boolean);
   return parts.length ? `The order isn't fixed: ${parts.join('; ')}.` : '';
 }
 
