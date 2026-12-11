@@ -94,7 +94,7 @@ The bundle is committed, so the website builds without running the engine: after
 inputs, run `make results-all export` from a clean checkout and commit it; `tests/test_bundle.py`
 fails CI when it is stale. The Pages build only copies it.
 
-## New Hampshire scenario example (trimmed from `results/NH.json`, 2026-11-03)
+## New Hampshire scenario example (trimmed from `results/NH.json`, 2026-12-11)
 
 The fee scenario, the combined package and the cross-check (lists cut to their first entry):
 
@@ -107,7 +107,7 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
    "benchmark": {
     "low": 0.0,
     "mid": 933.53,
-    "high": 4434.9695,
+    "high": 3534.9669,
     "outcome": "cost_response_proxy",
     "interpretation": "A cost-response proxy: the extra permits if builders respond to a $25,000 lower cost per home as the measured studies say they respond to cost and price chan...",
     "by_county": [
@@ -116,7 +116,7 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
       "name": "Belknap County",
       "low": 0.0,
       "mid": 70.3599,
-      "high": 334.2625
+      "high": 266.4295
      },
      "... 9 more"
     ],
@@ -136,11 +136,11 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
       186.706
      ],
      "high": [
-      886.9939,
-      886.9939,
-      886.9939,
-      886.9939,
-      886.9939
+      706.9934,
+      706.9934,
+      706.9934,
+      706.9934,
+      706.9934
      ]
     }
    },
@@ -149,14 +149,14 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
     "estimate": {
      "low": 0.0,
      "mid": 933.53,
-     "high": 4434.9695
+     "high": 3534.9669
     },
     "outcome": "permits",
     "can_add_to_baseline": true,
     "native": {
      "low": 0.0,
      "mid": 933.53,
-     "high": 4434.9695,
+     "high": 3534.9669,
      "outcome": "cost_response_proxy"
     },
     "conversion": {
@@ -170,14 +170,18 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
     "completed_homes_equivalent": {
      "low": 0.0,
      "mid": 869.4905,
-     "high": 4130.7336
+     "high": 3292.4706
     },
     "newly_affected_share": 1.0,
     "current_law": {
      "current_strength": 0.0,
-     "source": "default",
-     "note": "No statewide law found; local permissions unverified.",
-     "human_review": null,
+     "source": "register",
+     "note": "New Hampshire limits impact fees to a proportional share of new capital costs but has not cut fees, so none of the 50% fee cut is in law and all of it would ...",
+     "human_review": {
+      "status": "team_only",
+      "by": null,
+      "date": null
+     },
      "file": "NH.yaml"
     },
     "ramp": {
@@ -222,11 +226,11 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
       186.706
      ],
      "high": [
-      886.9939,
-      886.9939,
-      886.9939,
-      886.9939,
-      886.9939
+      706.9934,
+      706.9934,
+      706.9934,
+      706.9934,
+      706.9934
      ]
     },
     "by_county": [
@@ -235,7 +239,7 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
       "name": "Belknap County",
       "low": 0.0,
       "mid": 70.3599,
-      "high": 334.2625
+      "high": 266.4295
      },
      "... 9 more"
     ],
@@ -255,7 +259,7 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
     "estimate": {
      "low": 12990.725,
      "mid": 25183.53,
-     "high": 43050.6695
+     "high": 42150.6669
     },
     "outcome": "permits",
     "pairing_rule": "Baseline low plus increment low, mid plus mid, high plus high; no probability is assigned to this range."
@@ -270,7 +274,7 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
      "estimate": {
       "low": 0.0,
       "mid": 933.53,
-      "high": 4434.9695
+      "high": 3534.9669
      },
      "by_year": {
       "low": [
@@ -288,11 +292,11 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
        186.706
       ],
       "high": [
-       886.9939,
-       886.9939,
-       886.9939,
-       886.9939,
-       886.9939
+       706.9934,
+       706.9934,
+       706.9934,
+       706.9934,
+       706.9934
       ]
      },
      "assumptions": [
@@ -300,14 +304,14 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
       "... 4 more"
      ],
      "outcome": "cost_response_proxy",
-     "can_add_to_baseline": true,
+     "can_add_to_baseline": false,
      "estimate_permits": {
       "low": 0.0,
       "mid": 933.53,
-      "high": 4434.9695
+      "high": 3534.9669
      }
     },
-    "...": "14 more cases"
+    "...": "11 more cases"
    },
    "tornado": [
     {
@@ -404,7 +408,7 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
    },
    "components": {
     "formula": "permits = baseline permits x builder response x (fee cut / new-home price); fee cut = $50,000 x 50%",
-    "increment_mid_permits": 933.53,
+    "increment_mid_permits": 933.5299949421365,
     "linear_in": {
      "builder_response_override": 0.75,
      "total_fee_per_unit": 50000,
@@ -422,9 +426,9 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
     "by_county": [
      {
       "fips": "33001",
-      "benchmark_mid": 70.3599,
+      "benchmark_mid": 70.35990722984444,
       "market": 1.0,
-      "increment_mid_permits": 70.3599
+      "increment_mid_permits": 70.35990722984444
      },
      "... 9 more"
     ]
@@ -467,13 +471,13 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
    },
    "limits": [
     "The low end is zero: Mayer and Somerville found no significant impact-fee effect, and some fees buy the approvals that let building happen (Burge and Ihlanfe...",
-    "... 2 more"
+    "... 4 more"
    ],
    "notes": [],
    "levels_used": {
     "low": {
      "builder_response_override": "low",
-     "new_home_price_ratio": "high",
+     "new_home_price_ratio": "mid",
      "ramp_immediate": "mid"
     },
     "mid": {
@@ -483,7 +487,7 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
     },
     "high": {
      "builder_response_override": "high",
-     "new_home_price_ratio": "low",
+     "new_home_price_ratio": "mid",
      "ramp_immediate": "mid"
     }
    },
@@ -497,9 +501,9 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
   "label": "If all five passed together (illustration)",
   "increment": {
    "estimate": {
-    "low": 34.8365,
-    "mid": 2403.6402,
-    "high": 11301.897
+    "low": 41.1071,
+    "mid": 2336.0036,
+    "high": 7304.1934
    },
    "outcome": "permits",
    "can_add_to_baseline": true,
@@ -507,16 +511,16 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
   },
   "total": {
    "estimate": {
-    "low": 13025.5615,
-    "mid": 26653.6402,
-    "high": 49917.597
+    "low": 13031.8321,
+    "mid": 26586.0036,
+    "high": 45919.8934
    },
    "outcome": "permits",
    "pairing_rule": "Low with low, mid with mid, high with high; no probability is assigned."
   },
   "parts_in_package": {
    "low": {
-    "adu": 34.8365,
+    "adu": 41.1071,
     "missing_middle": 0.0,
     "tod": 0.0,
     "parking": 0.0,
@@ -526,20 +530,20 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
     "adu": 276.6236,
     "missing_middle": 1033.1436,
     "tod": 3.0487,
-    "parking": 157.2944,
+    "parking": 89.6578,
     "fees": 933.53
    },
    "high": {
-    "adu": 1840.9413,
-    "missing_middle": 2514.6896,
+    "adu": 1552.9024,
+    "missing_middle": 1842.0859,
     "tod": 34.734,
-    "parking": 2476.5626,
-    "fees": 4434.9695
+    "parking": 339.5043,
+    "fees": 3534.9669
    }
   },
   "parts_alone": {
    "low": {
-    "adu": 34.8365,
+    "adu": 41.1071,
     "missing_middle": 0.0,
     "tod": 0.0,
     "parking": 0.0,
@@ -549,30 +553,30 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
     "adu": 276.898,
     "missing_middle": 1034.8581,
     "tod": 3.0487,
-    "parking": 157.2944,
+    "parking": 89.6578,
     "fees": 933.53
    },
    "high": {
-    "adu": 1846.4942,
-    "missing_middle": 2518.8629,
+    "adu": 1556.3309,
+    "missing_middle": 1845.1429,
     "tod": 34.734,
-    "parking": 2476.5626,
-    "fees": 4434.9695
+    "parking": 339.5043,
+    "fees": 3534.9669
    }
   },
   "sum_of_parts": {
-   "low": 34.8365,
-   "mid": 2405.6293,
-   "high": 11311.6232
+   "low": 41.1071,
+   "mid": 2337.9926,
+   "high": 7310.679
   },
   "overlap_removed": {
    "low": 0.0,
    "mid": 1.989,
-   "high": 9.7262
+   "high": 6.4855
   },
   "adjustments": {
    "low": {
-    "detached_homes_moved_from_missing_middle_to_tod": 0.0,
+    "detached_homes_moved_from_missing_middle_to_tod": 302.0,
     "lots_removed_from_adu_exposure": 0.0
    },
    "mid": {
@@ -581,7 +585,7 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
    },
    "high": {
     "detached_homes_moved_from_missing_middle_to_tod": 302.0,
-    "lots_removed_from_adu_exposure": 750.6536
+    "lots_removed_from_adu_exposure": 549.8764
    }
   },
   "rules": [
@@ -589,7 +593,7 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
    "... 3 more"
   ],
   "limits": [
-   "An illustration, not a forecast of a package: reforms interact in ways no study has measured together. The team's earlier prototype did not combine them a...",
+   "An illustration: reforms interact in ways no study has measured together, so this is not a forecast of a package. The team's earlier prototype did not combin...",
    "Results are statewide; the model does not say which places will build."
   ]
  },
@@ -631,7 +635,7 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
 }
 ```
 
-## New Hampshire baseline example (trimmed from `results/NH.json`, 2026-11-03)
+## New Hampshire baseline example (trimmed from `results/NH.json`, 2026-12-11)
 
 ```json
 {
@@ -639,10 +643,10 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
  "meta": {
   "state": "NH",
   "state_fips": "33",
-  "build_id": "00ac4bb-638b6e19",
-  "git_sha": "00ac4bb6b156da8256fb080790f1a8c3c94e064f-dirty",
-  "run_date": "2026-11-03",
-  "input_sha256": "f6083c7185d904b6de69a049b813a45249e88c18106393de06fde5d09d151c4f",
+  "build_id": "1320dba-37ff4817",
+  "git_sha": "1320dba398dc4dbaa5c89ebfdbc62f9ebb5b4bd9",
+  "run_date": "2026-12-11",
+  "input_sha256": "e483c87a32ae0508306321b659c078f84551dc2bc41165b441cbeb1da462fb41",
   "vintages": {
    "bps": "annual files as posted 2026 (2025 posted 2026-05-14)",
    "acs": "ACS 5-year 2020-2024 (2024 release)",
@@ -709,7 +713,7 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
    "name": "empirical_p10_p90",
    "low_ratio": 0.5357,
    "high_ratio": 1.5924,
-   "reading": "In 80% of past five-year periods (50 states and DC, forecast origins 1990-2015) the actual permit total fell inside this band. It describes history and carries no probability."
+   "reading": "In 80% of past five-year periods (50 states and DC, forecast origins 1990-2015) the actual permit total fell inside this band; on 2016-2020 forecasts, 98%. It describes history and carries no probability."
   },
   "narrative": [
    "If current rules continue, New Hampshire would permit about 24,300 homes over 2026-2030: the 2023-2025 average carried forward 5 years.",
@@ -721,11 +725,11 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
  "registers_used": {
   "parameters": {
    "path": "src/hre/assumptions/parameters.yaml",
-   "entries": 30
+   "entries": 55
   },
   "current_law": {
    "path": "src/hre/current_law/NH.yaml",
-   "sha256": "b70e6b4436d9e73ae66505bd2bd9049ecd5f6b9d641ddd48e0b8f1b94578818b"
+   "sha256": "840a818db2003151acc466de79a872843907c618701e28dd3534cd8dfa6a9931"
   }
  },
  "no_llm": "No language model runs inside this tool: every result sentence is a fixed template filled with the engine's numbers (src/hre/model/drivers.py). AI tools helped the team build it, as docs/DISCLOSURES.md describes."
