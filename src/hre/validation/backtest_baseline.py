@@ -35,6 +35,7 @@ import textwrap
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -289,30 +290,30 @@ def write_register_band(r: dict, path: Path) -> None:
     end = text.index("\n  - id:", start + 10)
     block = text[start:end]
     o = r["ours"]
-    block = re.sub(r"\n    low: [^\n]+", f"\n    low: {o['p10']:.4f}", block, count=1)
-    block = re.sub(r"\n    high: [^\n]+", f"\n    high: {o['p90']:.4f}", block, count=1)
-    block = re.sub(r"(\n    citation: >-\n)(      [^\n]+\n)+",
-                   lambda m: m.group(1) + wrap_yaml(register_citation(r), 6), block, count=1)
+    block = sub_once(r"\n    low: [^\n]+", f"\n    low: {o['p10']:.4f}", block)
+    block = sub_once(r"\n    high: [^\n]+", f"\n    high: {o['p90']:.4f}", block)
+    block = sub_once(r"(\n    citation: >-\n)(      [^\n]+\n)+",
+                     lambda m: m.group(1) + wrap_yaml(register_citation(r), 6), block)
     est, test = o["estimation"], o["test"]
-    block = re.sub(r"\n    coverage: [^\n]+", (
+    block = sub_once(r"\n    coverage: [^\n]+", (
         f"\n    coverage: {{estimation_runs: {est['n']}, estimation_share_inside: {est['share_inside']:.4f}, "
         f"test_runs: {test['n']}, test_inside: {test['inside']}, test_share_inside: "
-        f"{test['share_inside']:.4f}, test_median_width: {test['median_width']:.4f}}}"), block, count=1)
-    block = re.sub(r"\n    coverage_by_period: [^\n]+", "\n    coverage_by_period: " + _period_flow(o["by_period"]),
-                   block, count=1)
+        f"{test['share_inside']:.4f}, test_median_width: {test['median_width']:.4f}}}"), block)
+    block = sub_once(r"\n    coverage_by_period: [^\n]+", "\n    coverage_by_period: " + _period_flow(o["by_period"]),
+                   block)
     rec = realtime_record(o["realtime"])
-    block = re.sub(r"\n    coverage_realtime: [^\n]+", (
+    block = sub_once(r"\n    coverage_realtime: [^\n]+", (
         f"\n    coverage_realtime: {{origins: {rec['origins']}, runs: {rec['runs']}, inside: {rec['inside']}, "
         f"share_inside: {rec['share_inside']:.4f}, origins_under_5pct: {rec['origins_under_5pct']}, "
-        f"groups: {_period_flow(o['realtime']['groups'])}}}"), block, count=1)
+        f"groups: {_period_flow(o['realtime']['groups'])}}}"), block)
     text = text[:start] + block + text[end:]
     a, at = r["swing"]["runs"], r["swing"]["test"]
     start = text.index("  - id: baseline_alt_band_history_years")
     end = text.index("\n  - id:", start + 10)
-    alt = re.sub(r"\n    coverage: [^\n]+", (
+    alt = sub_once(r"\n    coverage: [^\n]+", (
         f"\n    coverage: {{runs: {a['n']}, inside: {a['inside']}, above: {a['above']}, below: {a['below']}, "
         f"test_runs: {at['n']}, test_share_inside: {at['share_inside']:.4f}, test_median_width: "
-        f"{at['median_width']:.4f}}}"), text[start:end], count=1)
+        f"{at['median_width']:.4f}}}"), text[start:end])
     path.write_text(text[:start] + alt + text[end:], encoding="utf-8")
 
 
@@ -330,6 +331,14 @@ def _period_flow(rows: list[dict]) -> str:
         f"{{origins: [{r['origins'][0]}, {r['origins'][1]}], runs: {r['n']}, inside: {r['inside']}, "
         f"above: {r['above']}, below: {r['below']}, share_inside: {r['share_inside']:.4f}}}"
         for r in rows) + "]"
+
+
+def sub_once(pattern: str, repl: Any, text: str) -> str:
+    """re.sub of the first match; a register key that is not there is an error, never a silent no-op."""
+    out, n = re.subn(pattern, repl, text, count=1)
+    if n != 1:
+        raise ValueError(f"register entry has no line matching {pattern!r}")
+    return out
 
 
 def wrap_yaml(text: str, indent: int) -> str:
