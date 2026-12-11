@@ -1,6 +1,6 @@
 # Validation: every check of the model, hits and misses
 
-Generated 2026-12-10 by `uv run hre validate --ledger` from `validation/ledger.yaml` (the same entries the website's Validation page shows). Frozen checks keep their protocol and hash in `validation/<check>/`; `tests/test_ledger.py` recomputes every hit and miss and re-hashes every protocol.
+Generated 2026-12-11 by `uv run hre validate --ledger` from `validation/ledger.yaml` (the same entries the website's Validation page shows). Frozen checks keep their protocol and hash in `validation/<check>/`; `tests/test_ledger.py` recomputes every hit and miss and re-hashes every protocol.
 
 | Check | Evidence class | Place and years | Outcome | Model low / mid / high | Actual | Result |
 |---|---|---|---|---|---|---|
@@ -64,7 +64,7 @@ Built the way a forecaster in each year could have built it, the range held 61% 
 
 ### The 20-year swing range from the team's earlier prototype, side by side
 
-Reproduced exactly from the earlier prototype's design: 181 of 255 inside, 37 above, 37 below. It promises no fixed coverage, so it is shown beside the headline range rather than scored against a promise.
+Reproduced exactly from the earlier prototype's design: 181 of 255 inside, 37 above, 37 below. It promises no fixed coverage, so it is shown on its own, apart from the headline range, rather than scored against a promise.
 
 - Independence: A second way to draw the range on the same history.
 - Supports: The trade-off between a wide range that rarely misses and a tight one that follows each state's own swings.

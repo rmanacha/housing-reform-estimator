@@ -89,7 +89,7 @@ entries:
     actual: 181
     actual_text: "181 of 255 (71%); 87% on origins 2016-2020"
     result: not_a_test
-    result_text: "Reproduced exactly from the earlier prototype's design: 181 of 255 inside, 37 above, 37 below. It promises no fixed coverage, so it is shown beside the headline range rather than scored against a promise."
+    result_text: "Reproduced exactly from the earlier prototype's design: 181 of 255 inside, 37 above, 37 below. It promises no fixed coverage, so it is shown on its own, apart from the headline range, rather than scored against a promise."
     source: {title: "Baseline backtest, rule B", url: "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md"}
     independence: "A second way to draw the range on the same history."
     supports: "The trade-off between a wide range that rarely misses and a tight one that follows each state's own swings."

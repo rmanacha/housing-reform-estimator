@@ -146,7 +146,7 @@ scenarios:
       no 2025 or 2026 amending bill found. The act prints new law in capitals, so quotes are in capitals exactly
       as printed. Codified numbering (part 4: 29-35-402 definitions, 29-35-403 requirements) comes from the Department
       of Local Affairs page and FindLaw, not from official codified text (LexisNexis only). Changes from the earlier prototype''s
-      record: county coverage is census places of 40,000 or more (the earlier prototype was right; the brief''s pointer of 1,000 was
+      record: county coverage is census places of 40,000 or more (the earlier prototype was right; the 1,000 threshold first noted was
       for municipalities); parking changed from differs to supported with limits because the exception requires
       all three narrow conditions and designating an existing space adds no parking; reviewer may prefer differs.
       current_strength 1.0 is the feature share; coverage pending.'

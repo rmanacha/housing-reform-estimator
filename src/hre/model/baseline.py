@@ -153,8 +153,8 @@ def baseline(state: StateInputs, params: Params) -> dict[str, Any]:
                            f"{ours_cov['test_share_inside']:.0%} and {ours_cov['test_median_width']:.2f} times."),
             "why_not_headline": ("It is narrower, but it makes no fixed promise about how often it holds, and "
                                  "it missed 31 of 51 states for the five years after 2005. It was tested with "
-                                 "its own starting point, so it is shown exactly as tested, beside the "
-                                 "headline rather than mixed into it."),
+                                 "its own starting point, so it is shown on its own, exactly as tested, "
+                                 "rather than mixed into the headline."),
             "applied_to_counties": False,
         }
     return {

@@ -68,7 +68,7 @@ scenarios:
       hold 80% of the state's detached single-family homes. So 1 × 0.80 = 0.80 of the benchmark
       is already in law. The other 20% of homes, in smaller cities and towns, would be newly covered.
     human_review: {status: team_only, by: null, date: null}
-    notes: "Strength rule and coverage from decision 91; size status changed from the earlier prototype's record on re-check (decision 92)."
+    notes: "Strength and coverage follow the rule in docs/methods/current_law.md; size status changed from the earlier prototype's record on re-check."
 
   missing_middle:
     record:
@@ -124,7 +124,7 @@ scenarios:
       15 largest cities, at most 5% of the state's detached homes. So 0.75 × 0.05 = 0.04 of the
       benchmark is in law at most, and almost all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-11-03; coverage is an upper bound (decision 91). The denominator is all detached homes; against the scenario's exposed stock (central metropolitan counties, 1,963,420 homes) the share is 0.0546 and the strength still rounds to 0.04, erring toward a larger increment (planning window note, 2026-11-03)."
+    notes: "New entry 2026-11-03; coverage is an upper bound. The denominator is all detached homes; against the scenario's exposed stock (central metropolitan counties, 1,963,420 homes) the share is 0.0546 and the strength still rounds to 0.04, erring toward a larger increment (team note, 2026-11-03)."
 
   tod:
     record:
@@ -163,7 +163,7 @@ scenarios:
       benchmark is in law and all of it would be newly affected. A 2024 law that lets large cities'
       obsolete commercial buildings become apartments is not tied to transit and is not counted.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-11-03; zero by the gate rule (decision 91)."
+    notes: "New entry 2026-11-03; zero by the gate rule."
 
   parking:
     record:
@@ -196,7 +196,7 @@ scenarios:
       buildings, which the parking estimate covers, are untouched, so none of the benchmark is in
       law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-11-03; zero by the gate rule (decision 91)."
+    notes: "New entry 2026-11-03; zero by the gate rule."
 
   fees:
     record:
@@ -233,4 +233,4 @@ scenarios:
       Arizona regulates how development fees are set but has not cut them, so none of the 50%
       fee cut is in law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-11-03; zero by the gate rule (decision 91)."
+    notes: "New entry 2026-11-03; zero by the gate rule."

@@ -131,7 +131,7 @@ parameters:
   - id: baseline_alt_band_history_years
     label: Years of history for the 20-year swing band (shown on the Validation page)
     description: >-
-      The band rule of the team's earlier prototype (October 2026), shown in its own section next to the headline band:
+      The band rule of the team's earlier prototype (October 2026), shown in its own section on the Validation page:
       point = the state's last five years of permits; low and high = point x the slowest and fastest
       rolling five-year totals of the last this-many years, each divided by their average. Coverage
       below is from docs/evidence/baseline_backtest.md, band rule B.
@@ -523,7 +523,7 @@ parameters:
     sources:
       - title: The team's earlier prototype (October 2026), assumptions/fees.yaml (inherited assumption)
         url: https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/methods/builder_response.md
-        locator: "register entry stock_realization_share (payload, build v2.0-a3d61961fd76)"
+        locator: "register entry stock_realization_share, as saved in the prototype's results"
         accessed: "2026-11-03"
     citation: >-
       The original assumptions/fees.yaml divided 0.3 x 0.5 by national five-year growth. The

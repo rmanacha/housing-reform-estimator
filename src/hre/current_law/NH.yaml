@@ -66,7 +66,7 @@ scenarios:
       already in law and 0.25 would be newly affected. Towns may also still require the owner to
       live on site.
     human_review: {status: team_only, by: null, date: null}
-    notes: "0.75 is decision 62's starting rule, unchanged under decision 91 (every town with zoning is bound, coverage 1). Re-reviewed 2026-11-03."
+    notes: "0.75 is the starting rule the team set (three of four features), unchanged by the coverage share (every town with zoning is bound, coverage 1). Re-reviewed 2026-11-03."
 
   missing_middle:
     record:
@@ -112,7 +112,7 @@ scenarios:
       where, and does not give single-family lots the right to two to six homes. So none of the
       benchmark is in law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-11-03; zero by the gate rule (decision 91)."
+    notes: "New entry 2026-11-03; zero by the gate rule."
 
   tod:
     record:
@@ -151,7 +151,7 @@ scenarios:
       benchmark is in law and all of it would be newly affected. The 2025 law allowing apartments
       on commercial land is not tied to transit and is not counted.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-11-03; zero by the gate rule (decision 91)."
+    notes: "New entry 2026-11-03; zero by the gate rule."
 
   parking:
     record:
@@ -194,7 +194,7 @@ scenarios:
       the part above one. Weighted by where the estimate's added homes are, that is 0.43 of the
       benchmark; the remaining 0.57, the last required space, would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "Quantified strength (decision 93): the feature rule would give 0.50 (one of two features); the arithmetic is linear in required spaces, as the parking formula is."
+    notes: "Quantified strength: the feature rule would give 0.50 (one of two features); the arithmetic is linear in required spaces, as the parking formula is."
 
   fees:
     record:
@@ -231,4 +231,4 @@ scenarios:
       New Hampshire limits impact fees to a proportional share of new capital costs but has not cut
       fees, so none of the 50% fee cut is in law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-11-03; zero by the gate rule (decision 91)."
+    notes: "New entry 2026-11-03; zero by the gate rule."
