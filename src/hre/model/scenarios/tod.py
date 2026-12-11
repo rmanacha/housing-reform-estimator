@@ -93,8 +93,8 @@ SPEC = Spec(
         "Results are statewide; the model does not say which places will build.",
         ("In the law check every benchmark feature counts equally; the model has no evidence on how much of the "
         "source policy's effect came from any one feature."),
-        ("The current-law quotes were checked against the statute's page; the feature reading is the team's, not "
-        "a lawyer's."),
+        ("The current-law quotes were checked against the statute's page. The feature reading is the team's own, "
+        "and no lawyer has checked it."),
     ),
     always=("value_ratio_exponent",),
     linear=("tod_rate_per_home",),

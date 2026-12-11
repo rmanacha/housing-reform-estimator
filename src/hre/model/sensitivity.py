@@ -83,5 +83,5 @@ def joint_case(params: Params, run_fn: Callable[[Params], float], direction: str
         "levels": levels,
         "settings": [f"{params.entry(pid)['label']}: {params.display(pid, lv)}" for pid, lv in levels.items()],
         "reading": ("Every assumption at its " + ("most" if direction == "favorable" else "least")
-                    + " favorable end at once; an illustration of the extreme, not a likely outcome."),
+                    + " favorable end at once, as an illustration of the extreme. It is not a likely outcome."),
     }

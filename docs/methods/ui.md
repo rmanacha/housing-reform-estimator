@@ -25,7 +25,7 @@ four buttons. It carries no status tags, no law chips, no unit but permits and n
 **reform page** (`#/scenario?st=XX&sc=YY`) is the detail tier, one page per reform, where every number
 on the state page is defended: the year-by-year chart, the formula and the three layers, the law check
 with the statute's quotes, the tornado, the reader's own assumptions, the limits. Nothing was deleted
-in the move from one page to two tiers; everything that defends a number sits one click down, behind
+in the move from one page to two tiers; everything that defends a number is on the reform page, behind
 the chip "How we got this number".
 
 ## The six pages

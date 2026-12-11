@@ -106,8 +106,8 @@ SPEC = Spec(
         "Results are statewide; the model does not say which places will build.",
         ("In the law check every benchmark feature counts equally; the model has no evidence on how much of the "
         "source policy's effect came from any one feature."),
-        ("The current-law quotes were checked against the statute's page; the feature reading is the team's, not "
-        "a lawyer's."),
+        ("The current-law quotes were checked against the statute's page. The feature reading is the team's own, "
+        "and no lawyer has checked it."),
     ),
     linear=("builder_response_override", "total_fee_per_unit", "fee_cut_share"),
     grid=("builder_response_override", "new_home_price_ratio"),

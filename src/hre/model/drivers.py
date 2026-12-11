@@ -52,8 +52,8 @@ def baseline_narrative(b: dict[str, Any], state_name: str) -> list[str]:
         f"over {y0}-{y1}: the {w0}-{w1} average carried forward {b['horizon_years']} years."),
         (f"In 80% of past five-year periods the actual total fell between {rule['low_ratio']:.2f} and "
         f"{rule['high_ratio']:.2f} times this kind of estimate, which here means "
-        f"{round_display(s['low'])} to {round_display(s['high'])}; that is a range from history, "
-        f"not a probability."),
+        f"{round_display(s['low'])} to {round_display(s['high'])}. The range comes from history and "
+        f"carries no probability."),
     ]
     if d["top_county"]:
         out.append(
@@ -132,8 +132,8 @@ def scenario_narrative(res: dict[str, Any], state_name: str) -> list[str]:
         (f"Over current law the register default counts {share:.0%} of it as newly affected"
          + ("" if share == 1 else f" (current strength {1 - share:.2f})")
          + f", which gives about {round_display(e['mid'])} more permits "
-         f"({round_display(e['low'])} to {round_display(e['high'])}), labeled as an assumption set, not a "
-         "probability."),
+         f"({round_display(e['low'])} to {round_display(e['high'])}). Low and high are an assumption set; "
+         "they carry no probability."),
     ]
     if res["tornado"]:
         t = res["tornado"][0]

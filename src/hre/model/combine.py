@@ -37,8 +37,8 @@ RULES = (
     "Totals are added only in permits, after each scenario's conversion.",
 )
 LIMITS = (
-    ("An illustration, not a forecast of a package: reforms interact in ways no study has measured "
-    "together. This tool's earlier build did not combine them at all: \"the results cannot be "
+    ("An illustration: reforms interact in ways no study has measured together, so this is not a "
+    "forecast of a package. This tool's earlier build did not combine them at all: \"the results cannot be "
     "added across reforms.\""),
     "Results are statewide; the model does not say which places will build.",
 )

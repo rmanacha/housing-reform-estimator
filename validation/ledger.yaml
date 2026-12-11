@@ -4,7 +4,7 @@
 # Frozen checks: validation/<check>/protocol.json and protocol.sha256, committed before the
 # outcome was fetched (src/hre/validation/freeze.py); result.json written afterwards.
 
-status: "Checks to date; misses are kept, not tuned away."
+status: "Checks to date; misses are kept and never tuned away."
 entries:
   - id: baseline_test_2016_2020
     title: "Baseline range, forecasts made in 2016 to 2020"
@@ -19,7 +19,7 @@ entries:
     result: hit
     result_text: "251 of 255 five-year totals fell inside the range, against the 80% it promises; 3 were above it and 1 below."
     source: {title: "Baseline backtest (docs/evidence/baseline_backtest.md)", url: "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md"}
-    independence: "The range's two numbers were fitted on forecasts made in 1990 to 2015; these later forecasts were never used in the fit. Their outcomes were already published, so this is a historical holdout, not a blind one."
+    independence: "The range's two numbers were fitted on forecasts made in 1990 to 2015; these later forecasts were never used in the fit. Their outcomes were already published, so this is a historical holdout; it is not a blind one."
     supports: "The range holds the size of a typical five-year surprise in recent years."
     does_not_support: "That the range will hold through a turn in the market (see the 2005-2010 row), or anything about the reforms."
     next_check: "The 2026 permit totals, frozen before they are published."
@@ -37,7 +37,7 @@ entries:
     result: miss
     result_text: "Only 56% of the forecasts made in the bust held the real total; 125 of the 134 misses were below the range, because a range fitted on history does not foresee a collapse."
     source: {title: "Baseline backtest, coverage by period", url: "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md"}
-    independence: "These forecasts are inside the period the range was fitted on, so this measures how coverage moves with the market, not an out-of-sample test."
+    independence: "These forecasts are inside the period the range was fitted on, so this measures how coverage moves with the market; it is not an out-of-sample test."
     supports: "A plain warning shown beside every baseline: in a downturn the real total can fall below the range."
     does_not_support: "A probability that 2026-2030 lands inside the range."
     next_check: "Watch the 2026 totals against the range."
@@ -110,7 +110,7 @@ entries:
     result: not_a_test
     result_text: "The range holds a held-out half of California's cities every time without Los Angeles; when Los Angeles, about three times its tier's rate, lands in the held-out half, the total can exceed the high."
     source: {title: "ADU tiers and city-split check (docs/evidence/adu_tiers.md)", url: "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md"}
-    independence: "The rates come from these cities, so this checks stability inside California, not transfer to other states."
+    independence: "The rates come from these cities, so this checks stability inside California; it says nothing about transfer to other states."
     supports: "The tier rates are stable across random halves of California."
     does_not_support: "Accuracy in other states, or how many ADUs a new law adds."
     next_check: "A frozen holdout outside California."
@@ -130,7 +130,7 @@ entries:
     result_text: "Seattle completed more than twice the middle estimate in each of the three years, and above the high every year (pooled 2,641 against 619 to 1,931). A city with Seattle's program outruns California's typical rate; this miss is why the high set now takes Seattle's plateau in central metropolitan counties, so Seattle is a calibration source from then on."
     frozen: {sha256: b2a1649b5bc2c74c018321279f90dc866d4b89e88bb16f1fd554ee654dbf4259, protocol: "the earlier build's archive (v2.0): validation/seattle_adu_2023_2025/protocol.json (not in this repository)", commit: null}
     source: {title: "City of Seattle, detached ADU layer (and the attached ADU layer)", url: "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Detached_Accessory_Dwelling_Units_(DADUs)/FeatureServer/0"}
-    independence: "Seattle outcomes were unused in the earlier build's calibration; the geography, years, outcome, denominator and predictions were frozen and hashed before the counts were retrieved. A convenience-selected retrospective holdout, not a pre-registered forecast."
+    independence: "Seattle outcomes were unused in the earlier build's calibration; the geography, years, outcome, denominator and predictions were frozen and hashed before the counts were retrieved. A retrospective holdout chosen for convenience; it was not pre-registered as a forecast."
     supports: "An honest transfer miss for a strong local ADU program."
     does_not_support: "A causal law effect, a statewide increment over current law, or a single correction factor."
     next_check: "A frozen holdout in a place neither model has used (below)."
@@ -147,7 +147,7 @@ entries:
     actual: 116.7
     actual_text: "247, 93 and 10 (117 a year)"
     result: miss
-    result_text: "A miss on the frozen rule: 117 permits a year against a range of 139 to 1,217. The first year, 2023 (247 permits), was inside the range at 0.63 times the middle; 2024 and 2025 fell far below it. The fall coincides with Austin's 2024 changes to its residential code, so the permit class frozen in advance may have stopped capturing ADUs; that has not been checked, and the score stands as frozen. A corrected outcome definition would be a new check, not a re-score."
+    result_text: "A miss on the frozen rule: 117 permits a year against a range of 139 to 1,217. The first year, 2023 (247 permits), was inside the range at 0.63 times the middle; 2024 and 2025 fell far below it. The fall coincides with Austin's 2024 changes to its residential code, so the permit class frozen in advance may have stopped capturing ADUs; that has not been checked, and the score stands as frozen. A corrected outcome definition would be a new check; the frozen score stands."
     frozen: {sha256: a936174a1f8b321806c6fc648d6610a1ac82350c47db9a13e1d29db232fcfce9, protocol: "validation/austin_adu_2023_2025/protocol.json", commit: 199a9081213e283aaf4ed7bc89830772ce2ca935}
     source: {title: "City of Austin, Issued Construction Permits (public domain)", url: "https://data.austintexas.gov/Building-and-Development/Issued-Construction-Permits/3syk-w9eu"}
     independence: "Austin was used in no ADU number in the model or in the earlier build. The place, years, outcome rule and prediction (the ADU scenario's own code on Austin's ACS detached homes and median value) were hashed and published before the counts were fetched; only the dataset's column names and category lists were read beforehand."

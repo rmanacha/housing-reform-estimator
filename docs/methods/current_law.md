@@ -157,7 +157,7 @@ reads "No statewide law found; local permissions unverified." and strength 0.
 
 Every entry states what was checked. `team_only` (every record today): the quotes were checked
 against the statute's page, by script or by hand (`docs/evidence/current_law_quotes.md`), the
-coverage share reproduces from the cache, and the feature reading is the team's, not a lawyer's;
+coverage share reproduces from the cache, and the feature reading is the team's own, which no lawyer has checked;
 no policy specialist signed it. The website shows this beside every feature table and once in
 each reform's limits. `reviewed` (none yet): a policy teammate went through the checklist below
 and signed with `by` and `date`. The 15 showcase signatures planned for Utah, New Hampshire and

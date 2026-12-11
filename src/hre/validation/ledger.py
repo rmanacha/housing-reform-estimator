@@ -32,7 +32,7 @@ EVIDENCE_CLASSES = {
     "external_descriptive_check": "External check, outcome known beforehand",
     "prospective_holdout": "Prospective holdout, outcome not yet published",
     "internal_historical_check": "Historical check",
-    "calibration": "Calibration, not a test",
+    "calibration": "Calibration (not a test)",
     "calibration_context": "Calibration context",
     "literature_transfer": "Borrowed from studies, no test",
 }

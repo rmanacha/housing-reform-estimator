@@ -1,6 +1,6 @@
 # Housing Reform Estimator
 
-## What this tool tells you, in plain words
+## What this tool tells you
 
 If your state passed one of five housing reforms, how many more homes would get building permits over the next five years? That's the question Housing Reform Estimator answers, for all 50 states and DC. We built it for state legislators and their staff, and you don't need a policy background to read it.
 

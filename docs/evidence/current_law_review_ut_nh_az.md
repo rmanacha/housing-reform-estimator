@@ -2,7 +2,7 @@
 
 Status (2026-12-07): **the 15 signatures were skipped before submission** (decision 120); every
 record carries the review status "team only" (quotes checked against the statute's page; the feature
-reading is the team's, not a lawyer's), which the website shows beside each feature checklist. This
+reading is the team's own, which no lawyer has checked), which the website shows beside each feature checklist. This
 checklist stays for a reviewer who signs after submission. About 45 minutes. You need a browser and the three files:
 `src/hre/current_law/UT.yaml`, `NH.yaml`, `AZ.yaml`. The rules are in
 `docs/methods/current_law.md` ("Review checklist"); the machine checks have already run (every

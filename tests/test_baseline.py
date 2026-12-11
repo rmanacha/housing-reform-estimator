@@ -28,7 +28,7 @@ def test_zz_band_and_flat_years(zz_state, params):
     years = b["state"]["by_year"]
     assert [y["mid"] for y in years] == [334.0] * 5
     assert sum(y["high"] for y in years) == pytest.approx(b["state"]["high"])
-    assert "not a probability" in b["band_rule"]["reading"]
+    assert "carries no probability" in b["band_rule"]["reading"]
 
 
 def test_missing_county_year_counts_as_zero_and_is_noted(zz_state, params):

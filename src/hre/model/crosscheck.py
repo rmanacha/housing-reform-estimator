@@ -5,7 +5,7 @@
 by county and summed to the state, from ``housing_units_pep`` in the processed input
 (Population Estimates Program, Vintage 2025). Shown beside the permit baseline, never
 added to it: the estimates are built partly from building permits (plus mobile-home
-shipments and an estimated loss rate), so this is a consistency view, not an
+shipments and an estimated loss rate), so this is a consistency view; it is not an
 independent measurement. Outcome label ``stock_change``.
 """
 
@@ -17,8 +17,8 @@ from hre.schema import StateInputs
 
 APRIL_2020_KEY = "2020-04"   # same key the PEP fetcher writes (the engine never imports the pipeline)
 LABEL = "Census housing-unit estimates: net change since April 2020"
-CAVEAT = ("These estimates are built partly from building permits, so they are a consistency view, "
-          "not an independent measurement of homes added.")
+CAVEAT = ("These estimates are built partly from building permits, so they are a consistency view; "
+          "they do not measure homes added independently.")
 
 
 def pep_cross_check(state: StateInputs) -> dict[str, Any]:

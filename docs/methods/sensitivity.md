@@ -10,7 +10,7 @@ Start with every parameter at mid. Swing one parameter to its low end, then its 
 
 ## Joint favorable and unfavorable cases
 
-Set every parameter at once to the end that raised the result in its own swing (favorable), or the end that lowered it (unfavorable). With the engine's multiplicative formulas the favorable case is at least as large as any single swing. It is an illustration of the extreme, not a likely outcome.
+Set every parameter at once to the end that raised the result in its own swing (favorable), or the end that lowered it (unfavorable). With the engine's multiplicative formulas the favorable case is at least as large as any single swing. It is an illustration of the extreme. It is not a likely outcome.
 
 ## Worked example (the fee formula, `tests/test_sensitivity.py`)
 

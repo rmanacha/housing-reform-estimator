@@ -43,7 +43,7 @@ def test_narrative_templates(zz_state, params):
     r = run_state(zz_state, params, ["baseline"], META, {}, state_name="Zetaland")
     text = " ".join(r["baseline"]["narrative"])
     assert "about 1,700 homes over 2026-2030" in text
-    assert "not a probability" in text and "Alder County accounts for 83%" in text
+    assert "carries no probability" in text and "Alder County accounts for 83%" in text
     d = baseline_decomposition(r["baseline"])
     assert d["top_county_share"] == pytest.approx(1380 / 1670)
     assert round_display(944) == "940" and round_display(24250) == "24,300"

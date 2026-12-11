@@ -39,7 +39,7 @@ Built by `hre.model.crosscheck.pep_cross_check` from the processed input's
 | `end_year` | the latest July 1 estimate used (2025 for Vintage 2025) |
 | `county[]` | `fips`, `name`, `april_2020`, `july_{end_year}`, `end_year`, `net_change`, `change_share` |
 | `state` | `april_2020`, `end`, `net_change`, `change_share`, summed over the counties listed |
-| `caveat` | "These estimates are built partly from building permits, so they are a consistency view, not an independent measurement of homes added." |
+| `caveat` | "These estimates are built partly from building permits, so they are a consistency view; they do not measure homes added independently." |
 | `narrative[]` | one template sentence plus the caveat |
 | `notes[]` | counties left out and why |
 
@@ -345,7 +345,7 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
       "Builder response to lower costs: 2.84% per 1%",
       "New home price compared with the median home value: 1.00"
      ],
-     "reading": "Every assumption at its most favorable end at once; an illustration of the extreme, not a likely outcome."
+     "reading": "Every assumption at its most favorable end at once, as an illustration of the extreme. It is not a likely outcome."
     },
     "unfavorable": {
      "direction": "unfavorable",
@@ -358,7 +358,7 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
       "Builder response to lower costs: 0.00% per 1%",
       "New home price compared with the median home value: 1.57"
      ],
-     "reading": "Every assumption at its least favorable end at once; an illustration of the extreme, not a likely outcome."
+     "reading": "Every assumption at its least favorable end at once, as an illustration of the extreme. It is not a likely outcome."
     }
    },
    "factors": {
@@ -619,12 +619,12 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
     "net_change": 23360,
     "change_share": 0.0366
    },
-   "caveat": "These estimates are built partly from building permits, so they are a consistency view, not an independent measurement of homes added.",
+   "caveat": "These estimates are built partly from building permits, so they are a consistency view; they do not measure homes added independently.",
    "source": "Census Population Estimates, CO-EST2025-HU.xlsx (Vintage 2025); decision 56",
    "notes": [],
    "narrative": [
     "Census housing-unit estimates put New Hampshire's housing stock at 662,160 in July 2025, 23,400 more than in April 2020 (+3.7%).",
-    "These estimates are built partly from building permits, so they are a consistency view, not an independent measurement of homes added."
+    "These estimates are built partly from building permits, so they are a consistency view; they do not measure homes added independently."
    ]
   }
  }
@@ -709,11 +709,11 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
    "name": "empirical_p10_p90",
    "low_ratio": 0.5357,
    "high_ratio": 1.5924,
-   "reading": "In 80% of past five-year periods (50 states and DC, forecast origins 1990-2015) the actual permit total fell inside this band. It is a statement about history, not a probability."
+   "reading": "In 80% of past five-year periods (50 states and DC, forecast origins 1990-2015) the actual permit total fell inside this band. It describes history and carries no probability."
   },
   "narrative": [
    "If current rules continue, New Hampshire would permit about 24,300 homes over 2026-2030: the 2023-2025 average carried forward 5 years.",
-   "In 80% of past five-year periods the actual total fell between 0.54 and 1.59 times this kind of estimate, which here means 13,000 to 38,600; that is a range from history, not a probability.",
+   "In 80% of past five-year periods the actual total fell between 0.54 and 1.59 times this kind of estimate, which here means 13,000 to 38,600. The range comes from history and carries no probability.",
    "Rockingham County accounts for 27% of the total, and single-family homes make up 63% of it."
   ]
  },

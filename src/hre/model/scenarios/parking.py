@@ -81,15 +81,15 @@ SPEC = Spec(
                     "they no longer must build as they respond to any cost cut."),
     conversion_text="Computed on permits, so the conversion is 1 (the response is a share of baseline permits).",
     limits=(
-        ("The builder response is measured for cost changes in general, not for parking; the low end is no "
-        "response."),
+        ("The builder response is measured on cost changes in general and has not been measured for parking; "
+        "the low end is no response."),
         ("Where parking is cheap surface parking, builders keep building it; counties outside metropolitan "
         "cores get half the response at mid."),
         "Results are statewide; the model does not say which places will build.",
         ("In the law check every benchmark feature counts equally; the model has no evidence on how much of the "
         "source policy's effect came from any one feature."),
-        ("The current-law quotes were checked against the statute's page; the feature reading is the team's, not "
-        "a lawyer's."),
+        ("The current-law quotes were checked against the statute's page. The feature reading is the team's own, "
+        "and no lawyer has checked it."),
     ),
     linear=("builder_response_override", "parking_cost_per_space", "parking_low_density_factor"),
     grid=("builder_response_override", "parking_built_share", "parking_cost_per_space", "new_home_price_ratio"),
