@@ -162,9 +162,12 @@ function Ledger() {
             much each one proves: a <Term term="frozen-holdout">frozen holdout</Term> was predicted and hashed before its outcome was
             fetched; a calibration check is where a number came from, so it cannot also test it.
           </p>
+          {/* the caption sits outside the scrolling frame, so it stays on screen at phone width */}
+          <p className="table-caption" id="ledger-caption">
+            Checks, their predictions (low / middle / high) and what happened
+          </p>
           <div className="table-wrap">
-            <table className="data-table">
-              <caption>Checks, their predictions (low / middle / high) and what happened</caption>
+            <table className="data-table" aria-labelledby="ledger-caption">
               <thead>
                 <tr>
                   <th scope="col">Check</th>

@@ -249,7 +249,9 @@ main { padding: var(--space-0); }
 /* tables */
 .table-wrap { overflow-x: auto; }
 .data-table { border-collapse: collapse; width: 100%; font-size: var(--fs-small); margin: var(--space-3) var(--space-0); }
-.data-table caption { text-align: left; font-family: var(--font-display); font-weight: var(--fw-bold); letter-spacing: var(--ls-tag); text-transform: uppercase; color: var(--cs-navy); padding: var(--space-2) var(--space-0); }
+.data-table caption, .table-caption { text-align: left; font-family: var(--font-display); font-weight: var(--fw-bold); letter-spacing: var(--ls-tag); text-transform: uppercase; color: var(--cs-navy); padding: var(--space-2) var(--space-0); }
+.table-caption { margin: var(--space-3) var(--space-0) var(--space-0); }
+.table-caption + .table-wrap .data-table { margin-top: var(--space-0); }
 .data-table thead tr { border-top: var(--border-heavy) solid var(--cs-navy); }
 .data-table th, .data-table td { text-align: left; padding: var(--space-3) var(--space-2); border-bottom: var(--border-thin) solid var(--border-subtle); vertical-align: top; }
 .data-table thead th { font-family: var(--font-display); font-weight: var(--fw-bold); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--cs-navy); font-size: var(--fs-caption); vertical-align: bottom; }
