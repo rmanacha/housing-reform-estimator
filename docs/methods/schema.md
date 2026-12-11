@@ -52,7 +52,7 @@ Conventions:
 | `median_rent` | median gross rent, dollars (B25064) | ACS |
 | `hpi` | `{"2015": x, ..., "2025": x}`: FHFA all-transactions house price index, county, base 100 at the county's first year; years with a missing value are absent | FHFA `hpi_at_county.xlsx` |
 | `land_sqmi` | land area in square miles | Gazetteer |
-| `supply_elasticity` | `null` in Phase 1; Phase 2 fills it from the register | |
+| `supply_elasticity` | always `null`: unused. The engine takes each county's elasticity from the register instead (`county_supply_elasticity` in `src/hre/model/response.py`) | |
 | `parcel_sf_count` | `null` in Phase 1; Phase 5 adapters fill it (counts only, no parcel rows) | |
 | `notes` | county-level caveats, e.g. "no permit-issuing place in BPS for 2017" | |
 
