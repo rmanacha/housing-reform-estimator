@@ -22,7 +22,9 @@ export function loadJSON<T>(file: string): Promise<T> {
   return p;
 }
 
-export const loadIndex = () => loadJSON<BundleIndex>('index.json');
+/** The index with its states in name order (the file lists them by code), so pickers and the landing's table read alphabetically. */
+export const loadIndex = () =>
+  loadJSON<BundleIndex>('index.json').then((i) => ({ ...i, states: [...i.states].sort((a, b) => a.name.localeCompare(b.name)) }));
 export const loadRegisters = () => loadJSON<Registers>('registers.json');
 export const loadMeta = () => loadJSON<BundleMeta>('meta.json');
 export const loadState = (st: string) => loadJSON<Results>(`${st}.json`);
