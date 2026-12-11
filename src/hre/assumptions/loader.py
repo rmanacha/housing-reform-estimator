@@ -12,6 +12,8 @@ fails at load time, not halfway through a run.
 
 from __future__ import annotations
 
+import re
+import textwrap
 from pathlib import Path
 from typing import Any
 
@@ -89,9 +91,9 @@ def load_entries(path: Path = PARAMETERS_PATH) -> dict[str, dict[str, Any]]:
     return entries
 
 
-def load_params(path: Path = PARAMETERS_PATH, overrides: dict[str, Any] | None = None) -> Params:
+def load_params(overrides: dict[str, Any] | None = None) -> Params:
     """The register as a Params object; ``overrides`` sets user values."""
-    params = Params(load_entries(path))
+    params = Params(load_entries())
     if overrides:
         params = params.with_values(overrides)
     return params
@@ -141,3 +143,18 @@ def register_markdown() -> str:
             f"{_fmt(e['high'])} | {e['unit']} | {e['grade']} | {e['confidence']} | "
             f"{src.replace('|', '/')} | {cite} |")
     return "\n".join(lines) + "\n"
+
+
+def sub_once(pattern: str, repl: Any, text: str) -> str:
+    """re.sub of the first match, for the validators that rewrite a register entry: a key that is not
+    there is an error, never a silent no-op."""
+    out, n = re.subn(pattern, repl, text, count=1)
+    if n != 1:
+        raise ValueError(f"register entry has no line matching {pattern!r}")
+    return out
+
+
+def wrap_yaml(text: str, indent: int) -> str:
+    """A register citation folded at 96 columns under its ``>-`` key."""
+    return "\n".join(textwrap.wrap(text, width=96, initial_indent=" " * indent,
+                                    subsequent_indent=" " * indent)) + "\n"

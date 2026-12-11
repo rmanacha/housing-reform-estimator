@@ -78,6 +78,15 @@ test('the flips line names, for each end, the reform that rises above another', 
     "The order isn't fixed: at the low end, ADUs by right ranks above Missing middle and Fees cut in half; at the high end, Fees cut in half ranks above Missing middle.",
   );
   assert.equal(flipsText([]), '');
+  // two reforms rising at the same end share one clause (Montana's line read "at the high end" twice)
+  assert.equal(
+    flipsText([
+      { above: 'fees', below: 'missing_middle', level: 'high' },
+      { above: 'adu', below: 'missing_middle', level: 'high' },
+      { above: 'adu', below: 'fees', level: 'high' },
+    ]),
+    "The order isn't fixed: at the high end, Missing middle ranks above Fees cut in half and ADUs by right, and Fees cut in half above ADUs by right.",
+  );
 });
 
 test('the law-check lead sentence counts the features in law, the coverage and the strength', () => {

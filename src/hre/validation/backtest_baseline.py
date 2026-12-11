@@ -30,15 +30,13 @@ where the research script had 1,123.
 from __future__ import annotations
 
 import math
-import re
-import textwrap
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
 import numpy as np
 
+from hre.assumptions.loader import sub_once, wrap_yaml
 from hre.data import fetch_bps
 from hre.data.states import ALL_STATES, lookup
 from hre.model.drivers import band_period_reading, band_realtime_reading
@@ -50,6 +48,7 @@ EST_ORIGINS = tuple(range(1990, 2016))
 TEST_ORIGINS = tuple(range(2016, 2021))
 SWING_ORIGINS = (2000, 2005, 2010, 2015, 2020)
 SWING_HISTORY = 20
+METHOD_HISTORY = 10
 PERCENTILES = (10.0, 90.0)
 # Origin groups for coverage by period (decision 66): calm 1990s, early 2000s, the bust,
 # the recovery, the out-of-sample test window.
@@ -107,7 +106,7 @@ METHODS: dict[str, tuple[str, Callable[[list[float]], list[float]]]] = {
 
 def method_table(panel: Panel, origins: tuple[int, ...] = tuple(range(1999, 2021))) -> dict[str, dict[str, float]]:
     """evidence_base.md section 7: each method's error on the five-year total (ten years of history)."""
-    history = 10
+    history = METHOD_HISTORY
     out: dict[str, dict[str, float]] = {}
     for key, (label, fn) in METHODS.items():
         apes, signed = [], []
@@ -190,15 +189,14 @@ def apply_band(runs: list[Run], lo: float, hi: float) -> list[Run]:
 
 def swing_runs(panel: Panel, origins: tuple[int, ...] = SWING_ORIGINS) -> list[Run]:
     """Point = last five years' total; band = point x (min, max) / mean of rolling 5-yr totals."""
-    history = SWING_HISTORY
     runs = []
     for f in sorted(panel):
         s = panel[f]
         for t in origins:
-            if not all(y in s for y in range(t - history + 1, t + HORIZON + 1)):
+            if not all(y in s for y in range(t - SWING_HISTORY + 1, t + HORIZON + 1)):
                 continue
             totals = [sum(s[y] for y in range(a, a + HORIZON))
-                      for a in range(t - history + 1, t - HORIZON + 2)]
+                      for a in range(t - SWING_HISTORY + 1, t - HORIZON + 2)]
             avg = sum(totals) / len(totals)
             point = sum(s[y] for y in range(t - HORIZON + 1, t + 1))
             actual = sum(s[y] for y in range(t + 1, t + HORIZON + 1))
@@ -331,20 +329,6 @@ def _period_flow(rows: list[dict]) -> str:
         f"{{origins: [{r['origins'][0]}, {r['origins'][1]}], runs: {r['n']}, inside: {r['inside']}, "
         f"above: {r['above']}, below: {r['below']}, share_inside: {r['share_inside']:.4f}}}"
         for r in rows) + "]"
-
-
-def sub_once(pattern: str, repl: Any, text: str) -> str:
-    """re.sub of the first match; a register key that is not there is an error, never a silent no-op."""
-    out, n = re.subn(pattern, repl, text, count=1)
-    if n != 1:
-        raise ValueError(f"register entry has no line matching {pattern!r}")
-    return out
-
-
-def wrap_yaml(text: str, indent: int) -> str:
-    """A register citation folded at 96 columns under its ``>-`` key."""
-    return "\n".join(textwrap.wrap(text, width=96, initial_indent=" " * indent,
-                                    subsequent_indent=" " * indent)) + "\n"
 
 
 # ---------------------------------------------------------------- report

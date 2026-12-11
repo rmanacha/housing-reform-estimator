@@ -87,7 +87,11 @@ def fetch(
     dd = _data_dir(data_dir)
     codes = _states(state, all_states) if (state or all_states) else []
     for code in codes:
-        if lookup(code).synthetic:
+        try:
+            synthetic = lookup(code).synthetic
+        except KeyError as e:
+            raise typer.BadParameter(f"unknown state {code!r}") from e
+        if synthetic:
             raise typer.BadParameter(f"{code} is the synthetic demo state; nothing to fetch")
     t0 = time.time()
     if codes:

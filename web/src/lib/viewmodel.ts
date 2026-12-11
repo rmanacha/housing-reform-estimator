@@ -231,7 +231,9 @@ export function flipsText(flips: Flip[]): string {
   for (const level of ['low', 'high'] as const) {
     const rises = new Map<ScenarioName, ScenarioName[]>();
     for (const f of flips) if (f.level === level) rises.set(f.below, [...(rises.get(f.below) ?? []), f.above]);
-    for (const [b, above] of rises) parts.push(`at the ${level} end, ${SHORT[b]} ranks above ${joinWords(above.map((a) => SHORT[a]))}`);
+    // one clause per end: "at the high end, A ranks above B, and C above D"
+    const each = [...rises].map(([b, above], i) => `${SHORT[b]}${i === 0 ? ' ranks' : ''} above ${joinWords(above.map((a) => SHORT[a]))}`);
+    if (each.length) parts.push(`at the ${level} end, ${each.join(', and ')}`);
   }
   return parts.length ? `The order isn't fixed: ${parts.join('; ')}.` : '';
 }

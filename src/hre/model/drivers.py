@@ -26,8 +26,7 @@ def round_display(x: float) -> str:
 def baseline_decomposition(b: dict[str, Any]) -> dict[str, Any]:
     """Factor shares behind the baseline: by county and by structure type."""
     total = b["state"]["mid"]
-    counties = sorted(b["county"], key=lambda c: -c["mid"])
-    top = counties[0] if counties else None
+    top = max(b["county"], key=lambda c: c["mid"], default=None)
     by_type = b["state"]["by_type"]
     lead_type = max(by_type, key=by_type.get) if by_type else None
     return {

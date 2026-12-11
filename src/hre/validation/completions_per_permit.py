@@ -20,8 +20,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from hre.assumptions.loader import sub_once, wrap_yaml
 from hre.data.fetch_nrc import FILES, NRC_BASE, RELATIONSHIPS_URL
-from hre.validation.backtest_baseline import sub_once, wrap_yaml
 
 PERIODS = ((1995, 2024), (2010, 2024))
 TYPES = {"u1": "1 unit", "u24": "2 to 4 units", "u5": "5 units or more", "total": "All structures"}
