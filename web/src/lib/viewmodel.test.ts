@@ -39,11 +39,12 @@ test('order flips are reported only for strict reversals', () => {
   assert.deepEqual(flips, [{ above: 'fees', below: 'adu', level: 'low' }]);
 });
 
-test('the state page law clause takes one of five branches: no file, nothing in law, parts without the main one, parts statewide, parts in a share of the state', () => {
+test('the state page law clause takes one of six branches: no file, nothing in law, parts without the main one, every part statewide, parts statewide, parts in a share of the state', () => {
   const cl = REGISTERS.current_law;
   assert.equal(lawClause(undefined, 'Washington'), "We haven't checked Washington's law for this reform, so the estimate assumes none of it is in place.");
   assert.equal(lawClause(cl.IN.scenarios.adu!, 'Indiana'), 'None of this is Indiana law today.');
   assert.equal(lawClause(cl.UT.scenarios.tod!, 'Utah'), 'Utah has 1 of the 3 parts of this reform but not the main one, so the estimate counts none of it as in place.');
+  assert.equal(lawClause(cl.CA.scenarios.adu!, 'California'), 'California already has all 4 parts of this reform, so none of it would be new.');
   assert.equal(lawClause(cl.NH.scenarios.adu!, 'New Hampshire'), 'New Hampshire already has 3 of the 4 parts of this reform, so only the rest counts.');
   assert.equal(lawClause(cl.WA.scenarios.adu!, 'Washington'), 'Washington already has 3 of the 4 parts of this reform in the 72% of the state its law reaches, so only the rest counts.');
   // the no-file branch is what the state page shows for every reform the register does not cover

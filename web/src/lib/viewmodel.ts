@@ -81,6 +81,7 @@ export function lawClause(law: LawScenario | undefined, stateName: string): stri
       ? `${stateName} has ${inLaw} of the ${total} parts of this reform but not the main one, so the estimate counts none of it as in place.`
       : `None of this is ${stateName} law today.`;
   }
+  if (inLaw === total && law.current_strength >= 1) return `${stateName} already has all ${total} parts of this reform, so none of it would be new.`;
   const cov = law.coverage?.share ?? 1;
   const where = cov < 1 ? ` in the ${fmtShare(cov)} of the state its law reaches` : '';
   return `${stateName} already has ${inLaw} of the ${total} parts of this reform${where}, so only the rest counts.`;
