@@ -288,7 +288,7 @@ Legislators ask what happens if a bill does all of it. No study has measured the
 Totals: 1 hit, 5 miss, 1 pending, 6 not a test.
 <!-- END generated:validation-ledger -->
 
-**Frozen checks.** For a frozen check, the place, years, outcome rule and the model's range are written to `validation/<check>/protocol.json`, its SHA-256 is committed and pushed, and only then is the outcome fetched. Austin's ADU permits were frozen this way (a miss: 117 a year against a range of 139 to 1,217). Every state's 2026 permits were frozen on 2026-11-03, before any 2026 total existed; the Census publishes them in 2027. Austin's push and fetch fell inside one minute, so its order rests on the team's own record of that minute. The rule now is to wait for CI to finish on the commit that holds the hash, and to record that run in the result file, before fetching.
+**Frozen checks.** For a frozen check, the place, years, outcome rule and the model's range are written to `validation/<check>/protocol.json`, its SHA-256 is committed and pushed, and only then is the outcome fetched. Austin's ADU permits were frozen this way (a miss: 117 a year against a range of 139 to 1,217). Every state's 2026 permits were frozen on 2026-11-03 (US Eastern time; 2026-11-04 in UTC), before any 2026 total existed; the Census publishes them in 2027. Austin's push and fetch fell inside one minute, so its order rests on the team's own record of that minute. The rule now is to wait for CI to finish on the commit that holds the hash, and to record that run in the result file, before fetching.
 
 # Limitations and Known Edge Cases
 
