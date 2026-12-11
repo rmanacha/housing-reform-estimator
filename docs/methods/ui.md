@@ -44,7 +44,7 @@ page once it has rendered and is then dropped from the link.
 | **Validation** | The backtest: coverage by period (hits, above, below), the real-time test, the history reading, the baseline's method line, and the Census housing-unit cross-check (homes added since April 2020, shown beside the forecast, never added to it); the 20-year swing range under its own heading, never on the headline (decision 69); the validation ledger (every check, its evidence class, prediction and result, `docs/evidence/validation.md`). | `band_rule.coverage_by_period`, `coverage_realtime`, `baseline.method`, `cross_check.housing_units_pep`, `baseline.alternative_band`, `registers.json` `validation_ledger` |
 | **About** | Team and credits, the build (commit, schema versions, register fingerprint, the state's build id, vintages), how to run it, links to the documents, licence and privacy. | `meta.json`, `meta.build_id` |
 
-A printable one-page brief (`#/brief`: the baseline, the five increments with their ranges and the
+A printable brief (`#/brief`: the baseline, the five increments with their ranges and the
 package, the key assumptions, the cannot-say list, the sources) and three downloads (the page's
 numbers as CSV and JSON; the county table in long form with `outcome` and `caveats` columns) sit
 behind the state page's buttons. Downloads are built in the browser; nothing is sent anywhere.

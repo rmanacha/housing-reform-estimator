@@ -8,7 +8,7 @@ Housing Reform Estimator works out how many more homes would get building permit
 
 ## What's in this release
 
-- The website: pick a state, compare the five reforms in building permits, change any assumption and watch the result move, see the statute behind each state's current law, and download the tables or a one-page brief.
+- The website: pick a state, compare the five reforms in building permits, change any assumption and watch the result move, see the statute behind each state's current law, and download the tables or a printable brief.
 - The engine (`hre`): fetch, build and run any state from public data with one command each; every assumption in one register with its source, page and arithmetic.
 - The documents: [Model & Assumptions Overview](MODEL_AND_ASSUMPTIONS.md), [Policy Scenario Comparison](POLICY_SCENARIO_COMPARISON.md), [Data Provenance](DATA_PROVENANCE.md), [Disclosures](DISCLOSURES.md), [Judge Guide](JUDGE_GUIDE.md) and the [Glossary](GLOSSARY.md).
 - The validation ledger: every check of the model with hits and misses, and two frozen checks whose predictions were hashed and published before their outcomes were fetched.

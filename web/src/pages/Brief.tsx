@@ -1,4 +1,4 @@
-// The printable one-page brief (a button on the state page): estimate, assumptions, sources, build id, date.
+// The printable brief (a button on the state page): estimate, assumptions, sources, build id, date.
 import { useMemo } from 'react';
 import { useShared, useView } from '../app/context.tsx';
 import { NeedState, StateResults } from '../components/StateResults.tsx';
@@ -118,7 +118,7 @@ export function BriefPage() {
   const { view } = useView();
   return (
     <div className="page">
-      {!view.state ? <NeedState title="One-page brief" what="a one-page brief" /> : <StateResults state={view.state}>{(r) => <BriefBody r={r} />}</StateResults>}
+      {!view.state ? <NeedState title="Printable brief" what="a printable brief" /> : <StateResults state={view.state}>{(r) => <BriefBody r={r} />}</StateResults>}
     </div>
   );
 }

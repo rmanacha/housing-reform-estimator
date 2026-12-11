@@ -306,7 +306,7 @@ section[id] { scroll-margin-top: var(--space-4); }
 .glossary dd { margin: var(--space-0); font-size: var(--fs-small); }
 .limits-list li { margin: var(--space-2) var(--space-0); }
 
-/* --- One-page brief ------------------------------------------------------------------- */
+/* --- Printable brief ------------------------------------------------------------------ */
 .brief h1 { font-size: var(--page-h2); }
 .brief h2 { font-size: var(--fs-lead); margin: var(--space-5) var(--space-0) var(--space-1); border-top: var(--border-heavy) solid var(--cs-navy); padding-top: var(--space-2); }
 .brief p, .brief li { margin: var(--space-1) var(--space-0); }

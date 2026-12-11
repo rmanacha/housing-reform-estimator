@@ -294,7 +294,7 @@ function Actions({ r, views }: { r: Results; views: ScenarioView[] }) {
         </li>
         <li>
           <Button variant="outline" href={href({ page: 'brief' })}>
-            Print the one-page brief
+            Print the brief
           </Button>
         </li>
         <li>

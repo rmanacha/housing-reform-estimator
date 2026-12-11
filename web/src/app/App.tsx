@@ -27,7 +27,7 @@ const TITLES: Record<Page, string> = {
   methods: 'Methods and limits',
   validation: 'Validation',
   about: 'About',
-  brief: 'One-page brief',
+  brief: 'Printable brief',
 };
 
 function StatePicker() {
