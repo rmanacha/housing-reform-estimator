@@ -1,5 +1,5 @@
 // The control for one assumption's level or value (the reform page's editors).
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useView } from '../app/context.tsx';
 import type { Choice } from '../lib/route.ts';
 import type { Level, RegisterEntry } from '../types/results.ts';
@@ -19,7 +19,10 @@ export function LevelControl({ entry, accepts }: { entry: RegisterEntry; accepts
   const name = useId();
   const choice: Choice | undefined = view.settings[entry.id];
   const current: Level | null = choice === undefined ? 'mid' : 'level' in choice ? choice.level : null;
-  const [draft, setDraft] = useState(choice && 'value' in choice ? String(choice.value) : '');
+  const chosen = choice && 'value' in choice ? String(choice.value) : '';
+  const [draft, setDraft] = useState(chosen);
+  // a reset elsewhere (Reset all, Reset to the register) clears the typed value too
+  useEffect(() => setDraft(chosen), [chosen]);
   const set = (c: Choice | null) => {
     const next = { ...view.settings };
     if (c === null || ('level' in c && c.level === 'mid')) delete next[entry.id];
