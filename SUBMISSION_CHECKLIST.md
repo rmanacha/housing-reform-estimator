@@ -2,28 +2,31 @@
 
 This checklist is advisory and is not a guarantee that a submission will be deemed complete. Refer to the [Official Rules](https://housingchallenge.turnout.rocks/rules) for all submission requirements.
 
+Status on 2026-12-11. Each ticked box says where it is shown; the [Judge Guide](docs/JUDGE_GUIDE.md) has the same items in more detail, and `make check` re-verifies the automated ones.
+
 ## Eligibility gates
 
-- [ ] Reproducible setup from documented commands
-- [ ] Automated tests covering core logic, with a documented run command
-- [ ] No committed secrets; secret scanning enabled, zero unresolved alerts
-- [ ] Dependabot alerts and CodeQL enabled; no unaddressed critical/high findings
-- [ ] Approved OSI-compliant license (Apache-2.0 default; MIT/BSD-2/BSD-3 allowed)
+- [x] Reproducible setup from documented commands (README, "Command contract"; a timed run from an empty folder in `docs/evidence/fresh_clone_2026-12.md`)
+- [x] Automated tests covering core logic, with a documented run command (`make test` and `make test-web`, in the README; CI runs them on every push, `.github/workflows/ci.yml`)
+- [x] No committed secrets; secret scanning enabled, zero unresolved alerts (`docs/evidence/security_gates.md`: the history scan and the owner's record of the alert pages)
+- [x] Dependabot alerts and CodeQL enabled; no unaddressed critical/high findings (`docs/evidence/security_gates.md`)
+- [x] Approved OSI-compliant license (Apache-2.0 default; MIT/BSD-2/BSD-3 allowed) (Apache-2.0: `LICENSE`)
 
 See docs/REPO_SETUP_GUIDE.md for turning on the repository security settings.
 
 ## Deliverables
 
-- [ ] Interactive tool (functional)
-- [ ] Slide deck (≤ 30 slides, PDF)
-- [ ] Demo video (5 minutes, viewable without an account)
-- [ ] Model & Assumptions Overview (≤ 25 pages)
-- [ ] Source code (public GitHub repo)
-- [ ] Software Bill of Materials (SBOM)
-- [ ] Policy scenario comparison (≤ 4 pages)
+- [x] Interactive tool (functional) (https://rmanacha.github.io/housing-reform-estimator/; `make run` or `docker compose up` locally)
+- [ ] Slide deck (≤ 30 slides, PDF) (not yet made)
+- [ ] Demo video (5 minutes, viewable without an account) (not yet made)
+- [x] Model & Assumptions Overview (≤ 25 pages) (`docs/MODEL_AND_ASSUMPTIONS.md`, 21 pages; `docs/evidence/page_counts.json`)
+- [x] Source code (public GitHub repo) (https://github.com/rmanacha/housing-reform-estimator)
+- [x] Software Bill of Materials (SBOM) (`docs/sbom/sbom.spdx.json`, GitHub's export, checked against both lock files)
+- [ ] The SBOM attached to the release `v1.0.0-submission` (the owner creates the release)
+- [x] Policy scenario comparison (≤ 4 pages) (`docs/POLICY_SCENARIO_COMPARISON.md`, 4 pages)
 
 ## Scope and disclosures
 
-- [ ] Baseline + at least three benchmark scenarios modeled at the state level
-- [ ] Data provenance documented
-- [ ] AI tools, models, APIs, and dependencies disclosed
+- [x] Baseline + at least three benchmark scenarios modeled at the state level (the baseline and all five reforms for every state and DC; `docs/MODEL_AND_ASSUMPTIONS.md`)
+- [x] Data provenance documented (`docs/DATA_PROVENANCE.md`)
+- [x] AI tools, models, APIs, and dependencies disclosed (`docs/DISCLOSURES.md`)
