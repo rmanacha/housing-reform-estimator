@@ -9,7 +9,7 @@ export const TEAM = [
   { name: 'Maxine Webster', role: 'Manager, Strategic Partnerships', org: 'Community Solutions' },
 ];
 // Test counts shown on the About page; scripts/check_submission.py fails when they differ from a run.
-export const TEST_COUNTS = { python: 332, web: 50 };
+export const TEST_COUNTS = { python: 333, web: 50 };
 
 export const DOCS = [
   { label: 'README and the command contract', path: 'README.md' },

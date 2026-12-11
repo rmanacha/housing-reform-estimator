@@ -1,6 +1,6 @@
 # Results schema (`results/{ST}.json`)
 
-Written by `hre run --state XX` (or `hre run --all`) (`src/hre/model/run.py`), checked by `validate_results` before it is written; the web front-end (Phase 4) reads only this file. `results_schema_version` is `"1"`. Floats are rounded to 4 decimals when written, except inside each scenario's `components` block, which is written unrounded so the web page's rescale is exact; the engine never rounds. `hre run --set id=value` and `--level id=low|mid|high` (repeatable) run the engine with user values held in every assumption set; such a file carries `meta.overrides` and a different `build_id`. Every number sits under an `outcome` label from the fixed set in `src/hre/schema.py`: `permits`, `net_permits`, `completed_homes`, `stock_change`, `cost_response_proxy`.
+Written by `hre run --state XX` (or `hre run --all`) (`src/hre/model/run.py`), checked by `validate_results` before it is written; the web front-end reads only this file. `results_schema_version` is `"1"`. Floats are rounded to 4 decimals when written, except inside each scenario's `components` block, which is written unrounded so the web page's rescale is exact; the engine never rounds. `hre run --set id=value` and `--level id=low|mid|high` (repeatable) run the engine with user values held in every assumption set; such a file carries `meta.overrides` and a different `build_id`. Every number sits under an `outcome` label from the fixed set in `src/hre/schema.py`: `permits`, `net_permits`, `completed_homes`, `stock_change`, `cost_response_proxy`.
 
 ## Top level
 
@@ -21,11 +21,11 @@ Written by `hre run --state XX` (or `hre run --all`) (`src/hre/model/run.py`), c
 | `horizon_years`, `window_years`, `forecast_years` | 5; the three data years averaged; the five forecast years |
 | `county[]` | per county: `fips`, `name`, `low`, `mid`, `high`, `by_type{u1,u2,u34,u5}` (mid), `recent_annual{year: units}` |
 | `state` | `low`, `mid`, `high`, `by_type`, `by_year[{year, low, mid, high}]` (flat: point ÷ 5) |
-| `band_rule` | `name` (`empirical_p10_p90`), `low_ratio`, `high_ratio`, `reading`, `applied_to_counties`, `coverage_by_period[]` (`origins` [first, last], `runs`, `inside`, `above`, `below`, `share_inside`: the fixed band on origins 1990-99, 2000-04, 2005-10, 2011-15, 2016-20), `coverage_realtime` (`origins`, `runs`, `inside`, `share_inside`, `origins_under_5pct`: the band refitted each year on closed windows only), `reading_history` (the second reading sentence, decision 66), `source`, `alternative`. Added in Phase 3 step 0 as new keys; `results_schema_version` stays "1" because nothing read version-1 files yet (the front-end starts in Phase 4) |
+| `band_rule` | `name` (`empirical_p10_p90`), `low_ratio`, `high_ratio`, `reading`, `applied_to_counties`, `coverage_by_period[]` (`origins` [first, last], `runs`, `inside`, `above`, `below`, `share_inside`: the fixed band on origins 1990-99, 2000-04, 2005-10, 2011-15, 2016-20), `coverage_realtime` (`origins`, `runs`, `inside`, `share_inside`, `origins_under_5pct`: the band refitted each year on closed windows only), `reading_history` (the second reading sentence), `source`, `alternative`. Added as new keys before the website was built; `results_schema_version` stays "1" because nothing read version-1 files yet |
 | `method`, `notes[]`, `narrative[]` | one-line method; county-years with no BPS row; 2-3 template sentences |
 | `alternative_band` | the 20-year swing band (the earlier build's rule), shown in its own section: `available`; when true `outcome`, `credit`, `low`, `mid` (the last five years' total), `high`, `low_ratio`, `high_ratio`, `average_five_year_total`, `slowest_window` and `fastest_window` (`[first year, last year, total]`), `point_years`, `history`, `how_built`, `how_it_did`, `why_not_headline`, `applied_to_counties` (always false), `narrative[]`; when false, `reason` |
 
-## `cross_check.housing_units_pep` (decisions 56, 68)
+## `cross_check.housing_units_pep`
 
 "Census housing-unit estimates: net change since April 2020", shown beside the permit
 baseline and never added to it (`outcome` `stock_change`, `can_add_to_baseline` false).
@@ -46,7 +46,7 @@ Built by `hre.model.crosscheck.pep_cross_check` from the processed input's
 NH (Vintage 2025): 638,800 in April 2020, 662,160 in July 2025, +23,360 (+3.7%); the 2021-2025
 permit total was 24,225.
 
-## Scenario block (`scenarios.<name>`, Phase 3)
+## Scenario block (`scenarios.<name>`)
 
 One block per scenario (`adu`, `missing_middle`, `tod`, `parking`, `fees`), built by
 `hre.model.scenarios.common.run_scenario` from the scenario's `Spec`. Every layer comes from one
@@ -74,7 +74,7 @@ Rules the validator checks: low ≤ mid ≤ high in every layer; outcome labels 
 (`tests/test_golden.py`) add: the native increment keeps the benchmark's label; share 0 and
 "after the horizon" give 0; no negative increment; joint favorable ≥ high set; combined ≤ sum.
 
-## `combined` (Phase 3 step 6; `combined.md`)
+## `combined` (`combined.md`)
 
 Present when all five scenarios ran: `label` ("If all five passed together (illustration)"),
 `increment` {estimate{low, mid, high}, outcome `permits`, can_add_to_baseline}, `total`,
@@ -87,12 +87,12 @@ Present when all five scenarios ran: `label` ("If all five passed together (illu
 |---|---|
 | `{ST}.json` | the results file exactly as `hre run` wrote it (compact JSON), for the 50 states and DC; the synthetic ZZ only when it is the only file (the demo) |
 | `index.json` | `states[]`: state, name, fips, `baseline` {low, mid, high}, `pep_net_change_since_2020`, `scenarios` {name: {increment{low, mid, high}, status, newly_affected_share, benchmark_mid, benchmark_outcome}}, `combined` {low, mid, high} |
-| `registers.json` | `assumptions[]` (every register entry), `current_law` {ST: file}, `current_law_default`, `validation_ledger` (placeholder until Phase 5), `sources[]` (one row per `data/manifests/*.json`: `id`, `title`, `license`, `notes`, `files`, `where` (the download folders), `accessed` [first, last date], `vintages`, `vintage_key` (the key of a results file's `meta.vintages`), `only_for` (states, when not all), `in_model`, `why_not`, `manifest`) |
+| `registers.json` | `assumptions[]` (every register entry), `current_law` {ST: file}, `current_law_default`, `validation_ledger` (the entries of `validation/ledger.yaml`), `sources[]` (one row per `data/manifests/*.json`: `id`, `title`, `license`, `notes`, `files`, `where` (the download folders), `accessed` [first, last date], `vintages`, `vintage_key` (the key of a results file's `meta.vintages`), `only_for` (states, when not all), `in_model`, `why_not`, `manifest`) |
 | `meta.json` | results schema version, jurisdictions, export date, run dates, git shas, input schema versions, register sha256, vintages, the no-language-model statement |
 
-The bundle is committed (decision 74): after any change to the engine, the register or the
+The bundle is committed, so the website builds without running the engine: after any change to the engine, the register or the
 inputs, run `make results-all export` from a clean checkout and commit it; `tests/test_bundle.py`
-fails CI when it is stale. Phase 4's Pages build only copies it.
+fails CI when it is stale. The Pages build only copies it.
 
 ## New Hampshire scenario example (trimmed from `results/NH.json`, 2026-11-03)
 
@@ -620,7 +620,7 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
     "change_share": 0.0366
    },
    "caveat": "These estimates are built partly from building permits, so they are a consistency view; they do not measure homes added independently.",
-   "source": "Census Population Estimates, CO-EST2025-HU.xlsx (Vintage 2025); decision 56",
+   "source": "Census Population Estimates, CO-EST2025-HU.xlsx (Vintage 2025)",
    "notes": [],
    "narrative": [
     "Census housing-unit estimates put New Hampshire's housing stock at 662,160 in July 2025, 23,400 more than in April 2020 (+3.7%).",

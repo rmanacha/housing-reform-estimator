@@ -1,6 +1,6 @@
 # Current-law review: Utah, New Hampshire, Arizona (for the policy teammate)
 
-Status (2026-12-07): **the 15 signatures were skipped before submission** (decision 120); every
+Status (2026-12-07): **the 15 signatures were skipped before submission**; every
 record carries the review status "team only" (quotes checked against the statute's page; the feature
 reading is the team's own, which no lawyer has checked), which the website shows beside each feature checklist. This
 checklist stays for a reviewer who signs after submission. About 45 minutes. You need a browser and the three files:
@@ -41,10 +41,10 @@ For each reform below, open the link, then tick the four boxes or write what is 
 
 | Reform | Strength | Link | The one thing to look at hardest |
 |---|---|---|---|
-| ADU | 0.75 | https://gc.nh.gov/rsa/html/LXIV/674/674-72.htm and https://gc.nh.gov/rsa/html/LXIV/674/674-73.htm | Unchanged from Phase 2 (decision 62): parking "differs" because towns may require one space. Owner occupancy may still be required. |
+| ADU | 0.75 | https://gc.nh.gov/rsa/html/LXIV/674/674-72.htm and https://gc.nh.gov/rsa/html/LXIV/674/674-73.htm | Unchanged since the first reading, by the equal-weight rule: parking "differs" because towns may require one space. Owner occupancy may still be required. |
 | Missing middle | 0 | https://gc.nh.gov/rsa/html/LXIV/674/674-59.htm | Workforce housing "opportunities" are not a right to two to six homes on single-family lots. |
 | Transit density | 0 | https://gc.nh.gov/rsa/html/LXIV/674/674-80.htm | Apartments on commercial land (from July 1, 2026) are not tied to transit. |
-| Parking | 0.43 (quantified) | https://gc.nh.gov/rsa/html/LXIV/674/674-16.htm | The cap at one space per home already removes the spaces above one that local codes required; check the arithmetic in `strength_arithmetic` (decision 93). |
+| Parking | 0.43 (quantified) | https://gc.nh.gov/rsa/html/LXIV/674/674-16.htm | The cap at one space per home already removes the spaces above one that local codes required; check the arithmetic in `strength_arithmetic`. |
 | Fees | 0 | https://gc.nh.gov/rsa/html/LXIV/674/674-21.htm | Impact fees limited to a proportional share; none cut. |
 
 ## Signing

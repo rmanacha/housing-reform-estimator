@@ -7,7 +7,7 @@ Code: `src/hre/model/response.py`. Parameters: `builder_response_override`, `sup
     additional homes = baseline permits × response × (cost cut ÷ new-home price)
     new-home price   = county median value × new_home_price_ratio (1.25)
 
-## Route 1, primary: the measured response (decision 61)
+## Route 1, primary: the measured response
 
 `builder_response_override`, carried with its locators and arithmetic from the earlier build (v2.0):
 
@@ -41,7 +41,7 @@ Fee cut $25,000 (half of the challenge's $50,000). NH median value $402,500 (ACS
 
     22,690 × 0.75 × 25,000 ÷ 504,977 = 842 additional homes    (its payload: 842.48)
 
-With our permit baseline (24,250) and the same price: 24,250 × 0.75 × 0.0495 = 900. Low = 0; high = 24,250 × 2.84 × 0.0495 = 3,410. `tests/test_response.py` reproduces the 842. Phase 3 applies the formula county by county with each county's median value.
+With our permit baseline (24,250) and the same price: 24,250 × 0.75 × 0.0495 = 900. Low = 0; high = 24,250 × 2.84 × 0.0495 = 3,410. `tests/test_response.py` reproduces the 842. The engine applies the formula county by county with each county's median value.
 
 ## Limits
 

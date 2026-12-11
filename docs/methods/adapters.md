@@ -1,7 +1,7 @@
 # Parcel adapters: state data that replaces a national count where the two agree
 
 Code: `src/hre/adapters/` (`base.py` the contract and the tolerance rule, `arcgis.py` the count
-queries, `registry.py`, one module and one rules file per state in `rules/`). Decision 39.
+queries, `registry.py`, one module and one rules file per state in `rules/`).
 
 ## What an adapter does
 

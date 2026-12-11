@@ -150,7 +150,7 @@ def render_markdown(table: dict, last_year: int, run_date: str) -> str:
                              f"{t['permits']:,.1f} | {t['ratio']:.4f} |")
     L += [
         "",
-        "## Register values (decision 70)",
+        "## Register values",
         "",
         "| Register entry | NRC column | Low (2010-2024) | Mid and high (1995-2024) | Research (low / mid, all areas) |",
         "|---|---|---|---|---|",

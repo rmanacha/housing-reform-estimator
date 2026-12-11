@@ -77,7 +77,7 @@ rural block group can be twenty square miles with everyone living in one
 corner; the center of population is where the people are, and the half-mile
 test in the source studies (Kestelman 2025 for Los Angeles; Stacy et al. 2023)
 is about people's homes, not land. Using a point rather than a polygon also
-removes any shapefile dependency (decision 36).
+removes any shapefile dependency.
 
 The exposure for the scenario is the sum of `housing_units` (ACS 2020-2024)
 over block groups within half a mile. For New Hampshire the build finds eight

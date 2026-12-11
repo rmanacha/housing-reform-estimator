@@ -14,7 +14,7 @@ that × newly affected share × ramp; permits = increment × HCD permits per com
 | Increment | completed ADUs, then permits | benchmark by year × (1 − current strength) × the ADU ramp (25/40/55/70/85% at mid); × HCD permits per completed ADU (1.00 / 1.18 / 1.40) |
 | Total | permits | baseline + increment, low with low, high with high |
 
-**Overlays (decision 33; rule decision 71).** In the high set a central metropolitan county takes the
+**Overlays.** In the high set a central metropolitan county takes the
 larger of its tier high and Seattle's plateau (5.8 permits per 1,000 single-family homes, 0.0049
 completions after ÷ 1.18); in the low set every county takes the smaller of its tier low and Maine's
 first year (0.95 per 1,000, 0.00081 as completions). Seattle's rate was measured in a dense central
@@ -22,7 +22,7 @@ city, so rural counties keep their tier high.
 
 **Market adjustment = 1.0**: the tiers already depend on home values. **Design modifiers** (owner
 occupancy, ADU fees, discretionary review) are not separate factors: the benchmark uses the
-challenge's terms, and a state's own rules enter through the current-law strength (decision 71).
+challenge's terms, and a state's own rules enter through the current-law strength.
 
 ## New Hampshire, worked (results run 2026-11-03)
 
@@ -31,7 +31,7 @@ challenge's terms, and a state's own rules enter through the current-law strengt
   **420 / 1,707 / 6,135** completed ADUs (low / mid / high; the high includes the Seattle overlay in
   Hillsborough and Rockingham, the central counties).
 - Current law: RSA 674:72 already provides three of the four benchmark features, so strength 0.75
-  and a newly affected share of 0.25 (decision 62; review status team only, decision 120).
+  and a newly affected share of 0.25 (each feature counts the same; review status team only).
 - Increment at mid: 1,707 ÷ 5 × 0.25 × (0.25 + 0.40 + 0.55 + 0.70 + 0.85) = 235 completed ADUs;
   × 1.18 = **277 permits** (41 to 1,556; the joint favorable case, every assumption at its best end, is 1,846). Total **24,527** permits at mid.
 - The assumption that moves it most: the tier 1 rate (0.011% to 0.132% a year gives 140 to 750).

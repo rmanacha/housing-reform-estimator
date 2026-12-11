@@ -14,10 +14,10 @@ Code: `src/hre/model/scenarios/parking.py`. Register ids: `builder_response_over
 2. **Saving per home:** spaces × (1 − share still built: 0.60 Seattle / 0.79 Buffalo / 1.00 where
    minimums did not bind) × cost per structured space ($29,000 / $52,000 / $73,000, UCLA 2026).
    Surface parking costs are not modeled; where parking is cheap surface parking the density factor
-   carries the difference (decision 71).
+   carries the difference.
 3. **Price:** county median value × 1.25 (new homes sell above the median home).
 4. **Response:** the measured builder response, 0 / 0.75 / 2.84% more homes over five years per
-   1% cost cut (decisions 61, 67; `builder_response.md`), applied to the baseline's permits in
+   1% cost cut (`builder_response.md`), applied to the baseline's permits in
    buildings of 5 or more homes.
 5. **Density factor:** counties outside the central counties of metropolitan areas get 0 / 50% /
    100% of the response (Sohoni and Lee 2025: car-oriented low-density cities changed little).

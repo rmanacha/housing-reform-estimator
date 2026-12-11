@@ -17,7 +17,7 @@ elasticity 0.3, half realized within five years, over 5.29% national growth. Bot
 from the v2.0 record pending access (register citation).
 
 **No pass-through on top.** The response is defined per 1% fall in cost relative to the new-home
-price (decision 61), so the fee pass-through (NAHB $1.20 per $1) belongs to the composite route only.
+price, so the fee pass-through (NAHB $1.20 per $1) belongs to the composite route only.
 
 ## New Hampshire, worked
 

@@ -1,7 +1,7 @@
 # The website: pages, how changes are computed, when to use the command line
 
 The website in `web/` is a static site (Vite 7, React 19, TypeScript, in the Community Solutions design system) that reads the precomputed
-results bundle committed in `web/public/results/` (decisions 25 and 74). It has no server and no
+results bundle committed in `web/public/results/`. It has no server and no
 Python: the model runs ahead of time (`make results-all export`), and the page only reads its
 output. Live copy: https://rmanacha.github.io/housing-reform-estimator/ (deployed by
 `.github/workflows/pages.yml` on every push to `main`).
@@ -41,7 +41,7 @@ page once it has rendered and is then dropped from the link.
 | **Reform detail** (the reform page) | A breadcrumb back to the state page, the reform tabs, an "On this page" list, then in order: the number ("277 more homes permitted over 2026-2030 (41 to 1,556)", the case, the increment by year); in words (the engine's narrative sentences, unchanged); how it's built (the formula, exposure, years, the three layers: benchmark in its own unit, increment with its status tag and the ADU completed-homes equivalent, total, the conversion to permits); what's already law (the lead sentence, the checklist with status tags, the limitation lines, the review tag, then the statute card with its quote, effective date, the equal-weights sentence, the feature table with every quote and source, and the strength; "No law check on file" where the register has no entry); what matters most (the tornado); try your own assumptions (every assumption with low/middle/high controls and a value box where the page can compute any value, with source, locator, grade, confidence and arithmetic; the result under the reader's assumptions and how it was computed; the cases table, 25/50/100% by 0/1/2-year delay plus "starts after the five years" and "no change", with each case's assumption sentences; the joint favorable and unfavorable cases); this reform's limits, with the share of the baseline; the parking and fee geography check and other diagnostics. | `scenarios.*`, `registers.json` `assumptions` and `current_law` |
 | **Assumptions and data** | The full register with level selectors; every data source for the state (vintage, licence, access date, download folders, manifest); parcel data (the Utah and Arizona county counts, and why New Hampshire's are not used, `docs/methods/adapters.md`); sources downloaded and excluded (the Address Count Listing Files); the county housing-unit estimates with their caveat. | `registers.json` `assumptions`, `sources`; `meta.vintages`; `cross_check` |
 | **Methods and limits** | The no-language-model statement (read from `meta.json`), one formula line per estimate, why all five together is less than the sum (the package's rules and limits; the state page's "Why" lands here), how the page computes changes, what the tool cannot tell you (`docs/methods/limits.md`; the state page's "full list of limits" lands here), the states with current-law files, and the glossary (`docs/GLOSSARY.md`). | `no_llm`, `baseline.method`, `scenarios.*.formula`, `combined.rules`, `combined.limits` |
-| **Validation** | The backtest: coverage by period (hits, above, below), the real-time test, the history reading, the baseline's method line, and the Census housing-unit cross-check (homes added since April 2020, shown beside the forecast, never added to it); the 20-year swing range under its own heading, never on the headline (decision 69); the validation ledger (every check, its evidence class, prediction and result, `docs/evidence/validation.md`). | `band_rule.coverage_by_period`, `coverage_realtime`, `baseline.method`, `cross_check.housing_units_pep`, `baseline.alternative_band`, `registers.json` `validation_ledger` |
+| **Validation** | The backtest: coverage by period (hits, above, below), the real-time test, the history reading, the baseline's method line, and the Census housing-unit cross-check (homes added since April 2020, shown beside the forecast, never added to it); the 20-year swing range under its own heading, never on the headline; the validation ledger (every check, its evidence class, prediction and result, `docs/evidence/validation.md`). | `band_rule.coverage_by_period`, `coverage_realtime`, `baseline.method`, `cross_check.housing_units_pep`, `baseline.alternative_band`, `registers.json` `validation_ledger` |
 | **About** | Team and credits, the build (commit, schema versions, register fingerprint, the state's build id, vintages), how to run it, links to the documents, licence and privacy. | `meta.json`, `meta.build_id` |
 
 A printable brief (`#/brief`: the baseline, the five increments with their ranges and the
@@ -74,8 +74,8 @@ the page order, and that the text carries no internal wording.
   label only, because it reads high in states that build slowly.
 - **One place for styling**: colors, spacing and fonts live only in `web/src/styles/tokens.css`;
   components carry class names, never inline styles (`scripts/style_rules.test.mjs`).
-- **The Community Solutions design system** (2026 brand refresh, decision 76; applied to every
-  page in 6f): `tokens.css` holds its tokens, with the site's own names mapped onto them; Raleway
+- **The Community Solutions design system** (2026 brand refresh, applied to every
+  page): `tokens.css` holds its tokens, with the site's own names mapped onto them; Raleway
   (headings 900, body 400) and Asap Condensed Bold (eyebrows, buttons, tags, labels) are self-hosted
   in `web/public/fonts/` from the official Google Fonts files, with their SIL Open Font License texts
   and a manifest (`scripts/fonts.test.mjs` checks every file's SHA-256); the components the pages
@@ -98,7 +98,7 @@ the page order, and that the text carries no internal wording.
   Sky, range lines in Navy, a solid baseline), the value as text on every bar, a hover readout,
   and a table view. The palette was checked with the dataviz validator: Sky is 2.3:1 on white and
   Lime too light to read as a mark, so the text labels and table carry the numbers and the
-  combined package is a line of text rather than a bar (decision 89). The state page's five bars
+  combined package is a line of text rather than a bar. The state page's five bars
   are one small SVG per row on a shared scale, with the number, the range and the reading line as
   text in the same row, so the row is the table view.
 - **Licences**: every npm package, on every platform, must be MIT, ISC, BSD or Apache-2.0

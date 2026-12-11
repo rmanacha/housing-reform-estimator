@@ -399,7 +399,7 @@ def render_markdown(r: dict, run_date: str) -> str:
         L.append(f"| {t}{tag} | {c['n']} | {c['inside']} | {c['above']} | {c['below']} | "
                  f"{c['share_inside']:.0%} | {_pct(c['mdape'])} |")
     L += ["", "### Coverage by period: the same fixed band on every origin 1990-2020", "",
-          ("Decision 66. The band is fitted once (origins 1990-2015) and laid over every origin. "
+          ("The band is fitted once (origins 1990-2015) and laid over every origin. "
            "In-sample periods are shown too, because the point is how coverage moves with the market, "
            "not whether the fit is honest overall."), "",
           "| Origins | Period | Runs | Inside | Above | Below | Share inside |",
@@ -463,8 +463,8 @@ def render_markdown(r: dict, run_date: str) -> str:
         "",
         ("The tool's headline band is rule A. Rule B is shown beside it in every results file "
         "(`baseline.alternative_band`), in its own section, computed exactly as tested here: the last "
-        "five years' total stretched by the state's own slowest and fastest five years of the past 20 "
-        "(decision 69). Rule A makes one checkable promise (inside in 80% of past periods) that held out "
+        "five years' total stretched by the state's own slowest and fastest five years of the past 20. "
+        "Rule A makes one checkable promise (inside in 80% of past periods) that held out "
         "of sample and allows for a shock the size of 2008. Rule B is narrower and follows each state's "
         "own history, but it promises no fixed coverage and missed most states after 2005. Showing both "
         "lets a reader see the trade-off between a wide band that rarely misses and a tight band that "

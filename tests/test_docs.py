@@ -87,3 +87,19 @@ def test_site_text_has_no_internal_references():
     lines += [m.group(0) for m in re.finditer(r"'[^']{20,}'|\"[^\"]{20,}\"", site)]
     hits = [ln for ln in lines if bad.search(ln)]
     assert not hits, hits
+
+
+def test_notes_and_documents_have_no_decision_numbers_or_phase_names():
+    """The methods and evidence notes and the seven documents are public: they state the reason, not the
+    project's decision number or phase. "Phase" is matched with a capital so the register can cite Austin's
+    own program ("Austin HOME phase 1")."""
+    import re
+
+    bad = re.compile(r"(?i:\bdecisions? \d)|\bPhase \d|\b6[a-j]\b")
+    files = sorted((REPO / "docs" / "methods").glob("*.md")) + sorted((REPO / "docs" / "evidence").glob("*.md"))
+    files += [REPO / rel for rel in ("README.md", "docs/MODEL_AND_ASSUMPTIONS.md", "docs/POLICY_SCENARIO_COMPARISON.md",
+                                      "docs/DATA_PROVENANCE.md", "docs/DISCLOSURES.md", "docs/JUDGE_GUIDE.md",
+                                      "docs/GLOSSARY.md")]
+    hits = [f"{p.relative_to(REPO)}:{i}: {m.group(0)}" for p in files
+            for i, ln in enumerate(p.read_text(encoding="utf-8").splitlines(), 1) for m in bad.finditer(ln)]
+    assert not hits, hits

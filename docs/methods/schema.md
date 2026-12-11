@@ -24,7 +24,7 @@ Conventions:
 |---|---|---|
 | `state` | USPS code, e.g. `"NH"` | fixed table in `src/hre/data/states.py` |
 | `state_fips` | 2-digit FIPS, e.g. `"33"` | same |
-| `schema_version` | `"3"` | bumped when a field is added or changes meaning. Version 2 (Phase 2, 2026-11-03, decision 69) added `state_permits_history`; version 3 (Phase 3 step 0, 2026-11-03, decision 68) adds the April 1 2020 estimates base to `housing_units_pep` under the key `"2020-04"`; files written as an older version fail validation and must be rebuilt with `hre build` |
+| `schema_version` | `"3"` | bumped when a field is added or changes meaning. Version 2 (2026-11-03) added `state_permits_history` (for the 20-year swing band); version 3 (2026-11-03) adds the April 1 2020 estimates base (for the housing-unit cross-check) to `housing_units_pep` under the key `"2020-04"`; files written as an older version fail validation and must be rebuilt with `hre build` |
 | `vintages` | which release of each source went in, e.g. `{"bps": "2025", "acs": "2020-2024 (2024 release)"}` | each fetcher |
 | `counties` | list of `CountyInputs` (below), one per county equivalent | |
 | `block_groups` | list of `BlockGroupInputs` (below) | |
@@ -53,7 +53,7 @@ Conventions:
 | `hpi` | `{"2015": x, ..., "2025": x}`: FHFA all-transactions house price index, county, base 100 at the county's first year; years with a missing value are absent | FHFA `hpi_at_county.xlsx` |
 | `land_sqmi` | land area in square miles | Gazetteer |
 | `supply_elasticity` | always `null`: unused. The engine takes each county's elasticity from the register instead (`county_supply_elasticity` in `src/hre/model/response.py`) | |
-| `parcel_sf_count` | `null` in Phase 1; Phase 5 adapters fill it (counts only, no parcel rows) | |
+| `parcel_sf_count` | `null` unless the state's parcel adapter fills it (counts only, no parcel rows) | |
 | `notes` | county-level caveats, e.g. "no permit-issuing place in BPS for 2017" | |
 
 ACS margins of error are not stored. County estimates are reliable; block-group
@@ -69,7 +69,7 @@ exposure, where they are summed over many block groups.
 | `pop_center_lat`, `pop_center_lon` | the 2020 **center of population**: the point where the block group's residents balance, which is where a half-mile transit test should be measured from (a geometric centroid of a large rural block group can be miles from anyone) | Census `CenPop2020_Mean_BG{SS}.txt` |
 | `population` | 2020 Census population | same file |
 | `housing_units`, `sf_detached`, `units_5plus` | as for counties (B25001, B25024) for the block group, 2020-2024 ACS; `null` when the ACS has no row for a 2020 block group | ACS bulk, rows `1500000US...` |
-| `land_sqmi` | `null` in Phase 1: the Census publishes no block-group gazetteer, and we chose not to download TIGER shapefiles (decision 36). Add via `pyshp` on the TIGER DBF if a block-group density is ever needed | |
+| `land_sqmi` | always `null`: the Census publishes no block-group gazetteer, and we chose not to download TIGER shapefiles. Add via `pyshp` on the TIGER DBF if a block-group density is ever needed | |
 | `dist_major_stop_miles` | great-circle distance from the center of population to the nearest **major transit stop** (rail of any kind, streetcar, ferry; not bus), in statute miles; `null` when the state build found no major stop within its search box | `transit_proximity.py` (haversine, numpy) on National Transit Map stops |
 | `near_transit_half_mile`, `near_transit_quarter_mile` | `dist_major_stop_miles <= 0.5` / `<= 0.25`; `false` (not `null`) when no stop exists, because "no rail within half a mile" is a measured fact | same |
 
@@ -82,7 +82,7 @@ off-street parking spaces per unit, median across responding municipalities),
 `min_lot_size` (share with a minimum lot size rule), `responses` (how many
 municipalities answered), `cbsa_name` (as of the 2010 codes NZLUD uses). The
 metro file has no multifamily-share column; `mf_per` exists only for
-municipalities and is left for Phase 2 to aggregate if needed.
+municipalities and is not aggregated to counties.
 
 ## A real example
 

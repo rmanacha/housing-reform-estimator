@@ -191,7 +191,7 @@ def _money(x: float) -> str:
 
 def register_block(fit: TierFit, n_cities: int, la_rate: float, run_date: str) -> str:
     """YAML for the 9 tier entries (replaces the generated block in parameters.yaml)."""
-    src = ("      - title: California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated (decision 50)\n"
+    src = ("      - title: California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated\n"
            "        url: https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year\n"
            "        locator: \"report years 2023-2025, UNIT_CAT == ADU, certificates of occupancy; data/processed/CA_hcd_adu.json\"\n"
            f"        accessed: \"{run_date}\"\n"
@@ -269,7 +269,7 @@ def render_markdown(c: Cities, fit: TierFit, with_la: dict, without_la: dict, ru
         "",
         (f"Cities: {n} incorporated California cities in the de-duplicated HCD ADU table with an ACS "
         "2020-2024 median value and detached-home count (Los Angeles shown separately). Completions: "
-        "report years 2023-2025, de-duplicated by the Phase 1 rule (decision 50). Rate = completions ÷ "
+        "report years 2023-2025, de-duplicated as `hre build --hcd` does. Rate = completions ÷ "
         "(3 × detached homes), per detached home per year."),
         "",
         "## Tiers (written into the register)",
@@ -317,7 +317,7 @@ def render_markdown(c: Cities, fit: TierFit, with_la: dict, without_la: dict, ru
         f"{without_la['inside'] / without_la['splits']:.0%} of splits without Los Angeles; when Los Angeles lands "
         "in the held-out half, its rate (about three times its tier) can push the total above the high end. "
         "This is a calibration check inside California, not a test of transfer to other states; the frozen "
-        "Seattle holdout (Phase 5) is that test."),
+        "Seattle holdout (`docs/evidence/validation.md`) is that test."),
         "",
     ]
     return "\n".join(L)

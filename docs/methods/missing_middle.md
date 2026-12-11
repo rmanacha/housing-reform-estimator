@@ -13,14 +13,14 @@ adjustment × newly affected share × ramp.
 
 | Layer | Unit | How |
 |---|---|---|
-| Benchmark | permits net of demolitions (`net_permits`) | detached homes in counties with `metro_role == "central"` (decision 57) × single-family-only share (0.7 / 0.8 / 0.9) × rate per lot (0 / 0.1705% / 0.4% a year, Portland) × code penalty for 3+ units (0.8 / 0.9 / 1.0) × 5. The high rate is Portland's gross ceiling and is multiplied by the net-new factor (0.69 / 0.76 / 0.83) |
+| Benchmark | permits net of demolitions (`net_permits`) | detached homes in counties with `metro_role == "central"` × single-family-only share (0.7 / 0.8 / 0.9) × rate per lot (0 / 0.1705% / 0.4% a year, Portland) × code penalty for 3+ units (0.8 / 0.9 / 1.0) × 5. The high rate is Portland's gross ceiling and is multiplied by the net-new factor (0.69 / 0.76 / 0.83) |
 | Increment | permits | benchmark by year × market adjustment × (1 − current strength) × ramp (mid: from year 1, because the rate is Portland's first year; low: Auckland's build-up) |
 | Total | permits | baseline + increment; net permits enter as permits (conversion 1) |
 
-**Market adjustment (decision 34):** clip((county median value ÷ $581,500) ^ γ, 0.5, 1.5), with
+**Market adjustment:** clip((county median value ÷ $581,500) ^ γ, 0.5, 1.5), with
 Portland's ACS 2020-2024 median value and γ = 0.5. γ stays at 0.5 in the low, mid and high sets
 because its effect changes sign with the county's value (cheaper than Portland: γ = 0 raises the
-result; dearer: it lowers it); the tornado swings it from 0 to 1 (decision 71).
+result; dearer: it lowers it); the tornado swings it from 0 to 1.
 
 ## New Hampshire, worked
 

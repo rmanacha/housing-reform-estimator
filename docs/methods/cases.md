@@ -2,14 +2,14 @@
 
 Code: `src/hre/model/cases.py`, `src/hre/current_law/`. Parameters: `ramp_adu`, `ramp_immediate`, `horizon_years`.
 
-Every scenario has three layers (decision 30): the **benchmark** (source rate × exposure × 5 years, in the source's own unit), the **increment** over current law, and the **total** (baseline + increment, Phase 3). This module computes the increment.
+Every scenario has three layers: the **benchmark** (source rate × exposure × 5 years, in the source's own unit), the **increment** over current law, and the **total** (baseline + increment). This module computes the increment.
 
 ## Formula
 
     increment in year k = newly affected share × benchmark in year k × ramp[k − delay]   (zero before the delay ends)
     newly affected share (register default) = 1 − current_strength from current_law/{ST}.yaml
 
-A state with no statewide law on file has strength 0, so the whole benchmark counts, with the note "No statewide law found; local permissions unverified." (decision 31).
+A state with no statewide law on file has strength 0, so the whole benchmark counts, with the note "No statewide law found; local permissions unverified."
 
 ## Named cases
 
@@ -30,4 +30,4 @@ Low, mid and high pair like with like: the low benchmark with the low ramp. Each
 
 ## The current-law register
 
-Per state and scenario: the statute record (law, summary, quote, URL, access date, effective date), a feature-by-feature comparison with the challenge benchmark (`supported_with_limits`, `differs`, `not_yet_effective`, `unknown`, each with sources and quotes), `current_strength` with its rationale, and `human_review`. Template: `src/hre/current_law/_template.yaml`. Starting rule for the strength (decision 62): the share of benchmark features supported with limits; a file may differ only with a stated reason. NH's ADU entry is seeded from the earlier build's v2.0 record and was re-checked against the statute on 2026-11-03; its review status is team only (decision 120). Phase 5 fills ADU for every state and all five scenarios for UT, NH and AZ.
+Per state and scenario: the statute record (law, summary, quote, URL, access date, effective date), a feature-by-feature comparison with the challenge benchmark (`supported_with_limits`, `differs`, `not_yet_effective`, `unknown`, each with sources and quotes), `current_strength` with its rationale, and `human_review`. Template: `src/hre/current_law/_template.yaml`. Starting rule for the strength: the share of benchmark features supported with limits; a file may differ only with a stated reason. NH's ADU entry is seeded from the earlier build's v2.0 record and was re-checked against the statute on 2026-11-03; its review status is team only, because the planned signatures were skipped. The register covers ADUs for every state and all five scenarios for UT, NH and AZ.

@@ -11,7 +11,7 @@ permits = homes ÷ 0.79.
 ## Stops and distance
 
 A major stop is a National Transit Map stop served by tram, streetcar or light rail, subway, rail or
-ferry (decision 48); bus rapid transit cannot be identified and is not counted. Exposure = housing
+ferry; bus rapid transit cannot be identified and is not counted. Exposure = housing
 units in block groups whose 2020 center of population is within the distance of a stop: 0.5 mile
 (Massachusetts 40A §3A, FTA's 15-minute walk, Los Angeles's program), 0.25 mile in the low set.
 
@@ -33,7 +33,7 @@ because no study measures production by tier.
 ## New Hampshire, worked
 
 - 6,371 homes within half a mile (808 within a quarter mile), in eight block groups, the same
-  figure the earlier build found (decision 48).
+  figure the earlier build found.
 - Benchmark mid 6,371 × 0.000117 × 5 = **3.7 homes** (0 to 42.5); increment **3 permits** (0 to 35).
 - Diagnostic: Kestelman's local boundary rate (0.338% a year, may include relocation) would give
   108 homes; it is not added anywhere.

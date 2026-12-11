@@ -2,7 +2,7 @@
 
 Code: `src/hre/model/sensitivity.py`. Every parameter is in `src/hre/assumptions/parameters.yaml` with a low, mid and high end and display text for each.
 
-Low, mid and high are **assumption sets**, not probabilities (decision 32). There is no Monte Carlo: drawing thousands of samples from judgment ranges would print percentiles that look like probabilities the evidence cannot support.
+Low, mid and high are **assumption sets**, not probabilities. There is no Monte Carlo: drawing thousands of samples from judgment ranges would print percentiles that look like probabilities the evidence cannot support.
 
 ## Tornado (one at a time)
 
@@ -28,7 +28,7 @@ Joint favorable: response 2.84, pass-through 1.66, price ratio 1.00: 10,000 × 2
 
 Every scenario runs the tornado and joint cases for each scenario's five-year increment and stores them in the results file (`tornado[]`, `joint{favorable, unfavorable}`).
 
-## Which assumptions move in the low and high sets (Phase 3, decision 72)
+## Which assumptions move in the low and high sets
 
 Each scenario names its **band** parameters, the ones that carry the source evidence's range:
 the source rate with its paired ramp (ADU tier rates and ramp, missing-middle rate and ramp,

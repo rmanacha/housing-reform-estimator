@@ -159,7 +159,7 @@ These three reforms use responses measured in other settings; no statewide outco
 - Source: [Builder response method (docs/methods/builder_response.md)](https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/methods/builder_response.md)
 
 <!-- narrative below is written by hand; hre validate --ledger keeps it -->
-## Narrative (written 2026-11-04, Phase 5)
+## Narrative (written 2026-11-04)
 
 **Which checks prove what.** Only three checks were fixed in advance of their outcome. The 2026
 state totals are fully blind: the outcome did not exist when every state's range was hashed and
@@ -188,7 +188,7 @@ and the low case does not reach Austin's later years. Austin's 2024 and 2025 cou
 reflect a change in how Austin classifies these permits after its 2024 code changes; that was not
 checked, and the frozen score stands.
 
-**No parameter was changed after these checks** (decision 96). The brief's rule is to change a
+**No parameter was changed after these checks.** The team's rule is to change a
 register value only when a check shows it clearly off, then relabel that check as calibration and
 reserve another test, and never to tune to one city. Two frozen ADU checks that disagree in
 direction, one with an outcome definition in doubt, are not grounds to move the tier rates.

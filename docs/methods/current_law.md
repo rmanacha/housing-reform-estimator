@@ -38,7 +38,7 @@ legislator can check line by line against the statute, the quote and the page it
 | | cut (`fees_cut`, the gate) | Reduce total fees by 50%. |
 | | categories (`fees_categories`) | Planning, environmental review, building and impact fees. |
 
-The feature rows and ids are the earlier build's v2.0 schema (decision 38); its records seed the ADU
+The feature rows and ids are the earlier build's v2.0 schema; its records seed the ADU
 files and carry `ported_from: v2.0` with a re-check date.
 
 ## Status of each feature
@@ -54,7 +54,7 @@ files and carry `ported_from: v2.0` with a re-check date.
 - `unknown`: the text does not settle it, or the row is a modeling assumption rather than a
   legal rule (parking provision, the fee level).
 
-## The strength rule (decisions 62 and 91)
+## The strength rule
 
 ```
 strength = gate x feature share x coverage share
@@ -65,8 +65,8 @@ strength = gate x feature share x coverage share
    that lets towns allow ADUs but requires none scores 0, and why Utah's definition of station
    areas does not count without a density rule to apply in them.
 2. **Feature share.** Every feature counts equally: 1 when supported with limits (times the share
-   of 2026-2030 it is in force), 0 otherwise. This is the starting rule the planning window set in
-   decision 62; New Hampshire's ADU law has three of four features, 0.75. The equal weight is an
+   of 2026-2030 it is in force), 0 otherwise. This is the starting rule the team set;
+   New Hampshire's ADU law has three of four features, 0.75. The equal weight is an
    assumption, not a measurement: each feature counts the same share of the reform (a quarter of
    the ADU benchmark), and the model has no evidence on how much of the source policy's effect
    came from any one feature. The website says so beside every feature table.
@@ -82,7 +82,7 @@ Hampshire ADUs, 3 of 4 × 1 = 0.75; Arizona middle housing, 3 of 4 × 0.0523 = 0
 may store `strength_method: quantified` with the arithmetic in `strength_arithmetic`. The one
 case so far is a parking cap: the parking estimate removes each county's required spaces per
 home, so a statewide cap at one space has already removed the share 1 - 1/spaces of the
-benchmark. New Hampshire: 0.43 (decision 93). The feature rule would have said 0.50.
+benchmark. New Hampshire: 0.43. The feature rule would have said 0.50.
 
 **Rubric bands as a cross-check.** The brief's rubric (by-right statewide and equivalent 0.9 to
 1.0; statewide with material limits 0.4 to 0.8; enabling or partial 0.1 to 0.3; none 0) is used
@@ -115,7 +115,7 @@ text. A rule that reaches only the area near each downtown is an upper bound: a 
 the rule's reach plus one mile at the place's average density of detached homes.
 
 Where the census geography cannot express a law exactly, the file says which way the figure
-leans (decision 95): CDPs stand in for urban growth areas (an over-count where rural CDPs lie
+leans: CDPs stand in for urban growth areas (an over-count where rural CDPs lie
 outside them), a county list over-counts towns outside a planning boundary, and Virginia's
 exemption for localities with an earlier ordinance is not subtracted (an upper bound).
 Connecticut's opt-out list is the only one that exists, an advocacy group's 2023 survey; no state
@@ -134,7 +134,7 @@ statute are not counted anywhere: the register measures state law only, and ever
 
 `uv run hre validate --law-quotes --fetch` fetches every cited page once and searches for each
 quote word for word (`docs/evidence/current_law_quotes.md`); statutes published as PDFs are read
-with the optional `law` extra (pypdf, decision 94). Three official sites cannot be read by a
+with the optional `law` extra (pypdf). Three official sites cannot be read by a
 script: California's leginfo refuses scripted requests, Indiana's code site draws its text with
 JavaScript, and Connecticut's certificate chain fails Python's TLS check. Their quotes were read
 by hand and are recorded with date and method in `docs/evidence/current_law_hand_checks.yaml`;
@@ -163,7 +163,7 @@ coverage share reproduces from the cache, and the feature reading is the team's 
 no policy specialist signed it. The website shows this beside every feature table and once in
 each reform's limits. `reviewed` (none yet): a policy teammate went through the checklist below
 and signed with `by` and `date`. The 15 showcase signatures planned for Utah, New Hampshire and
-Arizona were skipped before submission (decision 120), so the submission gate is that every
+Arizona were skipped before submission, so the submission gate is that every
 record states its status, not that it is signed.
 
 For each reform in the file, a reviewer who signs:

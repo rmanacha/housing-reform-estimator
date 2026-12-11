@@ -2,11 +2,11 @@
 
 Code: `src/hre/model/tiers.py` (lookup), `src/hre/validation/calibrate_adu_tiers.py` (calibration). Evidence: `docs/evidence/adu_tiers.md`. Parameters: `adu_value_bound_1..4`, `adu_rate_tier_1..5`. Rebuild: `make hcd` then `hre validate --adu-tiers --write-register`.
 
-**Idea (decision 33):** under one state law, California cities where homes are worth more completed more ADUs per detached home. A county anywhere gets the rate of California cities with a similar median home value.
+**Idea:** under one state law, California cities where homes are worth more completed more ADUs per detached home. A county anywhere gets the rate of California cities with a similar median home value.
 
 ## Formula
 
-1. Cities: the 457 California cities in HCD Table A2's de-duplicated ADU rows (decision 50) with an ACS 2020-2024 median value, Los Angeles left out.
+1. Cities: the 457 California cities in HCD Table A2's de-duplicated ADU rows with an ACS 2020-2024 median value, Los Angeles left out.
 2. Bounds: the 20th, 40th, 60th and 80th percentiles of city median values: **$430,100; $618,840; $825,060; $1,160,300**.
 3. Mid rate per tier = tier completions 2023-2025 ÷ (3 × tier detached homes).
 4. Low and high = mid × (first-quartile city rate ÷ median city rate), and mid × (third-quartile ÷ median).
@@ -34,8 +34,8 @@ This is the benchmark layer (what California's rates would produce on NH's detac
 
 ## Check: fit on half the cities, test on the other half
 
-1,000 random halves (Los Angeles never in the fit). Without Los Angeles, the held-out half's actual 2023-2025 completions were inside the low-high range in **1,000 of 1,000** splits (median 0.99 times the mid). With Los Angeles in the pool, **975 of 1,000** (median 1.21); the misses come from Los Angeles, which completed ADUs at 0.914% a year, about three times its tier. The earlier build's run: 953 and 1,000. This checks calibration inside California; transfer to other states is tested by the frozen Seattle and Maine holdouts in Phase 5.
+1,000 random halves (Los Angeles never in the fit). Without Los Angeles, the held-out half's actual 2023-2025 completions were inside the low-high range in **1,000 of 1,000** splits (median 0.99 times the mid). With Los Angeles in the pool, **975 of 1,000** (median 1.21); the misses come from Los Angeles, which completed ADUs at 0.914% a year, about three times its tier. The earlier build's run: 953 and 1,000. This checks calibration inside California; transfer to other states is tested by the frozen Seattle and Maine holdouts (`docs/evidence/validation.md`).
 
 ## Limits
 
-California's law is mature and its prices are high; other states start slower (the ramp) and the Seattle plateau and Maine first year bracket the range in Phase 3. Detached homes are not eligible lots. City tiers describe an association, not a causal effect of value.
+California's law is mature and its prices are high; other states start slower (the ramp) and the Seattle plateau and Maine first year bracket the range (`adu.md`). Detached homes are not eligible lots. City tiers describe an association, not a causal effect of value.
