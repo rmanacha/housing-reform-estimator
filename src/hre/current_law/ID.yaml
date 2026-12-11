@@ -115,7 +115,7 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'the v2.0 record had the law and dates but no feature rows (all unknown); every row is new, from the official
+    notes: 'the earlier prototype''s record had the law and dates but no feature rows (all unknown); every row is new, from the official
       codified page (history note: added 2026, ch. 265, sec. 2, p. 1118) and the bill page (signed by the Governor
       March 31, 2026; Session Law chapter 265; effective July 1, 2026). in_effect_from is the city deadline of February
       1, 2027, not the act''s July 1, 2026 date, because subsection (2) gives cities until then and nothing self-executes

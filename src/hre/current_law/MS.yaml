@@ -82,7 +82,7 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Checked 2026-11-03. The v2.0 MS file is empty, so nothing was ported. SOURCE LIMITS: the Mississippi
+    notes: 'Checked 2026-11-03. The earlier prototype''s MS file is empty, so nothing was ported. SOURCE LIMITS: the Mississippi
       Code is published by LexisNexis (linked from legislature.ms.gov at http://www.lexisnexis.com/hottopics/mscode/),
       a script-gated page, so no code page could be downloaded. The url is the enrolled act S.B. 2095 (2022, chapter
       303, per the Legislature''s bill history), which brings forward Code section 17-1-3 in full; the Legislature''s

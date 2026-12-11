@@ -150,6 +150,8 @@ class Run:
 
     @property
     def position(self) -> str:
+        if math.isnan(self.low) or math.isnan(self.high):
+            raise ValueError(f"{self.state} {self.origin}: no band to score against")
         if self.actual < self.low:
             return "below"
         if self.actual > self.high:
@@ -429,16 +431,16 @@ def render_markdown(r: dict, run_date: str) -> str:
     worst = min(a["by_origin"].items(), key=lambda kv: kv[1]["share_inside"])
     L += [
         "",
-        "## 3. Band rule B (the earlier build's rule): slowest and fastest five-year totals of the prior 20 years",
+        "## 3. Band rule B (the rule of the team's earlier prototype): slowest and fastest five-year totals of the prior 20 years",
         "",
         ("Point = the last five years' total. Band = point × (slowest ÷ average) to point × (fastest ÷ "
         "average), over the rolling five-year totals of the 20 years up to the origin. Origins "
-        f"{', '.join(map(str, SWING_ORIGINS))}, as in the earlier build's run."),
+        f"{', '.join(map(str, SWING_ORIGINS))}, as in the earlier prototype's run."),
         "",
         (f"Reproduction: **{ac['inside']} of {ac['n']} inside ({ac['share_inside']:.0%}), {ac['above']} above, "
         f"{ac['below']} below**; worst origin {worst[0]} with {worst[1]['inside']} of {worst[1]['n']} inside "
         f"and a median miss of {_pct(worst[1]['miss_vs_point'])} (|forecast − actual| ÷ forecast, his "
-        f"measure; {_pct(worst[1]['mdape'])} measured against the actual). The earlier build reported 181 of 255, 37 "
+        f"measure; {_pct(worst[1]['mdape'])} measured against the actual). The team's earlier prototype reported 181 of 255, 37 "
         "above, 37 below, worst start year 2005 with 20 of 51 inside and a median miss of 39%."),
         "",
         "| Origin | Runs | Inside | Above | Below | Share inside | Median abs. error | Median high ÷ low |",
@@ -456,7 +458,7 @@ def render_markdown(r: dict, run_date: str) -> str:
         "|---|---|---|---|---|---|",
         (f"| A, ours (P10/P90 fitted 1990-2015) | {o['test']['n']} | {o['test']['share_inside']:.0%} | "
         f"{o['test']['above']} | {o['test']['below']} | {o['test']['median_width']:.2f} |"),
-        (f"| B, the earlier build's 20-year min/max | {at['n']} | {at['share_inside']:.0%} | {at['above']} | "
+        (f"| B, the earlier prototype's 20-year min/max | {at['n']} | {at['share_inside']:.0%} | {at['above']} | "
         f"{at['below']} | {at['median_width']:.2f} |"),
         "",
         "## 5. Which band is the headline, and why both are shown",
@@ -478,7 +480,7 @@ def render_markdown(r: dict, run_date: str) -> str:
         (f"- On origins 2016-2020, which the fit never saw, {o['test']['share_inside']:.0%} of actual "
         f"totals fell inside ({o['test']['inside']} of {o['test']['n']}); {o['test']['above']} were "
         f"above the band and {o['test']['below']} below."),
-        (f"- The earlier build's rule put {ac['share_inside']:.0%} of its {ac['n']} runs inside; its band is set by each "
+        (f"- The earlier prototype's rule put {ac['share_inside']:.0%} of its {ac['n']} runs inside; its band is set by each "
         "state's own swings, so it is narrow in steady states and wide in boom-and-bust states."),
         ("- Neither band is a probability. Both are summaries of how far five-year building has strayed "
         "from a simple continuation in the past; a recession or a boom outside that history would "

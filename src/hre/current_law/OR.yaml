@@ -94,7 +94,7 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Statuses unchanged from the v2.0 record except size: v2.0 had unknown with no source; now differs, because
+    notes: 'Statuses unchanged from the earlier prototype''s record except size: the earlier prototype had unknown with no source; now differs, because
       197A.425 contains no size rule and the method counts a feature no statute addresses as differs. Strength unchanged
       at 0.75 before coverage. Coverage pending: proposal and alternative above; preliminary probe with the working-tree
       coverage code (2026-11-03): 0.6216 with unincorporated none, 0.7426 with the CDP alternative; the session

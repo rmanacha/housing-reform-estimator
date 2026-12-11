@@ -37,7 +37,7 @@ RULES = (
 )
 LIMITS = (
     ("An illustration: reforms interact in ways no study has measured together, so this is not a "
-    "forecast of a package. This tool's earlier build did not combine them at all: \"the results cannot be "
+    "forecast of a package. The team's earlier prototype did not combine them at all: \"the results cannot be "
     "added across reforms.\""),
     "Results are statewide; the model does not say which places will build.",
 )

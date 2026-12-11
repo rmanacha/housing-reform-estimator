@@ -100,7 +100,7 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Checked 2026-11-03. The v2.0 MN file is empty, so nothing was ported. Official full-text search of the
+    notes: 'Checked 2026-11-03. The earlier prototype''s MN file is empty, so nothing was ported. Official full-text search of the
       Revisor''s site (https://www.revisor.mn.gov/search/doc_result.php with keyword_type=exact, keyword ''accessory
       dwelling'', 2026 Statutes and session laws 2023-2026) found only: Minnesota Statutes 462A.05 (subd. 14, sentence
       added by Laws 2023, chapter 37, article 4, section 1, kept by Laws 2024, chapter 127, article 15, section

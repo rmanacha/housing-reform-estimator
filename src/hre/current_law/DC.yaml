@@ -121,8 +121,8 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Changed from v2.0: size differs to supported_with_limits and parking unknown to supported_with_limits,
-      raising DC from 0.50 (the v2.0 record''s two supported) to 1.0. The size call is a judgment worth a reviewer''s eye:
+    notes: 'Changed from the earlier prototype: size differs to supported_with_limits and parking unknown to supported_with_limits,
+      raising DC from 0.50 (the earlier prototype record''s two supported) to 1.0. The size call is a judgment worth a reviewer''s eye:
       the internal route (35% of the house, R-2/R-3 house minimum 1,200 square feet, so as little as 420) falls
       short of 600 for houses under about 1,715 square feet, while the detached route (D 5003.1 footprint of 450
       square feet or 30% of the required rear yard, D 5002.1 two stories) allows 600+ as a matter of right where

@@ -14,7 +14,7 @@ and Burge and Ihlanfeldt (2006) found that some fees buy the approvals that let 
 fee cut can therefore mean nothing for construction. The mid (0.75% per 1%) is Mayer and
 Somerville's price response read over five years; the high (2.84%) is Baum-Snow and Han's unit
 elasticity 0.3, half realized within five years, over 5.29% national growth. Both quotes are carried
-from the v2.0 record pending access (register citation).
+from the earlier prototype's record pending access (register citation).
 
 **No pass-through on top.** The response is defined per 1% fall in cost relative to the new-home
 price, so the fee pass-through (NAHB $1.20 per $1) belongs to the composite route only.
@@ -23,7 +23,7 @@ price, so the fee pass-through (NAHB $1.20 per $1) belongs to the composite rout
 
 - 24,250 baseline permits. Hillsborough: $25,000 ÷ $528,312 = 4.73%; × 0.75 = 3.55% of its 4,810
   permits ≈ 171. State: **934 permits** (0 to 3,535; joint favorable 4,435); total 25,184.
-- **Reproducing the earlier build's number:** with its inputs (22,690 permits, statewide median $402,500 × 1.2546)
+- **Reproducing the earlier prototype's number:** with its inputs (22,690 permits, statewide median $402,500 × 1.2546)
   the same formula gives 22,690 × 0.75 × 25,000 ÷ 504,977 = **842**, its published mid
   (`tests/test_scenarios.py::test_fees_reproduce_v2_nh_number`). Ours is higher because our
   baseline is the 3-year mean of permits (24,250, not its 22,690 address-count pace) and each county

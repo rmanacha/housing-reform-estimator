@@ -40,6 +40,8 @@ def test_swing_rule_by_hand():
 
 def test_percentiles_and_coverage_by_hand():
     runs = [bt.Run("99", 2000 + i, 100.0, float(a)) for i, a in enumerate(range(50, 160, 10))]
+    with pytest.raises(ValueError):
+        bt.coverage(runs[:1])                  # no band yet: nothing to score against
     lo, hi = bt.percentile_band(runs)          # ratios 0.5 .. 1.5 in steps of 0.1
     assert (lo, hi) == pytest.approx((0.6, 1.4))
     c = bt.coverage(bt.apply_band(runs, lo, hi))

@@ -82,7 +82,7 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Checked 2026-11-03. The v2.0 GA file is empty, so nothing was ported. SOURCE LIMITS: (1) The Constitution''s
+    notes: 'Checked 2026-11-03. The earlier prototype''s GA file is empty, so nothing was ported. SOURCE LIMITS: (1) The Constitution''s
       zoning grant (Art. IX, Sec. II, Par. IV) is cited in the law line but no quote is given: the only official
       PDF found, https://sos.ga.gov/sites/default/files/2022-02/state_constitution.pdf, answers scripted downloads
       with HTTP 403, and the Legislature''s Georgia Code pages are a token-gated JavaScript app. (2) The source

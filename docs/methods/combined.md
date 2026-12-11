@@ -7,7 +7,7 @@ file in which all five scenarios ran.
 
 Legislators ask what happens if a bill does all of it. No study has measured these five reforms
 together, so the package is an arithmetic illustration with explicit overlap rules, not a
-forecast. This tool's earlier build (Housing Reform Estimator v2.0) did not
+forecast. The team's earlier prototype (October 2026) did not
 combine reforms at all and says so ("the results cannot be added across reforms"); the results
 file quotes that in `combined.limits`.
 

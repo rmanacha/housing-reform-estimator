@@ -1,4 +1,4 @@
-"""Command line: ``hre fetch``, ``hre build``, ``hre validate``.
+"""Command line: ``hre fetch``, ``hre build``, ``hre validate``, ``hre run``, ``hre export``.
 
     hre fetch --state NH            download every Tier-1 input NH needs (manifests written)
     hre fetch --all                 the same for the 50 states and DC
@@ -118,7 +118,7 @@ def fetch(
 
         a = registry.get(st.usps)
         if a is not None and a.enabled:
-            p = registry.fetch(st.usps, Path("data/processed"))
+            p = registry.fetch(st.usps, registry.SUMMARY_DIR)
             typer.echo(f"{st.usps}: parcel adapter counts -> {p}")
         elif a is not None:
             typer.echo(f"{st.usps}: parcel adapter disabled ({a.rules.get('disabled_reason', '')[:80]}...)")
@@ -177,8 +177,8 @@ def validate(
     aclf: Annotated[bool, typer.Option("--aclf", help="run the Address Count doubling check")] = False,
     states: Annotated[str | None, typer.Option("--states", help="comma-separated USPS codes")] = None,
     all_states: Annotated[bool, typer.Option("--all", help="every state and DC")] = False,
-    do_fetch: Annotated[bool, typer.Option("--fetch", help="download missing ACLF and PEP files first")] = False,
-    write: Annotated[Path | None, typer.Option("--write", help="write the ratio table as Markdown here")] = None,
+    do_fetch: Annotated[bool, typer.Option("--fetch", help="download what the mode needs first: Gazetteer, PEP and ACLF files (--aclf), BPS state files (--baseline), NRC tables (--nrc), ACS and place Gazetteer files (--law-coverage), statute pages (--law-quotes)")] = False,
+    write: Annotated[Path | None, typer.Option("--write", help="write the Markdown here instead of the mode's file in docs/evidence/ (--aclf writes only when this is given)")] = None,
     processed: Annotated[Path | None, typer.Option("--processed", help="a processed JSON to validate")] = None,
     baseline: Annotated[bool, typer.Option("--baseline", help="backtest the baseline under both band rules")] = False,
     adu_tiers: Annotated[bool, typer.Option("--adu-tiers", help="calibrate ADU value tiers from HCD Table A2 + ACS")] = False,
@@ -191,7 +191,8 @@ def validate(
     write_register: Annotated[bool, typer.Option("--write-register", help="with --baseline, --adu-tiers or --nrc: write results into parameters.yaml")] = False,
     data_dir: Annotated[Path | None, typer.Option("--data-dir")] = None,
 ) -> None:
-    """Checks: the ACLF doubling ratio, a processed file against the schema, or the baseline backtest."""
+    """Checks and evidence notes; pass one of --aclf, --processed, --baseline, --adu-tiers, --nrc, --overview,
+    --law-coverage, --law-quotes or --ledger."""
     from hre.schema import validate as validate_schema
 
     dd = _data_dir(data_dir)
@@ -329,7 +330,7 @@ def validate(
         typer.echo(f"rule A (ours): P10 {o['p10']:.4f}, P90 {o['p90']:.4f}; estimation "
                    f"{o['estimation']['inside']}/{o['estimation']['n']} inside; test 2016-2020 "
                    f"{o['test']['inside']}/{o['test']['n']} inside")
-        typer.echo(f"rule B (v2.0): {a['inside']}/{a['n']} inside, {a['above']} above, {a['below']} below")
+        typer.echo(f"rule B (earlier prototype): {a['inside']}/{a['n']} inside, {a['above']} above, {a['below']} below")
         typer.echo(f"wrote {dest}")
         if write_register:
             bt.write_register_band(r, PARAMETERS_PATH)

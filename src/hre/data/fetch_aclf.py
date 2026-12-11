@@ -120,7 +120,8 @@ def load_aclf(state: StateRef, data_dir: Path | None = None) -> dict[str, dict[s
 def pep_reference(pep_by_year: dict[str, int], vintage: str) -> tuple[float | None, str]:
     """PEP housing units for a vintage date, with the method used.
 
-    July files match the July 1 estimate of the same year. December files sit
+    July files match the July 1 estimate of the same year; a June file takes that
+    July 1 estimate too, as the nearest. December files sit
     5/12 of the way to the next July 1 estimate (interpolated). Dates after the
     last PEP year extend the last annual change (extrapolated).
     """
@@ -139,7 +140,7 @@ def pep_reference(pep_by_year: dict[str, int], vintage: str) -> tuple[float | No
 
     frac = max(0.0, (month - 7) / 12.0)
     if year in years and frac == 0:
-        return pep(year), "exact (July 1 estimate)"
+        return pep(year), "exact (July 1 estimate)" if month == 7 else "nearest July 1 estimate (the file is dated earlier)"
     if year in years and year + 1 in years:
         return pep(year) + frac * (pep(year + 1) - pep(year)), "interpolated between July 1 estimates"
     if year in years:

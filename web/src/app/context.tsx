@@ -1,6 +1,6 @@
 // Two contexts: the view (page, state, case, assumption choices; mirrored in the URL hash) and the
 // shared bundle files every page needs (index, registers, meta), loaded once.
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { loadIndex, loadMeta, loadRegisters, useAsync } from '../data/load.ts';
 import { buildHash, parseHash, type View } from '../lib/route.ts';
 import type { BundleIndex, BundleMeta, Registers } from '../types/results.ts';
@@ -16,22 +16,29 @@ const ViewContext = createContext<ViewApi | null>(null);
 
 export function ViewProvider({ children }: { children: ReactNode }) {
   const [view, setView] = useState<View>(() => parseHash(window.location.hash));
+  // the latest view, so two updates in one event build on each other instead of on the same render's view
+  const latest = useRef(view);
   useEffect(() => {
-    const onHash = () => setView(parseHash(window.location.hash));
+    const onHash = () => {
+      latest.current = parseHash(window.location.hash);
+      setView(latest.current);
+    };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
   const update = useCallback(
     (patch: Partial<View>, opts?: { push?: boolean }) => {
-      const next = { ...view, ...patch };
+      const prev = latest.current;
+      const next = { ...prev, ...patch };
+      latest.current = next;
       const hash = buildHash(next);
-      const push = opts?.push ?? (patch.page !== undefined && patch.page !== view.page);
+      const push = opts?.push ?? (patch.page !== undefined && patch.page !== prev.page);
       if (push) window.history.pushState(null, '', hash);
       else window.history.replaceState(null, '', hash);
       setView(next);
       if (push) window.scrollTo(0, 0);
     },
-    [view],
+    [],
   );
   const href = useCallback((patch: Partial<View>) => buildHash({ ...view, ...patch }), [view]);
   const api = useMemo(() => ({ view, update, href }), [view, update, href]);

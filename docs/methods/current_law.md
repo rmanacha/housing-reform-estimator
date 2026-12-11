@@ -38,7 +38,7 @@ legislator can check line by line against the statute, the quote and the page it
 | | cut (`fees_cut`, the gate) | Reduce total fees by 50%. |
 | | categories (`fees_categories`) | Planning, environmental review, building and impact fees. |
 
-The feature rows and ids are the earlier build's v2.0 schema; its records seed the ADU
+The feature rows and ids are the earlier prototype's schema; its records seed the ADU
 files and carry `ported_from: v2.0` with a re-check date.
 
 ## Status of each feature

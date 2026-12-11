@@ -89,9 +89,9 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Procedural law only; zero by the gate. Changed from v2.0: K.S.A. 12-776 and chapter 76 confirmed from
-      the Revisor''s composite list (v2.0: number not found); effective 7/1/2026 confirmed there (act: ''from and
+    notes: 'Procedural law only; zero by the gate. Changed from the earlier prototype: K.S.A. 12-776 and chapter 76 confirmed from
+      the Revisor''s composite list (earlier prototype: number not found); effective 7/1/2026 confirmed there (act: ''from and
       after its publication in the statute book''); approval 2026-04-07 confirmed on the measure page; forms, size,
-      parking unknown to differs. the v2.0 record''s enrolled-PDF URL (b2025_26/bills/download/?apn=...) replaced by the measures/documents
+      parking unknown to differs. the earlier prototype record''s enrolled-PDF URL (b2025_26/bills/download/?apn=...) replaced by the measures/documents
       URL that served the PDF to curl. Other sections of S.B. 418 (third-party review, small-house building rules,
       12-758(c) treating residential land as zoned for single-family use) do not touch ADUs.'

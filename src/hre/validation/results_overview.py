@@ -126,8 +126,8 @@ def render(results: list[dict[str, Any]], run_date: str, keep: str = "") -> str:
                  f"{share:.2f}% of its stock: below Auckland, as a single-state reform with a narrower scope should be.")
     nh = next((r for r in rs if r["state"] == "NH"), None)
     if nh:
-        L += ["", "## 4. New Hampshire against the earlier build (v2.0)", "",
-              "| Scenario | v2.0 low / mid / high | Ours: benchmark mid (unit) | Ours: increment low / mid / high (permits) |",
+        L += ["", "## 4. New Hampshire against the team's earlier prototype", "",
+              "| Scenario | Earlier prototype low / mid / high | Ours: benchmark mid (unit) | Ours: increment low / mid / high (permits) |",
               "|---|---|---|---|"]
         r = next(x for x in results if x["meta"]["state"] == "NH")
         for s in SCENARIOS:

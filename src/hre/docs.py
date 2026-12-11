@@ -277,8 +277,10 @@ def ranking(st: str) -> str:
     inc = _increments(st)
     base = r["baseline"]["state"]
     order = sorted(REFORMS, key=lambda sc: (-inc[sc]["estimate"]["mid"], REFORMS.index(sc)))
-    lines = [f"Baseline, no change: {_range(base)} permits over 2026-2030.", "",
-             ("| Rank | Reform | More permits than current law, 2026-2030: middle (low to high) | Middle as a share "
+    fy = r["baseline"]["forecast_years"]
+    years = f"{fy[0]}-{fy[-1]}"
+    lines = [f"Baseline, no change: {_range(base)} permits over {years}.", "",
+             (f"| Rank | Reform | More permits than current law, {years}: middle (low to high) | Middle as a share "
               "of the baseline | Already in state law |"), "|---|---|---|---|---|"]
     for k, sc in enumerate(order, 1):
         e = inc[sc]["estimate"]

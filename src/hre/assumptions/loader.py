@@ -136,7 +136,7 @@ def register_markdown() -> str:
     ]
     for e in entries.values():
         src = "; ".join(f"[{s['title']}]({s['url']}), {s['locator']}" for s in e["sources"])
-        ported = " (carried from the earlier build, v2.0)" if e.get("ported_from") else ""
+        ported = " (carried from the team's earlier prototype)" if e.get("ported_from") else ""
         cite = " ".join(str(e["citation"]).split()).replace("|", "/")
         lines.append(
             f"| **{e['label']}** (`{e['id']}`){ported} | {_fmt(e['low'])} | {_fmt(e['mid'])} | "

@@ -24,15 +24,16 @@ CAVEAT = ("These estimates are built partly from building permits, so they are a
 def pep_cross_check(state: StateInputs) -> dict[str, Any]:
     counties, notes = [], []
     tot_base = tot_end = 0
-    end_year = None
+    # one end year for every county (the earliest latest vintage), so the state total adds like with like
+    lasts = [max(k for k in c.housing_units_pep if k.isdigit()) for c in state.counties
+             if APRIL_2020_KEY in c.housing_units_pep and any(k.isdigit() for k in c.housing_units_pep)]
+    end_year = min(lasts) if lasts else None
     for c in state.counties:
         pep = c.housing_units_pep
-        years = sorted(k for k in pep if k.isdigit())
-        if APRIL_2020_KEY not in pep or not years:
+        if APRIL_2020_KEY not in pep or end_year not in pep:
             notes.append(f"{c.fips} {c.name}: no April 2020 base or July estimate in the input")
             continue
-        last = years[-1]
-        end_year = last if end_year is None else min(end_year, last)
+        last = end_year
         base, end = pep[APRIL_2020_KEY], pep[last]
         tot_base += base
         tot_end += end

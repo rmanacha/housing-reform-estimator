@@ -123,7 +123,7 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'All four statuses unchanged from the v2.0 record. No in_effect_from set: most covered homes are in counties
+    notes: 'All four statuses unchanged from the earlier prototype''s record. No in_effect_from set: most covered homes are in counties
       already bound before 2026; the 2026 and 2027 county groups should be handled in the coverage share (proposal
       in coverage_rule_why). Preliminary probe with the working-tree coverage code (2026-11-03): proposal 0.7499
       of the state''s detached homes, lower bound 0.5635; by update group with the CDP proxy, King-Kitsap-Pierce-Snohomish

@@ -8,9 +8,9 @@ Generated 2026-12-10 by `uv run hre validate --ledger` from `validation/ledger.y
 | Baseline range, forecasts made in the 2005 to 2010 bust | Historical check | 50 states and DC, forecast origins 2005-2010 | five-year building permit totals that fell inside the baseline range (runs inside, of 306; the range promises at least 80% (245)) | 245 to 306 | 172 of 306 (56%) | miss |
 | Baseline range, forecasts made in the 2011 to 2015 recovery | Historical check | 50 states and DC, forecast origins 2011-2015 | five-year building permit totals that fell inside the baseline range (runs inside, of 255; the range promises at least 80% (204)) | 204 to 255 | 190 of 255 (75%) | miss |
 | Baseline range refitted each year with only the data available then | Historical check | 50 states and DC, forecast origins 2000-2020 | five-year building permit totals inside a range refitted each year on closed windows only (runs inside, of 1,071; the method promises 80% (857)) | 857 to 1,071 | 656 of 1,071 (61%) | miss |
-| The 20-year swing range (the earlier build's rule), side by side | Historical check | 50 states and DC, the earlier build's 255 runs; and forecast origins 2016-2020 | five-year permit totals inside the slowest-to-fastest range of each state's prior 20 years (runs inside, of 255) | none | 181 of 255 (71%); 87% on origins 2016-2020 | not a test |
+| The 20-year swing range from the team's earlier prototype, side by side | Historical check | 50 states and DC, the earlier prototype's 255 runs; and forecast origins 2016-2020 | five-year permit totals inside the slowest-to-fastest range of each state's prior 20 years (runs inside, of 255) | none | 181 of 255 (71%); 87% on origins 2016-2020 | not a test |
 | ADU rates by home value, California city splits | Calibration (not a test) | 457 California cities, ADU completions 2023-2025 | a held-out half of the cities' completions inside the low-to-high range fitted on the other half (splits inside, of 1,000) | none | 1,000 of 1,000 without Los Angeles; 975 with it | not a test |
-| Seattle ADU completions, the earlier build's frozen check | Frozen holdout | Seattle, Washington, 2023-2025 | new attached and detached ADUs on finaled permits, by completion year (ADUs a year) | 206 / 361 / 644 | 851, 845 and 945 (880 a year) | miss |
+| Seattle ADU completions, frozen in the team's earlier prototype | Frozen holdout | Seattle, Washington, 2023-2025 | new attached and detached ADUs on finaled permits, by completion year (ADUs a year) | 206 / 361 / 644 | 851, 845 and 945 (880 a year) | miss |
 | Austin ADU permits, frozen before the count was fetched | Frozen holdout | Austin, Texas, 2023-2025 | building permits for new secondary apartments (ADUs), city full-purpose jurisdiction, by year issued (ADU permits a year) | 139 / 394 / 1,217 | 247, 93 and 10 (117 a year) | miss |
 | 2026 building permits in every state, frozen before they are published | Prospective holdout, outcome not yet published | 50 states and DC, 2026 | housing units authorized by building permits in 2026, each state inside its published 2026 range (states inside their 2026 range, of 51; a hit needs at least 41 (80%)) | 41 to 51 | not yet published (expected in the first half of 2027) | pending |
 | Seattle's plateau as the ADU high case | Calibration (not a test) | Seattle, Washington, 2022-2023 plateau | ADU permits per single-family home a year at the plateau (permits per 1,000 single-family homes a year) | none | 5.8 | not a test |
@@ -62,16 +62,16 @@ Built the way a forecaster in each year could have built it, the range held 61% 
 - Next check: The 2026 totals.
 - Source: [Baseline backtest, real-time test](https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md)
 
-### The 20-year swing range (the earlier build's rule), side by side
+### The 20-year swing range from the team's earlier prototype, side by side
 
-Reproduced exactly from the earlier build's design: 181 of 255 inside, 37 above, 37 below. It promises no fixed coverage, so it is shown beside the headline range rather than scored against a promise.
+Reproduced exactly from the earlier prototype's design: 181 of 255 inside, 37 above, 37 below. It promises no fixed coverage, so it is shown beside the headline range rather than scored against a promise.
 
 - Independence: A second way to draw the range on the same history.
 - Supports: The trade-off between a wide range that rarely misses and a tight one that follows each state's own swings.
 - Does not support: Choosing between them on one test window.
 - Next check: Both rules on the 2026 totals.
 - Source: [Baseline backtest, rule B](https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md)
-- Credit: Rule from this tool's earlier build (Housing Reform Estimator v2.0); its counts reproduced in this repository.
+- Credit: Rule from the team's earlier prototype (October 2026); its counts reproduced in this repository.
 
 ### ADU rates by home value, California city splits
 
@@ -82,25 +82,25 @@ The range holds a held-out half of California's cities every time without Los An
 - Does not support: Accuracy in other states, or how many ADUs a new law adds.
 - Next check: A frozen holdout outside California.
 - Source: [ADU tiers and city-split check (docs/evidence/adu_tiers.md)](https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md)
-- Credit: Split design from the earlier build (v2.0; 953 of 1,000 with Los Angeles in that version).
+- Credit: Split design from the team's earlier prototype (953 of 1,000 with Los Angeles in that version).
 
-### Seattle ADU completions, the earlier build's frozen check
+### Seattle ADU completions, frozen in the team's earlier prototype
 
 Seattle completed more than twice the middle estimate in each of the three years, and above the high every year (pooled 2,641 against 619 to 1,931). A city with Seattle's program outruns California's typical rate; this miss is why the high set now takes Seattle's plateau in central metropolitan counties, so Seattle is a calibration source from then on.
 
-- Independence: Seattle outcomes were unused in the earlier build's calibration; the geography, years, outcome, denominator and predictions were frozen and hashed before the counts were retrieved. A retrospective holdout chosen for convenience; it was not pre-registered as a forecast.
+- Independence: Seattle outcomes were unused in the earlier prototype's calibration; the geography, years, outcome, denominator and predictions were frozen and hashed before the counts were retrieved. A retrospective holdout chosen for convenience; it was not pre-registered as a forecast.
 - Supports: An honest transfer miss for a strong local ADU program.
 - Does not support: A causal law effect, a statewide increment over current law, or a single correction factor.
 - Next check: A frozen holdout in a place neither model has used (below).
 - Source: [City of Seattle, detached ADU layer (and the attached ADU layer)](https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Detached_Accessory_Dwelling_Units_(DADUs)/FeatureServer/0)
-- Frozen: `the earlier build's archive (v2.0): validation/seattle_adu_2023_2025/protocol.json (not in this repository)`, SHA-256 `b2a1649b5bc2c74c018321279f90dc866d4b89e88bb16f1fd554ee654dbf4259`
-- Credit: Designed, frozen and run in this tool's earlier build (Housing Reform Estimator v2.0, October 2026). That archive is not in this repository, so the hash is recorded as reported there.
+- Frozen: `the archive of the team's earlier prototype: validation/seattle_adu_2023_2025/protocol.json (not in this repository)`, SHA-256 `b2a1649b5bc2c74c018321279f90dc866d4b89e88bb16f1fd554ee654dbf4259`
+- Credit: Designed, frozen and run in the team's earlier prototype (October 2026). That archive is not in this repository, so the hash is recorded as reported there.
 
 ### Austin ADU permits, frozen before the count was fetched
 
 A miss on the frozen rule: 117 permits a year against a range of 139 to 1,217. The first year, 2023 (247 permits), was inside the range at 0.63 times the middle; 2024 and 2025 fell far below it. The fall coincides with Austin's 2024 changes to its residential code, so the permit class frozen in advance may have stopped capturing ADUs; that has not been checked, and the score stands as frozen. A corrected outcome definition would be a new check; the frozen score stands.
 
-- Independence: Austin was used in no ADU number in the model or in the earlier build. The place, years, outcome rule and prediction (the ADU scenario's own code on Austin's ACS detached homes and median value) were hashed and published before the counts were fetched; only the dataset's column names and category lists were read beforehand.
+- Independence: Austin was used in no ADU number in the model or in the team's earlier prototype. The place, years, outcome rule and prediction (the ADU scenario's own code on Austin's ACS detached homes and median value) were hashed and published before the counts were fetched; only the dataset's column names and category lists were read beforehand.
 - Supports: An honest record that a California-rate benchmark sits above what one Texas city permitted, at least in the frozen permit class.
 - Does not support: A conclusion about Texas, a causal effect of a state law, or a new rate; the outcome definition itself is in doubt for 2024 and 2025.
 - Next check: A second frozen check in Austin with a definition that follows the 2024 code (all new units on lots with an existing house), and one in another state.
@@ -164,7 +164,7 @@ These three reforms use responses measured in other settings; no statewide outco
 **Which checks prove what.** Only three checks were fixed in advance of their outcome. The 2026
 state totals are fully blind: the outcome did not exist when every state's range was hashed and
 published, and it will be scored in 2027. Austin was frozen and published before its count was
-fetched, and nothing in the model came from Austin's ADUs. The earlier build's Seattle check was frozen
+fetched, and nothing in the model came from Austin's ADUs. The earlier prototype's Seattle check was frozen
 the same way for that version of the model. Everything else in the ledger is either a test
 on history whose outcome was already known (the baseline rows) or a calibration source, which is
 labeled as such because a number cannot test the place it came from.

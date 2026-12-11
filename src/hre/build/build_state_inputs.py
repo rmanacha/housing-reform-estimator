@@ -215,11 +215,13 @@ def _apply_adapter(si: StateInputs, out_dir: Path) -> str:
     if not a.enabled:
         si.notes.append(f"adapter {si.state} disabled: {a.rules.get('disabled_reason', '')}")
         return "disabled"
-    if not a.summary_path(out_dir).exists():
+    # hre fetch writes the summary to registry.SUMMARY_DIR; a build with another --out still finds it there
+    where = out_dir if a.summary_path(out_dir).exists() else registry.SUMMARY_DIR
+    if not a.summary_path(where).exists():
         si.notes.append(f"adapter {si.state}: no {a.summary_path(out_dir).name}; run hre fetch --state "
                         f"{si.state}. ACS counts kept.")
         return "summary missing"
-    a.enrich(si, out_dir)
+    a.enrich(si, where)
     problems = validate(si.to_dict())
     if problems:
         raise ValueError("StateInputs failed validation after the adapter:\n  " + "\n  ".join(problems[:20]))

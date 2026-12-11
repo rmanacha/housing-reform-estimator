@@ -86,7 +86,7 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: Checked 2026-11-03. the v2.0 record's LA file is empty, so nothing was ported. Official bill-text search on legis.la.gov
+    notes: Checked 2026-11-03. the earlier prototype's LA file is empty, so nothing was ported. Official bill-text search on legis.la.gov
       (Bill Search > Search Bill Text, all versions of the text) for the phrase 'accessory dwelling' returned 0
       instruments in each of the 2023, 2024, 2025 and 2026 regular sessions; the same search for 'zoning' returned
       bills in each session (control). The only Louisiana ADU bill found by web search is 2022 HB 737 (contractor

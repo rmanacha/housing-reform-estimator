@@ -105,7 +105,7 @@ scenarios:
       by: null
       date: null
     notes: 'Re-checked 2026-11-03 on malegislature.gov (40A s. 3, s. 1A, Acts 2024 c. 150, which has an emergency
-      preamble, so the act took effect August 6, 2024 and section 8 on February 2, 2025). Change from the v2.0 record:
+      preamble, so the act took effect August 6, 2024 and section 8 on February 2, 2025). Change from the earlier prototype''s record:
       size moved from differs to supported_with_limits under the brief''s size rule (min(half the house, 900) reaches
       600 at 1,200 sq ft of gross floor area, below a typical house; the AZ precedent is 800 sq ft). Basis for treating
       900/half as a protected floor: 760 CMR 71.00 and the EOHLC ADU FAQ (''A city/town cannot restrict the size

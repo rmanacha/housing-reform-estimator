@@ -33,7 +33,7 @@ because no study measures production by tier.
 ## New Hampshire, worked
 
 - 6,371 homes within half a mile (808 within a quarter mile), in eight block groups, the same
-  figure the earlier build found.
+  figure the team's earlier prototype found.
 - Benchmark mid 6,371 × 0.000117 × 5 = **3.7 homes** (0 to 42.5); increment **3 permits** (0 to 35).
 - Diagnostic: Kestelman's local boundary rate (0.338% a year, may include relocation) would give
   108 homes; it is not added anywhere.

@@ -68,7 +68,7 @@ scenarios:
       hold 80% of the state's detached single-family homes. So 1 × 0.80 = 0.80 of the benchmark
       is already in law. The other 20% of homes, in smaller cities and towns, would be newly covered.
     human_review: {status: team_only, by: null, date: null}
-    notes: "Strength rule and coverage from decision 91; size status changed from the v2.0 record on re-check (decision 92)."
+    notes: "Strength rule and coverage from decision 91; size status changed from the earlier prototype's record on re-check (decision 92)."
 
   missing_middle:
     record:

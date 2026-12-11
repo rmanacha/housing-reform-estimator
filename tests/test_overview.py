@@ -16,7 +16,7 @@ def test_render_and_keep_observations(zz_state, params, tmp_path):
     dest = tmp_path / "overview.md"
     assert ov.write(tmp_path / "res", dest, "2026-11-03") == 1
     text = dest.read_text()
-    assert "| NH | 1,670 |" in text and "## 4. New Hampshire against the earlier build (v2.0)" in text
+    assert "| NH | 1,670 |" in text and "## 4. New Hampshire against the team's earlier prototype" in text
     dest.write_text(text + "1. A hand-written observation.\n")
     ov.write(tmp_path / "res", dest, "2026-11-04")
     again = dest.read_text()

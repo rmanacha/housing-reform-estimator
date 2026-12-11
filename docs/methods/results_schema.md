@@ -23,7 +23,7 @@ Written by `hre run --state XX` (or `hre run --all`) (`src/hre/model/run.py`), c
 | `state` | `low`, `mid`, `high`, `by_type`, `by_year[{year, low, mid, high}]` (flat: point ÷ 5) |
 | `band_rule` | `name` (`empirical_p10_p90`), `low_ratio`, `high_ratio`, `reading`, `applied_to_counties`, `coverage_by_period[]` (`origins` [first, last], `runs`, `inside`, `above`, `below`, `share_inside`: the fixed band on origins 1990-99, 2000-04, 2005-10, 2011-15, 2016-20), `coverage_realtime` (`origins`, `runs`, `inside`, `share_inside`, `origins_under_5pct`: the band refitted each year on closed windows only), `reading_history` (the second reading sentence), `source`, `alternative`. Added as new keys before the website was built; `results_schema_version` stays "1" because nothing read version-1 files yet |
 | `method`, `notes[]`, `narrative[]` | one-line method; county-years with no BPS row; 2-3 template sentences |
-| `alternative_band` | the 20-year swing band (the earlier build's rule), shown in its own section: `available`; when true `outcome`, `credit`, `low`, `mid` (the last five years' total), `high`, `low_ratio`, `high_ratio`, `average_five_year_total`, `slowest_window` and `fastest_window` (`[first year, last year, total]`), `point_years`, `history`, `how_built`, `how_it_did`, `why_not_headline`, `applied_to_counties` (always false), `narrative[]`; when false, `reason` |
+| `alternative_band` | the 20-year swing band (the earlier prototype's rule), shown in its own section: `available`; when true `outcome`, `credit`, `low`, `mid` (the last five years' total), `high`, `low_ratio`, `high_ratio`, `average_five_year_total`, `slowest_window` and `fastest_window` (`[first year, last year, total]`), `point_years`, `history`, `how_built`, `how_it_did`, `why_not_headline`, `applied_to_counties` (always false), `narrative[]`; when false, `reason` |
 
 ## `cross_check.housing_units_pep`
 
@@ -58,7 +58,7 @@ function evaluated at the low, mid and high assumption sets, so the layers canno
 | `benchmark` | `low`, `mid`, `high` in the source's unit; `outcome` (`completed_homes`, `net_permits`, `stock_change` or `cost_response_proxy`); `interpretation`; `by_county[]` {fips, name, low, mid, high}; `by_year` {low, mid, high: five numbers} |
 | `increment` | `status` (`register_default`); `estimate` {low, mid, high} **in permits**; `outcome` `permits`; `can_add_to_baseline` true (after conversion); `native` {low, mid, high, outcome} before conversion; `conversion` {factor{low, mid, high}, text}; `completed_homes_equivalent` {low, mid, high}; `newly_affected_share`; `current_law` {current_strength, source, note, human_review, file}; `ramp` {id, years{low, mid, high}}; `by_year`, `by_county`, `years`, `assumptions[]` |
 | `total` | `estimate` {low, mid, high} = baseline + increment, low with low; `outcome` `permits`; `pairing_rule` |
-| `cases` | every named case (`docs/methods/cases.md`), each with `estimate` (native) and `estimate_permits` |
+| `cases` | every named case (`docs/methods/cases.md`), each with `estimate` (native) and `estimate_permits`; a case's `outcome` is the native unit, so its `can_add_to_baseline` is false: `estimate_permits` is the figure that adds to the baseline |
 | `tornado[]` | one bar per assumption that moves the mid increment, largest swing first (`sensitivity.md`); gamma is swung for missing middle and TOD |
 | `joint` | `favorable` and `unfavorable`: every assumption at its best (worst) end at once; starts from the high (low) set |
 | `factors` | per-county inputs of the mid run (exposure, rate, tier, overlay, market, spaces, prices, response, `geography_check` for parking and fees, `notes`) |
@@ -589,7 +589,7 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
    "... 3 more"
   ],
   "limits": [
-   "An illustration, not a forecast of a package: reforms interact in ways no study has measured together. This tool's earlier build did not combine them a...",
+   "An illustration, not a forecast of a package: reforms interact in ways no study has measured together. The team's earlier prototype did not combine them a...",
    "Results are statewide; the model does not say which places will build."
   ]
  },

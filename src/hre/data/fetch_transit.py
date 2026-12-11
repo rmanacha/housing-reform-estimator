@@ -43,6 +43,11 @@ STOP_LOCATION_TYPES = frozenset({"", "0", "1", "null", "none"})
 NTD_RAIL_FERRY_MODES = frozenset({"LR", "HR", "CR", "SR", "YR", "MG", "CC", "IP", "AR", "FB"})
 NTD_YEAR = "2024"
 STOP_FIELDS = "stop_id,stop_name,stop_lat,stop_lon,stop_type,location_type,parent_station,ntd_id,download_date"
+NOTES = ("Two files per state: every National Transit Map stop in the state's bounding box with a "
+         "1.5 degree margin (ntm_stops_XX.json, the paged query saved as one file), and the agencies "
+         "with the modes each reports to the National Transit Database (ntd_modes_XX.json). The engine "
+         "keeps stops served by rail, streetcar or ferry (route types 0, 1, 2 and 4) and uses the "
+         "agency modes to cross-check that filter.")
 
 
 def stops_path(state_fips: str, data_dir: Path | None = None) -> Path:
@@ -123,8 +128,7 @@ def fetch_ntm_stops(
     record("transit", f"transit/{dest.name}", dest,
            url=f"{STOPS_URL}?geometry={west},{south},{east},{north}&outFields={STOP_FIELDS}",
            license=LICENSE_NTM, vintage=f"feeds downloaded {dates[0]} to {dates[-1]}" if dates else "unknown",
-           notes=f"{len(compact)} stops in {pages} pages of {PAGE} within the state bounding box "
-                 f"(1.5 degree margin). Major stop = route type 0, 1, 2 or 4; entrances and nodes dropped.")
+           notes=NOTES)
     return dest
 
 
@@ -146,7 +150,7 @@ def fetch_ntd_modes(state: StateRef, data_dir: Path | None = None, force: bool =
     dest.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     record("transit", f"transit/{dest.name}", dest, url=f"{NTD_URL}?state={state.usps}&report_year={NTD_YEAR}",
            license=LICENSE_NTD, vintage=f"report year {NTD_YEAR}",
-           notes="Agencies and the modes they report; rail/ferry modes cross-check the stop filter.")
+           notes=NOTES)
     return dest
 
 

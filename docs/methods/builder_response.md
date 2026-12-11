@@ -9,7 +9,7 @@ Code: `src/hre/model/response.py`. Parameters: `builder_response_override`, `sup
 
 ## Route 1, primary: the measured response
 
-`builder_response_override`, carried with its locators and arithmetic from the earlier build (v2.0):
+`builder_response_override`, carried with its locators and arithmetic from the team's earlier prototype:
 
 | Level | Value | Source and arithmetic |
 |---|---|---|
@@ -35,9 +35,9 @@ Why it is not primary: Saiz's elasticities describe the housing **stock** (1970-
 
 This is how route 1's high end is built. Taken alone it says a 1% cost cut adds 2.84% to five years' building, about four times the mid. It is reported as a diagnostic and never widens the band beyond route 1's high.
 
-## Cross-check: the earlier build's NH fee example
+## Cross-check: the earlier prototype's NH fee example
 
-Fee cut $25,000 (half of the challenge's $50,000). NH median value $402,500 (ACS state), new-home price 402,500 × 1.2546 = $504,977, so the cut is 4.95% of the price. The earlier build's baseline middle 22,690:
+Fee cut $25,000 (half of the challenge's $50,000). NH median value $402,500 (ACS state), new-home price 402,500 × 1.2546 = $504,977, so the cut is 4.95% of the price. The earlier prototype's baseline middle 22,690:
 
     22,690 × 0.75 × 25,000 ÷ 504,977 = 842 additional homes    (its payload: 842.48)
 

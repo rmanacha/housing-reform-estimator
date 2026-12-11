@@ -21,7 +21,7 @@ For each reform below, open the link, then tick the four boxes or write what is 
 
 | Reform | Strength | Link | The one thing to look at hardest |
 |---|---|---|---|
-| ADU | 0.80 | https://www.azleg.gov/ars/9/00461-18.htm and https://www.azleg.gov/ars/11/00810-01.htm | Size is "supported with limits" (75% of the house or 1,000 sq ft reaches 600 sq ft for houses of 800+); the v2.0 record said "differs". Coverage 79.9%: 15 cities over 75,000 by the 2020 Census plus unincorporated land, less tribal land. |
+| ADU | 0.80 | https://www.azleg.gov/ars/9/00461-18.htm and https://www.azleg.gov/ars/11/00810-01.htm | Size is "supported with limits" (75% of the house or 1,000 sq ft reaches 600 sq ft for houses of 800+); the earlier prototype's record said "differs". Coverage 79.9%: 15 cities over 75,000 by the 2020 Census plus unincorporated land, less tribal land. |
 | Missing middle | 0.04 | https://www.azleg.gov/ars/9/00462-13.htm | Coverage is an upper bound (single-family lots within a mile of downtown in the 15 largest cities, at most 5.2% of homes). Is two floors (not three) fairly "differs"? |
 | Transit density | 0 | https://www.azleg.gov/ars/9/00462-10.htm | No transit-area statute; the commercial-conversion law is not counted. Any 2025-2026 law we missed? |
 | Parking | 0 | https://www.azleg.gov/ars/9/00462-13.htm | Only ADU and middle-housing caps; nothing for apartment buildings. |

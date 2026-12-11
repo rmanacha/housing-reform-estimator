@@ -238,7 +238,7 @@ def register_block(fit: TierFit, n_cities: int, la_rate: float, run_date: str) -
             f"      City rates: first quartile {fit.q1[k]:.6f}, median {fit.q2[k]:.6f}, third quartile {fit.q3[k]:.6f};\n"
             f"      low = {fit.mid[k]:.6f} x {fit.q1[k]:.6f} / {fit.q2[k]:.6f} = {fit.low[k]:.6f}; high = {fit.mid[k]:.6f} x\n"
             f"      {fit.q3[k]:.6f} / {fit.q2[k]:.6f} = {fit.high[k]:.6f}. Los Angeles ({100 * la_rate:.3f}% a year) is left\n"
-            f"      out because it alone would set its tier's rate. The earlier build's (v2.0) value for this tier:\n"
+            f"      out because it alone would set its tier's rate. The value in the team's earlier prototype for this tier:\n"
             f"      {V2['mid'][k]:.6f} (raw completions, 403 cities).\n"
             f"    rationale: Under the same state law, California cities where homes are worth more completed more ADUs per detached home.\n"
             f"    transferability: California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it.\n"
@@ -274,7 +274,7 @@ def render_markdown(c: Cities, fit: TierFit, with_la: dict, without_la: dict, ru
         "",
         "## Tiers (written into the register)",
         "",
-        "| Tier | Median value | Cities | Detached homes | ADU completions 2023-25 | Low | Mid | High | v2.0 mid (low-high) |",
+        "| Tier | Median value | Cities | Detached homes | ADU completions 2023-25 | Low | Mid | High | Earlier prototype mid (low-high) |",
         "|---|---|---|---|---|---|---|---|---|",
     ]
     for k in range(5):
@@ -287,13 +287,13 @@ def render_markdown(c: Cities, fit: TierFit, with_la: dict, without_la: dict, ru
     L += [
         "",
         (f"Los Angeles: {c.completed[la].sum():,.0f} completions over {c.detached[la].sum():,.0f} detached homes "
-        f"= {100 * la_rate:.3f}% a year, about three times its tier's rate (v2.0: 0.938%, raw completions)."),
+        f"= {100 * la_rate:.3f}% a year, about three times its tier's rate (earlier prototype: 0.938%, raw completions)."),
         "",
         ("Arithmetic for each rate (mid = tier completions ÷ (3 × tier detached homes); low and high scale the mid "
         "by the first- and third-quartile city rate over the median city rate) is in each register entry's "
         "`citation`."),
         "",
-        "Bounds, v2.0: " + ", ".join(_money(b) for b in V2["bounds"]) + " (403 cities). Ours: "
+        "Bounds in the earlier prototype: " + ", ".join(_money(b) for b in V2["bounds"]) + " (403 cities). Ours: "
         + ", ".join(_money(b) for b in fit.bounds) + f" ({n} cities). Differences: we use de-duplicated "
         "completions (its Los Angeles rate matches the raw series) and every city in the HCD ADU table with an "
         "ACS value; its city filter is not documented in the payload.",
@@ -304,7 +304,7 @@ def render_markdown(c: Cities, fit: TierFit, with_la: dict, without_la: dict, ru
         "2023-2025 completions at the low, mid and high rates, and count the splits whose actual total is "
         f"inside the low-high range. Seed {SEED}."),
         "",
-        "| Pool | Cities | Splits inside | Median actual ÷ mid | Range of actual ÷ mid | Splits with LA held out | v2.0 |",
+        "| Pool | Cities | Splits inside | Median actual ÷ mid | Range of actual ÷ mid | Splits with LA held out | Earlier prototype |",
         "|---|---|---|---|---|---|---|",
         (f"| With Los Angeles | {with_la['cities']} | {with_la['inside']} of {with_la['splits']} | "
         f"{with_la['median_ratio']:.2f} | {with_la['min_ratio']:.2f} to {with_la['max_ratio']:.2f} | "

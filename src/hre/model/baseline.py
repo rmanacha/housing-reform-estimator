@@ -139,7 +139,7 @@ def baseline(state: StateInputs, params: Params) -> dict[str, Any]:
             "name": "swing_20yr",
             "available": True,
             "outcome": "permits",
-            "credit": "Rule from this tool's earlier build (Housing Reform Estimator v2.0, October 2026).",
+            "credit": "Rule from the team's earlier prototype (October 2026).",
             "low": swing["low"], "mid": swing["point"], "high": swing["high"],
             **{k: v for k, v in swing.items() if k not in ("low", "high", "point")},
             "how_built": (f"Point = permits in {swing['point_years'][0]}-{swing['point_years'][1]}. "
@@ -185,7 +185,7 @@ def baseline(state: StateInputs, params: Params) -> dict[str, Any]:
             "coverage_realtime": realtime,
             "reading_history": band_period_reading(by_period) + " " + band_realtime_reading(realtime),
             "source": "docs/evidence/baseline_backtest.md",
-            "alternative": "see the 20-year swing range (the earlier build's rule), shown separately",
+            "alternative": "see the 20-year swing range (the rule of the team's earlier prototype), shown separately",
         },
         "alternative_band": alternative,
         "method": (f"Mean of {win_years[0]}-{win_years[-1]} Census BPS units authorised "

@@ -100,7 +100,7 @@ scenarios:
       date: null
     notes: 'Re-checked 2026-11-03 on legis.delaware.gov (SS 2 for SB 23: signed and effective 7/13/26, 85 Del. Laws
       c. 343) and the codified text on delcode.delaware.gov (29 Del. C. ch. 92, subch. III). Same conclusion as
-      v2.0 (gate fails, strength 0); the v2.0 record''s forms, size and parking rows were ''unknown'' with no sources, now
+      the earlier prototype (gate fails, strength 0); the earlier prototype record''s forms, size and parking rows were ''unknown'' with no sources, now
       ''differs'' with sources because the codified text plainly sets nothing on them. The only ADU references in
       the act are 9222(b)(2) and the ''rental unit'' definition in 9202. Timing: plans follow each jurisdiction''s
       comprehensive plan cycle, so there is no single binding date; this would matter only if a later law made the

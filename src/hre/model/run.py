@@ -184,4 +184,7 @@ def validate_results(r: Any) -> list[str]:
             p.append(f"scenarios.{name}.increment.outcome not in {OUTCOMES}")
         if inc.get("can_add_to_baseline") and inc.get("outcome") != "permits":
             p.append(f"scenarios.{name}: can_add_to_baseline needs outcome 'permits'")
+        for cid, cs in s.get("cases", {}).items():
+            if cs.get("can_add_to_baseline") and cs.get("outcome") != "permits":
+                p.append(f"scenarios.{name}.cases.{cid}: can_add_to_baseline needs outcome 'permits'")
     return p

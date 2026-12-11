@@ -104,11 +104,11 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'The v2.0 record marked all four not yet effective; brief''s horizon rule gives per lot and forms supported_with_limits
+    notes: 'The earlier prototype''s record marked all four not yet effective; brief''s horizon rule gives per lot and forms supported_with_limits
       with in_effect_from 2027-07-01 (0.7010 each), size and parking differs: 2 x 0.7010 / 4 = 0.3505, stored 0.35.
       Coverage pending and hard: subsection I exempts every locality with a pre-2026 ADU ordinance; needs a list.
       Bill number S.B. 531 confirmed only through the official code page''s history link (lis.virginia.gov/bill-details/20261/SB531/text/CHAP0895);
-      the LIS app and legacylis did not return the chapter text to a script, so the approval date (v2.0: April 13,
+      the LIS app and legacylis did not return the chapter text to a script, so the approval date (earlier prototype: April 13,
       2026) is unverified. Related but not counted: Va. Code 15.2-2292.1 requires localities to allow one temporary
       family health care structure for a caregiver as a permitted accessory use. Coverage: subsection I exempts
       localities with an ADU ordinance adopted before 2026; no inventory of them was made, so coverage is left at

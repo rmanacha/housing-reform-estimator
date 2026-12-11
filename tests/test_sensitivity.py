@@ -38,3 +38,7 @@ def test_joint_cases_bracket_every_swing(params):
     assert fav["value"] == pytest.approx(10_000 * 2.84 * 25_000 * 1.66 / (400_000 * 1.0))
     assert unfav["value"] == 0.0
     assert "not a likely outcome" in fav["reading"]
+    with pytest.raises(ValueError):
+        joint_case(params, fee_like, "favourite", IDS)
+    with pytest.raises(ValueError):
+        joint_case(params, fee_like, "favorable")       # neither ids nor levels

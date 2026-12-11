@@ -126,7 +126,7 @@ Each dataset keeps its own terms; the code licence doesn't change them. The ones
 
 # Generated or Copied Code
 
-**From the team's earlier build.** Parts of the model (register entries, the ADU tier calibration, the 20-year backtest rule, the Seattle holdout and the parcel rules) were first built in the team's earlier build of this tool (Housing Reform Estimator v2.0, October 2026, during the coding period) and carried into this repository with tests; no pre-existing open-source component declaration is needed for them. Carried content is marked where it lives: `ported_from: v2.0` in the register and the current-law files, and notes in the module docstrings of `src/hre/validation/backtest_baseline.py` and `src/hre/validation/calibrate_adu_tiers.py`.
+**From the team's earlier prototype.** Parts of the model (register entries, the ADU tier calibration, the 20-year backtest rule, the Seattle holdout and the parcel rules) were first built in the team's earlier prototype (October 2026, during the coding period) and carried into this repository with tests; no pre-existing open-source component declaration is needed for them. Carried content is marked where it lives: `ported_from: v2.0` in the register and the current-law files, and notes in the module docstrings of `src/hre/validation/backtest_baseline.py` and `src/hre/validation/calibrate_adu_tiers.py`.
 
 **The organizers' starter template** (`theturnout/housing-challenge-starter-template`, Apache-2.0) supplied the initial repository layout, the document headings, the CI skeleton and the security guidance.
 

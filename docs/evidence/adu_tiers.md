@@ -6,7 +6,7 @@ Cities: 457 incorporated California cities in the de-duplicated HCD ADU table wi
 
 ## Tiers (written into the register)
 
-| Tier | Median value | Cities | Detached homes | ADU completions 2023-25 | Low | Mid | High | v2.0 mid (low-high) |
+| Tier | Median value | Cities | Detached homes | ADU completions 2023-25 | Low | Mid | High | Earlier prototype mid (low-high) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | up to $430,100 | 92 | 767,389 | 1,424 | 0.011% | **0.062%** | 0.132% | 0.083% (0.018-0.182%) |
 | 2 | $430,100 to $618,840 | 91 | 1,283,516 | 6,126 | 0.056% | **0.159%** | 0.455% | 0.160% (0.082-0.395%) |
@@ -14,17 +14,17 @@ Cities: 457 incorporated California cities in the de-duplicated HCD ADU table wi
 | 4 | $825,060 to $1,160,300 | 91 | 1,399,267 | 10,739 | 0.157% | **0.256%** | 0.483% | 0.249% (0.142-0.444%) |
 | 5 | above $1,160,300 | 92 | 1,036,236 | 8,437 | 0.132% | **0.271%** | 0.379% | 0.290% (0.157-0.410%) |
 
-Los Angeles: 15,366 completions over 560,632 detached homes = 0.914% a year, about three times its tier's rate (v2.0: 0.938%, raw completions).
+Los Angeles: 15,366 completions over 560,632 detached homes = 0.914% a year, about three times its tier's rate (earlier prototype: 0.938%, raw completions).
 
 Arithmetic for each rate (mid = tier completions ÷ (3 × tier detached homes); low and high scale the mid by the first- and third-quartile city rate over the median city rate) is in each register entry's `citation`.
 
-Bounds, v2.0: $453,700, $647,820, $847,440, $1,201,720 (403 cities). Ours: $430,100, $618,840, $825,060, $1,160,300 (457 cities). Differences: we use de-duplicated completions (its Los Angeles rate matches the raw series) and every city in the HCD ADU table with an ACS value; its city filter is not documented in the payload.
+Bounds in the earlier prototype: $453,700, $647,820, $847,440, $1,201,720 (403 cities). Ours: $430,100, $618,840, $825,060, $1,160,300 (457 cities). Differences: we use de-duplicated completions (its Los Angeles rate matches the raw series) and every city in the HCD ADU table with an ACS value; its city filter is not documented in the payload.
 
 ## City-split check (1,000 random halves)
 
 Fit the tiers on a random half of the cities (Los Angeles never in the fit), predict the other half's 2023-2025 completions at the low, mid and high rates, and count the splits whose actual total is inside the low-high range. Seed 20261103.
 
-| Pool | Cities | Splits inside | Median actual ÷ mid | Range of actual ÷ mid | Splits with LA held out | v2.0 |
+| Pool | Cities | Splits inside | Median actual ÷ mid | Range of actual ÷ mid | Splits with LA held out | Earlier prototype |
 |---|---|---|---|---|---|---|
 | With Los Angeles | 458 | 975 of 1000 | 1.21 | 0.70 to 2.02 | 480 | 953 of 1,000; median 1.31 (0.69 to 2.08) |
 | Without Los Angeles | 457 | 1000 of 1000 | 0.99 | 0.68 to 1.43 | 0 | 1,000 of 1,000; median 0.98 |

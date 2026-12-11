@@ -116,7 +116,7 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Changed from v2.0: section numbers 8-40 to 8-42 (redesignated per the bill history ''Code Affected''
+    notes: 'Changed from the earlier prototype: section numbers 8-40 to 8-42 (redesignated per the bill history ''Code Affected''
       list and the code site); size differs to supported_with_limits (75%/1,000 rule, same as Arizona''s decision
       92 reading); in_effect_from 2027-01-01 per the brief (act effective 2026-06-04, conflicting rules invalid
       2027-01-01). Feature share 4 x 0.8001 / 4 = 0.80; coverage pending (municipalities only). Doubt worth a reviewer''s

@@ -21,6 +21,9 @@ def get(state: str) -> Adapter | None:
     return Adapter.from_rules(state.upper()) if p.exists() else None
 
 
+SUMMARY_DIR = Path("data/processed")   # where hre fetch writes each parcel summary
+
+
 def fetch(state: str, processed_dir: Path) -> Path | None:
     a = get(state)
     if a is None or not a.enabled or state.upper() not in FETCHERS:

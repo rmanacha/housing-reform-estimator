@@ -14,6 +14,7 @@ import math
 from typing import Any
 
 NO_LLM_STATEMENT = "No language model runs inside this tool: every result sentence is a fixed template filled with the engine's numbers (src/hre/model/drivers.py). AI tools helped the team build it, as docs/DISCLOSURES.md describes."
+BUST, RECOVERY = (2005, 2010), (2011, 2015)   # the two origin periods the band sentence names
 TYPE_WORDS = {"u1": "single-family homes", "u2": "two-unit buildings", "u34": "three- and four-unit buildings",
               "u5": "buildings with five or more homes"}
 
@@ -67,7 +68,7 @@ def alternative_band_narrative(alt: dict[str, Any], state_name: str) -> list[str
     s0, s1, _ = alt["slowest_window"]
     f0, f1, _ = alt["fastest_window"]
     return [
-        (f"Another way to draw the range, from this tool's earlier build: start from "
+        (f"Another way to draw the range, from the team's earlier prototype: start from "
          f"{state_name}'s {p0}-{p1} permits ({round_display(alt['mid'])}) and stretch them by the "
          f"state's own slowest five years ({s0}-{s1}, {alt['low_ratio']:.2f} times the {h0}-{h1} "
          f"average) and fastest ({f0}-{f1}, {alt['high_ratio']:.2f} times): "
@@ -79,8 +80,10 @@ def alternative_band_narrative(alt: dict[str, Any], state_name: str) -> list[str
 def band_period_reading(by_period: list[dict[str, Any]]) -> str:
     """The second band sentence (decision 66), filled from the coverage-by-period table."""
     d = {tuple(c["origins"]): c["share_inside"] for c in by_period}
-    calm = [v for k, v in d.items() if k not in ((2005, 2010), (2011, 2015))]
-    return (f"Coverage was {d[(2005, 2010)]:.0%} at origins 2005-2010, the bust, and {d[(2011, 2015)]:.0%} at "
+    if BUST not in d or RECOVERY not in d:
+        raise ValueError(f"coverage_by_period needs the origins {BUST} and {RECOVERY}: the sentence names them")
+    calm = [v for k, v in d.items() if k not in (BUST, RECOVERY)]
+    return (f"Coverage was {d[BUST]:.0%} at origins 2005-2010, the bust, and {d[RECOVERY]:.0%} at "
             f"2011-2015, the recovery, against {min(calm):.0%} to {max(calm):.0%} in other periods; a band "
             "fitted on history does not foresee a turn in the market.")
 

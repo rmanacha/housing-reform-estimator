@@ -71,7 +71,7 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Checked 2026-11-03. The v2.0 KY file is empty, so nothing was ported. The url serves the section as a
+    notes: 'Checked 2026-11-03. The earlier prototype''s KY file is empty, so nothing was ported. The url serves the section as a
       PDF. The General Assembly''s own subject indexes (apps.legislature.ky.gov/record/{23RS,24RS,25RS,26RS}/4600.html,
       5100.html and 6480.html: Housing, Land Use, Planning and Zoning) list one bill under ''Local regulation of
       accessory dwelling units'' in each of 2025 and 2026 and none in 2023 or 2024: 2025 HB 576 (N. Kulkarni), last

@@ -93,9 +93,9 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Hearing-only law; zero by the gate. Changed from v2.0: per lot unknown to differs (the enacted text
+    notes: 'Hearing-only law; zero by the gate. Changed from the earlier prototype: per lot unknown to differs (the enacted text
       is now read: IC 36-7-4.3-3 requires a hearing, not ADUs); forms, size, parking unknown to differs. ''unit''
       = county, city, or town (IC 36-7-4.3-1). IC 36-7-4.3-3 also shows ''Amended by P.L.152-2026, SEC.498'' (technical
       corrections). Quote check caveat: iga.in.gov serves only a JavaScript shell to scripts; the checker needs
-      a browser, or the underlying file https://iga.in.gov/ic/2026/Title_36.html fetched from within the site. the v2.0 record''s
+      a browser, or the underlying file https://iga.in.gov/ic/2026/Title_36.html fetched from within the site. the earlier prototype record''s
       ''effective July 1, 2026'' for the act was not verified (enrolled PDF not read).'

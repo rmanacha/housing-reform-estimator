@@ -67,6 +67,10 @@ def joint_case(params: Params, run_fn: Callable[[Params], float], direction: str
                ids: tuple[str, ...] | list[str] = (), levels: dict[str, str] | None = None) -> dict[str, Any]:
     """``levels`` names the end each id takes (the scenario's joint case starts from the high or
     low assumption set); without it, each of ``ids`` takes the end its own tornado swing points to."""
+    if direction not in ("favorable", "unfavorable"):
+        raise ValueError(f"direction must be 'favorable' or 'unfavorable', not {direction!r}")
+    if levels is None and not ids:
+        raise ValueError("joint_case needs ids or levels: with neither it would return the all-mid value")
     if levels is None:
         levels = {}
         for b in tornado(params, run_fn, ids):

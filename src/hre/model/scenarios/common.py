@@ -151,7 +151,6 @@ def run_scenario(spec: Spec, state: StateInputs, params: Params, ctx: dict[str, 
                         spec.ramp_id)
     for cs in cases.values():
         cs["estimate_permits"] = {lv: cs["estimate"][lv] * conv[lv] for lv in LEVELS}
-        cs["can_add_to_baseline"] = True       # after conversion to permits
 
     run_fn = lambda p: evaluate(spec, state, p, ctx, share)["permits"]
     bars = tornado(params, run_fn, list(spec.ids) + list(spec.always), always=spec.always)

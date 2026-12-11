@@ -79,23 +79,23 @@ entries:
     next_check: "The 2026 totals."
 
   - id: baseline_rule_b_comparison
-    title: "The 20-year swing range (the earlier build's rule), side by side"
+    title: "The 20-year swing range from the team's earlier prototype, side by side"
     evidence_class: internal_historical_check
     place: "50 states and DC"
-    years: "the earlier build's 255 runs; and forecast origins 2016-2020"
+    years: "the earlier prototype's 255 runs; and forecast origins 2016-2020"
     outcome: "five-year permit totals inside the slowest-to-fastest range of each state's prior 20 years"
     unit: "runs inside, of 255"
     prediction: null
     actual: 181
     actual_text: "181 of 255 (71%); 87% on origins 2016-2020"
     result: not_a_test
-    result_text: "Reproduced exactly from the earlier build's design: 181 of 255 inside, 37 above, 37 below. It promises no fixed coverage, so it is shown beside the headline range rather than scored against a promise."
+    result_text: "Reproduced exactly from the earlier prototype's design: 181 of 255 inside, 37 above, 37 below. It promises no fixed coverage, so it is shown beside the headline range rather than scored against a promise."
     source: {title: "Baseline backtest, rule B", url: "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md"}
     independence: "A second way to draw the range on the same history."
     supports: "The trade-off between a wide range that rarely misses and a tight one that follows each state's own swings."
     does_not_support: "Choosing between them on one test window."
     next_check: "Both rules on the 2026 totals."
-    credit: "Rule from this tool's earlier build (Housing Reform Estimator v2.0); its counts reproduced in this repository."
+    credit: "Rule from the team's earlier prototype (October 2026); its counts reproduced in this repository."
 
   - id: adu_california_splits
     title: "ADU rates by home value, California city splits"
@@ -114,10 +114,10 @@ entries:
     supports: "The tier rates are stable across random halves of California."
     does_not_support: "Accuracy in other states, or how many ADUs a new law adds."
     next_check: "A frozen holdout outside California."
-    credit: "Split design from the earlier build (v2.0; 953 of 1,000 with Los Angeles in that version)."
+    credit: "Split design from the team's earlier prototype (953 of 1,000 with Los Angeles in that version)."
 
   - id: adu_seattle_v2
-    title: "Seattle ADU completions, the earlier build's frozen check"
+    title: "Seattle ADU completions, frozen in the team's earlier prototype"
     evidence_class: frozen_holdout
     place: "Seattle, Washington"
     years: "2023-2025"
@@ -128,13 +128,13 @@ entries:
     actual_text: "851, 845 and 945 (880 a year)"
     result: miss
     result_text: "Seattle completed more than twice the middle estimate in each of the three years, and above the high every year (pooled 2,641 against 619 to 1,931). A city with Seattle's program outruns California's typical rate; this miss is why the high set now takes Seattle's plateau in central metropolitan counties, so Seattle is a calibration source from then on."
-    frozen: {sha256: b2a1649b5bc2c74c018321279f90dc866d4b89e88bb16f1fd554ee654dbf4259, protocol: "the earlier build's archive (v2.0): validation/seattle_adu_2023_2025/protocol.json (not in this repository)", commit: null}
+    frozen: {sha256: b2a1649b5bc2c74c018321279f90dc866d4b89e88bb16f1fd554ee654dbf4259, protocol: "the archive of the team's earlier prototype: validation/seattle_adu_2023_2025/protocol.json (not in this repository)", commit: null}
     source: {title: "City of Seattle, detached ADU layer (and the attached ADU layer)", url: "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Detached_Accessory_Dwelling_Units_(DADUs)/FeatureServer/0"}
-    independence: "Seattle outcomes were unused in the earlier build's calibration; the geography, years, outcome, denominator and predictions were frozen and hashed before the counts were retrieved. A retrospective holdout chosen for convenience; it was not pre-registered as a forecast."
+    independence: "Seattle outcomes were unused in the earlier prototype's calibration; the geography, years, outcome, denominator and predictions were frozen and hashed before the counts were retrieved. A retrospective holdout chosen for convenience; it was not pre-registered as a forecast."
     supports: "An honest transfer miss for a strong local ADU program."
     does_not_support: "A causal law effect, a statewide increment over current law, or a single correction factor."
     next_check: "A frozen holdout in a place neither model has used (below)."
-    credit: "Designed, frozen and run in this tool's earlier build (Housing Reform Estimator v2.0, October 2026). That archive is not in this repository, so the hash is recorded as reported there."
+    credit: "Designed, frozen and run in the team's earlier prototype (October 2026). That archive is not in this repository, so the hash is recorded as reported there."
 
   - id: austin_adu_2023_2025
     title: "Austin ADU permits, frozen before the count was fetched"
@@ -150,7 +150,7 @@ entries:
     result_text: "A miss on the frozen rule: 117 permits a year against a range of 139 to 1,217. The first year, 2023 (247 permits), was inside the range at 0.63 times the middle; 2024 and 2025 fell far below it. The fall coincides with Austin's 2024 changes to its residential code, so the permit class frozen in advance may have stopped capturing ADUs; that has not been checked, and the score stands as frozen. A corrected outcome definition would be a new check; the frozen score stands."
     frozen: {sha256: a936174a1f8b321806c6fc648d6610a1ac82350c47db9a13e1d29db232fcfce9, protocol: "validation/austin_adu_2023_2025/protocol.json", commit: 199a9081213e283aaf4ed7bc89830772ce2ca935}
     source: {title: "City of Austin, Issued Construction Permits (public domain)", url: "https://data.austintexas.gov/Building-and-Development/Issued-Construction-Permits/3syk-w9eu"}
-    independence: "Austin was used in no ADU number in the model or in the earlier build. The place, years, outcome rule and prediction (the ADU scenario's own code on Austin's ACS detached homes and median value) were hashed and published before the counts were fetched; only the dataset's column names and category lists were read beforehand."
+    independence: "Austin was used in no ADU number in the model or in the team's earlier prototype. The place, years, outcome rule and prediction (the ADU scenario's own code on Austin's ACS detached homes and median value) were hashed and published before the counts were fetched; only the dataset's column names and category lists were read beforehand."
     supports: "An honest record that a California-rate benchmark sits above what one Texas city permitted, at least in the frozen permit class."
     does_not_support: "A conclusion about Texas, a causal effect of a state law, or a new rate; the outcome definition itself is in doubt for 2024 and 2025."
     next_check: "A second frozen check in Austin with a definition that follows the 2024 code (all new units on lots with an existing house), and one in another state."

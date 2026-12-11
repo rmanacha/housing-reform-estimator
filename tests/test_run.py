@@ -26,10 +26,12 @@ def test_validator_catches_problems(zz_state, params):
     r["baseline"]["outcome"] = "homes"
     r["baseline"]["state"]["low"] = 1e9
     r["scenarios"]["fees"] = {"benchmark": {"low": 1, "mid": 2, "high": 3, "outcome": "cost_response_proxy"},
-                              "increment": {"outcome": "cost_response_proxy", "can_add_to_baseline": True}}
+                              "increment": {"outcome": "cost_response_proxy", "can_add_to_baseline": True},
+                              "cases": {"no_change": {"outcome": "cost_response_proxy", "can_add_to_baseline": True}}}
     problems = " | ".join(validate_results(r))
     assert "outcome" in problems and "low <= mid <= high" in problems
-    assert "missing tornado" in problems and "can_add_to_baseline needs outcome 'permits'" in problems
+    assert "missing tornado" in problems and "scenarios.fees: can_add_to_baseline needs outcome 'permits'" in problems
+    assert "scenarios.fees.cases.no_change: can_add_to_baseline needs outcome 'permits'" in problems
 
 
 def test_unknown_and_future_scenarios(zz_state, params):

@@ -68,7 +68,7 @@ scenarios:
       Detached ADUs required on large lots since October 2026 are noted but do not meet the
       benchmark's form on most lots.
     human_review: {status: team_only, by: null, date: null}
-    notes: "Strength rule from decision 91; size status changed from the v2.0 record on re-check (decision 92)."
+    notes: "Strength rule from decision 91; size status changed from the earlier prototype's record on re-check (decision 92)."
 
   missing_middle:
     record:

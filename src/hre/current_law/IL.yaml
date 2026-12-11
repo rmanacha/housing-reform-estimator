@@ -72,7 +72,7 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Checked 2026-11-03. The v2.0 IL file is empty, so nothing was ported. Official bill pages on ilga.gov
+    notes: 'Checked 2026-11-03. The earlier prototype''s IL file is empty, so nothing was ported. Official bill pages on ilga.gov
       (read 2026-11-03): every Illinois ADU bill of the 104th General Assembly stopped before passing a chamber.
       HB 1709 (Buckner, Local Accessory Dwelling Unit Act): re-referred to Rules under Rule 19(a) on 2025-03-21,
       no action since. HB 1813 (Rita): House Housing Committee do pass 18-0 on 2025-03-20, held on second reading,

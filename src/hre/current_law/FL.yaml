@@ -83,8 +83,8 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Enabling only, zero by the gate. Changed from v2.0: forms, size, parking unknown to differs (enabling-only
-      law requires nothing). the v2.0 record URL was leg.state.fl.us over http; replaced with the flsenate.gov 2026
+    notes: 'Enabling only, zero by the gate. Changed from the earlier prototype: forms, size, parking unknown to differs (enabling-only
+      law requires nothing). the earlier prototype''s record URL was leg.state.fl.us over http; replaced with the flsenate.gov 2026
       statute page. Bill searches (flsenate.gov, phrase ''accessory dwelling'', current versions) for 2023 to 2026
       listed in the header comment; S.B. 48 (2026) page: https://www.flsenate.gov/Session/Bill/2026/48 ; H.B. 1389
       enrolled text checked for ''accessory dwelling'': none.'
