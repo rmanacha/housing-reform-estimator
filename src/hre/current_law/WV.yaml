@@ -117,8 +117,8 @@ scenarios:
       by: null
       date: null
     notes: 'Changed from the earlier prototype: section numbers 8-40 to 8-42 (redesignated per the bill history ''Code Affected''
-      list and the code site); size differs to supported_with_limits (75%/1,000 rule, same as Arizona''s decision
-      92 reading); in_effect_from 2027-01-01 per the brief (act effective 2026-06-04, conflicting rules invalid
+      list and the code site); size differs to supported_with_limits (75%/1,000 rule, read the same way as Arizona''s);
+      in_effect_from 2027-01-01 by the horizon rule (act effective 2026-06-04, conflicting rules invalid
       2027-01-01). Feature share 4 x 0.8001 / 4 = 0.80; coverage pending (municipalities only). Doubt worth a reviewer''s
       eye: 8-42-1(a) defines an ADU as a unit that ''complies with ... any applicable regulatory requirements'',
       which 8-42-1(d)(2)(C) says include ''Applicable zoning ordinances and conditions'', and 8-42-3(e)(1) says
