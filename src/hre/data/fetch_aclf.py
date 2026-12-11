@@ -21,11 +21,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from hre.data import CENSUS_LICENSE
 from hre.data.cache import fetch, raw_dir
 from hre.data.states import StateRef
 
 ACLF_BASE = "https://www2.census.gov/geo/pvs/addcountlisting"
-LICENSE = "U.S. Census Bureau, public domain (U.S. government work)"
+LICENSE = CENSUS_LICENSE
 # (folder, mmyyyy) in release order. Key form used everywhere else: "YYYY-MM".
 VINTAGES: tuple[tuple[str, str], ...] = (
     ("2020", "062022"),
@@ -73,16 +74,13 @@ def aclf_url(state: StateRef, folder: str, mmyyyy: str) -> str:
     return f"{ACLF_BASE}/{folder}/{aclf_filename(state, mmyyyy)}"
 
 
-def fetch_aclf(
-    state: StateRef, data_dir: Path | None = None, vintages: tuple[tuple[str, str], ...] = VINTAGES,
-    force: bool = False,
-) -> list[Path]:
+def fetch_aclf(state: StateRef, data_dir: Path | None = None, force: bool = False) -> list[Path]:
     notes = ("Block-level housing-unit counts from the Master Address File. From July 2023 on the "
              "published TOTAL HOUSING UNITS column sums to about twice the housing stock; see "
              "docs/DATA_PROVENANCE.md and hre validate --aclf. The July 2023 and 2024 files exclude "
              "transitory units.")
     out = []
-    for folder, mm in vintages:
+    for folder, mm in VINTAGES:
         out.append(fetch(aclf_url(state, folder, mm), aclf_path(state, mm, data_dir), source="aclf",
                          license=LICENSE, vintage=vintage_key(mm), notes=notes, force=force))
     return out
@@ -167,8 +165,8 @@ def ratio_table(aclf: dict[str, dict[str, int]], pep_by_year: dict[str, int]) ->
     return rows
 
 
-def doubling_check(rows: list[dict], low: float = RATIO_LOW, high: float = RATIO_HIGH) -> tuple[bool, str]:
-    """True when every vintage from DOUBLED_FROM on has ratio within [low, high].
+def doubling_check(rows: list[dict]) -> tuple[bool, str]:
+    """True when every vintage from DOUBLED_FROM on has ratio within [RATIO_LOW, RATIO_HIGH].
 
     Also requires at least one such vintage, and that the pre-2023 vintage (if
     present) is close to 1.0, so a state with a genuinely doubled stock cannot
@@ -178,7 +176,7 @@ def doubling_check(rows: list[dict], low: float = RATIO_LOW, high: float = RATIO
     earlier = [r for r in rows if r["vintage"] < DOUBLED_FROM]
     if not later:
         return False, "no vintage from July 2023 on"
-    bad = [r for r in later if r["ratio"] is None or not (low <= r["ratio"] <= high)]
+    bad = [r for r in later if r["ratio"] is None or not (RATIO_LOW <= r["ratio"] <= RATIO_HIGH)]
     if bad:
         return False, "ratio outside 2.0 +/- 0.05 for " + ", ".join(
             f"{r['vintage']} ({r['ratio']})" for r in bad)

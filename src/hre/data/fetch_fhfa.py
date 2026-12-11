@@ -37,8 +37,8 @@ def fetch_fhfa(data_dir: Path | None = None, force: bool = False) -> Path:
     )
 
 
-def load_fhfa(state_fips: str, data_dir: Path | None = None, years: tuple[str, ...] = YEARS) -> dict[str, dict[str, float]]:
-    """county fips -> {year: HPI} for one state, keeping only ``years`` with a numeric value."""
+def load_fhfa(state_fips: str, data_dir: Path | None = None) -> dict[str, dict[str, float]]:
+    """county fips -> {year: HPI} for one state, keeping only YEARS with a numeric value."""
     wb = openpyxl.load_workbook(fhfa_path(data_dir), read_only=True)
     ws = wb[wb.sheetnames[0]]
     out: dict[str, dict[str, float]] = {}
@@ -54,7 +54,7 @@ def load_fhfa(state_fips: str, data_dir: Path | None = None, years: tuple[str, .
         if not fips.startswith(state_fips):
             continue
         year = str(row[header["Year"]]).split(".")[0]
-        if year not in years:
+        if year not in YEARS:
             continue
         hpi = row[header["HPI"]]
         if isinstance(hpi, (int, float)):

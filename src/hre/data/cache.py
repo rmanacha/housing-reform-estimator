@@ -154,10 +154,7 @@ def fetch(
     license: str,
     vintage: str,
     notes: str | None = None,
-    params: dict[str, Any] | None = None,
     force: bool = False,
-    retries: int = 4,
-    timeout: tuple[float, float] = (15.0, 180.0),
 ) -> Path:
     """Download ``url`` to ``dest`` (streaming, retried, hashed) and record it.
 
@@ -181,11 +178,11 @@ def fetch(
     headers = {"User-Agent": user_agent()}
 
     def attempt() -> None:
-        net.download(url, part, params=params, headers=headers, timeout=timeout)
+        net.download(url, part, headers=headers, timeout=180.0)
         part.replace(dest)
 
     try:
-        net.with_retries(attempt, retries=retries)
+        net.with_retries(attempt)
     finally:
         part.unlink(missing_ok=True)
 
@@ -193,14 +190,7 @@ def fetch(
     return dest
 
 
-def get_json(
-    url: str,
-    *,
-    params: dict[str, Any] | None = None,
-    retries: int = 4,
-    timeout: tuple[float, float] = (15.0, 180.0),
-) -> Any:
+def get_json(url: str, *, params: dict[str, Any] | None = None) -> Any:
     """GET a JSON document with the same retry policy as :func:`fetch` (no caching)."""
     headers = {"User-Agent": user_agent()}
-    return net.with_retries(lambda: net.get_json(url, params=params, headers=headers, timeout=timeout),
-                            retries=retries)
+    return net.with_retries(lambda: net.get_json(url, params=params, headers=headers, timeout=180.0))

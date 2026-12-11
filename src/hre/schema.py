@@ -26,7 +26,6 @@ SCHEMA_VERSION = "3"  # 2: + state_permits_history (decision 69); 3: housing_uni
 METRO_ROLES = ("central", "outlying", "none")
 CBSA_TYPES = ("metropolitan", "micropolitan")
 PERMIT_KEYS = ("u1", "u2", "u34", "u5")
-PERMIT_YEARS = tuple(str(y) for y in range(2016, 2026))
 
 # Outcome labels (decision 30). Every number the engine returns carries exactly
 # one of these, so a permit is never silently added to a completed home.
@@ -103,12 +102,9 @@ class StateInputs:
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
-    def to_json(self, *, compact: bool = True) -> str:
+    def to_json(self) -> str:
         """Compact, sorted-keys JSON (stable diffs, small files)."""
-        d = self.to_dict()
-        if compact:
-            return json.dumps(d, sort_keys=True, separators=(",", ":"), allow_nan=False)
-        return json.dumps(d, sort_keys=True, indent=1, allow_nan=False)
+        return json.dumps(self.to_dict(), sort_keys=True, separators=(",", ":"), allow_nan=False)
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> StateInputs:

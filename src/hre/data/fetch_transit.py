@@ -53,13 +53,14 @@ def ntd_path(state_fips: str, data_dir: Path | None = None) -> Path:
     return (data_dir or raw_dir()) / "transit" / f"ntd_modes_{state_fips}.json"
 
 
-def bbox_for_counties(counties: list[dict], margin: float = 1.5) -> tuple[float, float, float, float]:
-    """(west, south, east, north) around the counties' internal points, widened by ``margin`` degrees.
+def bbox_for_counties(counties: list[dict]) -> tuple[float, float, float, float]:
+    """(west, south, east, north) around the counties' internal points, widened by 1.5 degrees.
 
     Internal points sit inside each county, so a margin wider than the largest
     county is needed; 1.5 degrees (about 100 miles) also pulls in stops just
     across the state line, which matter for a nearest-stop distance.
     """
+    margin = 1.5
     lats = [c["intpt_lat"] for c in counties]
     lons = [c["intpt_lon"] for c in counties]
     return (min(lons) - margin, min(lats) - margin, max(lons) + margin, max(lats) + margin)

@@ -67,12 +67,12 @@ def fetch_place_gazetteer(data_dir: Path | None = None) -> Path:
 
 def _detached(prefix: str, data_dir: Path | None) -> dict[str, int]:
     """GEO_ID -> B25024_E002 (detached single-family homes) for one summary-level prefix."""
-    rows = read_table("b25024", (prefix,), data_dir)
+    rows = read_table("b25024", prefix, data_dir)
     return {g: (v[1] or 0) for g, v in rows.items()}
 
 
 def _population(prefix: str, data_dir: Path | None) -> dict[str, int]:
-    rows = read_table("b01003", (prefix,), data_dir)
+    rows = read_table("b01003", prefix, data_dir)
     return {g: (v[0] or 0) for g, v in rows.items()}
 
 

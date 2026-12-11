@@ -361,9 +361,9 @@ def _norm(name: str) -> str:
     return re.sub(r"[-_.]+", "-", name).lower()
 
 
-def sbom_packages(path: Path = SBOM_PATH) -> list[dict[str, str]]:
+def sbom_packages() -> list[dict[str, str]]:
     """Every package in the stored SBOM: ecosystem, name, version, licence as GitHub concluded it."""
-    doc = json.loads(path.read_text(encoding="utf-8"))
+    doc = json.loads(SBOM_PATH.read_text(encoding="utf-8"))
     out = []
     for p in doc["packages"]:
         purl = next((r["referenceLocator"] for r in p.get("externalRefs") or []
@@ -388,9 +388,9 @@ def licence_for(pkg: dict[str, str]) -> tuple[str, str]:
     return pkg["licence"], ""
 
 
-def licence_problems(path: Path = SBOM_PATH) -> list[str]:
+def licence_problems() -> list[str]:
     bad = []
-    for pkg in sbom_packages(path):
+    for pkg in sbom_packages():
         lic, _ = licence_for(pkg)
         if not licence_tokens(lic) <= PERMISSIVE:
             bad.append(f"{pkg['ecosystem']}:{pkg['name']} {pkg['version']}: {lic}")
@@ -567,9 +567,8 @@ def write_all() -> list[str]:
     return changed
 
 
-def main(argv: list[str] | None = None) -> int:
-    argv = sys.argv[1:] if argv is None else argv
-    if "--check" in argv:
+def main() -> int:
+    if "--check" in sys.argv[1:]:
         found = problems()
         for line in found:
             print(line)

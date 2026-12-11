@@ -12,10 +12,11 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
+from hre.data import CENSUS_LICENSE
 from hre.data.cache import fetch, raw_dir
 
 CENPOP_BASE = "https://www2.census.gov/geo/docs/reference/cenpop2020/blkgrp"
-LICENSE = "U.S. Census Bureau, public domain (U.S. government work)"
+LICENSE = CENSUS_LICENSE
 VINTAGE = "2020 Census"
 
 

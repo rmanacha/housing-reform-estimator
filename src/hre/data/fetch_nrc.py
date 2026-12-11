@@ -24,6 +24,7 @@ from pathlib import Path
 
 import openpyxl
 
+from hre.data import CENSUS_LICENSE
 from hre.data.cache import fetch, raw_dir
 
 NRC_BASE = "https://www.census.gov/construction/nrc/xls"
@@ -32,7 +33,7 @@ FILES = {
     "completions_permit_areas": "comps_permits_cust.xlsx",
     "completions_all_areas": "comps_cust.xlsx",
 }
-LICENSE = "U.S. Census Bureau, public domain (U.S. government work)"
+LICENSE = CENSUS_LICENSE
 VINTAGE = "annual series through 2025, as posted 2026"
 RELATIONSHIPS_URL = "https://www.census.gov/construction/pdf/nrc_relationships.pdf"
 COLUMNS = ("total", "u1", "u24", "u5")   # United States columns B to E

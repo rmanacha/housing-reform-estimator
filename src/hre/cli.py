@@ -37,7 +37,7 @@ from typing import Annotated, Any
 
 import typer
 
-from hre.data.cache import load_dotenv
+from hre.data.cache import load_dotenv, sha256_of
 from hre.data.states import ALL_STATES, lookup
 
 app = typer.Typer(add_completion=False, no_args_is_help=True, help=__doc__)
@@ -146,7 +146,7 @@ def build(
         except MissingSource as e:
             typer.echo(str(e), err=True)
             raise typer.Exit(code=2) from e
-        if s.get("adapter") not in (None, "none"):
+        if s["adapter"] != "none":
             typer.echo(f"   parcel adapter: {s['adapter']}")
         typer.echo(f"{s['state']}: {s['counties']} counties, {s['block_groups']} block groups, "
                    f"{s['major_stops']} major stops, {s['bg_within_half_mile']} block groups within "
@@ -528,9 +528,8 @@ def _run_one(code: str, wanted: list[str], dest: Path, processed_dir: Path, data
         values = {**{pid: params.level_value(pid, lv) for pid, lv in user.get("level", {}).items()},
                   **user.get("set", {})}
         params = params.with_values(values)
-    digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
     input_sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
-    param_sha = digest(PARAMETERS_PATH)
+    param_sha = sha256_of(PARAMETERS_PATH)
     git_sha = _git_sha()
     user_key = json.dumps(user, sort_keys=True) if user else ""
     meta = {
@@ -552,7 +551,7 @@ def _run_one(code: str, wanted: list[str], dest: Path, processed_dir: Path, data
                        "entries": len(params.entries),
                        "levels": ("all mid unless a case says otherwise" if not user else
                                   "all mid unless a case says otherwise, except the user values in meta.overrides")},
-        "elasticities": {"path": "src/hre/assumptions/elasticities.yaml", "sha256": digest(ELASTICITIES_PATH)},
+        "elasticities": {"path": "src/hre/assumptions/elasticities.yaml", "sha256": sha256_of(ELASTICITIES_PATH)},
         "current_law": {"path": f"src/hre/current_law/{code}.yaml", "sha256": register_digest(code)},
     }
     law = {s: current_strength(code, s) for s in LAW_SCENARIOS}

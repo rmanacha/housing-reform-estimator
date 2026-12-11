@@ -49,19 +49,15 @@ def geos_path(data_dir: Path | None = None) -> Path:
     return acs_dir(data_dir) / GEOS_FILE
 
 
-def fetch_acs(
-    data_dir: Path | None = None, tables: tuple[str, ...] = ACS_TABLES, geos: bool = True,
-    force: bool = False,
-) -> list[Path]:
+def fetch_acs(data_dir: Path | None = None, tables: tuple[str, ...] = ACS_TABLES, force: bool = False) -> list[Path]:
     notes = ("Table-based 5-year summary files; block-group margins of error are large and are "
              "not stored; tracts and block groups are 2020 vintage; Connecticut in planning regions.")
     out = []
     for t in tables:
         out.append(fetch(f"{ACS_BASE}/data/5YRData/acsdt5y{ACS_YEAR}-{t}.dat", table_path(t, data_dir),
                          source="acs", license=LICENSE, vintage=VINTAGE, notes=notes, force=force))
-    if geos:
-        out.append(fetch(f"{ACS_BASE}/documentation/{GEOS_FILE}", geos_path(data_dir), source="acs",
-                         license=LICENSE, vintage=VINTAGE, notes=notes, force=force))
+    out.append(fetch(f"{ACS_BASE}/documentation/{GEOS_FILE}", geos_path(data_dir), source="acs",
+                     license=LICENSE, vintage=VINTAGE, notes=notes, force=force))
     return out
 
 
@@ -76,15 +72,15 @@ def _cell(s: str) -> int | None:
     return None if v <= _JAM_THRESHOLD else v
 
 
-def read_table(table: str, prefixes: tuple[str, ...], data_dir: Path | None = None) -> dict[str, list[int | None]]:
-    """GEO_ID -> list of estimates (E001, E002, ...) for rows whose GEO_ID starts with a prefix."""
+def read_table(table: str, prefix: str, data_dir: Path | None = None) -> dict[str, list[int | None]]:
+    """GEO_ID -> list of estimates (E001, E002, ...) for rows whose GEO_ID starts with ``prefix``."""
     path = table_path(table, data_dir)
     out: dict[str, list[int | None]] = {}
     with open(path, encoding="utf-8", errors="replace") as f:
         header = f.readline().rstrip("\n").split("|")
         est_idx = [i for i, h in enumerate(header) if h.endswith(tuple(f"_E{n:03d}" for n in range(1, 60)))]
         for line in f:
-            if not line.startswith(prefixes):
+            if not line.startswith(prefix):
                 continue
             parts = line.rstrip("\n").split("|")
             out[parts[0]] = [_cell(parts[i]) for i in est_idx]
@@ -123,7 +119,7 @@ def load_geo_fields(
 ) -> dict[str, dict[str, int | None]]:
     """geoid (digits after the prefix) -> schema fields, for one state and one summary level."""
     full_prefix = prefix + state_fips
-    per_table = {t: read_table(t, (full_prefix,), data_dir) for t in tables if table_path(t, data_dir).exists()}
+    per_table = {t: read_table(t, full_prefix, data_dir) for t in tables if table_path(t, data_dir).exists()}
     geoids = sorted({g for t in per_table.values() for g in t})
     out: dict[str, dict[str, int | None]] = {}
     for g in geoids:

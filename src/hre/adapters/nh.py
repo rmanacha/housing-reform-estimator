@@ -16,8 +16,6 @@ MANIFEST = "nh_granit"
 
 
 def fetch(adapter: Adapter, processed_dir: Path) -> Path:
-    if not adapter.enabled:
-        raise PermissionError(adapter.rules.get("disabled_reason", "New Hampshire adapter disabled"))
     r = adapter.rules
     counts = arcgis.grouped_counts(r["layer"], r["where"], r["group_by"])
     path = adapter.summary_path(processed_dir)

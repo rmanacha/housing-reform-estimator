@@ -18,7 +18,6 @@ committed (decision 74); ``tests/test_bundle.py`` fails when it was built from a
 from __future__ import annotations
 
 import datetime as dt
-import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -27,6 +26,8 @@ import yaml
 
 from hre.assumptions.loader import PARAMETERS_PATH, load_entries
 from hre.current_law.loader import HERE as LAW_DIR
+from hre.current_law.schema import DEFAULT_NOTE
+from hre.data.cache import sha256_of
 from hre.data.states import lookup
 from hre.model.drivers import NO_LLM_STATEMENT
 from hre.model.params import LEVELS
@@ -63,10 +64,10 @@ NOT_IN_MODEL = {"aclf": ("Downloaded and checked, then excluded: from July 2023 
                          "count reads about double the Census housing-unit estimates.")}
 
 
-def _sources(manifest_dir: Path = MANIFESTS) -> list[dict[str, Any]]:
+def _sources() -> list[dict[str, Any]]:
     """One row per manifest: what the data sources page shows (no file contents, no data)."""
     rows = []
-    for p in sorted(manifest_dir.glob("*.json")):
+    for p in sorted(MANIFESTS.glob("*.json")):
         m = json.loads(p.read_text(encoding="utf-8"))
         files = m.get("files", {}) or {}
         title, vintage_key = SOURCE_TITLES.get(p.stem, (p.stem, None))
@@ -119,8 +120,7 @@ def registers() -> dict[str, Any]:
     return {
         "assumptions": list(load_entries().values()),
         "current_law": laws,
-        "current_law_default": "States and scenarios with no file default to current strength 0: "
-                               "\"No statewide law found; local permissions unverified.\"",
+        "current_law_default": f"States and scenarios with no file default to current strength 0: \"{DEFAULT_NOTE}\"",
         "validation_ledger": ledger.for_export(),
         "sources": _sources(),
     }
@@ -151,7 +151,7 @@ def export_bundle(results_dir: Path, out_dir: Path) -> dict[str, Any]:
         "run_dates": sorted({m["run_date"] for m in metas}),
         "git_shas": sorted({m["git_sha"] for m in metas}),
         "input_schema_versions": sorted({str(m.get("schema_version")) for m in metas}),
-        "parameters_sha256": hashlib.sha256(PARAMETERS_PATH.read_bytes()).hexdigest(),
+        "parameters_sha256": sha256_of(PARAMETERS_PATH),
         "vintages": metas[0]["vintages"],
         "no_llm": NO_LLM_STATEMENT,
     }

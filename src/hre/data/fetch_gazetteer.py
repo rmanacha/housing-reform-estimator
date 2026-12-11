@@ -12,6 +12,7 @@ import unicodedata
 import zipfile
 from pathlib import Path
 
+from hre.data import CENSUS_LICENSE
 from hre.data.cache import fetch, raw_dir
 
 GAZ_YEAR = "2025"
@@ -19,7 +20,7 @@ GAZ_URL = (
     "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/"
     f"{GAZ_YEAR}_Gazetteer/{GAZ_YEAR}_Gaz_counties_national.zip"
 )
-LICENSE = "U.S. Census Bureau, public domain (U.S. government work)"
+LICENSE = CENSUS_LICENSE
 NOTES = ("County names, land area (sq mi) and internal points; used as the county index every other "
          "source is joined to by FIPS. The place file's land area is used only for the upper bound on "
          "homes near a downtown in the current-law coverage check.")

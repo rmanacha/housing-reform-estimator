@@ -24,11 +24,12 @@ import csv
 import io
 from pathlib import Path
 
+from hre.data import CENSUS_LICENSE
 from hre.data.cache import fetch, raw_dir
 from hre.schema import PERMIT_KEYS
 
 BPS_BASE = "https://www2.census.gov/econ/bps"
-LICENSE = "U.S. Census Bureau, public domain (U.S. government work); no license statement published"
+LICENSE = CENSUS_LICENSE + "; no license statement published"
 COUNTY_YEARS = tuple(range(2016, 2026))
 STATE_YEARS = tuple(range(1980, 2026))  # 1980s needed for the 20-year swing band (decision 69)
 VINTAGE = "annual files as posted 2026 (2025 posted 2026-05-14)"

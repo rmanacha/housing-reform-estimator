@@ -73,7 +73,7 @@ def test_fetch_404_raises_without_retry_loop(local_server, dirs):
 
     with pytest.raises(HTTPError, match="404"):
         cache.fetch(f"{base}/missing.txt", raw / "demo" / "missing.txt", source="demo",
-                    license="x", vintage="1", retries=1)
+                    license="x", vintage="1")
     assert not (raw / "demo" / "missing.txt").exists()
 
 

@@ -23,11 +23,12 @@ import csv
 from collections import defaultdict
 from pathlib import Path
 
+from hre.data import CENSUS_LICENSE
 from hre.data.cache import fetch, raw_dir
 
 CT_FIPS = "09"
 XWALK_URL = "https://www2.census.gov/geo/docs/maps-data/data/rel2022/acs22_cousub22_blkgrp20_st09.txt"
-LICENSE = "U.S. Census Bureau, public domain (U.S. government work)"
+LICENSE = CENSUS_LICENSE
 VINTAGE = "2022 county subdivisions to 2020 block groups (ACS 2022 relationship files)"
 
 

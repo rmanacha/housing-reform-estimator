@@ -13,6 +13,7 @@ from pathlib import Path
 
 import openpyxl
 
+from hre.data import CENSUS_LICENSE
 from hre.data.cache import fetch, raw_dir
 from hre.data.fetch_gazetteer import normalize_name
 
@@ -20,7 +21,7 @@ PEP_URL = (
     "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/housing/totals/"
     "CO-EST2025-HU.xlsx"
 )
-LICENSE = "U.S. Census Bureau, public domain (U.S. government work)"
+LICENSE = CENSUS_LICENSE
 VINTAGE = "2025 (Vintage 2025 estimates, July 1 2020 to July 1 2025)"
 APRIL_2020_KEY = "2020-04"   # the April 1 2020 estimates base (2020 Census count, adjusted)
 

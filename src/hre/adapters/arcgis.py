@@ -16,18 +16,17 @@ from hre.data import net
 from hre.data.cache import user_agent
 
 
-def grouped_counts(layer_url: str, where: str, group_by: str, count_field: str = "OBJECTID",
-                   timeout: float = 120.0) -> dict[str, int]:
+def grouped_counts(layer_url: str, where: str, group_by: str) -> dict[str, int]:
     params = {
         "where": where,
         "groupByFieldsForStatistics": group_by,
-        "outStatistics": json.dumps([{"statisticType": "count", "onStatisticField": count_field,
+        "outStatistics": json.dumps([{"statisticType": "count", "onStatisticField": "OBJECTID",
                                       "outStatisticFieldName": "n"}]),
         "returnGeometry": "false",
         "f": "json",
     }
     d: dict[str, Any] = net.get_json(layer_url.rstrip("/") + "/query", params=params,
-                                     headers={"User-Agent": user_agent()}, timeout=timeout)
+                                     headers={"User-Agent": user_agent()}, timeout=120.0)
     if "error" in d:
         raise RuntimeError(f"ArcGIS query failed: {d['error']}")
     out: dict[str, int] = {}
@@ -44,13 +43,13 @@ def query_text(layer_url: str, where: str, group_by: str) -> str:
     return f"{layer_url}/query: count of features where {where}, grouped by {group_by}"
 
 
-def count(layer_url: str, where: str, distinct_field: str | None = None, timeout: float = 300.0) -> int:
+def count(layer_url: str, where: str, distinct_field: str | None = None) -> int:
     """One number: features matching ``where``, or distinct values of ``distinct_field`` among them."""
     params = {"where": where, "returnCountOnly": "true", "returnGeometry": "false", "f": "json"}
     if distinct_field:
         params.update({"outFields": distinct_field, "returnDistinctValues": "true"})
     d: dict[str, Any] = net.get_json(layer_url.rstrip("/") + "/query", params=params,
-                                     headers={"User-Agent": user_agent()}, timeout=timeout)
+                                     headers={"User-Agent": user_agent()}, timeout=300.0)
     if "error" in d or "count" not in d:
         raise RuntimeError(f"ArcGIS count failed: {d.get('error', d)}")
     return int(d["count"])

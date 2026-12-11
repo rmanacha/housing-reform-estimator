@@ -20,7 +20,6 @@ import functools
 import http.client
 import http.cookiejar
 import json
-import socket
 import ssl
 import time
 import urllib.error
@@ -48,7 +47,7 @@ class HTTPError(OSError):
 
 # Network failures worth retrying (a refused or reset connection, DNS, TLS, a timeout).
 TRANSIENT: tuple[type[BaseException], ...] = (urllib.error.URLError, ConnectionError, TimeoutError,
-                                              socket.timeout, ssl.SSLError, http.client.HTTPException)
+                                              ssl.SSLError, http.client.HTTPException)
 # Everything a GET in this module can raise for a reason outside our code.
 ERRORS: tuple[type[BaseException], ...] = (HTTPError, *TRANSIENT)
 
@@ -65,47 +64,40 @@ def ssl_context() -> ssl.SSLContext:
     return ctx
 
 
-def _timeout(timeout: float | tuple[float, float]) -> float:
-    """urllib takes one socket timeout; a (connect, read) pair uses the longer read value."""
-    return float(max(timeout)) if isinstance(timeout, tuple) else float(timeout)
-
-
 def build_url(url: str, params: dict[str, Any] | None = None) -> str:
     if not params:
         return url
     return url + ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
 
 
-def _open(url: str, params: dict[str, Any] | None, headers: dict[str, str] | None,
-          timeout: float | tuple[float, float]) -> Any:
+def _open(url: str, params: dict[str, Any] | None, headers: dict[str, str] | None, timeout: float) -> Any:
     req = urllib.request.Request(build_url(url, params), headers={"Accept": "*/*", **(headers or {})},
                                  method="GET")
     # A cookie jar per request, as a browser keeps one across the redirects of one page.
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()),
                                          urllib.request.HTTPSHandler(context=ssl_context()))
     try:
-        return opener.open(req, timeout=_timeout(timeout))
+        return opener.open(req, timeout=timeout)
     except urllib.error.HTTPError as e:
         e.close()
         raise HTTPError(e.code, url) from None
 
 
 def get_bytes(url: str, *, params: dict[str, Any] | None = None, headers: dict[str, str] | None = None,
-              timeout: float | tuple[float, float] = 60.0) -> bytes:
+              timeout: float = 60.0) -> bytes:
     with _open(url, params, headers, timeout) as resp:
         return resp.read()
 
 
 def get_json(url: str, *, params: dict[str, Any] | None = None, headers: dict[str, str] | None = None,
-             timeout: float | tuple[float, float] = 60.0) -> Any:
+             timeout: float = 60.0) -> Any:
     h = {"Accept": "application/json", **(headers or {})}
     return json.loads(get_bytes(url, params=params, headers=h, timeout=timeout))
 
 
-def download(url: str, dest: Path, *, params: dict[str, Any] | None = None,
-             headers: dict[str, str] | None = None, timeout: float | tuple[float, float] = 180.0) -> None:
+def download(url: str, dest: Path, *, headers: dict[str, str] | None = None, timeout: float = 180.0) -> None:
     """Stream ``url`` into ``dest`` in 1 MB chunks (the caller renames a partial file into place)."""
-    with _open(url, params, headers, timeout) as resp, open(dest, "wb") as f:
+    with _open(url, None, headers, timeout) as resp, open(dest, "wb") as f:
         while chunk := resp.read(CHUNK):
             f.write(chunk)
 
