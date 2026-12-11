@@ -44,7 +44,7 @@ Each link restores the exact view, so it can go in an email or a hearing memo. T
 
 ## Command contract
 
-These commands work from a clean checkout (`docs/evidence/fresh_clone_2026-11.md` has a timed run from an empty folder with empty caches).
+These commands work from a clean checkout (`docs/evidence/fresh_clone_2026-12.md` has a timed run from an empty folder with empty caches, 48 seconds on 2026-12-11; the November run is beside it).
 
 | Step | Command | What it does |
 | ---- | ------- | ------------ |
@@ -82,7 +82,7 @@ The submission documents:
 
 Methods, one note per part of the model: [baseline](docs/methods/baseline.md); [ADUs](docs/methods/adu.md), [missing middle](docs/methods/missing_middle.md), [transit-oriented density](docs/methods/tod.md), [parking](docs/methods/parking.md), [fees](docs/methods/fees.md) and the [combined package](docs/methods/combined.md); [builder response](docs/methods/builder_response.md); [ADU value tiers](docs/methods/tiers.md); [cases](docs/methods/cases.md); [sensitivity](docs/methods/sensitivity.md); [current law](docs/methods/current_law.md); [parcel adapters](docs/methods/adapters.md); [transit proximity](docs/methods/transit.md); the [input schema](docs/methods/schema.md) and [results schema](docs/methods/results_schema.md); the full [assumption register](docs/methods/register.md); [the website](docs/methods/ui.md).
 
-Evidence: [baseline backtest](docs/evidence/baseline_backtest.md), [ADU tiers and city splits](docs/evidence/adu_tiers.md), [completions per permit](docs/evidence/completions_per_permit.md), [results overview](docs/evidence/results_overview.md), [current-law quotes](docs/evidence/current_law_quotes.md) and [coverage](docs/evidence/current_law_coverage.md), the [review checklist for Utah, New Hampshire and Arizona](docs/evidence/current_law_review_ut_nh_az.md), the [validation ledger](docs/evidence/validation.md), the [Address Count Listing File check](docs/evidence/aclf_ratio_check_all_states.md), [security gates](docs/evidence/security_gates.md), the [fresh-clone run](docs/evidence/fresh_clone_2026-11.md), [page counts](docs/evidence/page_counts.json) and the [usability check form](docs/evidence/usability_check.md).
+Evidence: [baseline backtest](docs/evidence/baseline_backtest.md), [ADU tiers and city splits](docs/evidence/adu_tiers.md), [completions per permit](docs/evidence/completions_per_permit.md), [results overview](docs/evidence/results_overview.md), [current-law quotes](docs/evidence/current_law_quotes.md) and [coverage](docs/evidence/current_law_coverage.md), the [review checklist for Utah, New Hampshire and Arizona](docs/evidence/current_law_review_ut_nh_az.md), the [validation ledger](docs/evidence/validation.md), the [Address Count Listing File check](docs/evidence/aclf_ratio_check_all_states.md), [security gates](docs/evidence/security_gates.md), the [fresh-clone run](docs/evidence/fresh_clone_2026-12.md), [page counts](docs/evidence/page_counts.json) and the [usability check form](docs/evidence/usability_check.md).
 
 ## Data
 
