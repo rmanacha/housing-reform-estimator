@@ -250,7 +250,7 @@ New Hampshire, worked through at the middle set (numbers from `web/public/result
 
 - **ADUs.** 410,440 detached homes. Nine counties fall in California's lowest home-value tier (0.062% of detached homes add an ADU each year) and Rockingham in the second (0.159%). Five years gives a benchmark of 1,707 completed ADUs. New Hampshire's law already gives three of the four benchmark features, so 25% is new; with the phase-in that is 235 ADUs, or 277 permits at 1.18 permits per completed ADU.
 - **Missing middle.** 190,319 detached homes in the two central metropolitan counties × 80% on single-family-only lots × Portland's 0.1705% a year × 0.9 for the building-code cost of three or more units × 5 = 1,168 net permits. Home values below Portland's scale it to 1,035 permits. No state law covers it.
-- **Transit density.** 6,371 homes within half a mile of a rail or ferry stop × 0.0117% a year × 5 is about 4 homes, or 3 permits. New Hampshire has very little housing near rail.
+- **Transit density.** 6,371 homes within half a mile of a rail or ferry stop × 0.0117% a year × 5 is about 4 homes; home values below Los Angeles's scale that to about 2.4 homes, or 3 permits. New Hampshire has very little housing near rail.
 - **Parking.** 7,260 baseline apartment permits. In Hillsborough the metro's codes require 1.8 spaces a home; 21% of them would go unbuilt at $52,000 each, a saving of 3.7% of a new home's price, and 0.75 × 3.7% of 2,205 permits is 61. The state sums to 157, and New Hampshire's 2025 cap of one space a home has already done 43% of it, leaving 90 permits.
 - **Fees.** A $25,000 cut is 4.7% of a new Hillsborough home; × 0.75 × its 4,810 baseline permits ≈ 171. The state sums to 934 permits. The register keeps a variant with the typical actual fee ($13,627, so a $6,814 cut), which gives 254.
 
@@ -264,7 +264,7 @@ Legislators ask what happens if a bill does all of it. No study has measured the
 
 ## How the method is checked
 
-**Tests.** More than 300 automated Python tests and 30 website tests run on every push (`make test`, `make test-web`). They recompute hand-worked examples (New Hampshire's fee estimate reproduces the 842 in a teammate's independent prototype from the same inputs), check every register entry for a source and locator, recompute every current-law strength from its features, and fail if the committed bundle is older than the code that makes it.
+**Tests.** More than 300 automated Python tests and 50 website tests run on every push (`make test`, `make test-web`). They recompute hand-worked examples (New Hampshire's fee estimate reproduces the 842 in a teammate's independent prototype from the same inputs), check every register entry for a source and locator, recompute every current-law strength from its features, and fail if the committed bundle is older than the code that makes it.
 
 **The validation ledger.** Every check of the model is recorded with its evidence class, the prediction, the outcome and what it does and does not show. Calibration sources are labeled as calibration, because a number can't also test the place it came from. Hits and misses stay in the ledger; no parameter was changed after a check.
 
@@ -288,7 +288,7 @@ Legislators ask what happens if a bill does all of it. No study has measured the
 Totals: 1 hit, 5 miss, 1 pending, 6 not a test.
 <!-- END generated:validation-ledger -->
 
-**Frozen checks.** For a frozen check, the place, years, outcome rule and the model's range are written to `validation/<check>/protocol.json`, its SHA-256 is committed and pushed, and only then is the outcome fetched. Austin's ADU permits were frozen this way (a miss: 117 a year against a range of 139 to 1,217). Every state's 2026 permits were frozen on 2026-11-03, before any 2026 total existed; the Census publishes them in 2027. Austin's push and fetch fell inside one minute, so its order rests on the session record. The rule now is to wait for CI to finish on the commit that holds the hash, and to record that run in the result file, before fetching.
+**Frozen checks.** For a frozen check, the place, years, outcome rule and the model's range are written to `validation/<check>/protocol.json`, its SHA-256 is committed and pushed, and only then is the outcome fetched. Austin's ADU permits were frozen this way (a miss: 117 a year against a range of 139 to 1,217). Every state's 2026 permits were frozen on 2026-11-03, before any 2026 total existed; the Census publishes them in 2027. Austin's push and fetch fell inside one minute, so its order rests on the team's own record of that minute. The rule now is to wait for CI to finish on the commit that holds the hash, and to record that run in the result file, before fetching.
 
 # Limitations and Known Edge Cases
 

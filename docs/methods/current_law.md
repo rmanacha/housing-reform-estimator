@@ -106,7 +106,9 @@ the stored `coverage.share`. The keys (all in `src/hre/current_law/coverage.py`)
 | `county_in_effect_from` | counties the law reaches only later count their share of 2026-2030 | WA |
 | `exclude_places`, `exclude_subdivisions` | named cities, or towns that opted out | MA (Boston), NC (coastal cities); CT (115 towns) |
 | `exclude_tribal` | homes on tribal land | AZ, NV, CT |
-| `near_downtown_miles` | upper bound for a rule that reaches only land near downtown | AZ middle housing | Places are Census places; a "CDP" is unincorporated and counts
+| `near_downtown_miles` | upper bound for a rule that reaches only land near downtown | AZ middle housing |
+
+Places are Census places; a "CDP" is unincorporated and counts
 with the areas outside cities. When a statute uses the decennial census for its threshold (Arizona,
 A.R.S. 1-215), the ACS 2020-2024 set of places is compared with the 2020 Census set in the basis
 text. A rule that reaches only the area near each downtown is an upper bound: a circle of radius

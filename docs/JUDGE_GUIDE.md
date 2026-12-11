@@ -23,7 +23,7 @@ Where each part of the challenge is answered: a file in this repository, a secti
 | Modular, documented code | `src/hre/data` (one fetcher per source), `build`, `model` (engine and one module per reform), `current_law`, `adapters`, `validation`; [docs/methods/](methods/) |
 | Clear data requirements; alternative data can plug in | [Input schema](methods/schema.md) (every field of the per-state input file); [parcel adapters](methods/adapters.md), "Adding a state in under an hour"; the blank current-law form `src/hre/current_law/_template.yaml`; any assumption value through `hre run --set` |
 | Assumptions kept apart from mechanics | All values in `src/hre/assumptions/parameters.yaml`; the engine reads them by id, and `tests/test_register.py` fails if code uses a value the register lacks |
-| Tests that go past the minimum | More than 300 Python tests and 30 website tests: hand-worked examples, golden results for every state, every current-law strength recomputed, the page's arithmetic checked against the engine to one part in a billion, the bundle checked against the code that made it |
+| Tests that go past the minimum | More than 300 Python tests and 50 website tests: hand-worked examples, golden results for every state, every current-law strength recomputed, the page's arithmetic checked against the engine to one part in a billion, the bundle checked against the code that made it |
 | One-command setup, and CI | `make setup`, `make test`, `make run` ([README](../README.md), "Command contract"); [.github/workflows/ci.yml](../.github/workflows/ci.yml); a timed run from an empty folder, [docs/evidence/fresh_clone_2026-11.md](evidence/fresh_clone_2026-11.md) |
 | Pinned, current dependencies with no open vulnerability | `uv.lock`, `web/package-lock.json`; [docs/evidence/security_gates.md](evidence/security_gates.md) (no advisory for any of the 116 pinned versions; every Dependabot item resolved); the [SBOM](sbom/sbom.spdx.json) |
 
@@ -32,7 +32,7 @@ Where each part of the challenge is answered: a file in this repository, a secti
 | What a judge looks for | Where it is answered |
 |---|---|
 | A clear interface | The website reads in two tiers, in the Community Solutions design system (the same header on every page, one headline and one rule per section, Sand and Navy fields). The [state page](https://rmanacha.github.io/housing-reform-estimator/#/explore?st=NH), written for a reader with no training: the baseline, one chart of the five reforms in permits with a plain line under each bar, what moves the numbers, what the tool cannot say; the [reform page](https://rmanacha.github.io/housing-reform-estimator/#/scenario?st=NH&sc=adu) behind each bar's "How we got this number" holds the arithmetic, the law check with its quotes and the controls; the [five-stop tour](https://rmanacha.github.io/housing-reform-estimator/#/explore?st=NH&tour=1) (about three minutes) walks both |
-| Easy comparison of scenarios | The ranked chart on the state page (five bars in permits over 2026-2030 on one scale, the range as a line, one small line when the order flips between assumption sets, "All five together" with its overlap rule one click away); the [one-page brief](https://rmanacha.github.io/housing-reform-estimator/#/brief?st=NH); the Policy Scenario Comparison |
+| Easy comparison of scenarios | The ranked chart on the state page (five bars in permits over 2026-2030 on one scale, the range as a paler band behind each bar, one small line when the order flips between assumption sets, "All five together" with a link to its overlap rule); the [one-page brief](https://rmanacha.github.io/housing-reform-estimator/#/brief?st=NH); the Policy Scenario Comparison |
 | Clear labels, instructions and outputs | Every number carries its outcome label; CSV and JSON downloads with an outcome column; [the website note](methods/ui.md) |
 | Fast and stable | A static site with no server and no model in the browser; phone width supported; the equality test in `make test-web` |
 | Plain-language terms | The glossary beside each term and on the [Methods and limits page](https://rmanacha.github.io/housing-reform-estimator/#/methods); [docs/GLOSSARY.md](GLOSSARY.md) |
@@ -66,7 +66,7 @@ Where each part of the challenge is answered: a file in this repository, a secti
 | Frozen check: Austin ADU permits, 2023-2025 | `validation/austin_adu_2023_2025/`: `protocol.json`, its SHA-256 in `protocol.sha256` (`a936174a1f8b321806c6fc648d6610a1ac82350c47db9a13e1d29db232fcfce9`, committed in `199a908`), and `result.json` (a miss: 117 permits a year against 139 to 1,217) |
 | Frozen check: every state's 2026 permits | `validation/bps_2026_states/`: `protocol.json` and its SHA-256 (`d54a5013e7fb771f87e978a94f70cc636023bb77b339d476c7208cb40ccf85fc`, committed in `199a908`); pending until the Census posts the 2026 file in 2027 |
 | Frozen check: Seattle ADU completions (the earlier build's frozen check) | The hash as reported, `b2a1649b5bc2c74c018321279f90dc866d4b89e88bb16f1fd554ee654dbf4259`; the protocol lives in the earlier build's archive, which isn't in this repository |
-| The push-then-fetch rule | A frozen check is scored only after CI has finished on the commit holding its protocol hash, and the result records that run. Austin's protocol was committed, pushed and its outcome fetched inside one minute (commit 00:54:54 UTC, CI start 00:55:00 on 2026-11-04), so its order rests on the session record; the 2026 check follows the rule |
+| The push-then-fetch rule | A frozen check is scored only after CI has finished on the commit holding its protocol hash, and the result records that run. Austin's protocol was committed, pushed and its outcome fetched inside one minute (commit 00:54:54 UTC, CI start 00:55:00 on 2026-11-04), so its order rests on the team's own record of that minute; the 2026 check follows the rule |
 | The validation ledger | `validation/ledger.yaml`, [docs/evidence/validation.md](evidence/validation.md), the [Validation page](https://rmanacha.github.io/housing-reform-estimator/#/validation): 13 checks with evidence classes, 1 hit, 5 misses, 1 pending |
 | The Census housing-unit estimates panel | Beside every baseline on Explore (net change in homes since April 2020; never added to the forecast, because the estimates are partly built from the same permits) |
 | Address Count Listing Files, excluded | [docs/evidence/aclf_ratio_check_all_states.md](evidence/aclf_ratio_check_all_states.md) (the published totals run 1.89 to 2.11 times the housing stock from July 2023); Data Provenance, "Excluded Sources"; `make validate-aclf` reruns it |
@@ -74,7 +74,7 @@ Where each part of the challenge is answered: a file in this repository, a secti
 
 ## Submission checklist
 
-Status on 2026-11-04. `make check` re-verifies every automated item; `make check STRICT=1` is the final run before submitting.
+Status on 2026-12-11. `make check` re-verifies every automated item; `make check STRICT=1` is the final run before submitting.
 
 Eligibility gates:
 
@@ -90,9 +90,9 @@ Eligibility gates:
 Deliverables:
 
 - [x] Interactive tool, working (`make run`, Docker)
-- [ ] Interactive tool at its public address (the owner turns on GitHub Pages)
-- [ ] Slide deck, 30 slides or fewer, PDF (next phase)
-- [ ] Demo video, 5 minutes, viewable without an account (next phase)
+- [x] Interactive tool at its public address: https://rmanacha.github.io/housing-reform-estimator/
+- [ ] Slide deck, 30 slides or fewer, PDF (not yet made)
+- [ ] Demo video, 5 minutes, viewable without an account (not yet made)
 - [x] Model & Assumptions Overview, 25 pages or fewer (21)
 - [x] Source code in a public repository
 - [x] Policy Scenario Comparison, 4 pages or fewer (4)
@@ -103,4 +103,4 @@ Scope and disclosures:
 - [x] Fee scenario at $50,000 a home cut by 50%
 - [x] Data provenance documented
 - [x] AI tools, models, services and dependencies disclosed
-- [x] Every current-law record states its review status (quotes checked against the statute's page; the feature reading is the team's own and no lawyer has checked it; the 15 signatures were skipped, `make check` enforces the statement)
+- [x] Every current-law record states its review status (quotes checked against the statute's page; the feature reading is the team's own and no lawyer has checked it; the planned sign-off of the 15 Utah, New Hampshire and Arizona records by a policy teammate was skipped; `make check` enforces the statement)

@@ -90,11 +90,11 @@ The register rates the evidence behind every one of these ranges as low confiden
 
 # Which Assumptions Matter Most
 
-**One number flips the top of every ranking: the builder response.** It is the share by which five years of building rises when the cost of a new home falls 1%. At zero, the parking and fee estimates vanish and missing middle comes first in all three states. At its high end (2.84%), fees lead everywhere. The middle (0.75%) comes from one study of construction and prices; the evidence doesn't settle it, and you should say so out loud when quoting a fee or parking number.
+**One number flips the top of every ranking: the builder response.** It is the share by which five years of building rises when the cost of a new home falls 1%. At zero, the parking and fee estimates vanish and missing middle comes first in all three states. At its high end (2.84%), fees lead everywhere. The middle (0.75%) comes from one study of construction and prices; the evidence doesn't settle it, and say so when quoting a fee or parking number.
 
 **Missing middle rests on one city's first year.** Set the rate to zero (the low set's stress case) and missing middle drops to last; at Portland's gross ceiling it leads in all three states.
 
-**Current law is the third lever, and the easiest one for a legislator to check.** The increment scales with the share of the reform not yet in law, so a wrong reading of a statute moves the answer one for one. If Utah's ADU law covered nothing, its ADU increment would double. Each statute reading is in the state's file with a quote and link; the reading is the team's own; no lawyer has checked it and no policy specialist signed it.
+**Current law is the third lever, and the one a legislator can check unaided.** The increment scales with the share of the reform not yet in law, so a wrong reading of a statute moves the answer one for one. If Utah's ADU law covered nothing, its ADU increment would double. Each statute reading is in the state's file with a quote and link; the reading is the team's own; no lawyer has checked it and no policy specialist signed it.
 
 Every change that reorders the top two reforms in at least one state. Each cell names the new first and second; "same" means the top two don't change:
 

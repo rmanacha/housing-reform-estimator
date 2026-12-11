@@ -360,7 +360,7 @@ def notes() -> list[Item]:
     return [
         Item("NOTE", "Usability check", "recorded" if ran else "not yet run (docs/evidence/usability_check.md)"),
         Item("NOTE", "Pennsylvania ADU bill", f"PA.yaml last checked {pa_date}; recheck the statute before submitting"),
-        Item("NOTE", "Deck and demo video", "made in the next phase; not checked here"),
+        Item("NOTE", "Deck and demo video", "separate deliverables; not checked here"),
     ]
 
 

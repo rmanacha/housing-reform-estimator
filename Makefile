@@ -73,7 +73,7 @@ docs:    ## Rewrite every generated table in the docs from its source (register,
 check:   ## The submission checklist item by item (STRICT=1 for the submission run: pending items fail)
 	uv run python scripts/check_submission.py $(if $(STRICT),--strict,)
 
-sbom:    ## Save GitHub's SBOM (the "Export SBOM" document) -> docs/sbom/sbom.spdx.json (network; after CI's dependency-graph job)
+sbom:    ## Save GitHub's SBOM (the "Export SBOM" document) -> docs/sbom/sbom.spdx.json (network; after GitHub's dependency graph has taken the push)
 	uv run python scripts/fetch_sbom.py
 
 pages:   ## Print the two page-limited docs to PDF (Chrome) and store the counts -> docs/evidence/page_counts.json

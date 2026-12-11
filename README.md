@@ -7,7 +7,7 @@ If your state passed one of five housing reforms, how many more homes would get 
 The five reforms, as the challenge defines them:
 
 - **ADUs by right**: any homeowner can add a small second home on their lot (a backyard cottage, a garage apartment).
-- **Missing middle**: two to four homes on lots where only one house is allowed today.
+- **Missing middle**: two to six homes on lots where only one house is allowed today (the estimate counts two to four).
 - **Transit-oriented density**: taller, denser buildings near train stations.
 - **No parking minimums**: new homes no longer have to come with a set number of parking spaces.
 - **Fees cut in half**: the fees a locality charges per new home ($50,000 in the challenge's setup) are halved.
@@ -18,7 +18,7 @@ Then one bar per reform, ranked, with how many more homes it would get permitted
 
 Current law works like a dimmer switch. New Hampshire's ADU law already has three of the four features of the benchmark reform, so only a quarter of it would be new; the line under the bar says so, and the reform page quotes and links the statute. A state with no law gets the full reform. A state with the same law gets zero.
 
-What the tool can't tell you: which towns will build, what happens to prices or rents, or how likely any one number is. Permits aren't finished homes, and every estimate stops at 2030. The Validation page lists every check we ran against real places, including the one that missed.
+What the tool can't tell you: which towns will build, what happens to prices or rents, or how likely any one number is. Permits aren't finished homes, and every estimate stops at 2030. The Validation page lists every check we ran against real places, including the ones that missed.
 
 Where to click first: open the site, press **Show me around** (five stops on New Hampshire, about three minutes), then pick your own state at the top of the page.
 
@@ -64,7 +64,7 @@ These commands work from a clean checkout (`docs/evidence/fresh_clone_2026-11.md
 | Check | `make check` | The submission checklist, item by item (`make check STRICT=1` for the final run: pending items fail) |
 | Any value | `uv run hre run --state UT --set builder_response_override=1.2` | Runs the engine with any assumption value (or `--level id=high`); the website shows this command for changes it doesn't compute itself |
 
-Also: `make lint` (the static checks CI runs), `make docs` (rewrites the generated tables in the documents from their sources), `make pages` (prints the two page-limited documents to PDF and stores the counts), `make sbom` (saves GitHub's SBOM). `scripts/setup.sh`, `scripts/run.sh` and `scripts/test.sh` run setup, run and test for CI.
+Also: `make lint` (the static checks CI runs), `make docs` (rewrites the generated tables in the documents from their sources), `make pages` (prints the two page-limited documents to PDF and stores the counts), `make sbom` (saves GitHub's SBOM). CI runs `scripts/setup.sh` and `scripts/test.sh`; `scripts/run.sh` runs `make run`.
 
 Environment: macOS or Linux (Windows through WSL), `make`, [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.11 or newer, and [Node](https://nodejs.org) 22.18 or newer for the website (or Docker instead). Nothing is installed into the system Python, and no key or secret is needed; `.env.example` lists the two optional settings.
 
@@ -96,4 +96,4 @@ Rishabh Manacha (Team Leader; Policy & Evaluation Strategy Lead), Adam Ruege (Pr
 
 ## License
 
-Apache License 2.0 ([LICENSE](LICENSE)), the challenge's recommended default: its express patent grant makes it the safest choice for a tool a state agency or another team may adopt and build on. Every dependency is under a permissive licence (MIT, ISC, BSD or Apache-2.0); [DISCLOSURES.md](docs/DISCLOSURES.md) lists each one, and a test fails if a copyleft licence enters the SBOM. Each dataset keeps its own terms ([DATA_PROVENANCE.md](docs/DATA_PROVENANCE.md)). The Community Solutions wordmark and motif under `web/public/brand/` are brand assets outside the Apache-2.0 licence, as the paragraph in [NOTICE](NOTICE) says.
+Apache License 2.0 ([LICENSE](LICENSE)), the challenge's recommended default: its express patent grant makes it the safest choice for a tool a state agency or another team may adopt and build on. Every dependency is under a permissive licence (MIT, ISC, BSD or Apache-2.0, and in four packages a combination that also names 0BSD, Python-2.0, Zlib or CC0-1.0); [DISCLOSURES.md](docs/DISCLOSURES.md) lists each one, and a test fails if a copyleft licence enters the SBOM. Each dataset keeps its own terms ([DATA_PROVENANCE.md](docs/DATA_PROVENANCE.md)). The Community Solutions wordmark and motif under `web/public/brand/` are brand assets outside the Apache-2.0 licence, as the paragraph in [NOTICE](NOTICE) says.

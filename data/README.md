@@ -2,7 +2,7 @@
 
 Nothing large is committed. The repository holds **manifests** (what we
 downloaded, from where, with a SHA-256 of every file) and **fixtures** (a
-35 KB synthetic state for the offline demo and the tests). Everything else is
+55 KB synthetic state for the offline demo and the tests). Everything else is
 fetched by script from keyless public sources.
 
 | Folder | Tracked in git? | What is in it |

@@ -86,6 +86,5 @@ municipalities and is left for Phase 2 to aggregate if needed.
 
 ## A real example
 
-A trimmed NH snippet from a real build is in the Phase 1 report
-(`planning/phases/reports/phase-1-report.md`); the demo state `ZZ` built by
-`make demo` has the same shape with two counties and ten block groups.
+The demo state `ZZ`, which `make demo` builds into `data/processed/ZZ.json`, has the same shape
+as a real state's file, with two counties and ten block groups.

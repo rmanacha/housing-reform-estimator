@@ -1,6 +1,6 @@
 # Disclosures
 
-What Housing Reform Estimator was built with, what it depends on, and under which terms. The dependency table is generated from the SBOM GitHub exports for this repository (`docs/sbom/sbom.spdx.json`), so it lists exactly what the lock files pin.
+What Housing Reform Estimator was built with, what it depends on, and under which terms. The dependency table is generated from the SBOM that GitHub exports for this repository (`docs/sbom/sbom.spdx.json`), so it lists exactly what the lock files pin.
 
 # AI-Assisted Code Generation
 
@@ -8,7 +8,7 @@ What Housing Reform Estimator was built with, what it depends on, and under whic
 
 **Terms.** Anthropic's consumer and commercial terms give the user Anthropic's rights, if any, in the outputs ([consumer terms](https://www.anthropic.com/legal/consumer-terms), [commercial terms](https://www.anthropic.com/legal/commercial-terms)). The team licenses the code under Apache-2.0 and is responsible for it.
 
-**Review.** The team reviewed, tested and can explain all code in this repository, including the code written with AI assistance. Each phase of the work ended with a written report, and an independent review re-ran its tests, recomputed its key numbers by hand and read its output before the next phase started. More than 300 Python tests and 30 website tests run on every push; they recompute hand-worked examples, check every assumption for a source, recompute every current-law strength and compare the website's arithmetic with the engine. The methods notes in `docs/methods/` explain every module in plain language.
+**Review.** The team reviewed, tested and can explain all code in this repository, including the code written with AI assistance. Each phase of the work ended with a written report, and an independent review re-ran its tests, recomputed its key numbers by hand and read its output before the next phase started. More than 300 Python tests and 50 website tests run on every push; they recompute hand-worked examples, check every assumption for a source, recompute every current-law strength and compare the website's arithmetic with the engine. The methods notes in `docs/methods/` explain every module in plain language.
 
 **No language model runs inside the tool.** Every sentence the website shows about a result is a fixed template filled with the engine's numbers (`src/hre/model/drivers.py`). The engine, the website and the downloads make no call to any AI service.
 
