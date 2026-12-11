@@ -101,7 +101,7 @@ def page_text(url: str, cache: Path, fetch: bool) -> tuple[str | None, str]:
         try:
             raw = _get(url)
             m = UTAH_VERSION.search(raw.decode("utf-8", "replace"))
-            if "le.utah.gov/xcode/" in url and m and m.group(1):
+            if "le.utah.gov/xcode/" in url and m:
                 raw = _get(url.rsplit("/", 1)[0] + f"/{m.group(1)}.html")
         except net.ERRORS as e:
             return None, f"fetch failed ({type(e).__name__})"
@@ -117,18 +117,17 @@ def page_text(url: str, cache: Path, fetch: bool) -> tuple[str | None, str]:
 HAND_CHECKS = Path(__file__).resolve().parents[3] / "docs" / "evidence" / "current_law_hand_checks.yaml"
 
 
-def hand_checks(path: Path = HAND_CHECKS) -> dict[tuple[str, str], dict[str, Any]]:
+def hand_checks() -> dict[tuple[str, str], dict[str, Any]]:
     """(url, normalized quote) -> the person's check, for pages a script cannot read."""
-    if not path.exists():
+    if not HAND_CHECKS.exists():
         return {}
-    doc = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    doc = yaml.safe_load(HAND_CHECKS.read_text(encoding="utf-8")) or {}
     return {(c["url"], normalize(c["quote"])): c for c in doc.get("checks") or []}
 
 
-def check(law_dir: Path, fetch: bool = False, data_dir: Path | None = None,
-          hand_path: Path = HAND_CHECKS) -> list[dict[str, Any]]:
+def check(law_dir: Path, fetch: bool = False, data_dir: Path | None = None) -> list[dict[str, Any]]:
     cache = (data_dir or raw_dir()) / "law_pages"
-    hand = hand_checks(hand_path)
+    hand = hand_checks()
     texts: dict[str, tuple[str | None, str]] = {}
     out = []
     for row in collect(law_dir):

@@ -19,10 +19,10 @@ completions slightly above one-unit permits. The total is unaffected by reclassi
 from __future__ import annotations
 
 import re
-import textwrap
 from pathlib import Path
 
 from hre.data.fetch_nrc import FILES, NRC_BASE, RELATIONSHIPS_URL
+from hre.validation.backtest_baseline import wrap_yaml
 
 PERIODS = ((1995, 2024), (2010, 2024))
 TYPES = {"u1": "1 unit", "u24": "2 to 4 units", "u5": "5 units or more", "total": "All structures"}
@@ -95,7 +95,7 @@ def write_register(table: dict, path: Path, accessed: str) -> None:
             block = re.sub(rf"\n    {lv}: [^\n]+", f"\n    {lv}: {v[lv]:.2f}", block, count=1)
         block = re.sub(r"\n    sources:\n(      [^\n]+\n)+", "\n    sources:\n" + _sources(pid, accessed), block,
                        count=1)
-        cite = _wrap(register_citation(pid, table), 6)
+        cite = wrap_yaml(register_citation(pid, table), 6)
         block = re.sub(r"(\n    citation: >-\n)(      [^\n]+\n)+", lambda m, c=cite: m.group(1) + c, block, count=1)
         block = re.sub(r"\n    levels: [^\n]+",
                        f'\n    levels: {{low: "{v["low"]:.2f}", mid: "{v["mid"]:.2f}", high: "{v["high"]:.2f}"}}',
@@ -122,11 +122,6 @@ def _sources(pid: str, accessed: str) -> str:
                   '        locator: "p. 1, Changes after the issuance of permits: Reclassification"',
                   f'        accessed: "{accessed}"']
     return "\n".join(lines) + "\n"
-
-
-def _wrap(text: str, indent: int, width: int = 96) -> str:
-    return "\n".join(textwrap.wrap(text, width=width, initial_indent=" " * indent,
-                                    subsequent_indent=" " * indent)) + "\n"
 
 
 def render_markdown(table: dict, last_year: int, run_date: str) -> str:

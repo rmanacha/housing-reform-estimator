@@ -44,10 +44,9 @@ def rows(results: list[dict[str, Any]]) -> list[dict[str, Any]]:
                "stock": (r["cross_check"]["housing_units_pep"]["state"] or {}).get("end")}
         for s in SCENARIOS:
             sc = r["scenarios"][s]
-            row[s] = {"benchmark": sc["benchmark"]["mid"], "outcome": sc["benchmark"]["outcome"],
+            row[s] = {"benchmark": sc["benchmark"]["mid"],
                       "increment": sc["increment"]["estimate"]["mid"],
                       "high": sc["increment"]["estimate"]["high"],
-                      "share": sc["increment"]["newly_affected_share"],
                       "pct": 100 * sc["increment"]["estimate"]["mid"] / b if b else 0.0}
         row["combined"] = r["combined"]["increment"]["estimate"]
         row["combined_pct"] = 100 * row["combined"]["mid"] / b if b else 0.0

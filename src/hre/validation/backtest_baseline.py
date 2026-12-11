@@ -64,21 +64,16 @@ Panel = dict[str, dict[int, float]]   # state fips -> year -> total units author
 # ---------------------------------------------------------------- data
 
 
-def state_fips_51() -> list[str]:
-    return [lookup(s).fips for s in ALL_STATES]
-
-
 def fetch_series(data_dir: Path | None = None) -> None:
     """Download any missing state annual file 1980-2025 (small; manifests recorded)."""
     fetch_bps.fetch_bps(data_dir, county_years=(), state_years=YEARS)
 
 
-def load_panel(data_dir: Path | None = None, years: tuple[int, ...] = YEARS,
-               states: list[str] | None = None) -> Panel:
+def load_panel(data_dir: Path | None = None) -> Panel:
     """Total units authorised (1 + 2 + 3-4 + 5+) by state and year, from the cached files."""
-    keep = set(states or state_fips_51())
+    keep = {lookup(s).fips for s in ALL_STATES}
     panel: Panel = {f: {} for f in keep}
-    for y in years:
+    for y in YEARS:
         path = fetch_bps.state_file(y, data_dir)
         if not path.exists():
             continue
@@ -109,9 +104,9 @@ METHODS: dict[str, tuple[str, Callable[[list[float]], list[float]]]] = {
 }
 
 
-def method_table(panel: Panel, origins: tuple[int, ...] = tuple(range(1999, 2021)),
-                 history: int = 10) -> dict[str, dict[str, float]]:
-    """evidence_base.md section 7: each method's error on the five-year total."""
+def method_table(panel: Panel, origins: tuple[int, ...] = tuple(range(1999, 2021))) -> dict[str, dict[str, float]]:
+    """evidence_base.md section 7: each method's error on the five-year total (ten years of history)."""
+    history = 10
     out: dict[str, dict[str, float]] = {}
     for key, (label, fn) in METHODS.items():
         apes, signed = [], []
@@ -178,10 +173,10 @@ def mean3_runs(panel: Panel, origins: tuple[int, ...]) -> list[Run]:
     return runs
 
 
-def percentile_band(runs: list[Run], q: tuple[float, float] = PERCENTILES) -> tuple[float, float]:
+def percentile_band(runs: list[Run]) -> tuple[float, float]:
     """P10 and P90 of actual / forecast (numpy's default linear interpolation)."""
     r = np.array([x.ratio for x in runs])
-    lo, hi = np.percentile(r, q)
+    lo, hi = np.percentile(r, PERCENTILES)
     return float(lo), float(hi)
 
 
@@ -192,9 +187,9 @@ def apply_band(runs: list[Run], lo: float, hi: float) -> list[Run]:
 # ---------------------------------------------------------------- rule B (the earlier build's)
 
 
-def swing_runs(panel: Panel, origins: tuple[int, ...] = SWING_ORIGINS,
-              history: int = SWING_HISTORY) -> list[Run]:
+def swing_runs(panel: Panel, origins: tuple[int, ...] = SWING_ORIGINS) -> list[Run]:
     """Point = last five years' total; band = point x (min, max) / mean of rolling 5-yr totals."""
+    history = SWING_HISTORY
     runs = []
     for f in sorted(panel):
         s = panel[f]
@@ -229,26 +224,24 @@ def by_origin(runs: list[Run]) -> dict[int, dict[str, float]]:
     return {t: coverage([x for x in runs if x.origin == t]) for t in sorted({x.origin for x in runs})}
 
 
-def coverage_by_period(panel: Panel, lo: float, hi: float,
-                       periods: tuple[tuple[int, int], ...] = PERIODS) -> list[dict]:
+def coverage_by_period(panel: Panel, lo: float, hi: float) -> list[dict]:
     """The fixed band (point x lo to x hi) applied to every origin, grouped by period."""
-    runs = apply_band(mean3_runs(panel, tuple(range(periods[0][0], periods[-1][1] + 1))), lo, hi)
+    runs = apply_band(mean3_runs(panel, tuple(range(PERIODS[0][0], PERIODS[-1][1] + 1))), lo, hi)
     out = []
-    for a, b in periods:
+    for a, b in PERIODS:
         c = coverage([x for x in runs if a <= x.origin <= b])
         out.append({"origins": [a, b], "label": PERIOD_LABELS.get((a, b), ""), **c})
     return out
 
 
-def realtime_test(panel: Panel, origins: tuple[int, ...] = REALTIME_ORIGINS,
-                  first_fit: int = EST_ORIGINS[0]) -> dict:
-    """Refit P10/P90 at each origin t on origins first_fit..t-5 only (windows already closed).
+def realtime_test(panel: Panel, origins: tuple[int, ...] = REALTIME_ORIGINS) -> dict:
+    """Refit P10/P90 at each origin t on origins 1990..t-5 only (windows already closed).
 
     This is what a forecaster standing at t could have drawn: the band uses no year after t.
     """
     rows, every = [], []
     for t in origins:
-        fit = mean3_runs(panel, tuple(range(first_fit, t - HORIZON + 1)))
+        fit = mean3_runs(panel, tuple(range(EST_ORIGINS[0], t - HORIZON + 1)))
         lo, hi = percentile_band(fit)
         runs = apply_band(mean3_runs(panel, (t,)), lo, hi)
         every += runs
@@ -299,7 +292,7 @@ def write_register_band(r: dict, path: Path) -> None:
     block = re.sub(r"\n    low: [^\n]+", f"\n    low: {o['p10']:.4f}", block, count=1)
     block = re.sub(r"\n    high: [^\n]+", f"\n    high: {o['p90']:.4f}", block, count=1)
     block = re.sub(r"(\n    citation: >-\n)(      [^\n]+\n)+",
-                   lambda m: m.group(1) + _wrap(register_citation(r), 6), block, count=1)
+                   lambda m: m.group(1) + wrap_yaml(register_citation(r), 6), block, count=1)
     est, test = o["estimation"], o["test"]
     block = re.sub(r"\n    coverage: [^\n]+", (
         f"\n    coverage: {{estimation_runs: {est['n']}, estimation_share_inside: {est['share_inside']:.4f}, "
@@ -339,8 +332,9 @@ def _period_flow(rows: list[dict]) -> str:
         for r in rows) + "]"
 
 
-def _wrap(text: str, indent: int, width: int = 96) -> str:
-    return "\n".join(textwrap.wrap(text, width=width, initial_indent=" " * indent,
+def wrap_yaml(text: str, indent: int) -> str:
+    """A register citation folded at 96 columns under its ``>-`` key."""
+    return "\n".join(textwrap.wrap(text, width=96, initial_indent=" " * indent,
                                     subsequent_indent=" " * indent)) + "\n"
 
 

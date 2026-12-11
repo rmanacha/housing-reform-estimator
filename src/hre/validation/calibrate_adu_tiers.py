@@ -62,9 +62,9 @@ def _key(s: str) -> str:
     return " ".join(re.sub(r"[^a-z0-9 ]", " ", s).split())
 
 
-def load_cities(processed_dir: Path = Path("data/processed"), data_dir: Path | None = None) -> Cities:
+def load_cities(data_dir: Path | None = None) -> Cities:
     """Join the HCD ADU table to ACS place values (needs `make hcd` and the ACS cache)."""
-    table = json.loads((processed_dir / "CA_hcd_adu.json").read_text(encoding="utf-8"))
+    table = json.loads(Path("data/processed/CA_hcd_adu.json").read_text(encoding="utf-8"))
     names = load_geo_names(PREFIX_PLACE, "06", data_dir)
     acs = load_place_acs("06", data_dir)
     places: dict[str, str] = {}
@@ -118,10 +118,10 @@ def assign(values: np.ndarray, bounds: np.ndarray) -> np.ndarray:
     return np.searchsorted(bounds, values, side="left")
 
 
-def fit_tiers(value: np.ndarray, detached: np.ndarray, completed: np.ndarray,
-              years: int = len(YEARS)) -> TierFit:
+def fit_tiers(value: np.ndarray, detached: np.ndarray, completed: np.ndarray) -> TierFit:
     bounds = np.percentile(value, [20, 40, 60, 80])
     t = assign(value, bounds)
+    years = len(YEARS)
     rate = completed / (years * detached)
     mid, low, high, n, det, comp, q1s, q2s, q3s = ([] for _ in range(9))
     for k in range(5):
@@ -146,9 +146,9 @@ def fit_without_la(c: Cities) -> TierFit:
     return fit_tiers(c.value[keep], c.detached[keep], c.completed[keep])
 
 
-def predict(fit: TierFit, value: np.ndarray, detached: np.ndarray, years: int = len(YEARS)) -> dict:
+def predict(fit: TierFit, value: np.ndarray, detached: np.ndarray) -> dict:
     t = assign(value, fit.bounds)
-    return {lv: float((detached * getattr(fit, lv)[t]).sum() * years) for lv in ("low", "mid", "high")}
+    return {lv: float((detached * getattr(fit, lv)[t]).sum() * len(YEARS)) for lv in ("low", "mid", "high")}
 
 
 def split_check(c: Cities, include_la: bool, n_splits: int = N_SPLITS, seed: int = SEED) -> dict:
@@ -251,13 +251,9 @@ def write_register_tiers(block: str, path: Path) -> None:
     text = path.read_text(encoding="utf-8")
     start_tag = "  # ---- ADU value tiers"
     end_tag = "  # ---- end ADU value tiers\n"
-    if start_tag in text:
-        a = text.index(start_tag)
-        b = text.index(end_tag) + len(end_tag)
-        text = text[:a] + block + text[b:]
-    else:
-        text = text.rstrip("\n") + "\n\n" + block
-    path.write_text(text, encoding="utf-8")
+    a = text.index(start_tag)
+    b = text.index(end_tag) + len(end_tag)
+    path.write_text(text[:a] + block + text[b:], encoding="utf-8")
 
 
 def render_markdown(c: Cities, fit: TierFit, with_la: dict, without_la: dict, run_date: str) -> str:

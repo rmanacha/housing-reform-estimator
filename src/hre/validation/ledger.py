@@ -41,10 +41,8 @@ REQUIRED = ("id", "title", "evidence_class", "place", "years", "outcome", "unit"
             "result_text", "source", "independence", "supports", "does_not_support", "next_check")
 
 
-def load(path: Path = LEDGER_PATH) -> dict[str, Any]:
-    if not path.exists():
-        return {"status": "no ledger file", "entries": []}
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
+def load() -> dict[str, Any]:
+    return yaml.safe_load(LEDGER_PATH.read_text(encoding="utf-8"))
 
 
 def problems(doc: dict[str, Any]) -> list[str]:
@@ -77,8 +75,8 @@ def problems(doc: dict[str, Any]) -> list[str]:
     return out
 
 
-def for_export(path: Path = LEDGER_PATH) -> dict[str, Any]:
-    doc = load(path)
+def for_export() -> dict[str, Any]:
+    doc = load()
     return {"status": doc.get("status", ""), "classes": EVIDENCE_CLASSES, "entries": doc.get("entries") or []}
 
 
@@ -140,11 +138,11 @@ def render_markdown(doc: dict[str, Any], today: str, keep: str = "") -> str:
     return "\n".join(out)
 
 
-def write_markdown(dest: Path, today: str, path: Path = LEDGER_PATH) -> int:
+def write_markdown(dest: Path, today: str) -> int:
     keep = ""
     if dest.exists() and MARKER in dest.read_text(encoding="utf-8"):
         keep = dest.read_text(encoding="utf-8").split(MARKER, 1)[1]
-    doc = load(path)
+    doc = load()
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(render_markdown(doc, today, keep), encoding="utf-8")
     return len(doc.get("entries") or [])

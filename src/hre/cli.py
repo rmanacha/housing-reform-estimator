@@ -282,7 +282,7 @@ def validate(
         from hre.validation import calibrate_adu_tiers as cal
 
         today = dt.date.today().isoformat()
-        cities = cal.load_cities(Path("data/processed"), dd)
+        cities = cal.load_cities(dd)
         fit = cal.fit_without_la(cities)
         with_la, without_la = cal.split_check(cities, True), cal.split_check(cities, False)
         dest = write or Path("docs/evidence/adu_tiers.md")
