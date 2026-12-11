@@ -5,6 +5,7 @@ import { Term } from '../components/Term.tsx';
 import { StatCallout } from '../components/ds/StatCallout.tsx';
 import { doc } from '../content/site.ts';
 import { fmtCount, fmtShare, joinWords } from '../lib/format.ts';
+import { stateName } from '../lib/names.ts';
 import { Tag, type TagProps } from '../components/ds/Tag.tsx';
 import type { LedgerEntry, Results } from '../types/results.ts';
 
@@ -244,7 +245,7 @@ export function ValidationPage() {
   const { view } = useView();
   const { index } = useShared();
   const st = view.state ?? 'NH';
-  const name = index.states.find((s) => s.state === st)?.name ?? st;
+  const name = stateName(index, st);
   return (
     <div className="page sections">
       <div className="page-head">

@@ -177,10 +177,7 @@ main { padding: var(--space-0); }
 
 /* --- Shared blocks -------------------------------------------------------------------- */
 .note { background: var(--color-note-bg); border-left: var(--border-heavy) solid var(--color-note-border); padding: var(--space-3) var(--space-4); }
-.warning { background: var(--color-warning-bg); border-left: var(--border-heavy) solid var(--color-warning-border); padding: var(--space-3) var(--space-4); }
-.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--card-min), 1fr)); gap: var(--grid-gutter); }
 .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--card-min), 1fr)); gap: var(--grid-gutter); align-items: stretch; }
-.ds-stat__source p { margin: var(--space-1) var(--space-0) var(--space-0); }
 .headline-number { font-size: var(--fs-h4); margin: var(--space-1) var(--space-0); }
 .headline-number .num-value { font-family: var(--font-headline); font-weight: var(--fw-black); color: var(--cs-navy); }
 .num-value { font-variant-numeric: lining-nums tabular-nums; }
@@ -237,8 +234,6 @@ main { padding: var(--space-0); }
 .cases-box .ds-card { margin-top: var(--space-3); }
 
 /* controls */
-.link-button { font: inherit; font-size: var(--fs-small); color: var(--color-link); background: none; border: none; padding: var(--space-0); cursor: pointer; text-decoration: underline; text-underline-offset: var(--space-1); }
-.link-button:hover { color: var(--color-link-hover); }
 .button-list { list-style: none; padding: var(--space-0); display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-3) var(--space-0); }
 
 .level-control { border: none; padding: var(--space-0); margin: var(--space-2) var(--space-0) var(--space-0); }
@@ -260,7 +255,6 @@ main { padding: var(--space-0); }
 .data-table thead th { font-family: var(--font-display); font-weight: var(--fw-bold); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--cs-navy); font-size: var(--fs-caption); vertical-align: bottom; }
 .data-table tbody th { font-weight: var(--fw-bold); }
 .data-table th .small, .data-table th .muted { font-weight: var(--fw-regular); }
-.data-table th .th-years { display: block; font-weight: var(--fw-regular); letter-spacing: normal; text-transform: none; }
 .data-table .num-col { text-align: right; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
 .warning-row td { background: var(--color-warning-bg); border-left: var(--border-heavy) solid var(--color-warning-border); }
 .illustration-row th, .illustration-row td { background: var(--color-surface); border-top: var(--border-thick) dashed var(--cs-navy); }
@@ -279,9 +273,7 @@ main { padding: var(--space-0); }
 .chart-svg .chart-sublabel, .chart-svg .chart-tick { fill: var(--color-text-muted); font-size: var(--fs-caption); }
 .chart-svg .chart-value { font-variant-numeric: lining-nums tabular-nums; }
 .chart-bar { fill: var(--color-chart-bar); }
-.chart-row:hover .chart-bar, .chart-row:focus .chart-bar { fill: var(--color-chart-bar-hover); }
-.chart-row:focus { outline: none; }
-.chart-row:focus .chart-hit { stroke: var(--color-focus); stroke-width: var(--focus-width); }
+.chart-row:hover .chart-bar { fill: var(--color-chart-bar-hover); }
 .chart-hit { fill: transparent; }
 .chart-range { stroke: var(--color-chart-range); stroke-width: var(--chart-line); stroke-linecap: round; }
 .chart-axis { stroke: var(--color-chart-axis); stroke-width: var(--chart-hairline); }
@@ -368,7 +360,7 @@ section[id] { scroll-margin-top: var(--space-4); }
 .close .ds-button { align-self: flex-start; }
 
 @media (max-width: 760px) {
-  .card-grid, .two-col, .columns, .five, .close .band-inner, .number, .layers, .law-grid, .assume, .glossary > div { grid-template-columns: minmax(0, 1fr); }
+  .two-col, .columns, .five, .close .band-inner, .number, .layers, .law-grid, .assume, .glossary > div { grid-template-columns: minmax(0, 1fr); }
   .law-check { order: 1; }
   .statute { order: 2; }
   .bar-row { grid-template-columns: 1fr; gap: var(--space-1); }

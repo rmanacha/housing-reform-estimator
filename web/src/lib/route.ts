@@ -9,7 +9,7 @@ import { LEVELS, SCENARIOS, type Level, type ScenarioName } from '../types/resul
 export const PAGES = ['explore', 'scenario', 'data', 'methods', 'validation', 'about', 'brief'] as const;
 export type Page = (typeof PAGES)[number];
 
-/** A user's choice for one register id: a named level or (for multiplicative ids) any number (the engine's type). */
+/** A user's choice for one register id: a named level or, where the page can compute it, any number (the engine's type). */
 export type { Choice };
 export type Settings = Record<string, Choice>;
 

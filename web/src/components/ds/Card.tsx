@@ -1,5 +1,5 @@
 // Community Solutions design system: Card (flat, square; white with a 1px rule, or a solid
-// ground). className replaces style; titleAs and labelId make the title a real heading.
+// ground). className replaces style; titleAs makes the title a real heading.
 import type { ReactNode } from 'react';
 
 export interface CardProps {
@@ -16,11 +16,10 @@ export interface CardProps {
   href?: string;
   className?: string;
   titleAs?: 'h2' | 'h3' | 'h4' | 'div';
-  labelId?: string;
   children?: ReactNode;
 }
 
-export function Card({ image, imageAlt = '', eyebrow, title, body, footer, tone = 'white', taped = false, href, className, titleAs = 'h3', labelId, children }: CardProps) {
+export function Card({ image, imageAlt = '', eyebrow, title, body, footer, tone = 'white', taped = false, href, className, titleAs = 'h3', children }: CardProps) {
   const cls = ['ds-card', `ds-card--${tone}`, taped ? 'ds-card--taped' : '', href ? 'ds-card--link' : '', className ?? ''].filter(Boolean).join(' ');
   const Title = titleAs;
   const inner = (
@@ -33,7 +32,7 @@ export function Card({ image, imageAlt = '', eyebrow, title, body, footer, tone 
       <div className="ds-card__content">
         {eyebrow && <div className="ds-eyebrow ds-card__eyebrow">{eyebrow}</div>}
         {title && (
-          <Title className="ds-card__title" id={labelId}>
+          <Title className="ds-card__title">
             {title}
           </Title>
         )}
@@ -51,7 +50,7 @@ export function Card({ image, imageAlt = '', eyebrow, title, body, footer, tone 
     );
   }
   return (
-    <section className={cls} aria-labelledby={labelId}>
+    <section className={cls}>
       {inner}
     </section>
   );

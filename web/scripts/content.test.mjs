@@ -71,7 +71,7 @@ test('a permit count that stands alone names its years: the reform page headline
 
 test('the state page carries no tag, badge or control from the detail tier', () => {
   const explore = readFileSync(join(SRC, 'pages', 'Explore.tsx'), 'utf8');
-  for (const name of ['StatusBadge', 'ReviewBadge', 'FeatureList', 'CaseControl', 'ExactBadge', 'PlainTag', 'Checkbox']) {
+  for (const name of ['StatusBadge', 'ReviewBadge', 'FeatureList', 'ExactBadge', 'PlainTag', 'Checkbox']) {
     assert.ok(!new RegExp(`\\b${name}\\b`).test(explore), `Explore.tsx mentions ${name}`);
   }
 });

@@ -1,5 +1,5 @@
 // Community Solutions design system: Select (uppercase condensed label, 2px navy border, 4px
-// radius, chevron). className replaces style; id passes through.
+// radius, chevron). className replaces style.
 import type { ChangeEvent } from 'react';
 
 export interface SelectOption {
@@ -17,15 +17,14 @@ export interface SelectProps {
   placeholder?: string;
   disabled?: boolean;
   className?: string;
-  id?: string;
 }
 
-export function Select({ label, options = [], value, defaultValue, onChange, helper, placeholder, disabled = false, className, id }: SelectProps) {
+export function Select({ label, options = [], value, defaultValue, onChange, helper, placeholder, disabled = false, className }: SelectProps) {
   return (
     <label className={['ds-field', className ?? ''].filter(Boolean).join(' ')}>
       {label && <span className="ds-field__label">{label}</span>}
       <span className="ds-select">
-        <select id={id} value={value} defaultValue={defaultValue} onChange={onChange} disabled={disabled}>
+        <select value={value} defaultValue={defaultValue} onChange={onChange} disabled={disabled}>
           {placeholder && <option value="">{placeholder}</option>}
           {options.map((o) =>
             typeof o === 'string' ? (

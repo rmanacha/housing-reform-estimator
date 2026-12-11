@@ -15,9 +15,9 @@ import { readingText } from '../content/readings.ts';
 import { THREE_LIMITS } from '../content/site.ts';
 import { fmtCount } from '../lib/format.ts';
 import { SHORT, stateName } from '../lib/names.ts';
-import { flipsText, lawClause, rankIncrements, readingNote, registerLookup, scenarioView, type ScenarioView } from '../lib/viewmodel.ts';
+import { flipsText, lawClause, rankIncrements, readingNote, registerLookup, scenarioView, type Flip, type ScenarioView } from '../lib/viewmodel.ts';
 import { countyTable, saveFile, toCSV, viewTable } from '../lib/downloads.ts';
-import { SCENARIOS, type Results } from '../types/results.ts';
+import { SCENARIOS, type Results, type ScenarioName } from '../types/results.ts';
 
 function Landing() {
   const { index } = useShared();
@@ -206,9 +206,8 @@ function Row({ r, v, name, max }: { r: Results; v: ScenarioView; name: string; m
   );
 }
 
-function Chart({ r, views, name }: { r: Results; views: ScenarioView[]; name: string }) {
+function Chart({ r, views, name, order, flips }: { r: Results; views: ScenarioView[]; name: string; order: ScenarioName[]; flips: Flip[] }) {
   const { view, update, href } = useView();
-  const { order, flips } = rankIncrements(views.map((v) => ({ name: v.name, increment: v.increment })));
   const byName = new Map(views.map((v) => [v.name, v]));
   const max = Math.max(1, ...views.map((v) => Math.max(v.increment.high, v.adjusted.value ?? 0)));
   const y = r.baseline.forecast_years;
@@ -363,12 +362,12 @@ function ExploreState({ r }: { r: Results }) {
   const name = stateName(index, r.meta.state);
   const reg = useMemo(() => registerLookup(registers.assumptions), [registers]);
   const views = SCENARIOS.map((n) => scenarioView(r, n, reg, view.settings, view.caseSel));
-  const { order } = rankIncrements(views.map((v) => ({ name: v.name, increment: v.increment })));
+  const { order, flips } = rankIncrements(views.map((v) => ({ name: v.name, increment: v.increment })));
   return (
     <>
       <Banner r={r} name={name} />
       <div className="page sections">
-        <Chart r={r} views={views} name={name} />
+        <Chart r={r} views={views} name={name} order={order} flips={flips} />
         <Columns r={r} order={order} />
         <Actions r={r} views={views} />
         <p className="small muted page-foot">

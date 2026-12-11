@@ -1,4 +1,4 @@
-// The printable one-page brief (Explore > Downloads): estimate, assumptions, sources, build id, date.
+// The printable one-page brief (a button on the state page): estimate, assumptions, sources, build id, date.
 import { useMemo } from 'react';
 import { useShared, useView } from '../app/context.tsx';
 import { NeedState, StateResults } from '../components/StateResults.tsx';

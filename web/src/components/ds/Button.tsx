@@ -1,6 +1,6 @@
 // Community Solutions design system: Button (pill, Asap Condensed Bold uppercase). Props as
-// declared in scripts/ds-reference/index.d.ts, with className in place of style; type, title,
-// aria-pressed and aria-label pass through for forms and toggles.
+// declared in scripts/ds-reference/index.d.ts, with className in place of style; type and
+// aria-pressed pass through for forms and toggles.
 import type { MouseEvent, ReactNode } from 'react';
 
 export interface ButtonProps {
@@ -17,9 +17,7 @@ export interface ButtonProps {
   children?: ReactNode;
   className?: string;
   type?: 'button' | 'submit';
-  title?: string;
   'aria-pressed'?: boolean;
-  'aria-label'?: string;
 }
 
 export function Button({

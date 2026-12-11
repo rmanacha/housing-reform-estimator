@@ -10,14 +10,6 @@ import { fmtCount } from '../lib/format.ts';
 const W = 760;
 const R = 4; // rounded data end
 
-/** A horizontal bar from x0 to x1 (x1 > x0), rounded at the x1 end only. */
-function hbar(x0: number, x1: number, cy: number, h: number): string {
-  const w = Math.max(0, x1 - x0);
-  const r = Math.min(R, w, h / 2);
-  const top = cy - h / 2;
-  return `M${x0},${top} H${x0 + w - r} Q${x0 + w},${top} ${x0 + w},${top + r} V${top + h - r} Q${x0 + w},${top + h} ${x0 + w - r},${top + h} H${x0} Z`;
-}
-
 /** A floating bar rounded at both ends (tornado: neither end is a baseline). */
 function hspan(x0: number, x1: number, cy: number, h: number): string {
   const w = Math.max(2, x1 - x0);
@@ -44,67 +36,6 @@ function Tooltip({ x, y, text }: { x: number; y: number; text: string }) {
         {text}
       </text>
     </g>
-  );
-}
-
-export interface RangeRow {
-  key: string;
-  label: string;
-  low: number;
-  mid: number;
-  high: number;
-}
-
-/** Horizontal bars to the middle value, with a line from low to high. */
-export function RangeChart({ rows, unit, ariaLabel }: { rows: RangeRow[]; unit: string; ariaLabel: string }) {
-  const [hover, setHover] = useState<number | null>(null);
-  const rowH = 36;
-  const barH = 16;
-  const top = 34;
-  const labelW = 210;
-  const valueW = 190;
-  const x0 = labelW;
-  const x1 = W - valueW;
-  const max = Math.max(1, ...rows.map((r) => r.high));
-  const x = (v: number) => x0 + (Math.max(0, v) / max) * (x1 - x0);
-  const h = top + rows.length * rowH + 28;
-  const hv = hover === null ? null : rows[hover];
-  return (
-    <svg className="chart-svg" viewBox={`0 0 ${W} ${h}`} role="img" aria-label={ariaLabel} onMouseLeave={() => setHover(null)}>
-      {rows.map((r, i) => {
-        const cy = top + i * rowH + rowH / 2;
-        return (
-          <g key={r.key} className="chart-row" onMouseEnter={() => setHover(i)}>
-            <rect className="chart-hit" x={0} y={cy - rowH / 2} width={W} height={rowH} />
-            <text className="chart-label" x={labelW - 12} y={cy} textAnchor="end" dominantBaseline="middle">
-              {r.label}
-            </text>
-            <path className="chart-bar" d={hbar(x0, x(r.mid), cy, barH)} />
-            <line className="chart-range" x1={x(r.low)} x2={x(r.high)} y1={cy} y2={cy} />
-            <line className="chart-range" x1={x(r.low)} x2={x(r.low)} y1={cy - 6} y2={cy + 6} />
-            <line className="chart-range" x1={x(r.high)} x2={x(r.high)} y1={cy - 6} y2={cy + 6} />
-            <text className="chart-value" x={x1 + 12} y={cy} dominantBaseline="middle">
-              {fmtCount(r.mid)} ({fmtCount(r.low)} to {fmtCount(r.high)})
-            </text>
-          </g>
-        );
-      })}
-      <line className="chart-base" x1={x0} x2={x0} y1={top - 4} y2={h - 24} />
-      <line className="chart-axis" x1={x0} x2={x1} y1={h - 24} y2={h - 24} />
-      <text className="chart-tick" x={x0} y={h - 8} textAnchor="start">
-        0
-      </text>
-      <text className="chart-tick" x={x1} y={h - 8} textAnchor="end">
-        {fmtCount(max)} {unit}
-      </text>
-      {hv && hover !== null && (
-        <Tooltip
-          x={x(hv.mid)}
-          y={top + hover * rowH + 4}
-          text={`${hv.label}: middle ${fmtCount(hv.mid)} ${unit}; low ${fmtCount(hv.low)}, high ${fmtCount(hv.high)}`}
-        />
-      )}
-    </svg>
   );
 }
 

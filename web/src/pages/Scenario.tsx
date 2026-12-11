@@ -422,6 +422,7 @@ function CurrentLaw({ state, name, s, stateLabel }: { state: string; name: Scena
   const { registers } = useShared();
   const law = s.increment.current_law.source === 'register' ? registers.current_law[state]?.scenarios?.[name] : undefined;
   const review = humanReviewText(s.increment.current_law.human_review);
+  const limitations = law ? cardLimitations(law.features) : [];
   return (
     <section id="law" aria-labelledby="law-h" data-tour="law" className="sec">
       <p className="ds-eyebrow">What's already law</p>
@@ -441,7 +442,7 @@ function CurrentLaw({ state, name, s, stateLabel }: { state: string; name: Scena
           <div className="law-grid">
           <div className="law-check">
           <FeatureList features={law.features} />
-          {cardLimitations(law.features).length > 0 && <p className="small muted">{cardLimitations(law.features).join(' ')}</p>}
+          {limitations.length > 0 && <p className="small muted">{limitations.join(' ')}</p>}
           {review && (
             <p className="small">
               <ReviewBadge review={review} />

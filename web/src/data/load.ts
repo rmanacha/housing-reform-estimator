@@ -30,22 +30,21 @@ export const loadState = (st: string) => loadJSON<Results>(`${st}.json`);
 export interface Async<T> {
   data: T | null;
   error: string | null;
-  loading: boolean;
 }
 
 /** Runs a loader when its key changes; key null means "nothing to load". */
 export function useAsync<T>(key: string | null, loader: () => Promise<T>): Async<T> {
-  const [state, setState] = useState<Async<T>>({ data: null, error: null, loading: key !== null });
+  const [state, setState] = useState<Async<T>>({ data: null, error: null });
   useEffect(() => {
     if (key === null) {
-      setState({ data: null, error: null, loading: false });
+      setState({ data: null, error: null });
       return;
     }
     let live = true;
-    setState((s) => ({ data: s.data, error: null, loading: true }));
+    setState((s) => ({ data: s.data, error: null }));
     loader().then(
-      (data) => live && setState({ data, error: null, loading: false }),
-      (e: unknown) => live && setState({ data: null, error: e instanceof Error ? e.message : String(e), loading: false }),
+      (data) => live && setState({ data, error: null }),
+      (e: unknown) => live && setState({ data: null, error: e instanceof Error ? e.message : String(e) }),
     );
     return () => {
       live = false;

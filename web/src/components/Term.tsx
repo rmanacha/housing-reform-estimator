@@ -2,7 +2,7 @@
 import { useId, useState, type ReactNode } from 'react';
 import { glossaryTerm } from '../content/glossary.ts';
 
-export function Term({ term, children }: { term: string; children?: ReactNode }) {
+export function Term({ term, children }: { term: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   const g = glossaryTerm(term);
@@ -17,7 +17,7 @@ export function Term({ term, children }: { term: string; children?: ReactNode })
         onClick={() => setOpen((o) => !o)}
         title={open ? 'Hide the definition' : 'Show the definition'}
       >
-        {children ?? g.term}
+        {children}
       </button>
       {open && (
         <span id={id} className="term-def" role="note">

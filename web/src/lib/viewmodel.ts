@@ -48,13 +48,17 @@ function scale(x: LMH, f: number): LMH {
   return { low: x.low * f, mid: x.mid * f, high: x.high * f };
 }
 
+/** How many benchmark features the record lists, and how many of them are in law. */
+function lawCounts(law: LawScenario): { total: number; inLaw: number } {
+  return { total: law.features.length, inLaw: law.features.filter((f) => f.status === 'supported_with_limits').length };
+}
+
 /**
- * The law-check lead sentence on a card and the Scenario page, from the register's feature statuses,
- * coverage share and current strength. It describes the law, never the result.
+ * The law-check lead sentence on the reform page, from the register's feature statuses, coverage
+ * share and current strength. It describes the law, never the result.
  */
 export function lawCheckLead(law: LawScenario, stateName: string, years: number[]): string {
-  const total = law.features.length;
-  const inLaw = law.features.filter((f) => f.status === 'supported_with_limits').length;
+  const { total, inLaw } = lawCounts(law);
   const count = `${inLaw} of ${total} benchmark features ${inLaw === 1 ? 'is' : 'are'} in ${stateName} law`;
   const s = law.current_strength;
   if (s === 0) {
@@ -71,8 +75,7 @@ export function lawCheckLead(law: LawScenario, stateName: string, years: number[
  */
 export function lawClause(law: LawScenario | undefined, stateName: string): string {
   if (!law) return `We haven't checked ${stateName}'s law for this reform, so the estimate assumes none of it is in place.`;
-  const total = law.features.length;
-  const inLaw = law.features.filter((f) => f.status === 'supported_with_limits').length;
+  const { total, inLaw } = lawCounts(law);
   if (law.current_strength === 0) {
     return inLaw > 0
       ? `${stateName} has ${inLaw} of the ${total} parts of this reform but not the main one, so the estimate counts none of it as in place.`
@@ -89,8 +92,7 @@ export function lawClause(law: LawScenario | undefined, stateName: string): stri
  */
 export function lawHeadline(law: LawScenario | undefined, stateName: string): string {
   if (!law) return `We haven't checked ${stateName}'s law for this reform`;
-  const total = law.features.length;
-  const inLaw = law.features.filter((f) => f.status === 'supported_with_limits').length;
+  const { total, inLaw } = lawCounts(law);
   const count = `${inLaw} of ${total} parts ${inLaw === 1 ? 'is' : 'are'} ${stateName} law`;
   if (law.current_strength === 0) return inLaw > 0 ? `${count}, but not the main one` : `None of this is ${stateName} law today`;
   return count;
@@ -129,7 +131,7 @@ export function featureStatusText(f: LawFeature): string {
   return f.status === 'supported_with_limits' && f.in_effect_from ? `${base} from ${f.in_effect_from}` : base;
 }
 
-/** The limitation lines a card shows: those on features not in law, each once (the Scenario page shows every line). */
+/** The limitation lines under the checklist: those on features not in law, each once (the feature table shows every line). */
 export function cardLimitations(features: LawFeature[]): string[] {
   const out: string[] = [];
   for (const f of features) {
