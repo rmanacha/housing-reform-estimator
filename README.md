@@ -64,6 +64,8 @@ These commands work from a clean checkout (`docs/evidence/fresh_clone_2026-11.md
 
 Also: `make lint` (the static checks CI runs), `make docs` (rewrites the generated tables in the documents from their sources), `make pages` (prints the two page-limited documents to PDF and stores the counts), `make sbom` (saves GitHub's SBOM). CI runs `scripts/setup.sh` and `scripts/test.sh`; `scripts/run.sh` runs `make run`.
 
+For maintainers, four targets rebuild the evidence behind the register: `make backtest` (the baseline backtest, both band rules, into `docs/evidence/baseline_backtest.md`; network), `make adu-tiers` (the ADU value tiers and city splits into `docs/evidence/adu_tiers.md`; needs `make hcd` first), `make nrc` (completions per permit from the Census into `docs/evidence/completions_per_permit.md`; network) and `make register-md` (the assumption register as Markdown in `docs/methods/register.md`).
+
 Environment: macOS or Linux (Windows through WSL), `make`, [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.11 or newer, and [Node](https://nodejs.org) 22.18 or newer for the website (or Docker instead). Nothing is installed into the system Python, and no key or secret is needed; `.env.example` lists the two optional settings.
 
 ## Documentation
