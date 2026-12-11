@@ -122,7 +122,7 @@ Each dataset keeps its own terms; the code licence doesn't change them. The ones
 | Asset | Licence | Use | Notes |
 |---|---|---|---|
 | Raleway (The Raleway Project Authors) | SIL Open Font License 1.1 | served font files | a font licence; bundling with any software is allowed |
-| Asap Condensed (The Asap Project Authors) | SIL Open Font License 1.1 | served font files | a font licence; bundling with any software is allowed |
+| Asap Condensed (The Asap Project Authors) | SIL Open Font License 1.1 | served font file (Bold, the only weight the site uses) | a font licence; bundling with any software is allowed |
 
 # Generated or Copied Code
 
