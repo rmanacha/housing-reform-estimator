@@ -119,7 +119,7 @@ A reform's increment depends on how much of it a state already has. We filed eac
 
 The core feature is the one that makes the reform real (for ADUs, towns must allow one per lot). A law that only lets towns act scores 0. A feature that takes effect inside 2026-2030 counts for the share of the five years it is in force. Arizona's ADU law has all four features but exempts towns of 75,000 people or fewer, so it reaches 80% of the state's detached homes and its strength is 0.80.
 
-All 399 quotes were checked against their pages: 354 by a script anyone can rerun (`make law-check`) and 45 by hand on sites that refuse scripts, each with the date and method recorded. Every record states its review status: "team only" means the quotes were checked against the statute's page and the feature reading is the team's own, which no lawyer has checked; no policy specialist signed any record.
+All 399 quotes were checked against their pages: 354 by a script anyone can rerun (`make law-check`) and 45 by hand on sites that refuse scripts, each with the date and method recorded. Every record states its review status: "Team reading" means the quotes were checked against the statute's page and the feature reading is the team's own, which no lawyer has checked; no policy specialist signed any record.
 
 ADUs, every state and DC:
 
@@ -164,31 +164,31 @@ All five reforms in the three showcase states:
 
 | Reform | Statute | Benchmark features in law | Coverage | Strength | Newly affected | Review status |
 |---|---|---|---|---|---|---|
-| ADUs | Utah Code 10-21-303 (cities and towns) and 17-80-303 (counties), internal ADUs, first enacted by H.B. 82 (2021); detached ADUs on large lots, Utah Code 10-21-304, enacted by S.B. 284 (2026, chapter 166) | one ADU per lot: yes; detached and attached: no; 600 sq ft: yes; no added parking: no | 100% | 0.50 | 50% | team only |
-| Missing middle | No statewide middle-housing requirement found. Nearest: Utah Code 10-21-201 (moderate income housing plans), whose menu of strategies includes rezoning for higher density. | single-family lots: no; two to six homes: no; three stories: no; setbacks fit: unknown | 100% | 0.00 | 100% | team only |
-| Transit-oriented density | Utah Code 63N-23-104 (station area plans), first enacted by H.B. 462 (2022); station area defined in Utah Code 10-21-101 | more density: no; stops defined: yes; less parking: no | 100% | 0.00 | 100% | team only |
-| No parking minimums | No statewide cap or repeal of residential parking minimums. Nearest: Utah Code 10-20-618 (parking space size and garages, as amended by S.B. 181, 2025) and the parking option in Utah Code 10-21-201. | minimums cut: no; provision: unknown | 100% | 0.00 | 100% | team only |
-| Fees cut in half | Utah Code 11-36a (Impact Fees Act), section 11-36a-202 (prohibited impact fees) | $50,000 level: unknown; fees cut 50%: no; all categories: no | 100% | 0.00 | 100% | team only |
+| ADUs | Utah Code 10-21-303 (cities and towns) and 17-80-303 (counties), internal ADUs, first enacted by H.B. 82 (2021); detached ADUs on large lots, Utah Code 10-21-304, enacted by S.B. 284 (2026, chapter 166) | one ADU per lot: yes; detached and attached: no; 600 sq ft: yes; no added parking: no | 100% | 0.50 | 50% | Team reading |
+| Missing middle | No statewide middle-housing requirement found. Nearest: Utah Code 10-21-201 (moderate income housing plans), whose menu of strategies includes rezoning for higher density. | single-family lots: no; two to six homes: no; three stories: no; setbacks fit: unknown | 100% | 0.00 | 100% | Team reading |
+| Transit-oriented density | Utah Code 63N-23-104 (station area plans), first enacted by H.B. 462 (2022); station area defined in Utah Code 10-21-101 | more density: no; stops defined: yes; less parking: no | 100% | 0.00 | 100% | Team reading |
+| No parking minimums | No statewide cap or repeal of residential parking minimums. Nearest: Utah Code 10-20-618 (parking space size and garages, as amended by S.B. 181, 2025) and the parking option in Utah Code 10-21-201. | minimums cut: no; provision: unknown | 100% | 0.00 | 100% | Team reading |
+| Fees cut in half | Utah Code 11-36a (Impact Fees Act), section 11-36a-202 (prohibited impact fees) | $50,000 level: unknown; fees cut 50%: no; all categories: no | 100% | 0.00 | 100% | Team reading |
 
 **New Hampshire**
 
 | Reform | Statute | Benchmark features in law | Coverage | Strength | Newly affected | Review status |
 |---|---|---|---|---|---|---|
-| ADUs | RSA 674:71 to 674:73, as amended by H.B. 577 (2025, chapter 197) and H.B. 1079 (2026, chapter 210); first enacted by S.B. 146 (2016, chapter 6) | one ADU per lot: yes; detached and attached: yes; 600 sq ft: yes; no added parking: no | 100% | 0.75 | 25% | team only |
-| Missing middle | No statewide middle-housing requirement found. Nearest: RSA 674:58 to 674:61 (workforce housing), which requires reasonable and realistic opportunities for workforce housing. | single-family lots: no; two to six homes: no; three stories: no; setbacks fit: unknown | 100% | 0.00 | 100% | team only |
-| Transit-oriented density | No statewide transit-area density law found. Nearest: RSA 674:80 (multifamily housing on commercially zoned land), enacted by H.B. 631 (2025, chapter 201). | more density: no; stops defined: no; less parking: no | 100% | 0.00 | 100% | team only |
-| No parking minimums | RSA 674:16, VII, added by S.B. 284 (2025, chapter 258) and amended by 2026 chapter 329 | minimums cut: yes; provision: unknown | 100% | 0.43 (quantified) | 57% | team only |
-| Fees cut in half | RSA 674:21, V (impact fees) | $50,000 level: unknown; fees cut 50%: no; all categories: no | 100% | 0.00 | 100% | team only |
+| ADUs | RSA 674:71 to 674:73, as amended by H.B. 577 (2025, chapter 197) and H.B. 1079 (2026, chapter 210); first enacted by S.B. 146 (2016, chapter 6) | one ADU per lot: yes; detached and attached: yes; 600 sq ft: yes; no added parking: no | 100% | 0.75 | 25% | Team reading |
+| Missing middle | No statewide middle-housing requirement found. Nearest: RSA 674:58 to 674:61 (workforce housing), which requires reasonable and realistic opportunities for workforce housing. | single-family lots: no; two to six homes: no; three stories: no; setbacks fit: unknown | 100% | 0.00 | 100% | Team reading |
+| Transit-oriented density | No statewide transit-area density law found. Nearest: RSA 674:80 (multifamily housing on commercially zoned land), enacted by H.B. 631 (2025, chapter 201). | more density: no; stops defined: no; less parking: no | 100% | 0.00 | 100% | Team reading |
+| No parking minimums | RSA 674:16, VII, added by S.B. 284 (2025, chapter 258) and amended by 2026 chapter 329 | minimums cut: yes; provision: unknown | 100% | 0.43 (quantified) | 57% | Team reading |
+| Fees cut in half | RSA 674:21, V (impact fees) | $50,000 level: unknown; fees cut 50%: no; all categories: no | 100% | 0.00 | 100% | Team reading |
 
 **Arizona**
 
 | Reform | Statute | Benchmark features in law | Coverage | Strength | Newly affected | Review status |
 |---|---|---|---|---|---|---|
-| ADUs | A.R.S. 9-461.18 (cities and towns of more than 75,000 people), enacted by H.B. 2720 (2024, chapter 196) and amended by H.B. 2928 (2025, chapter 217); A.R.S. 11-810.01 (counties), added by H.B. 2928 | one ADU per lot: yes; detached and attached: yes; 600 sq ft: yes; no added parking: yes | 80% | 0.80 | 20% | team only |
-| Missing middle | A.R.S. 9-462.13 (middle housing), enacted by H.B. 2721 (2024, chapter 197) | single-family lots: yes from 2026-01-01; two to six homes: yes; three stories: no; setbacks fit: yes | 5% | 0.04 | 96% | team only |
-| Transit-oriented density | No statewide transit-area density law found. Nearest statute: A.R.S. 9-462.10 (multifamily housing and conversions on commercial parcels in cities of 150,000 or more, 2024). | more density: no; stops defined: no; less parking: no | 100% | 0.00 | 100% | team only |
-| No parking minimums | No statewide cap or repeal of residential parking minimums. Partial rules: A.R.S. 9-461.18 (no added parking for ADUs), 9-462.13 (at most one space per middle-housing unit), 9-462.10 (conversions). | minimums cut: no; provision: unknown | 100% | 0.00 | 100% | team only |
-| Fees cut in half | A.R.S. 9-463.05 (development fees charged by cities and towns) | $50,000 level: unknown; fees cut 50%: no; all categories: no | 100% | 0.00 | 100% | team only |
+| ADUs | A.R.S. 9-461.18 (cities and towns of more than 75,000 people), enacted by H.B. 2720 (2024, chapter 196) and amended by H.B. 2928 (2025, chapter 217); A.R.S. 11-810.01 (counties), added by H.B. 2928 | one ADU per lot: yes; detached and attached: yes; 600 sq ft: yes; no added parking: yes | 80% | 0.80 | 20% | Team reading |
+| Missing middle | A.R.S. 9-462.13 (middle housing), enacted by H.B. 2721 (2024, chapter 197) | single-family lots: yes from 2026-01-01; two to six homes: yes; three stories: no; setbacks fit: yes | 5% | 0.04 | 96% | Team reading |
+| Transit-oriented density | No statewide transit-area density law found. Nearest statute: A.R.S. 9-462.10 (multifamily housing and conversions on commercial parcels in cities of 150,000 or more, 2024). | more density: no; stops defined: no; less parking: no | 100% | 0.00 | 100% | Team reading |
+| No parking minimums | No statewide cap or repeal of residential parking minimums. Partial rules: A.R.S. 9-461.18 (no added parking for ADUs), 9-462.13 (at most one space per middle-housing unit), 9-462.10 (conversions). | minimums cut: no; provision: unknown | 100% | 0.00 | 100% | Team reading |
+| Fees cut in half | A.R.S. 9-463.05 (development fees charged by cities and towns) | $50,000 level: unknown; fees cut 50%: no; all categories: no | 100% | 0.00 | 100% | Team reading |
 <!-- END generated:current-law-showcase -->
 
 # Data Sources and Cleaning Steps

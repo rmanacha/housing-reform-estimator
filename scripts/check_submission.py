@@ -277,7 +277,7 @@ def check_reviews() -> Item:
         return Item("FAIL", "Review status of the law records", f"not stated or incomplete: {', '.join(bad[:6])}")
     total = sum(counts.values())
     return Item("PASS", "Review status of the law records",
-                f"all {total} records state it: {counts['team_only']} team only (quotes checked against the statute's "
+                f"all {total} records state it: {counts['team_only']} Team reading (quotes checked against the statute's "
                 f"page; the feature reading is the team's own and no lawyer has checked it), {counts['reviewed']} signed")
 
 

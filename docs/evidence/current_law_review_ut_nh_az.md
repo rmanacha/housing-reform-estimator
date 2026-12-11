@@ -1,7 +1,7 @@
 # Current-law review: Utah, New Hampshire, Arizona (for the policy teammate)
 
 Status (2026-12-07): **the 15 signatures were skipped before submission**; every
-record carries the review status "team only" (quotes checked against the statute's page; the feature
+record carries the review status "Team reading" (quotes checked against the statute's page; the feature
 reading is the team's own, which no lawyer has checked), which the website shows beside each feature checklist. This
 checklist stays for a reviewer who signs after submission. About 45 minutes. You need a browser and the three files:
 `src/hre/current_law/UT.yaml`, `NH.yaml`, `AZ.yaml`. The rules are in

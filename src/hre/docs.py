@@ -125,9 +125,9 @@ def _range(e: dict[str, float]) -> str:
 
 
 def _review(h: dict[str, Any] | None) -> str:
-    """The review-status cell: "team only" (quotes checked against the page; the reading is the team's) or who signed."""
+    """The review-status cell: "Team reading" (quotes checked against the page; the reading is the team's) or who signed."""
     if not h or h.get("status") != "reviewed":
-        return "team only"
+        return "Team reading"
     return f"reviewed by {h.get('by')} on {h.get('date')}"
 
 
