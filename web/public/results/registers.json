@@ -232,7 +232,7 @@
   {
    "id": "baseline_alt_band_history_years",
    "label": "Years of history for the 20-year swing band (shown on the Validation page)",
-   "description": "The band rule of the team's earlier prototype (October 2026), shown in its own section next to the headline band: point = the state's last five years of permits; low and high = point x the slowest and fastest rolling five-year totals of the last this-many years, each divided by their average. Coverage below is from docs/evidence/baseline_backtest.md, band rule B.",
+   "description": "The band rule of the team's earlier prototype (October 2026), shown in its own section on the Validation page: point = the state's last five years of permits; low and high = point x the slowest and fastest rolling five-year totals of the last this-many years, each divided by their average. Coverage below is from docs/evidence/baseline_backtest.md, band rule B.",
    "unit": "years of Building Permits Survey state history",
    "low": 10,
    "mid": 20,
@@ -707,7 +707,7 @@
     {
      "title": "The team's earlier prototype (October 2026), assumptions/fees.yaml (inherited assumption)",
      "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/methods/builder_response.md",
-     "locator": "register entry stock_realization_share (payload, build v2.0-a3d61961fd76)",
+     "locator": "register entry stock_realization_share, as saved in the prototype's results",
      "accessed": "2026-11-03"
     }
    ],
@@ -2691,7 +2691,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Strength rule and coverage from decision 91; size status changed from the earlier prototype's record on re-check (decision 92)."
+     "notes": "Strength and coverage follow the rule in docs/methods/current_law.md; size status changed from the earlier prototype's record on re-check."
     },
     "missing_middle": {
      "record": {
@@ -2792,7 +2792,7 @@
       "by": null,
       "date": null
      },
-     "notes": "New entry 2026-11-03; coverage is an upper bound (decision 91). The denominator is all detached homes; against the scenario's exposed stock (central metropolitan counties, 1,963,420 homes) the share is 0.0546 and the strength still rounds to 0.04, erring toward a larger increment (planning window note, 2026-11-03)."
+     "notes": "New entry 2026-11-03; coverage is an upper bound. The denominator is all detached homes; against the scenario's exposed stock (central metropolitan counties, 1,963,420 homes) the share is 0.0546 and the strength still rounds to 0.04, erring toward a larger increment (team note, 2026-11-03)."
     },
     "tod": {
      "record": {
@@ -2862,7 +2862,7 @@
       "by": null,
       "date": null
      },
-     "notes": "New entry 2026-11-03; zero by the gate rule (decision 91)."
+     "notes": "New entry 2026-11-03; zero by the gate rule."
     },
     "parking": {
      "record": {
@@ -2923,7 +2923,7 @@
       "by": null,
       "date": null
      },
-     "notes": "New entry 2026-11-03; zero by the gate rule (decision 91)."
+     "notes": "New entry 2026-11-03; zero by the gate rule."
     },
     "fees": {
      "record": {
@@ -2991,7 +2991,7 @@
       "by": null,
       "date": null
      },
-     "notes": "New entry 2026-11-03; zero by the gate rule (decision 91)."
+     "notes": "New entry 2026-11-03; zero by the gate rule."
     }
    }
   },
@@ -3301,7 +3301,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Re-verified 2026-11-03 against the signed act PDF (leg.colorado.gov); the bill page (blocked to curl, read by a web fetch) shows Session Laws chapter 167, approved and effective May 13, 2024, and no later amendment; no 2025 or 2026 amending bill found. The act prints new law in capitals, so quotes are in capitals exactly as printed. Codified numbering (part 4: 29-35-402 definitions, 29-35-403 requirements) comes from the Department of Local Affairs page and FindLaw, not from official codified text (LexisNexis only). Changes from the earlier prototype's record: county coverage is census places of 40,000 or more (the earlier prototype was right; the brief's pointer of 1,000 was for municipalities); parking changed from differs to supported with limits because the exception requires all three narrow conditions and designating an existing space adds no parking; reviewer may prefer differs. current_strength 1.0 is the feature share; coverage pending.",
+     "notes": "Re-verified 2026-11-03 against the signed act PDF (leg.colorado.gov); the bill page (blocked to curl, read by a web fetch) shows Session Laws chapter 167, approved and effective May 13, 2024, and no later amendment; no 2025 or 2026 amending bill found. The act prints new law in capitals, so quotes are in capitals exactly as printed. Codified numbering (part 4: 29-35-402 definitions, 29-35-403 requirements) comes from the Department of Local Affairs page and FindLaw, not from official codified text (LexisNexis only). Changes from the earlier prototype's record: county coverage is census places of 40,000 or more (the earlier prototype was right; the 1,000 threshold first noted was for municipalities); parking changed from differs to supported with limits because the exception requires all three narrow conditions and designating an existing space adds no parking; reviewer may prefer differs. current_strength 1.0 is the feature share; coverage pending.",
      "coverage": {
       "share": 0.6255,
       "rule": {
@@ -5011,7 +5011,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Re-checked 2026-11-03 on malegislature.gov (40A s. 3, s. 1A, Acts 2024 c. 150, which has an emergency preamble, so the act took effect August 6, 2024 and section 8 on February 2, 2025). Change from the earlier prototype's record: size moved from differs to supported_with_limits under the brief's size rule (min(half the house, 900) reaches 600 at 1,200 sq ft of gross floor area, below a typical house; the AZ precedent is 800 sq ft). Basis for treating 900/half as a protected floor: 760 CMR 71.00 and the EOHLC ADU FAQ ('A city/town cannot restrict the size of a Protected Use ADU below 900sqft but may allow for larger Protected Use ADUs'), read in a copy printed from mass.gov on 12/15/25 and posted by the Town of Wellesley; mass.gov returned HTTP 403 to scripted requests, so neither is cited as a source. Same FAQ copy confirms detached ADUs must be allowed by right and that Boston is excluded. Coverage pending: Boston removed.",
+     "notes": "Re-checked 2026-11-03 on malegislature.gov (40A s. 3, s. 1A, Acts 2024 c. 150, which has an emergency preamble, so the act took effect August 6, 2024 and section 8 on February 2, 2025). Change from the earlier prototype's record: size moved from differs to supported_with_limits under the size rule (min(half the house, 900) reaches 600 at 1,200 sq ft of gross floor area, below a typical house; the AZ precedent is 800 sq ft). Basis for treating 900/half as a protected floor: 760 CMR 71.00 and the EOHLC ADU FAQ ('A city/town cannot restrict the size of a Protected Use ADU below 900sqft but may allow for larger Protected Use ADUs'), read in a copy printed from mass.gov on 12/15/25 and posted by the Town of Wellesley; mass.gov returned HTTP 403 to scripted requests, so neither is cited as a source. Same FAQ copy confirms detached ADUs must be allowed by right and that Boston is excluded. Coverage pending: Boston removed.",
      "coverage": {
       "share": 0.9762,
       "rule": {
@@ -5908,7 +5908,7 @@
       "by": null,
       "date": null
      },
-     "notes": "The earlier prototype's record marked all four not yet effective; the brief's horizon rule gives each its substantive status with in_effect_from 2027-01-15 (feature share 4 x 0.7924 / 4 = 0.79). current_strength is the feature share only; coverage pending (cities of 50,000+ outside the 20 CAMA counties). Ratified 2026-08-06, approved 2026-08-11 (PDF signature page). Checked S.L. 2026-61 (H268, technical changes): it does not touch 160D-917. Codified page GS_160D-917 shows 'Reserved for future codification purposes' as of 2026-11-03. Quotes are from the pypdf text of the PDF; whitespace differs from the PDF line breaks.",
+     "notes": "The earlier prototype's record marked all four not yet effective; the horizon rule gives each its substantive status with in_effect_from 2027-01-15 (feature share 4 x 0.7924 / 4 = 0.79). current_strength is the feature share only; coverage pending (cities of 50,000+ outside the 20 CAMA counties). Ratified 2026-08-06, approved 2026-08-11 (PDF signature page). Checked S.L. 2026-61 (H268, technical changes): it does not touch 160D-917. Codified page GS_160D-917 shows 'Reserved for future codification purposes' as of 2026-11-03. Quotes are from the pypdf text of the PDF; whitespace differs from the PDF line breaks.",
      "coverage": {
       "share": 0.2722,
       "rule": {
@@ -6259,7 +6259,7 @@
       "by": null,
       "date": null
      },
-     "notes": "0.75 is decision 62's starting rule, unchanged under decision 91 (every town with zoning is bound, coverage 1). Re-reviewed 2026-11-03."
+     "notes": "0.75 is the starting rule the team set (three of four features), unchanged by the coverage share (every town with zoning is bound, coverage 1). Re-reviewed 2026-11-03."
     },
     "missing_middle": {
      "record": {
@@ -6345,7 +6345,7 @@
       "by": null,
       "date": null
      },
-     "notes": "New entry 2026-11-03; zero by the gate rule (decision 91)."
+     "notes": "New entry 2026-11-03; zero by the gate rule."
     },
     "tod": {
      "record": {
@@ -6415,7 +6415,7 @@
       "by": null,
       "date": null
      },
-     "notes": "New entry 2026-11-03; zero by the gate rule (decision 91)."
+     "notes": "New entry 2026-11-03; zero by the gate rule."
     },
     "parking": {
      "record": {
@@ -6472,7 +6472,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Quantified strength (decision 93): the feature rule would give 0.50 (one of two features); the arithmetic is linear in required spaces, as the parking formula is."
+     "notes": "Quantified strength: the feature rule would give 0.50 (one of two features); the arithmetic is linear in required spaces, as the parking formula is."
     },
     "fees": {
      "record": {
@@ -6540,7 +6540,7 @@
       "by": null,
       "date": null
      },
-     "notes": "New entry 2026-11-03; zero by the gate rule (decision 91)."
+     "notes": "New entry 2026-11-03; zero by the gate rule."
     }
    }
   },
@@ -7555,7 +7555,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Re-checked 2026-11-03 on webserver.rilegislature.gov (45-24-73, 45-24-37 and P.L. 2024 chapters 284 and 285). Searched all 427 posted 2026 public laws (law26001 to law26449) for 'accessory dwelling' and '45-24-73': chapters 327 and 328 (SAFE units) and 352 (title 45 reenactment) mention ADUs but do not change 45-24-73 or the ADU definition; H 7779 (2026, local owner-residency and 1,000 sq ft options) passed the House but is not among the public laws. Strength unchanged (0.50) but two statuses changed from the earlier prototype's record: forms moved to differs (new detached units only on lots of 20,000 sq ft or more, following the Utah precedent where detached ADUs only on large lots count as differs); size moved to supported_with_limits under the brief's size rule (the floor min(900, 60% of the house) reaches 600 at a 1,000 sq ft house). Coverage 1: binds every city and town."
+     "notes": "Re-checked 2026-11-03 on webserver.rilegislature.gov (45-24-73, 45-24-37 and P.L. 2024 chapters 284 and 285). Searched all 427 posted 2026 public laws (law26001 to law26449) for 'accessory dwelling' and '45-24-73': chapters 327 and 328 (SAFE units) and 352 (title 45 reenactment) mention ADUs but do not change 45-24-73 or the ADU definition; H 7779 (2026, local owner-residency and 1,000 sq ft options) passed the House but is not among the public laws. Strength unchanged (0.50) but two statuses changed from the earlier prototype's record: forms moved to differs (new detached units only on lots of 20,000 sq ft or more, following the Utah precedent where detached ADUs only on large lots count as differs); size moved to supported_with_limits under the size rule (the floor min(900, 60% of the house) reaches 600 at a 1,000 sq ft house). Coverage 1: binds every city and town."
     }
    }
   },
@@ -8082,7 +8082,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Strength rule from decision 91; size status changed from the earlier prototype's record on re-check (decision 92)."
+     "notes": "Strength follows the rule in docs/methods/current_law.md; size status changed from the earlier prototype's record on re-check."
     },
     "missing_middle": {
      "record": {
@@ -8168,7 +8168,7 @@
       "by": null,
       "date": null
      },
-     "notes": "New entry 2026-11-03; zero by the gate rule (decision 91)."
+     "notes": "New entry 2026-11-03; zero by the gate rule."
     },
     "tod": {
      "record": {
@@ -8240,7 +8240,7 @@
       "by": null,
       "date": null
      },
-     "notes": "New entry 2026-11-03; zero by the gate rule even though the geography feature is supported (decision 91)."
+     "notes": "New entry 2026-11-03; zero by the gate rule even though the geography feature is supported."
     },
     "parking": {
      "record": {
@@ -8301,7 +8301,7 @@
       "by": null,
       "date": null
      },
-     "notes": "New entry 2026-11-03; zero by the gate rule (decision 91)."
+     "notes": "New entry 2026-11-03; zero by the gate rule."
     },
     "fees": {
      "record": {
@@ -8369,7 +8369,7 @@
       "by": null,
       "date": null
      },
-     "notes": "New entry 2026-11-03; zero by the gate rule (decision 91)."
+     "notes": "New entry 2026-11-03; zero by the gate rule."
     }
    }
   },
@@ -9244,7 +9244,7 @@
     "actual": 181,
     "actual_text": "181 of 255 (71%); 87% on origins 2016-2020",
     "result": "not_a_test",
-    "result_text": "Reproduced exactly from the earlier prototype's design: 181 of 255 inside, 37 above, 37 below. It promises no fixed coverage, so it is shown beside the headline range rather than scored against a promise.",
+    "result_text": "Reproduced exactly from the earlier prototype's design: 181 of 255 inside, 37 above, 37 below. It promises no fixed coverage, so it is shown on its own, apart from the headline range, rather than scored against a promise.",
     "source": {
      "title": "Baseline backtest, rule B",
      "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md"
