@@ -220,8 +220,8 @@ function Ledger() {
               </p>
               {e.frozen && (
                 <p className="small">
-                  <strong>Frozen:</strong> protocol{' '}
-                  {e.frozen.protocol.startsWith('validation/') ? <a href={doc(e.frozen.protocol)}>{e.frozen.protocol}</a> : e.frozen.protocol}, SHA-256{' '}
+                  <strong>Frozen:</strong>{' '}
+                  {e.frozen.protocol.startsWith('validation/') ? <>protocol <a href={doc(e.frozen.protocol)}>{e.frozen.protocol}</a></> : e.frozen.protocol}, SHA-256{' '}
                   <code>{e.frozen.sha256.slice(0, 16)}…</code>
                   {e.frozen.commit ? `, recorded in commit ${e.frozen.commit.slice(0, 7)}` : ''}.
                 </p>
