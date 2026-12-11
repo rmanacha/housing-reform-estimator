@@ -1,6 +1,7 @@
 """New Hampshire adapter: single-family parcels (state land use code 11) per county, GRANIT CAMA table.
 
-Disabled until the publication terms are confirmed (rules/nh.yaml, docs/evidence/nh_granit_terms.md).
+Disabled: the source is not used; no request to publish county counts was sent (rules/nh.yaml,
+docs/evidence/nh_granit_terms.md).
 When enabled, ``fetch`` runs one grouped count query by county: ten numbers, no rows, no names.
 """
 

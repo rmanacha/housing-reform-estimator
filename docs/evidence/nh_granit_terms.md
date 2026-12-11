@@ -1,8 +1,9 @@
 # NH GRANIT Parcel Mosaic: may we publish county counts?
 
-Status (2026-11-03): **awaiting an answer; New Hampshire stays on the ACS count until one arrives.**
+Status (2026-12-11): **Not sent; the parcel source is not used. New Hampshire uses the Census count of detached homes.**
+The draft below is kept as a record of what would have been asked.
 
-## Why we ask
+## What the request would have asked
 
 The New Hampshire adapter (`src/hre/adapters/nh.py`) would count parcels coded "11 Single Family
 Home" in the Parcel Mosaic CAMA table, one total per county, using a grouped count query that
@@ -15,7 +16,7 @@ estimation/planning purposes only and are not intended for legal use" (service i
 "NHDRA, Axiomatic, Inc."). Publishing derived county counts in a public repository may or may not
 be within that. The data belong to the NH Department of Revenue Administration; GRANIT serves them.
 
-## Draft email for Rishabh to send
+## The draft email (not sent)
 
 To: the GRANIT contact on https://granit.unh.edu (Contact page). Cc nobody.
 Subject: Parcel Mosaic: publishing county-level counts of single-family parcels
@@ -41,11 +42,11 @@ Subject: Parcel Mosaic: publishing county-level counts of single-family parcels
 
 ## Reply
 
-(none yet; paste the reply here, with its date, and update the status line above)
+None: the email was not sent.
 
-## What happens next
+## What this means for the tool
 
-- **If GRANIT says yes:** set `enabled: true` in `src/hre/adapters/rules/nh.yaml`, run
-  `uv run hre build --state NH`, and the tolerance rule decides county by county (decision 39).
-- **If no, or no answer by the end of Phase 5:** New Hampshire keeps the ACS detached count in every
-  county, and `docs/methods/adapters.md` says why.
+The adapter stays disabled (`enabled: false` in `src/hre/adapters/rules/nh.yaml`), and New
+Hampshire keeps the ACS detached count in every county; `docs/methods/adapters.md` says why. If
+someone sends the request later and the answer is yes: set `enabled: true`, run
+`uv run hre build --state NH`, and the 30% tolerance rule decides county by county.

@@ -1,10 +1,11 @@
 # New Hampshire: NH Parcel Mosaic CAMA table (NH Department of Revenue Administration, served by
 # NH GRANIT). Carried from the earlier build's v2.0 parcel_sources record for NH (ported_from: v2.0).
-# DISABLED until GRANIT confirms that county counts may be published (docs/evidence/nh_granit_terms.md).
+# DISABLED: the parcel source is not used; the request to publish county counts was not sent
+# (docs/evidence/nh_granit_terms.md).
 # The table has a Name field and street addresses; the grouped count never requests them.
 state: NH
 enabled: false
-disabled_reason: "The Parcel Mosaic states no licence, only that the data are for estimation and planning purposes; whether derived county counts may be published is being asked of GRANIT (docs/evidence/nh_granit_terms.md). New Hampshire keeps the ACS count until then."
+disabled_reason: "The Parcel Mosaic states no licence, only that the data are for estimation and planning purposes; a request to GRANIT to publish derived county counts was drafted and not sent (docs/evidence/nh_granit_terms.md), so the source is not used. New Hampshire uses the Census (ACS) count of detached homes."
 tolerance: 0.30
 layer: https://nhgeodata.unh.edu/nhgeodata/rest/services/CAD/ParcelMosaic/MapServer/3
 where: "SLUC = '11'"
