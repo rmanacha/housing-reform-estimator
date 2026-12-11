@@ -118,7 +118,7 @@ export function BriefPage() {
   const { view } = useView();
   return (
     <div className="page">
-      {!view.state ? <NeedState what="a one-page brief" /> : <StateResults state={view.state}>{(r) => <BriefBody r={r} />}</StateResults>}
+      {!view.state ? <NeedState title="One-page brief" what="a one-page brief" /> : <StateResults state={view.state}>{(r) => <BriefBody r={r} />}</StateResults>}
     </div>
   );
 }

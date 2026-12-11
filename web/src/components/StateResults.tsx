@@ -14,11 +14,14 @@ export function StateResults({ state, children }: { state: string; children: (r:
   return <>{children(res.data)}</>;
 }
 
-/** A page that needs a state shows a short prompt until one is chosen. */
-export function NeedState({ what }: { what: string }) {
+/** A page that needs a state shows its title and a short prompt until one is chosen. */
+export function NeedState({ title, what }: { title: string; what: string }) {
   return (
-    <div className="note">
-      <p>Choose a state at the top of the page to see {what}.</p>
-    </div>
+    <>
+      <h1>{title}</h1>
+      <div className="note">
+        <p>Choose a state at the top of the page to see {what}.</p>
+      </div>
+    </>
   );
 }

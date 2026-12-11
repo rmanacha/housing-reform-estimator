@@ -273,7 +273,7 @@ export function DataPage() {
   if (!view.state) {
     return (
       <div className="page">
-        <NeedState what="its assumptions and data sources" />
+        <NeedState title="Assumptions and data" what="its assumptions and data sources" />
       </div>
     );
   }
