@@ -86,6 +86,9 @@ def fetch(
 
     dd = _data_dir(data_dir)
     codes = _states(state, all_states) if (state or all_states) else []
+    for code in codes:
+        if lookup(code).synthetic:
+            raise typer.BadParameter(f"{code} is the synthetic demo state; nothing to fetch")
     t0 = time.time()
     if codes:
         typer.echo("national files: gazetteer, cbsa, bps, pep, acs, fhfa, nzlud")
@@ -98,8 +101,6 @@ def fetch(
         fetch_nzlud.fetch_nzlud(dd, force=force)
     for code in codes:
         st = lookup(code)
-        if st.synthetic:
-            raise typer.BadParameter(f"{st.usps} is the synthetic demo state; nothing to fetch")
         typer.echo(f"{st.usps}: cenpop, aclf ({len(fetch_aclf.VINTAGES)} vintages), transit stops, ntd")
         fetch_cenpop.fetch_cenpop(st.fips, dd, force=force)
         if st.fips == fetch_ct_crosswalk.CT_FIPS:
