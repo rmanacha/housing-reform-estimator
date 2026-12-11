@@ -9117,13 +9117,13 @@
  },
  "current_law_default": "States and scenarios with no file default to current strength 0: \"No statewide law found; local permissions unverified.\"",
  "validation_ledger": {
-  "status": "Checks to date; misses are kept, not tuned away.",
+  "status": "Checks to date; misses are kept and never tuned away.",
   "classes": {
    "frozen_holdout": "Frozen holdout",
    "external_descriptive_check": "External check, outcome known beforehand",
    "prospective_holdout": "Prospective holdout, outcome not yet published",
    "internal_historical_check": "Historical check",
-   "calibration": "Calibration, not a test",
+   "calibration": "Calibration (not a test)",
    "calibration_context": "Calibration context",
    "literature_transfer": "Borrowed from studies, no test"
   },
@@ -9149,7 +9149,7 @@
      "title": "Baseline backtest (docs/evidence/baseline_backtest.md)",
      "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md"
     },
-    "independence": "The range's two numbers were fitted on forecasts made in 1990 to 2015; these later forecasts were never used in the fit. Their outcomes were already published, so this is a historical holdout, not a blind one.",
+    "independence": "The range's two numbers were fitted on forecasts made in 1990 to 2015; these later forecasts were never used in the fit. Their outcomes were already published, so this is a historical holdout; it is not a blind one.",
     "supports": "The range holds the size of a typical five-year surprise in recent years.",
     "does_not_support": "That the range will hold through a turn in the market (see the 2005-2010 row), or anything about the reforms.",
     "next_check": "The 2026 permit totals, frozen before they are published."
@@ -9175,7 +9175,7 @@
      "title": "Baseline backtest, coverage by period",
      "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md"
     },
-    "independence": "These forecasts are inside the period the range was fitted on, so this measures how coverage moves with the market, not an out-of-sample test.",
+    "independence": "These forecasts are inside the period the range was fitted on, so this measures how coverage moves with the market; it is not an out-of-sample test.",
     "supports": "A plain warning shown beside every baseline: in a downturn the real total can fall below the range.",
     "does_not_support": "A probability that 2026-2030 lands inside the range.",
     "next_check": "Watch the 2026 totals against the range."
@@ -9272,7 +9272,7 @@
      "title": "ADU tiers and city-split check (docs/evidence/adu_tiers.md)",
      "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md"
     },
-    "independence": "The rates come from these cities, so this checks stability inside California, not transfer to other states.",
+    "independence": "The rates come from these cities, so this checks stability inside California; it says nothing about transfer to other states.",
     "supports": "The tier rates are stable across random halves of California.",
     "does_not_support": "Accuracy in other states, or how many ADUs a new law adds.",
     "next_check": "A frozen holdout outside California.",
@@ -9304,7 +9304,7 @@
      "title": "City of Seattle, detached ADU layer (and the attached ADU layer)",
      "url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Detached_Accessory_Dwelling_Units_(DADUs)/FeatureServer/0"
     },
-    "independence": "Seattle outcomes were unused in the earlier build's calibration; the geography, years, outcome, denominator and predictions were frozen and hashed before the counts were retrieved. A convenience-selected retrospective holdout, not a pre-registered forecast.",
+    "independence": "Seattle outcomes were unused in the earlier build's calibration; the geography, years, outcome, denominator and predictions were frozen and hashed before the counts were retrieved. A retrospective holdout chosen for convenience; it was not pre-registered as a forecast.",
     "supports": "An honest transfer miss for a strong local ADU program.",
     "does_not_support": "A causal law effect, a statewide increment over current law, or a single correction factor.",
     "next_check": "A frozen holdout in a place neither model has used (below).",
@@ -9326,7 +9326,7 @@
     "actual": 116.7,
     "actual_text": "247, 93 and 10 (117 a year)",
     "result": "miss",
-    "result_text": "A miss on the frozen rule: 117 permits a year against a range of 139 to 1,217. The first year, 2023 (247 permits), was inside the range at 0.63 times the middle; 2024 and 2025 fell far below it. The fall coincides with Austin's 2024 changes to its residential code, so the permit class frozen in advance may have stopped capturing ADUs; that has not been checked, and the score stands as frozen. A corrected outcome definition would be a new check, not a re-score.",
+    "result_text": "A miss on the frozen rule: 117 permits a year against a range of 139 to 1,217. The first year, 2023 (247 permits), was inside the range at 0.63 times the middle; 2024 and 2025 fell far below it. The fall coincides with Austin's 2024 changes to its residential code, so the permit class frozen in advance may have stopped capturing ADUs; that has not been checked, and the score stands as frozen. A corrected outcome definition would be a new check; the frozen score stands.",
     "frozen": {
      "sha256": "a936174a1f8b321806c6fc648d6610a1ac82350c47db9a13e1d29db232fcfce9",
      "protocol": "validation/austin_adu_2023_2025/protocol.json",
