@@ -47,8 +47,8 @@ test('the state page law clause takes one of six branches: no file, nothing in l
   assert.equal(lawClause(cl.CA.scenarios.adu!, 'California'), 'California already has all 4 parts of this reform, so none of it would be new.');
   assert.equal(lawClause(cl.NH.scenarios.adu!, 'New Hampshire'), 'New Hampshire already has 3 of the 4 parts of this reform, so only the rest counts.');
   assert.equal(lawClause(cl.WA.scenarios.adu!, 'Washington'), 'Washington already has 3 of the 4 parts of this reform in the 72% of the state its law reaches, so only the rest counts.');
-  // the no-file branch is what the state page shows for every reform the register does not cover
-  assert.equal(scenarioView(WA, 'parking', REG, {}, { kind: 'register_default' }).lawSource, 'default');
+  // every reform in every state has a register entry; the no-file branch above is kept for a pair without one
+  assert.equal(scenarioView(WA, 'parking', REG, {}, { kind: 'register_default' }).lawSource, 'register');
   assert.equal(scenarioView(WA, 'adu', REG, {}, { kind: 'register_default' }).lawSource, 'register');
 });
 
@@ -113,9 +113,11 @@ test('the flips line names, for each end, the reform that rises above another', 
     ]),
     "The bars use the middle assumptions; with the high ones, Missing middle ranks above Fees cut in half and ADUs by right, and Fees cut in half above ADUs by right.",
   );
-  // the same flip at both ends is said once (Washington's line said it twice)
-  const wa = rankIncrements(Object.values(WA.scenarios).map((s, i) => ({ name: Object.keys(WA.scenarios)[i] as 'adu', increment: s.increment.estimate })));
-  assert.equal(flipsText(wa.flips), 'The bars use the middle assumptions; with the low or the high ones, ADUs by right ranks above Missing middle.');
+  // the same flip at both ends is said once (Washington's line said it twice before its current law was filed)
+  assert.equal(
+    flipsText([{ above: 'missing_middle', below: 'adu', level: 'low' }, { above: 'missing_middle', below: 'adu', level: 'high' }]),
+    'The bars use the middle assumptions; with the low or the high ones, ADUs by right ranks above Missing middle.',
+  );
 });
 
 test('the law-check lead sentence counts the features in law, the coverage and the strength', () => {
