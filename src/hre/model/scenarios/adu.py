@@ -5,14 +5,14 @@
 
 Exposure: ACS single-family detached homes by county (a parcel count replaces it in Phase 5
 where an adapter supplies one within tolerance). Rate: the HCD Table A2 completion rate of
-California cities in the county's home-value tier (``tiers.county_adu_rates``). Overlays
-(decision 33, rule in decision 71): in the high set a central metropolitan county takes the
+California cities in the county's home-value tier (``tiers.county_adu_rates``). Overlays:
+in the high set a central metropolitan county takes the
 larger of its tier high and Seattle's plateau; in the low set every county takes the smaller
 of its tier low and Maine's first year; both overlays are permit rates and are converted to
 completions with the mid HCD permits per completion. Market adjustment 1.0: the tiers are
 already price-dependent. Design modifiers (owner occupancy, ADU fees, discretionary review)
 are not separate factors: the benchmark uses the challenge's terms, and a state's current
-law enters through the newly affected share (decision 71).
+law enters through the newly affected share.
 """
 
 from __future__ import annotations
@@ -78,6 +78,7 @@ SPEC = Spec(
         "not new-building permits), so the baseline and this increment are not measured the same way."),
         "Rates come from California cities and, at the high end, Seattle; uptake elsewhere may be slower.",
         "Results are statewide; the model does not say which places will build.",
+        "The increment adds to what would be built anyway: the model assumes no homes are crowded out.",
         ("In the law check every benchmark feature counts equally; the model has no evidence on how much of the "
         "source policy's effect came from any one feature."),
         ("The current-law quotes were checked against the statute's page. The feature reading is the team's own, "

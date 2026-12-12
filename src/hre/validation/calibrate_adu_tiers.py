@@ -191,7 +191,7 @@ def _money(x: float) -> str:
 
 def register_block(fit: TierFit, n_cities: int, la_rate: float, run_date: str) -> str:
     """YAML for the 9 tier entries (replaces the generated block in parameters.yaml)."""
-    src = ("      - title: California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated\n"
+    src = ("      - title: California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only\n"
            "        url: https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year\n"
            "        locator: \"report years 2023-2025, UNIT_CAT == ADU, certificates of occupancy; data/processed/CA_hcd_adu.json\"\n"
            f"        accessed: \"{run_date}\"\n"
@@ -242,7 +242,8 @@ def register_block(fit: TierFit, n_cities: int, la_rate: float, run_date: str) -
             f"      {V2['mid'][k]:.6f} (raw completions, 403 cities).\n"
             f"    rationale: Under the same state law, California cities where homes are worth more completed more ADUs per detached home.\n"
             f"    transferability: California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it.\n"
-            f"    levels: {{low: \"{100 * fit.low[k]:.3f}%\", mid: \"{100 * fit.mid[k]:.3f}%\", high: \"{100 * fit.high[k]:.3f}%\"}}\n")
+            f"    levels: {{low: \"{100 * fit.low[k]:.3f}% (Maine's rate where lower)\", mid: \"{100 * fit.mid[k]:.3f}%\", "
+            f"high: \"{100 * fit.high[k]:.3f}% (Seattle's in central metro counties)\"}}\n")
     out.append("  # ---- end ADU value tiers\n")
     return "".join(out)
 

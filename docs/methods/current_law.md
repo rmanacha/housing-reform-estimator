@@ -153,7 +153,7 @@ and sources, and "Current strength X, so Y is newly affected" followed by `stren
 verbatim. That text, the feature rows and the record are written for
 legislators: plain sentences, no decision numbers, no ids (a test rejects them). Internal notes
 go in `notes` or in YAML comments, which the page never shows. A state or reform with no file
-reads "No statewide law found; local permissions unverified." and strength 0.
+reads "Not checked: the estimate assumes none of this is law yet." and strength 0.
 
 ## Review status (`human_review`)
 

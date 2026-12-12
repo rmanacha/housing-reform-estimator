@@ -9,7 +9,7 @@ Every scenario has three layers: the **benchmark** (source rate × exposure × 5
     increment in year k = newly affected share × benchmark in year k × ramp[k − delay]   (zero before the delay ends)
     newly affected share (register default) = 1 − current_strength from current_law/{ST}.yaml
 
-A state with no statewide law on file has strength 0, so the whole benchmark counts, with the note "No statewide law found; local permissions unverified."
+A state with no statewide law on file has strength 0, so the whole benchmark counts, with the note "Not checked: the estimate assumes none of this is law yet."
 
 ## Named cases
 

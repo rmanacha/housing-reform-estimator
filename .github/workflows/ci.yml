@@ -47,6 +47,9 @@ jobs:
       - name: Lint
         run: make lint
 
+      - name: Type check the engine (mypy, dev-only)
+        run: uv run mypy src/hre/model
+
       - name: Test
         run: bash scripts/test.sh
 

@@ -14,7 +14,7 @@ of past five-year periods the actual total fell inside this band": it describes
 history and carries no probability.
 
 Alongside the headline band, ``alternative_band`` shows the second rule from the
-backtest (decision 69): the earlier build's (v2.0) 20-year swing rule, computed exactly as
+backtest: the earlier build's (v2.0) 20-year swing rule, computed exactly as
 it was tested there on the state's own permit history (``state_permits_history``):
 point = the last five years' total; low and high = that point x the slowest and
 fastest rolling five-year totals of the last ``baseline_alt_band_history_years``

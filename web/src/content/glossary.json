@@ -346,7 +346,7 @@
   {
    "id": "reading-line",
    "term": "Reading line",
-   "definition": "The sentence under a reform's bar on the state page: a fixed description of the reform, then a clause written from the current-law register saying what the state already has (\"already has 3 of the 4 parts\", \"None of this is New Hampshire law today\", \"We haven't checked Washington's law for this reform\").",
+   "definition": "The sentence under a reform's bar on the state page: a fixed description of the reform, then a clause written from the current-law register saying what the state already has (\"already has 3 of the 4 parts\", \"None of this is New Hampshire law today\", \"Not checked: the estimate assumes none of this is law yet\").",
    "section": "The website"
   },
   {

@@ -5,10 +5,10 @@
 
 Required spaces: the metro's NZLUD ``parking_median`` (mean of its municipalities' median
 requirement per home) where the county's CBSA is covered, else the register fallback of 1.
-Price: county median value x the new-home price ratio. Response: the measured override
-(decisions 61, 67); the composite of elasticities per county is kept in ``factors`` as the
-geography check. Counties that are not central to a metropolitan area get
-``parking_low_density_factor`` of the response (car-oriented places change little).
+Price: county median value x the new-home price ratio. Response: the measured override;
+the composite of elasticities per county is kept in ``factors`` as the geography check.
+Counties that are not central to a metropolitan area get ``parking_low_density_factor`` of
+the response (car-oriented places change little).
 Outcome ``cost_response_proxy``, computed on permits, so the conversion is 1.
 """
 

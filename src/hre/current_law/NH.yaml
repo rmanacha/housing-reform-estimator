@@ -2,13 +2,13 @@
 #
 # ADU entry seeded from the earlier build's (v2.0) current-law record for NH
 # (payload build v2.0-a3d61961fd76; its review as of 2026-10-21, official text checked, human
-# review pending; ported_from: v2.0, decision 43). Re-checked against the official statute
+# review pending; ported_from: v2.0). Re-checked against the official statute
 # pages on 2026-11-03 twice: by the Phase 2 session (paragraphs I, IV, VI and VII and the source
 # note match) and in the Phase 5 re-review (RSA 674:72 as amended by 2026 chapter 210, which adds
 # paragraph XI on converting existing structures; RSA 674:73 detached ADUs). Feature statuses
-# unchanged; the rationale is rewritten in plain sentences (the 0.75 is decision 62's rule).
+# unchanged; the rationale is rewritten in plain sentences (the 0.75 is the starting rule the team set).
 # Missing middle, transit, parking and fees: new entries, checked 2026-11-03.
-# Strength rule: docs/methods/current_law.md (decisions 62 and 91; parking quantified, decision 93).
+# Strength rule: docs/methods/current_law.md (parking quantified against the required spaces).
 
 state: NH
 scenarios:

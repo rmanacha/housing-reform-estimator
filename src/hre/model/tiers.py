@@ -1,4 +1,4 @@
-"""ADU completion rates by home-value tier (decision 33).
+"""ADU completion rates by home-value tier.
 
 California cities were split into five tiers by ACS median home value (Los Angeles
 excluded); each tier's rate is its home-weighted ADU completions per detached home

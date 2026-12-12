@@ -78,7 +78,7 @@ The register rates the evidence behind every one of these ranges as low confiden
 
 # What Drives the Differences
 
-**Fees come out on top in Utah and Arizona because they touch every home.** A fee cut lowers the cost of every permit in the baseline, houses and apartments alike, and $25,000 is a bigger share of a new home where homes cost less. But the whole estimate rests on one number, how strongly builders respond to cost, and the low end of that evidence is no response at all. So fees have the widest range of the five and start at zero.
+**Fees come out on top in Utah and Arizona because they touch every home.** A fee cut lowers the cost of every permit in the baseline, houses and apartments alike, and $25,000 is a bigger share of a new home where homes cost less. But the whole estimate rests on one number, how strongly builders respond to cost, and the low end of that evidence is no response at all. The challenge assumes $50,000 a home in fees; impact fees alone averaged $13,627 in 2019 where they're charged (NAHB; about $16,394 projected for 2024).
 
 **Missing middle is large wherever many single-family homes sit in the central county of a metro.** The estimate counts detached homes in central metropolitan counties and applies Portland's first-year rate. New Hampshire's two central counties hold almost half its detached homes, which is why missing middle ranks first there. Arizona already has a middle-housing law, but it reaches only land near the downtowns of its largest cities (about 5% of homes), so 96% of the reform would still be new.
 

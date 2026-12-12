@@ -6,7 +6,7 @@
 
 Any state file that is missing, or a scenario that is absent or fails the schema,
 yields strength 0 (so the whole benchmark counts as newly affected) and the note
-"No statewide law found; local permissions unverified." An incomplete entry also
+"Not checked: the estimate assumes none of this is law yet." An incomplete entry also
 says which checks it failed, so the gap is visible instead of silent.
 """
 

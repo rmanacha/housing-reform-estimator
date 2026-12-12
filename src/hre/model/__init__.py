@@ -1,4 +1,4 @@
-"""Housing Reform Estimator engine: pure functions, numpy only (decision 42).
+"""Housing Reform Estimator engine: pure functions, numpy only.
 
 Allowed imports inside this package: numpy, math, json, dataclasses, typing
 (and ``__future__``). No file I/O; inputs arrive as ``hre.schema.StateInputs``

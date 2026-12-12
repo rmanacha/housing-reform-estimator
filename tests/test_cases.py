@@ -53,6 +53,6 @@ def test_named_cases(params):
 
 def test_permits_outcome_can_add(params):
     bench = {lv: np.full(5, 10.0) for lv in ("low", "mid", "high")}
-    cases = named_cases(bench, params, 0.0, "No statewide law found.", "permits")
+    cases = named_cases(bench, params, 0.0, "Not checked.", "permits")
     assert cases["register_default"]["can_add_to_baseline"] is True
     assert cases["register_default"]["estimate"]["mid"] == pytest.approx(50.0)

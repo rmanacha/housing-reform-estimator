@@ -1,7 +1,7 @@
 # Montana current-law register (ADU).
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
-# (decisions 62 and 91); quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
 
 state: MT
 scenarios:

@@ -44,5 +44,6 @@ challenge's terms, and a state's own rules enter through the current-law strengt
   new-building permits), so the baseline and this increment are not measured the same way.
 - Rates come from California cities and, at the high end, Seattle; uptake elsewhere may be slower.
 - Results are statewide; the model does not say which places will build.
+- The increment adds to what would be built anyway: the model assumes no homes are crowded out.
 - In a state with a statewide ADU law the baseline already carries current-law ADUs; the newly
   affected share removes that part.

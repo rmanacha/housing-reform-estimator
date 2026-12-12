@@ -5,7 +5,7 @@ import { NeedState, StateResults } from '../components/StateResults.tsx';
 import { cliCommand } from '../engine/rescale.ts';
 import { fmtCount, horizonText, midText } from '../lib/format.ts';
 import { SHORT, stateName } from '../lib/names.ts';
-import { registerLookup, scenarioView } from '../lib/viewmodel.ts';
+import { feeNote, registerLookup, scenarioView } from '../lib/viewmodel.ts';
 import { SITE_URL } from '../content/site.ts';
 import { Button } from '../components/ds/Button.tsx';
 import { SCENARIOS, type Results } from '../types/results.ts';
@@ -88,6 +88,7 @@ function BriefBody({ r }: { r: Results }) {
         {views.map((v) => (
           <li key={v.name}>
             <strong>{SHORT[v.name]}:</strong> {v.lawNote}
+            {v.name === 'fees' && ` ${feeNote(r)}`}
             {v.mover && ` Moves most: ${v.mover.label} (${fmtCount(v.mover.at_low)} to ${fmtCount(v.mover.at_high)} permits).`}
           </li>
         ))}

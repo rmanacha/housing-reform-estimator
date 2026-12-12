@@ -92,4 +92,4 @@ def test_reading_sentences_from_the_register(params):
     e = params.entry("baseline_band_ratio")
     s = band_period_reading(e["coverage_by_period"]) + " " + band_realtime_reading(e["coverage_realtime"])
     assert s.startswith("Coverage was 56% at origins 2005-2010, the bust, and 75% at 2011-2015")
-    assert "covered 61% of 2000-2020 runs and under 5% at origins 2005-2008." in s
+    assert "held 61% of the time for forecasts made in 2000-2020, and under 5% of the time for those made in 2005-2008." in s

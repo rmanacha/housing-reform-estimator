@@ -78,7 +78,7 @@ def alternative_band_narrative(alt: dict[str, Any], state_name: str) -> list[str
 
 
 def band_period_reading(by_period: list[dict[str, Any]]) -> str:
-    """The second band sentence (decision 66), filled from the coverage-by-period table."""
+    """The second band sentence, filled from the coverage-by-period table."""
     d = {tuple(c["origins"]): c["share_inside"] for c in by_period}
     if BUST not in d or RECOVERY not in d:
         raise ValueError(f"coverage_by_period needs the origins {BUST} and {RECOVERY}: the sentence names them")
@@ -91,9 +91,10 @@ def band_period_reading(by_period: list[dict[str, Any]]) -> str:
 def band_realtime_reading(rt: dict[str, Any]) -> str:
     """The real-time test in one sentence, from the register's ``coverage_realtime`` record."""
     a, b = rt["origins"]
-    s = f"Refitted each year on closed windows only, the band covered {rt['share_inside']:.0%} of {a}-{b} runs"
+    s = (f"Redrawn each year with only the data known then, the range held {rt['share_inside']:.0%} of the time "
+         f"for forecasts made in {a}-{b}")
     w = rt.get("origins_under_5pct") or []
-    return s + (f" and under 5% at origins {w[0]}-{w[-1]}." if w else ".")
+    return s + (f", and under 5% of the time for those made in {w[0]}-{w[-1]}." if w else ".")
 
 
 def cross_check_narrative(xc: dict[str, Any], state_name: str) -> list[str]:
@@ -134,6 +135,8 @@ def scenario_narrative(res: dict[str, Any], state_name: str) -> list[str]:
          f"({round_display(e['low'])} to {round_display(e['high'])}). Low and high are an assumption set; "
          "they carry no probability."),
     ]
+    if e["high"] == 0 and share > 0:   # nothing to build on: the result's own notes say why
+        out += [n for n in res["factors"].get("notes", []) if "zero" in n][:1]
     if res["tornado"]:
         t = res["tornado"][0]
         out.append(f"The assumption that moves this most is {_lower_first(t['label'])}: from {t['low_text']} to "

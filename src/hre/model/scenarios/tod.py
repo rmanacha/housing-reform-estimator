@@ -5,8 +5,8 @@
     permits = increment / completed homes per permit (5+ units)
 
 Exposure: housing units in block groups whose 2020 center of population lies within
-``tod_distance_miles`` of a rail, streetcar or ferry stop (decision 48; a quarter mile is
-the low end). Bus rapid transit cannot be identified, so it is not counted. Rate: Kestelman's
+``tod_distance_miles`` of a rail, streetcar or ferry stop (a quarter mile is the low
+end). Bus rapid transit cannot be identified, so it is not counted. Rate: Kestelman's
 Los Angeles citywide estimate (mid), zero after Chicago (low), Stacy et al.'s broad-reform
 association (high); the local boundary rate is a diagnostic only. Market adjustment against
 Los Angeles's median value. Outcome ``stock_change``: homes added to the stock, so permits =
@@ -59,8 +59,8 @@ def core(state: StateInputs, params: Params, ctx: dict[str, Any]) -> Core:
 def diagnostics(state: StateInputs, params: Params, ctx: dict[str, Any]) -> dict[str, Any]:
     p = params.all_at("mid")
     horizon = int(p["horizon_years"])
-    half = near_homes(state, 0.5).sum()
-    quarter = near_homes(state, 0.25).sum()
+    half = near_homes(state, float(params.level_value("tod_distance_miles", "mid"))).sum()
+    quarter = near_homes(state, float(params.level_value("tod_distance_miles", "low"))).sum()
     return {
         "homes_within_half_mile": float(half),
         "homes_within_quarter_mile": float(quarter),

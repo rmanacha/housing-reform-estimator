@@ -42,8 +42,9 @@ KNOWN_SCENARIOS = ("baseline", *SPECS)
 SCENARIO_KEYS = ("benchmark", "increment", "total", "cases", "tornado", "joint", "narrative")
 
 
+DEFAULT_NOTE = "Not checked: the estimate assumes none of this is law yet."
 DEFAULT_LAW = {"current_strength": 0.0, "newly_affected_share": 1.0, "source": "default",
-               "note": "No statewide law found; local permissions unverified.", "human_review": None, "file": None}
+               "note": DEFAULT_NOTE, "human_review": None, "file": None}
 
 
 def scenario_context(state: StateInputs, params: Params, b: dict[str, Any],
@@ -143,7 +144,7 @@ def validate_results(r: Any) -> list[str]:
     if not isinstance(b.get("band_rule"), dict) or "reading" not in b["band_rule"]:
         p.append("baseline.band_rule must explain the band")
     elif not b["band_rule"].get("coverage_by_period") or "reading_history" not in b["band_rule"]:
-        p.append("baseline.band_rule needs coverage_by_period and reading_history (decision 66)")
+        p.append("baseline.band_rule needs coverage_by_period and reading_history")
     if not b.get("narrative"):
         p.append("baseline.narrative is empty")
     alt = b.get("alternative_band")
@@ -157,7 +158,7 @@ def validate_results(r: Any) -> list[str]:
             p.append("baseline.alternative_band is state-level only")
     xc = r.get("cross_check", {}).get("housing_units_pep") if isinstance(r.get("cross_check"), dict) else None
     if not isinstance(xc, dict) or "caveat" not in xc:
-        p.append("cross_check.housing_units_pep missing (decision 68)")
+        p.append("cross_check.housing_units_pep missing")
     elif xc.get("can_add_to_baseline") or xc.get("outcome") != "stock_change":
         p.append("cross_check.housing_units_pep is a stock_change view, never added to the baseline")
     elif xc.get("available") and not _finite(xc["state"]["net_change"]):

@@ -1,4 +1,4 @@
-"""Increment over current law: newly affected share x delay x ramp (decisions 30, 31).
+"""Increment over current law: newly affected share x delay x ramp.
 
     increment_year[k] = share x benchmark_year[k] x ramp_after_delay[k]
     ramp_after_delay[k] = 0 for k < delay, else ramp[k - delay]       (k = 0..horizon-1)
@@ -47,7 +47,7 @@ def increment(benchmark_by_year: Any, newly_affected_share: float, delay_years: 
 
 
 def _case_list(scenario_ramp_id: str) -> list[dict[str, Any]]:
-    cases = [
+    cases: list[dict[str, Any]] = [
         {"id": "register_default", "label": "Register default: newly affected share from current law",
          "status": "register_default", "share": None, "delay": 0, "ramp": scenario_ramp_id},
         {"id": "no_change", "label": "Hypothetical: no change to current policy",
@@ -58,7 +58,7 @@ def _case_list(scenario_ramp_id: str) -> list[dict[str, Any]]:
     for pct in (25, 50, 100):
         for d in (0, 1, 2):
             cases.append({"id": f"eligible_{pct}_delay_{d}",
-                          "label": f"Hypothetical: {pct}% newly affected, {d}-year delay, then the source rate",
+                          "label": f"Hypothetical: {pct}% newly affected, {d}-year delay, then the full source rate (no phase-in)",
                           "status": "user_case", "share": pct / 100, "delay": d, "ramp": "ramp_immediate"})
     return cases
 

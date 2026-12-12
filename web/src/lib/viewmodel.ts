@@ -74,7 +74,7 @@ export function lawCheckLead(law: LawScenario, stateName: string, years: number[
  * (feature statuses, coverage share, current strength). `law` is undefined when no file covers the reform.
  */
 export function lawClause(law: LawScenario | undefined, stateName: string): string {
-  if (!law) return `We haven't checked ${stateName}'s law for this reform, so the estimate assumes none of it is in place.`;
+  if (!law) return 'Not checked: the estimate assumes none of this is law yet.';
   const { total, inLaw } = lawCounts(law);
   if (law.current_strength === 0) {
     return inLaw > 0
@@ -92,7 +92,7 @@ export function lawClause(law: LawScenario | undefined, stateName: string): stri
  * law, parts without the main one, or parts in law.
  */
 export function lawHeadline(law: LawScenario | undefined, stateName: string): string {
-  if (!law) return `We haven't checked ${stateName}'s law for this reform`;
+  if (!law) return 'Not checked';
   const { total, inLaw } = lawCounts(law);
   const count = `${inLaw} of ${total} parts ${inLaw === 1 ? 'is' : 'are'} ${stateName} law`;
   if (law.current_strength === 0) return inLaw > 0 ? `${count}, but not the main one` : `None of this is ${stateName} law today`;
@@ -100,14 +100,15 @@ export function lawHeadline(law: LawScenario | undefined, stateName: string): st
 }
 
 /**
- * One more sentence under a bar where a bundle field supports it: fees when its low-to-high range is the
- * widest of the five; transit when the state has no stop in the data, or under 2% of its detached homes
- * within half a mile of one.
+ * One more sentence under a bar where a bundle field supports it: fees always (the engine's fee sentence),
+ * plus a note when its low-to-high range is the widest of the five; transit when the state has no stop in
+ * the data, or under 2% of its detached homes within half a mile of one.
  */
 export function readingNote(r: Results, name: ScenarioName, stateName: string): string | null {
   if (name === 'fees') {
     const width = (n: ScenarioName) => r.scenarios[n].increment.estimate.high - r.scenarios[n].increment.estimate.low;
-    return SCENARIOS.every((n) => width(n) <= width('fees')) ? 'The widest range of the five: it depends on how strongly builders respond to lower costs.' : null;
+    const widest = SCENARIOS.every((n) => width(n) <= width('fees'));
+    return widest ? `${feeNote(r)} The widest range of the five: it depends on how strongly builders respond to lower costs.` : feeNote(r);
   }
   if (name === 'tod') {
     const detached = (r.scenarios.adu.factors.exposure ?? []).reduce((a, b) => a + b, 0);
@@ -116,6 +117,11 @@ export function readingNote(r: Results, name: ScenarioName, stateName: string): 
     if (detached > 0 && near / detached < 0.02) return `${stateName} has very few train or ferry stops, so there is little to build on.`;
   }
   return null;
+}
+
+/** The engine's one fee sentence (the fee limit that names the challenge's $50,000), for every page that ranks fees. */
+export function feeNote(r: Results): string {
+  return r.scenarios.fees.limits.find((l) => l.includes('$50,000')) ?? '';
 }
 
 /** The feature status values of src/hre/current_law/schema.py, each mapped once to its words and tag tone. */

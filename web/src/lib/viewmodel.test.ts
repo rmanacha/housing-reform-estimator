@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { cardLimitations, equalWeightsText, FEATURE_STATUS, featureStatusText, flipsText, humanReviewText, lawCheckLead, lawClause, lawHeadline, rankIncrements, readingNote, registerLookup, scenarioView, yearsNote } from './viewmodel.ts';
+import { cardLimitations, equalWeightsText, FEATURE_STATUS, featureStatusText, flipsText, humanReviewText, lawCheckLead, lawClause, lawHeadline, feeNote, rankIncrements, readingNote, registerLookup, scenarioView, yearsNote } from './viewmodel.ts';
 import type { Registers, Results } from '../types/results.ts';
 
 const DIR = fileURLToPath(new URL('../../public/results/', import.meta.url));
@@ -41,7 +41,7 @@ test('order flips are reported only for strict reversals', () => {
 
 test('the state page law clause takes one of six branches: no file, nothing in law, parts without the main one, every part statewide, parts statewide, parts in a share of the state', () => {
   const cl = REGISTERS.current_law;
-  assert.equal(lawClause(undefined, 'Washington'), "We haven't checked Washington's law for this reform, so the estimate assumes none of it is in place.");
+  assert.equal(lawClause(undefined, 'Washington'), 'Not checked: the estimate assumes none of this is law yet.');
   assert.equal(lawClause(cl.IN.scenarios.adu!, 'Indiana'), 'None of this is Indiana law today.');
   assert.equal(lawClause(cl.UT.scenarios.tod!, 'Utah'), 'Utah has 1 of the 3 parts of this reform but not the main one, so the estimate counts none of it as in place.');
   assert.equal(lawClause(cl.CA.scenarios.adu!, 'California'), 'California already has all 4 parts of this reform, so none of it would be new.');
@@ -58,17 +58,19 @@ test('the reform page law headline takes the same branches on the same five case
   assert.equal(lawHeadline(cl.NH.scenarios.adu!, 'New Hampshire'), '3 of 4 parts are New Hampshire law');
   assert.equal(lawHeadline(cl.UT.scenarios.tod!, 'Utah'), '1 of 3 parts is Utah law, but not the main one');
   assert.equal(lawHeadline(cl.IN.scenarios.adu!, 'Indiana'), 'None of this is Indiana law today');
-  assert.equal(lawHeadline(undefined, 'Washington'), "We haven't checked Washington's law for this reform");
+  assert.equal(lawHeadline(undefined, 'Washington'), 'Not checked');
   // a headline never ends in a period (the plain-words rule)
   for (const h of [lawHeadline(cl.WA.scenarios.adu!, 'Washington'), lawHeadline(cl.UT.scenarios.tod!, 'Utah'), lawHeadline(cl.IN.scenarios.adu!, 'Indiana'), lawHeadline(undefined, 'Washington')]) assert.doesNotMatch(h, /\.$/);
 });
 
 test('the reading notes fire only where a bundle field supports them', () => {
-  assert.equal(readingNote(NH, 'fees', 'New Hampshire'), 'The widest range of the five: it depends on how strongly builders respond to lower costs.');
+  // the fee line always carries the engine's one fee sentence (the bundle's limit that names $50,000)
+  assert.ok(feeNote(NH).includes('$50,000') && NH.scenarios.fees.limits.includes(feeNote(NH)));
+  assert.equal(readingNote(NH, 'fees', 'New Hampshire'), `${feeNote(NH)} The widest range of the five: it depends on how strongly builders respond to lower costs.`);
   assert.equal(readingNote(NH, 'tod', 'New Hampshire'), 'New Hampshire has very few train or ferry stops, so there is little to build on.');
   assert.equal(readingNote(AL, 'tod', 'Alabama'), 'Alabama has no train or ferry stops in the data, so there is nothing to build on.');
   assert.equal(readingNote(WA, 'tod', 'Washington'), null); // 10% of its detached homes are near a stop
-  assert.equal(readingNote(WA, 'fees', 'Washington'), null); // ADUs have the wider range there
+  assert.equal(readingNote(WA, 'fees', 'Washington'), feeNote(WA)); // ADUs have the wider range there
   assert.equal(readingNote(NH, 'adu', 'New Hampshire'), null);
 });
 

@@ -12,7 +12,7 @@ writes, from the results files ``hre run --all`` produced:
     meta.json        vintages, run date, git sha, schema versions, counts
 
 Every results file is validated first; one that fails stops the export. The bundle is
-committed (decision 74); ``tests/test_bundle.py`` fails when it was built from an older register.
+committed; ``tests/test_bundle.py`` fails when it was built from an older register.
 """
 
 from __future__ import annotations
@@ -59,7 +59,7 @@ SOURCE_TITLES = {
 }
 ONLY_FOR = {"ct_crosswalk": ["CT"], "gtfs_ct_hartford_line": ["CT"], "gtfs_amtrak": ["CT"],
             "ut_hui": ["UT"], "az_assessors": ["AZ"], "nh_granit": ["NH"]}
-NOT_IN_MODEL = {"aclf": ("Downloaded and checked, then excluded: from July 2023 the published "   # decision 46
+NOT_IN_MODEL = {"aclf": ("Downloaded and checked, then excluded: from July 2023 the published "
                          "count reads about double the Census housing-unit estimates.")}
 
 

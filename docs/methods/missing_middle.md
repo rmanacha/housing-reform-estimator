@@ -42,3 +42,4 @@ result; dearer: it lowers it); the tornado swings it from 0 to 1.
 - The rate comes from one city's first year; Minneapolis saw almost no net effect and Arlington far less.
 - Permits are not completions; about 92 of every 100 permitted homes are completed (Census NRC).
 - Results are statewide; the model does not say which places will build.
+- The increment adds to what would be built anyway: the model assumes no homes are crowded out.

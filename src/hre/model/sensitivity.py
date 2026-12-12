@@ -11,12 +11,12 @@ the baseline total). Starting from every parameter at mid:
   multiplicative formulas the favorable case is at least as large as any single swing.
 
 Low, mid and high are assumption sets, not probabilities; neither the tornado nor
-the joint cases assign a likelihood (decision 32).
+the joint cases assign a likelihood.
 """
 
 from __future__ import annotations
 
-from typing import Any, Callable  # noqa: UP035 (decision 42: the engine imports typing, not collections)
+from typing import Any, Callable  # noqa: UP035 (the engine imports typing, not collections)
 
 from hre.model.params import Params
 
@@ -73,7 +73,7 @@ def joint_case(params: Params, run_fn: Callable[[Params], float], direction: str
         raise ValueError("joint_case needs ids or levels: with neither it would return the all-mid value")
     if levels is None:
         levels = {}
-        for b in tornado(params, run_fn, ids):
+        for b in tornado(params, run_fn, list(ids)):
             fav = b["favorable_end"]
             levels[b["id"]] = fav if direction == "favorable" else ("low" if fav == "high" else "high")
     value = float(run_fn(params.all_at("mid").at(levels)))

@@ -1,4 +1,4 @@
-"""Combined package: "if all five passed together (illustration)" (decision 45: first to cut).
+"""Combined package: "if all five passed together (illustration)", the first part to cut if time runs short.
 
 Rules, each applied at the same assumption set (low with low, high with high):
 

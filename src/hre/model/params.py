@@ -1,4 +1,4 @@
-"""The parameter object the engine reads (decision 42: no YAML in the engine).
+"""The parameter object the engine reads (no YAML in the engine).
 
 ``hre.assumptions.loader`` reads ``src/hre/assumptions/parameters.yaml`` and
 builds a :class:`Params`. Engine code asks for a value with ``params[<id>]`` and

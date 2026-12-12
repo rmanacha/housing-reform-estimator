@@ -1,4 +1,4 @@
-"""Shared machinery for the five benchmark scenarios (Phase 3; decisions 30, 31, 32).
+"""Shared machinery for the five benchmark scenarios.
 
 Every scenario module supplies a ``Spec``: the register ids it reads, its outcome label,
 its ramp, and a ``core`` function that, at whatever levels ``params`` holds, returns
@@ -15,7 +15,7 @@ From that one function everything else follows, so the layers can never disagree
                  x conversion                                              (permits)
     total      = baseline + increment in permits, low with low, high with high
 
-Low, mid and high are assumption sets (decision 72): the parameters that carry the source
+Low, mid and high are assumption sets: the parameters that carry the source
 evidence's range (``Spec.band``: the source rate with its paired ramp, or the builder
 response) move to the end that lowers (low) or raises (high) the result, using each register
 entry's ``direction``; every other parameter stays at mid. The tornado swings every id one at
@@ -28,7 +28,7 @@ value). Nothing here is a probability.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Callable  # noqa: UP035 (decision 42: the engine imports typing, not collections)
+from typing import Any, Callable  # noqa: UP035 (the engine imports typing, not collections)
 
 import numpy as np
 

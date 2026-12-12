@@ -21,13 +21,13 @@ import json
 from dataclasses import asdict, dataclass, field, fields
 from typing import Any
 
-SCHEMA_VERSION = "3"  # 2: + state_permits_history (decision 69); 3: housing_units_pep gains "2020-04"
+SCHEMA_VERSION = "3"  # 2: + state_permits_history; 3: housing_units_pep gains "2020-04"
 
 METRO_ROLES = ("central", "outlying", "none")
 CBSA_TYPES = ("metropolitan", "micropolitan")
 PERMIT_KEYS = ("u1", "u2", "u34", "u5")
 
-# Outcome labels (decision 30). Every number the engine returns carries exactly
+# Outcome labels. Every number the engine returns carries exactly
 # one of these, so a permit is never silently added to a completed home.
 OUTCOMES = ("permits", "net_permits", "completed_homes", "stock_change", "cost_response_proxy")
 
@@ -94,7 +94,7 @@ class StateInputs:
     state_permits_history: dict[str, int] = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
     schema_version: str = SCHEMA_VERSION
-    adapter: dict[str, Any] = field(default_factory=dict)   # parcel adapter provenance (decision 39); {} if none
+    adapter: dict[str, Any] = field(default_factory=dict)   # parcel adapter provenance; {} if none
 
     # -- serialisation -------------------------------------------------------
 

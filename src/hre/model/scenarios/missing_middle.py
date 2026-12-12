@@ -4,7 +4,7 @@
                   (x net-new factor when the rate is the gross ceiling) x code penalty x 5 years;
     increment = that x market adjustment x newly affected share x ramp
 
-Exposure (decision 57): single-family detached homes in counties with ``metro_role ==
+Exposure: single-family detached homes in counties with ``metro_role ==
 "central"``; all metropolitan counties are a sensitivity in ``diagnostics``. Block-group
 land area is null, so there is no density threshold. Rate: Portland's Residential Infill
 Project, net of demolitions (mid), a zero stress case (low) and the R2.5 gross ceiling
@@ -98,6 +98,7 @@ SPEC = Spec(
         "The rate comes from one city's first year; Minneapolis saw almost no net effect and Arlington far less.",
         "Permits are not completions; about 92 of every 100 permitted homes are completed (Census NRC).",
         "Results are statewide; the model does not say which places will build.",
+        "The increment adds to what would be built anyway: the model assumes no homes are crowded out.",
         ("In the law check every benchmark feature counts equally; the model has no evidence on how much of the "
         "source policy's effect came from any one feature."),
         ("The current-law quotes were checked against the statute's page. The feature reading is the team's own, "

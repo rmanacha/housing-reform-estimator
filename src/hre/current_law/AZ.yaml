@@ -6,7 +6,7 @@
 # feature (v2.0: differs) is supported with limits, because the protected size of 75% of the
 # house or 1,000 square feet reaches 600 square feet whenever the house has at least 800.
 # Missing middle, transit, parking and fees: new entries, checked 2026-11-03.
-# Strength rule and coverage: docs/methods/current_law.md (decisions 62 and 91);
+# Strength rule and coverage: docs/methods/current_law.md;
 # coverage arithmetic: docs/evidence/current_law_coverage.md.
 
 state: AZ

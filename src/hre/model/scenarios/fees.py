@@ -5,15 +5,15 @@
 
 Price: county median value x the new-home price ratio. Response: the measured override,
 0 / 0.75 / 2.84% more homes over five years per 1% fall in cost relative to the new-home
-price (decisions 61, 67). It is defined per 1% cost cut, so fee pass-through, a component
+price. It is defined per 1% cost cut, so fee pass-through, a component
 of the composite route, is not applied on top. The composite per county is kept as the
 geography check. Low is zero: Mayer and Somerville found no significant impact-fee effect,
 and Burge and Ihlanfeldt note that some fees buy approvals that let building happen.
 
 Diagnostics outside the band: the same formula with a typical actual fee (half of NAHB's
-$13,627); and the stock-elasticity route (stock x 0.3 x 0.5 x cut / price), which differs
-from the flow route by a factor of about five because it applies a long-run stock
-elasticity to the whole housing stock instead of to five years of building.
+$13,627); and the stock-elasticity route (stock x 0.3 x 0.5 x cut / price): the high end's
+long-run response applied to the state's own housing stock instead of scaled by national
+growth, so it exceeds the high end where a state builds more slowly than the nation.
 """
 
 from __future__ import annotations
@@ -81,9 +81,10 @@ def diagnostics(state: StateInputs, params: Params, ctx: dict[str, Any]) -> dict
                                           "instead of half of the challenge's $50,000."},
         "stock_route": {"homes": stock_route, "flow_route_mid": flow, "outcome": "stock_change",
                         "ratio_to_flow": stock_route / flow if flow else None,
-                        "reading": ("Stock route: housing stock x 0.3 x 0.5 x cut / price. It applies a long-run "
-                                    "stock elasticity to the whole stock rather than to five years of building, "
-                                    "so it runs several times the flow route; shown for comparison only.")},
+                        "reading": ("Stock route: housing stock x 0.3 x 0.5 x cut / price, the high end's long-run "
+                                    "response applied to this state's own housing stock instead of scaled by national "
+                                    "growth; where the state builds more slowly than the nation it exceeds the high "
+                                    "end. Shown for comparison only.")},
     }
 
 
@@ -102,7 +103,10 @@ SPEC = Spec(
     limits=(
         ("The low end is zero: Mayer and Somerville found no significant impact-fee effect, and some fees buy "
         "the approvals that let building happen (Burge and Ihlanfeldt)."),
-        "Few places charge $50,000; with a typical actual fee the cut is about a quarter as large.",
+        ("The challenge assumes $50,000 a home in fees; impact fees alone averaged $13,627 in 2019 where they're "
+        "charged (NAHB; about $16,394 projected for 2024)."),
+        ("The model does not say who gains from a fee cut: builders and landowners, or buyers and renters "
+        "through lower prices."),
         "Results are statewide; the model does not say which places will build.",
         ("In the law check every benchmark feature counts equally; the model has no evidence on how much of the "
         "source policy's effect came from any one feature."),

@@ -4,7 +4,7 @@
 # current_strength 0 (the whole benchmark is newly affected) with that note.
 # Scenarios: adu, missing_middle, tod, parking, fees.
 # Feature status: supported_with_limits | differs | not_yet_effective | unknown.
-# Strength rule (decisions 62 and 91): gate x feature share x coverage share. The gate is the
+# Strength rule: gate x feature share x coverage share. The gate is the
 # scenario's core feature (adu_per_lot, mm_parcels, tod_density, parking_minimum, fees_cut);
 # a feature in force from a date inside 2026-2030 sets in_effect_from and counts that share of
 # the horizon. strength_method: quantified (with strength_arithmetic) replaces the rule only

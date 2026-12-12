@@ -1,4 +1,4 @@
-"""Current-law register schema (decision 38): what each state's law already does.
+"""Current-law register schema: what each state's law already does.
 
 One YAML file per state, ``src/hre/current_law/{ST}.yaml``; ``_template.yaml``
 shows every field. Per scenario (adu, missing_middle, tod, parking, fees):
@@ -20,7 +20,7 @@ Feature status values (the earlier build's v2.0 schema): ``supported_with_limits
 date inside the 2026-2030 horizon carries its substantive status and ``in_effect_from``;
 ``not_yet_effective`` is for dates after the horizon or not yet fixed.
 
-The strength rule (docs/methods/current_law.md; decisions 62 and 91):
+The strength rule (docs/methods/current_law.md):
 
     strength = gate x feature share x coverage share
 
@@ -29,7 +29,7 @@ The strength rule (docs/methods/current_law.md; decisions 62 and 91):
   statute that lets towns allow ADUs but requires nothing scores 0);
 * feature share: each benchmark feature counts equally; ``supported_with_limits``
   counts the share of the horizon it is in force (1 when in force before 2026), every
-  other status 0 (``feature_share`` without dates is decision 62's starting rule);
+  other status 0 (``feature_share`` without dates is the starting rule the team set);
 * coverage share: the share of the state's detached single-family homes in the places
   the law binds (``hre.current_law.coverage``), 1 when it binds every jurisdiction.
 
@@ -43,6 +43,8 @@ import datetime as dt
 import re
 from typing import Any
 
+from hre.model.run import DEFAULT_LAW
+
 SCENARIOS = ("adu", "missing_middle", "tod", "parking", "fees")
 FEATURE_STATUSES = ("supported_with_limits", "differs", "not_yet_effective", "unknown")
 # team_only: the quotes were checked against the statute's page (by script or by hand) and the
@@ -50,7 +52,7 @@ FEATURE_STATUSES = ("supported_with_limits", "differs", "not_yet_effective", "un
 REVIEW_STATUSES = ("team_only", "reviewed")
 STATUS_WEIGHT = {"supported_with_limits": 1.0, "differs": 0.0, "not_yet_effective": 0.0, "unknown": 0.0}
 STRENGTH_METHODS = ("rule", "quantified")
-DEFAULT_NOTE = "No statewide law found; local permissions unverified."
+DEFAULT_NOTE = DEFAULT_LAW["note"]   # one wording for unchecked law, kept with the engine's default
 GATES = {"adu": "adu_per_lot", "missing_middle": "mm_parcels", "tod": "tod_density",
          "parking": "parking_minimum", "fees": "fees_cut"}
 HORIZON_START, HORIZON_END = dt.date(2026, 1, 1), dt.date(2031, 1, 1)   # forecast years 2026-2030
