@@ -9,12 +9,12 @@ price); fee cut = $50,000 × 50% = $25,000.
 
 ## Why the low end is zero
 
-Mayer and Somerville (2000) found the impact-fee coefficient not statistically different from zero,
-and Burge and Ihlanfeldt (2006) found that some fees buy the approvals that let building happen; a
-fee cut can therefore mean nothing for construction. The mid (0.75% per 1%) is Mayer and
-Somerville's price response read over five years; the high (2.84%) is Baum-Snow and Han's unit
-elasticity 0.3, half realized within five years, over 5.29% national growth. Both quotes are carried
-from the earlier prototype's record pending access (register citation).
+Burge and Ihlanfeldt (2006) found that some fees buy the approvals that let building happen, so a
+fee cut can mean nothing for construction; Mayer and Somerville's fee test, a dummy for whether a
+metro charges fees, is not significant. The mid (0.75% per 1%) is Mayer and Somerville's price
+response read over five years; the high (2.84%) is Baum-Snow and Han's unit elasticity 0.3, half
+assumed to arrive within five years, over 5.29% national growth. `builder_response.md` quotes both
+with their pages.
 
 **No pass-through on top.** The response is defined per 1% fall in cost relative to the new-home
 price, so the fee pass-through (NAHB $1.20 per $1) belongs to the composite route only.
