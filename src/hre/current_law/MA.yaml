@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: checked 2026-12-12 against the official text (entries after adu).
 
 state: MA
 scenarios:
@@ -123,3 +124,526 @@ scenarios:
       basis: 'ACS 2020-2024: 517,963 detached homes in 57 covered places + 994,654 outside incorporated places =
         97.6% of 1,549,565. Every city and town except Boston, which zones under its own special act rather than
         chapter 40A.'
+
+  missing_middle:
+    record:
+      law: "No statewide middle-housing law. Nearest statute: General Laws chapter 40A, section 3A (multifamily zoning in MBTA communities), added by section 18 of Chapter 358 of the Acts of 2020"
+      summary: "Massachusetts does not require cities and towns to allow more than one home on lots zoned for a single house, apart from the ADU law. The MBTA Communities law requires the cities and towns served by the MBTA to zone one district for multifamily housing as of right, but each town chooses where the district goes."
+      quote: "An MBTA community shall have a zoning ordinance or by-law that provides for at least 1 district of reasonable size in which multi-family housing is permitted as of right"
+      url: https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section3A
+      accessed: "2026-12-12"
+      in_effect: "Not applicable: no middle-housing law. The MBTA Communities law has applied since January 14, 2021."
+    features:
+      - id: mm_parcels
+        challenge_requirement: "Apply the reform to parcels currently limited to single-family use."
+        observed_position: "No statute makes lots zoned for one house allow more homes. The MBTA Communities law requires a multifamily district in each covered town, but the town picks its location and need not include any single-family lots."
+        status: differs
+        sources:
+          - {title: "Massachusetts General Laws chapter 40A, section 3A", url: "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section3A", locator: "subsection (a)(1), first sentence", quote: "An MBTA community shall have a zoning ordinance or by-law that provides for at least 1 district of reasonable size in which multi-family housing is permitted as of right", accessed: "2026-12-12"}
+        limitations:
+          - "Boston, which zones under its own law, and the 173 cities and towns outside the MBTA service area are not covered by the multifamily district law."
+      - id: mm_units
+        challenge_requirement: "Allow two to six homes on each affected parcel."
+        observed_position: "Inside the required district, multifamily housing means a building of three or more homes, or two or more buildings of two or more homes each on one lot. Nothing is required on lots zoned for single houses."
+        status: differs
+        sources:
+          - {title: "Massachusetts General Laws chapter 40A, section 1A", url: "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section1A", locator: "definition of multi-family housing", quote: "a building with 3 or more residential dwelling units or 2 or more buildings on the same lot with more than 1 residential dwelling unit in each building", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_height
+        challenge_requirement: "Allow buildings of up to three stories."
+        observed_position: "No statute sets a height for homes on lots zoned for single houses."
+        status: differs
+        sources:
+          - {title: "Massachusetts General Laws chapter 40A, section 3A", url: "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section3A", locator: "subsection (a)(1), second sentence", quote: "have a minimum gross density of 15 units per acre", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_envelope
+        challenge_requirement: "The model may assume setbacks and lot coverage do not prevent two to six homes."
+        observed_position: "No statute limits setbacks, lot coverage or lot size rules that would prevent more homes on lots zoned for single houses."
+        status: differs
+        sources:
+          - {title: "Massachusetts General Laws chapter 40A, section 3A", url: "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section3A", locator: "subsection (a)(1), second sentence", quote: "have a minimum gross density of 15 units per acre", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Massachusetts has no law that lets lots zoned for one house hold two or more homes, apart
+      from the ADU law, which is counted separately. The MBTA Communities law requires a
+      multifamily district in each covered town, but the town chooses where it goes and need not
+      use single-family lots, so none of the middle-housing benchmark is in law and all of it
+      would be newly affected. That law is read under transit-oriented density.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule (mm_parcels differs). Searched malegislature.gov General Laws (40A sections 1A, 3, 3A) and the session-law lists for 2025 (chapters 1 to 101) and 2026 (chapters 1 to 285), plus the FY2026 and FY2027 budget acts (2025 c.9, 2026 c.137) for 40A amendments: none. Chapter 150 of the Acts of 2024 (Affordable Homes Act) changed only the ADU paragraph of 40A section 3. Section 3A district location is chosen by the town; 760 CMR 72.00 sets size and capacity, not single-family lots. Considered and not counted: 40A section 3A under missing middle (filed under tod), the 2021 Housing Choice law (simple-majority votes for some zoning changes, enabling only). Local reforms not counted."
+
+  tod:
+    record:
+      law: General Laws chapter 40A, section 3A (multifamily zoning as of right in MBTA communities), added by section
+        18 of Chapter 358 of the Acts of 2020; compliance rules in 760 CMR 72.00
+      summary: Every city and town served by the MBTA except Boston must zone at least one district where multifamily
+        housing is allowed as of right at a gross density of at least 15 homes per acre. Where a town has a subway,
+        commuter rail, ferry or bus station, the district must be within half a mile of it.
+      quote: 'a district of reasonable size shall: (i) have a minimum gross density of 15 units per acre, subject
+        to any further limitations imposed by section 40 of chapter 131 and title 5 of the state environmental code
+        established pursuant to section 13 of chapter 21A; and (ii) be located not more than 0.5 miles from a commuter
+        rail station, subway station, ferry terminal or bus station, if applicable.'
+      url: https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section3A
+      accessed: '2026-12-12'
+      in_effect: In force since January 14, 2021. Under the state's rules, districts were due by December 31, 2023
+        in towns with subway service and by December 31, 2024 in towns with commuter rail; towns that missed the deadline
+        lose state grants and can be sued by the Attorney General.
+    features:
+    - id: tod_density
+      challenge_requirement: Increase permitted building height, floor area ratio, or both near major transit stops.
+      observed_position: Each city and town with a subway or commuter rail station must zone a multifamily district
+        that allows at least 15 homes per acre as of right, with 20% to 90% of it within half a mile of a station.
+        State rules set the district's minimum size at 50 acres, or 1.5% of the town's developable land if less, and
+        its capacity at 15% to 25% of the town's homes.
+      status: supported_with_limits
+      sources:
+      - title: Massachusetts General Laws chapter 40A, section 3A
+        url: https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section3A
+        locator: subsection (a)(1)
+        quote: An MBTA community shall have a zoning ordinance or by-law that provides for at least 1 district of
+          reasonable size in which multi-family housing is permitted as of right
+        accessed: '2026-12-12'
+      - title: Massachusetts General Laws chapter 40A, section 1A
+        url: https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section1A
+        locator: definition of as of right
+        quote: development that may proceed under a zoning ordinance or by-law without the need for a special permit,
+          variance, zoning amendment, waiver or other discretionary zoning approval
+        accessed: '2026-12-12'
+      - title: 760 CMR 72.05, Reasonable size
+        url: https://www.mass.gov/doc/760-cmr-72-multi-family-zoning-requirement-for-mbta-communities/download
+        locator: section 72.05(1), minimum land area
+        quote: is 50 acres, or 1.5% of the Developable land in an MBTA community, whichever is less
+        accessed: '2026-12-12'
+      limitations:
+      - Only the required district is rezoned, not all land near stations. The minimum districts cover about 4% of
+        the developable land near stations in these towns, or about 22% if zoned at exactly 15 homes per acre.
+      - Boston, which zones under its own law, is not covered, and neither are stations outside the MBTA service area.
+      - Towns that have not adopted a compliant district lose state grants but are not rezoned by the state.
+    - id: tod_geography
+      challenge_requirement: Define major transit stops and justify the distance threshold.
+      observed_position: The district must lie within half a mile of a commuter rail station, subway station, ferry
+        terminal or bus station where that applies. State rules apply the distance only in towns with at least 100
+        acres of developable land near a station.
+      status: supported_with_limits
+      sources:
+      - title: Massachusetts General Laws chapter 40A, section 3A
+        url: https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section3A
+        locator: subsection (a)(1)(ii)
+        quote: be located not more than 0.5 miles from a commuter rail station, subway station, ferry terminal or
+          bus station, if applicable
+        accessed: '2026-12-12'
+      - title: 760 CMR 72.08, Location of districts
+        url: https://www.mass.gov/doc/760-cmr-72-multi-family-zoning-requirement-for-mbta-communities/download
+        locator: section 72.08(1)(a)
+        quote: only if that community has within its borders at least 100 acres of Developable station area
+        accessed: '2026-12-12'
+      limitations:
+      - Bus stations count as well as rail and ferry stations.
+    - id: tod_parking
+      challenge_requirement: The model may assume parking requirements near transit are reduced or removed.
+      observed_position: The law does not reduce parking minimums for apartment buildings near stations; state rules
+        require only that a district's parking and dimensional rules still allow 15 homes per acre. Only ADUs within
+        half a mile of a station are freed from added parking.
+      status: differs
+      sources:
+      - title: Massachusetts General Laws chapter 40A, section 3
+        url: https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section3
+        locator: paragraph on accessory dwelling units
+        quote: no additional parking space shall be required for an accessory dwelling located not more than 0.5 miles
+          from a commuter rail station, subway station, ferry terminal or bus station
+        accessed: '2026-12-12'
+      limitations: []
+    coverage:
+      share: 0.374
+      rule:
+        places: all
+        unincorporated: all
+        exclude_places:
+        - Boston city
+        exclude_subdivisions:
+        - Acushnet
+        - Adams
+        - Agawam Town city
+        - Alford
+        - Amesbury
+        - Amherst Town city
+        - Aquinnah
+        - Arlington
+        - Ashburnham
+        - Ashby
+        - Ashfield
+        - Athol
+        - Auburn
+        - Avon
+        - Barnstable Town city
+        - Barre
+        - Becket
+        - Bedford
+        - Belchertown
+        - Bellingham
+        - Berkley
+        - Berlin
+        - Bernardston
+        - Blackstone
+        - Blandford
+        - Bolton
+        - Bourne
+        - Boxborough
+        - Boxford
+        - Boylston
+        - Brewster
+        - Brimfield
+        - Brookfield
+        - Buckland
+        - Burlington
+        - Carlisle
+        - Carver
+        - Charlemont
+        - Charlton
+        - Chatham
+        - Chelmsford
+        - Cheshire
+        - Chester
+        - Chesterfield
+        - Chicopee
+        - Chilmark
+        - Clarksburg
+        - Clinton
+        - Colrain
+        - Conway
+        - Cummington
+        - Dalton
+        - Danvers
+        - Dartmouth
+        - Deerfield
+        - Dennis
+        - Dighton
+        - Douglas
+        - Dover
+        - Dracut
+        - Dudley
+        - Dunstable
+        - Duxbury
+        - East Bridgewater
+        - East Brookfield
+        - East Longmeadow
+        - Eastham
+        - Easthampton
+        - Easton
+        - Edgartown
+        - Egremont
+        - Erving
+        - Essex
+        - Fairhaven
+        - Falmouth
+        - Florida
+        - Gardner
+        - Georgetown
+        - Gill
+        - Goshen
+        - Gosnold
+        - Grafton
+        - Granby
+        - Granville
+        - Great Barrington
+        - Greenfield
+        - Groton
+        - Groveland
+        - Hadley
+        - Hampden
+        - Hancock
+        - Hanover
+        - Hardwick
+        - Harvard
+        - Harwich
+        - Hatfield
+        - Hawley
+        - Heath
+        - Hinsdale
+        - Holden
+        - Holland
+        - Holliston
+        - Holyoke
+        - Hopedale
+        - Hopkinton
+        - Hubbardston
+        - Hudson
+        - Hull
+        - Huntington
+        - Lakeville
+        - Lancaster
+        - Lanesborough
+        - Lee
+        - Leicester
+        - Lenox
+        - Leverett
+        - Lexington
+        - Leyden
+        - Longmeadow
+        - Ludlow
+        - Lunenburg
+        - Lynnfield
+        - Marblehead
+        - Marion
+        - Marlborough
+        - Marshfield
+        - Mashpee
+        - Mattapoisett
+        - Maynard
+        - Medfield
+        - Medway
+        - Mendon
+        - Merrimac
+        - Methuen
+        - Middlefield
+        - Middleton
+        - Milford
+        - Millbury
+        - Millis
+        - Millville
+        - Monroe
+        - Monson
+        - Montague
+        - Monterey
+        - Montgomery
+        - Mount Washington
+        - Nahant
+        - Nantucket
+        - New Ashford
+        - New Braintree
+        - New Marlborough
+        - New Salem
+        - Newbury
+        - North Adams
+        - North Andover
+        - North Attleborough Town city
+        - North Brookfield
+        - North Reading
+        - Northampton
+        - Northborough
+        - Northbridge
+        - Northfield
+        - Norton
+        - Norwell
+        - Oak Bluffs
+        - Oakham
+        - Orange
+        - Orleans
+        - Otis
+        - Oxford
+        - Palmer Town city
+        - Paxton
+        - Peabody
+        - Pelham
+        - Pembroke
+        - Pepperell
+        - Peru
+        - Petersham
+        - Phillipston
+        - Pittsfield
+        - Plainfield
+        - Plainville
+        - Plymouth
+        - Plympton
+        - Princeton
+        - Provincetown
+        - Raynham
+        - Rehoboth
+        - Richmond
+        - Rochester
+        - Rockland
+        - Rowe
+        - Royalston
+        - Russell
+        - Rutland
+        - Salisbury
+        - Sandisfield
+        - Sandwich
+        - Saugus
+        - Savoy
+        - Seekonk
+        - Sheffield
+        - Shelburne
+        - Sherborn
+        - Shrewsbury
+        - Shutesbury
+        - Somerset
+        - South Hadley
+        - Southampton
+        - Southbridge Town city
+        - Southwick
+        - Spencer
+        - Springfield
+        - Sterling
+        - Stockbridge
+        - Stoneham
+        - Stow
+        - Sturbridge
+        - Sudbury
+        - Sunderland
+        - Sutton
+        - Swansea
+        - Templeton
+        - Tewksbury
+        - Tisbury
+        - Tolland
+        - Topsfield
+        - Townsend
+        - Truro
+        - Tyngsborough
+        - Tyringham
+        - Upton
+        - Uxbridge
+        - Wales
+        - Ware
+        - Wareham
+        - Warren
+        - Warwick
+        - Washington
+        - Watertown
+        - Wayland
+        - Webster
+        - Wellfleet
+        - Wendell
+        - West Boylston
+        - West Bridgewater
+        - West Brookfield
+        - West Newbury
+        - West Springfield Town city
+        - West Stockbridge
+        - West Tisbury
+        - Westfield
+        - Westford
+        - Westhampton
+        - Westminster
+        - Westport
+        - Whately
+        - Wilbraham
+        - Williamsburg
+        - Williamstown
+        - Winchendon
+        - Windsor
+        - Winthrop Town city
+        - Worthington
+        - Wrentham
+        - Yarmouth
+      basis: 'The 84 rapid transit and commuter rail communities of 760 CMR 72.12 (every town except Boston and the
+        266 listed). ACS 2020-2024: 517,963 detached homes in 57 covered places + 994,654 outside incorporated places
+        - 933,078 in the 266 towns the law does not reach = 37.4% of 1,549,565. The strength is measured on the reform''s
+        own benchmark county by county (strength_arithmetic).'
+    current_strength: 0.06
+    strength_method: quantified
+    strength_arithmetic: 'Quantified because the transit estimate counts homes near rail and ferry stops, which the
+      law''s places hold in a different share than they hold of the state''s detached homes. Weights: each county''s
+      tod benchmark before current law (middle, homes added; web/public/results/MA.json, components.by_county): Suffolk
+      County 145.9, Middlesex County 86.1, Norfolk County 43.0, Essex County 26.9, of 327.9 in 14 counties. Feature
+      share 0.6667 (equal features, density from its date). Share each county''s benchmark the law reaches: its detached
+      homes in the places of coverage.rule, times 0.2243, the share of developable station land the required districts
+      cover (760 CMR 72.12: 9,144 of 40,762 acres at 15 homes per acre, an upper bound). Sum of weight x share / total
+      weight = 0.0600, stored 0.06.'
+    strength_rationale: 'Each Massachusetts community the MBTA serves must have at least one district where apartment
+      buildings are allowed by right at 15 homes per acre, near a station where it has one. Two of the three benchmark
+      features are in law; parking near stations is not reduced. The district covers only part of the land near stations:
+      in the 84 rail communities, the required districts add up to at most 22% of the developable land near stations,
+      and Boston is not covered. Measured on the homes near rail and ferry stops the transit estimate counts, 0.06
+      of the benchmark is in law and 0.94 newly affected.'
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'New entry 2026-12-12 (6m group G3). THE CALL (brief: 40A 3A is a judgment call): read as tod_density supported_with_limits,
+      because the statute itself requires each MBTA community''s zoning to allow a stated density (15 units per acre,
+      gross) as of right, located within 0.5 mile of a station where applicable; that is a density requirement near
+      transit, not a planning duty or menu option (contrast Utah 63N-23-104). The ''reasonable size'' limit is read
+      into coverage, not the status. Alternatives for the reviewer: (a) tod_density differs (the town picks one district;
+      no parcel near a station gains rights by statute) -> 0; (b) coverage by whole community with the existing key
+      (places all, unincorporated all, exclude_places Boston city, exclude_subdivisions the 266 towns that are not
+      rapid transit or commuter rail communities; list in drafts/_notes_G3.md) = 0.3740 -> 2/3 x 0.374 = 0.25, which
+      over-counts because only the district is rezoned; (c) coverage by minimum land area only = 0.0193 -> 0.01. Filed:
+      the upper bound of what the statute plus 760 CMR 72 require (0.1005 -> 0.07), following the Arizona middle-housing
+      precedent of an upper-bound area. Features: tod_density S (gate), tod_geography S (stops and 0.5 mile defined;
+      bus stations count, which the engine''s rail and ferry data do not), tod_parking differs (no parking cap for
+      the district; 760 CMR 72.06(2) only requires that parking and dimensional rules allow 15 units/acre; ADU-only
+      exemption within 0.5 mile in 40A s.3). 760 CMR 72.00 is read in the official PDF linked from mass.gov''s regulation
+      page (dated 04/11/2025); curl gets 403 from mass.gov but the project''s quote checker fetched the PDF and found
+      both quotes on 2026-12-12. The table in 760 CMR 72.12 was first parsed from the Cornell LII mirror and cross-checked
+      against the official PDF: the same 84 rapid transit and commuter rail communities with identical figures. Regulation
+      table 760 CMR 72.12 lists 177 MBTA communities: 12 rapid transit, 72 commuter rail, 58 adjacent communities,
+      35 adjacent small towns; Boston not listed (exempt from 40A). Deadlines (760 CMR 72 table 3): rapid transit
+      12/31/2023, commuter rail and adjacent 12/31/2024, adjacent small towns 12/31/2025; late communities given to
+      July 14, 2025. Attorney General v. Town of Milton (SJC, January 2025) upheld the statute and its enforcement
+      by the Attorney General. Station area figures: developable station area 40,762 acres in the 84 towns; minimum
+      district land within it 1,812 acres (4.4%); at 15 units/acre to meet the capacity floor 9,144 acres (22.4%).
+      In-effect: no in_effect_from because every deadline fell before 2026. Coverage PROVISIONAL: listed under coverage
+      to settle. Settled 2026-12-13 by the 6m session: quantified on the reform''s own benchmark by county, with the
+      planning window''s agreement (strength_arithmetic); any ''to settle'' above is resolved there.'
+  parking:
+    record:
+      law: "No statewide cap or repeal of residential parking minimums. Partial rule: General Laws chapter 40A, section 3 (ADUs), as amended by section 8 of Chapter 150 of the Acts of 2024"
+      summary: "Massachusetts limits parking requirements only for ADUs: at most one added space, and none within half a mile of a transit station. Minimums for apartment buildings are set by each city and town."
+      quote: "not more than 1 additional parking space shall be required for an accessory dwelling unit"
+      url: https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section3
+      accessed: "2026-12-12"
+      in_effect: "Not applicable: no general law. The ADU parking rule has applied since February 2, 2025."
+    features:
+      - id: parking_minimum
+        challenge_requirement: "Reduce or remove parking minimums for new residential development."
+        observed_position: "No statute reduces minimums for apartment buildings of five or more homes, the buildings the parking estimate covers. The ADU rule does not reach them, and the MBTA Communities law sets no parking limit for its districts."
+        status: differs
+        sources:
+          - {title: "Massachusetts General Laws chapter 40A, section 3", url: "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section3", locator: "paragraph on accessory dwelling units, second sentence", quote: "not more than 1 additional parking space shall be required for an accessory dwelling unit", accessed: "2026-12-12"}
+        limitations:
+          - "Local parking reforms, for example in Cambridge and Salem, are not counted."
+      - id: parking_provision
+        challenge_requirement: "State how much parking developers provide without a mandate."
+        observed_position: "The statutes do not address how much parking builders provide; the estimate's assumption about the share of parking still built covers this."
+        status: unknown
+        sources:
+          - {title: "Massachusetts General Laws chapter 40A, section 3", url: "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section3", locator: "paragraph on accessory dwelling units, second sentence", quote: "not more than 1 additional parking space shall be required for an accessory dwelling unit", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Massachusetts caps parking only for ADUs. Minimums for apartment buildings, which the
+      parking estimate covers, are set by each city and town, so none of the benchmark is in law
+      and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule. Searched 40A sections 1A, 3, 3A, the 2025 and 2026 session-law lists and the FY2026/FY2027 budget acts for parking terms: no general parking law. 760 CMR 72.06(2) (MBTA Communities) requires that a district's dimensional and parking rules allow 15 units per acre; it sets no ratio (official PDF of 760 CMR 72.00). Trackers: the Parking Reform Network's July 2026 count (via Stateline/CT Mirror) does not list Massachusetts. Local reforms (Cambridge 2020, Salem 2025, Boston for affordable housing) not counted."
+
+  fees:
+    record:
+      law: "General Laws chapter 40, section 22F (municipal fees for licenses, permits and services)"
+      summary: "Massachusetts lets cities and towns that accept this law set reasonable fees for permits and services; no statute cuts the fees charged on new homes."
+      quote: "may, from time to time, fix reasonable fees for all such licenses, permits, or certificates issued pursuant to statutes or regulations wherein the entire proceeds of the fee remain with such issuing city or town"
+      url: https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40/Section22F
+      accessed: "2026-12-12"
+      in_effect: "In force; no fee reduction enacted."
+    features:
+      - id: fees_level
+        challenge_requirement: "Assume total fees of $50,000 per home for the challenge comparison."
+        observed_position: "State law does not set a fee level; fees are set by each city and town and are not measured here."
+        status: unknown
+        sources:
+          - {title: "Massachusetts General Laws chapter 40, section 22F", url: "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40/Section22F", locator: "first paragraph", quote: "may fix reasonable charges to be paid for any services rendered or work performed by the city or town or any department thereof", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_cut
+        challenge_requirement: "Reduce total fees by 50%."
+        observed_position: "No statute reduces fees on new homes; the law requires only that permit fees be reasonable."
+        status: differs
+        sources:
+          - {title: "Massachusetts General Laws chapter 40, section 22F", url: "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40/Section22F", locator: "first paragraph", quote: "may, from time to time, fix reasonable fees for all such licenses, permits, or certificates", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_categories
+        challenge_requirement: "Cover planning, environmental review, building, and impact fees."
+        observed_position: "The statute governs local permit and service fees in towns that accept it; it does not address impact fees or cut any category."
+        status: differs
+        sources:
+          - {title: "Massachusetts General Laws chapter 40, section 22F", url: "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40/Section22F", locator: "third paragraph", quote: "The provisions of this section may be accepted in a city by a vote of the city council", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Massachusetts lets cities and towns set reasonable permit fees but has not cut the fees
+      charged on new homes, so none of the 50% fee cut is in law and all of it would be newly
+      affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule. Massachusetts has no general impact-fee statute (case law, Emerson College v. Boston, 1984, limits local fees to charges for a particular service); 40 s.22F is the general local-option fee authority. Searched the 2025 and 2026 session-law lists and the FY2026/FY2027 budgets for fee reductions on housing: none. The Affordable Homes Act (2024 c.150) has no general fee cut."

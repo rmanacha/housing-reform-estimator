@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: checked 2026-12-12 against the official text (entries after adu).
 
 state: RI
 scenarios:
@@ -112,3 +113,210 @@ scenarios:
       ADUs only on large lots count as differs); size moved to supported_with_limits under the size rule
       (the floor min(900, 60% of the house) reaches 600 at a 1,000 sq ft house). Coverage 1: binds every city and
       town.'
+
+  missing_middle:
+    record:
+      law: "R.I. Gen. Laws 45-24-33(a)(27) (housing options inside the urban services boundary), added by Public Laws 2025, chapters 369 and 370; 45-24-37(j) and 45-24-33(a)(26) (attached single-family homes), added by Public Laws 2025, chapters 261 and 262"
+      summary: "Since January 1, 2026, zoning in areas with public water and sewer inside the state's urban services boundary must provide some housing options other than detached single-family homes, and every town must allow townhouses wherever a district already allows two or more homes. Neither law requires more than one home on lots zoned for a single house."
+      quote: "Providing for residential use options that are not limited to single-family detached structures, in areas which have available public water and sewer capacity in municipalities in which at least part of the area is located within the urban services boundary"
+      url: https://webserver.rilegislature.gov/Statutes/TITLE45/45-24/45-24-33.htm
+      accessed: "2026-12-12"
+      in_effect: "January 1, 2026."
+    features:
+      - id: mm_parcels
+        challenge_requirement: "Apply the reform to parcels currently limited to single-family use."
+        observed_position: "Zoning must provide some housing options beyond detached single-family homes in areas with public water and sewer inside the urban services boundary, but the statute does not say on which lots, and it does not require them on lots zoned for one house."
+        status: differs
+        sources:
+          - {title: "Rhode Island General Laws 45-24-33", url: "https://webserver.rilegislature.gov/Statutes/TITLE45/45-24/45-24-33.htm", locator: "subsection (a)(27)", quote: "Providing for residential use options that are not limited to single-family detached structures, in areas which have available public water and sewer capacity", accessed: "2026-12-12"}
+        limitations:
+          - "Applies only to areas with public water and sewer inside the urban services boundary."
+      - id: mm_units
+        challenge_requirement: "Allow two to six homes on each affected parcel."
+        observed_position: "No number of homes per lot is required. Townhouses must be allowed only where a district already allows two or more homes, at the same density."
+        status: differs
+        sources:
+          - {title: "Rhode Island General Laws 45-24-37", url: "https://webserver.rilegislature.gov/Statutes/TITLE45/45-24/45-24-37.htm", locator: "subsection (j)", quote: "all towns and cities shall allow attached single-family units, as defined in § 45-24-33, in residential districts which allow for the construction of two (2) or more units", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_height
+        challenge_requirement: "Allow buildings of up to three stories."
+        observed_position: "No statute sets a height for homes on lots zoned for single houses."
+        status: differs
+        sources:
+          - {title: "Rhode Island General Laws 45-24-33", url: "https://webserver.rilegislature.gov/Statutes/TITLE45/45-24/45-24-33.htm", locator: "subsection (a)(27)", quote: "Providing for residential use options that are not limited to single-family detached structures", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_envelope
+        challenge_requirement: "The model may assume setbacks and lot coverage do not prevent two to six homes."
+        observed_position: "Townhouses, where allowed, may not face larger lot size rules or a floor area ratio below one, but no envelope rule applies to lots zoned for single houses."
+        status: differs
+        sources:
+          - {title: "Rhode Island General Laws 45-24-33", url: "https://webserver.rilegislature.gov/Statutes/TITLE45/45-24/45-24-33.htm", locator: "subsection (a)(26)(ii) and (iv)", quote: "such standards do not restrict a dwelling unit’s floor area ratio to less than one", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Rhode Island requires some housing options beyond detached homes in serviced areas and
+      townhouses where two or more homes are already allowed, but it does not require more than one
+      home on lots zoned for a single house, so none of the benchmark is in law and all of it would
+      be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule. Read on webserver.rilegislature.gov (45-24-33, 45-24-37; P.L. 2025 c.259-262, 369-370; P.L. 2026 c.329-330). CALL TO CHECK: 45-24-33(a)(27) (2025-H 5796, 2025-S 1092, effective January 1, 2026) is read as differs because 45-24-33(a) only requires zoning to 'address' the listed provisions 'through reasonable objective standards', and (27) asks for 'residential use options' in serviced areas, not on each single-family lot; the sponsors' release says it ensures 'some multi-family housing development is allowed' there. If a reviewer reads it as barring single-family-only zoning in serviced areas inside the urban services boundary, mm_parcels becomes supported with limits, mm_units unknown, mm_height differs, mm_envelope unknown: 1/4 x coverage of the serviced urban services boundary (no key; roughly the sewered urban core) -> perhaps 0.1 to 0.2. Also 2025 laws: 45-24-33(a)(25) residential use in commercial zones (towns over 40,000: at least 30% of commercial zone area), 45-24-37(i) manufactured homes on single-family lots (one home, not more). Searched all 902 posted 2025 and 2026 public laws (law25001 to law25480, law26001 to law26460) by title for zoning, subdivision, land development, low and moderate income housing and impact fee acts. Housing Champion program (2025) is an incentive, not counted."
+
+  tod:
+    record:
+      law: "R.I. Gen. Laws 45-24-77 (transit-oriented development pilot program), added by Public Laws 2023, chapters 323 and 324; parking near transit in 45-24-33(a)(28), added by Public Laws 2026, chapters 329 and 330"
+      summary: "Rhode Island funds housing near transit through a pilot program but does not require higher density there. Since June 23, 2026, towns may not require more than one parking space per home for multifamily buildings near major transit hubs and frequent transit stops."
+      quote: "a transit-oriented development pilot program is hereby established that shall allow developers or municipalities to apply for funds for residential development"
+      url: https://webserver.rilegislature.gov/Statutes/TITLE45/45-24/45-24-77.htm
+      accessed: "2026-12-12"
+      in_effect: "Pilot program since January 1, 2024; parking cap since June 23, 2026."
+    features:
+      - id: tod_density
+        challenge_requirement: "Increase permitted building height, floor area ratio, or both near major transit stops."
+        observed_position: "The pilot program funds projects in zoning districts that allow high-density housing near transit, but no statute requires towns to raise density there."
+        status: differs
+        sources:
+          - {title: "Rhode Island General Laws 45-24-77", url: "https://webserver.rilegislature.gov/Statutes/TITLE45/45-24/45-24-77.htm", locator: "subsection (d)(1)(i)", quote: "an established zoning district or overlay, or other provisions that provide for high density residential development", accessed: "2026-12-12"}
+        limitations:
+          - "Transit-area zoning that towns adopt on their own is not counted."
+      - id: tod_geography
+        challenge_requirement: "Define major transit stops and justify the distance threshold."
+        observed_position: "Transit areas are land within a quarter mile of a regional mobility hub or an eighth of a mile of a frequent transit stop, as the 2020 Rhode Island transit master plan defines them."
+        status: supported_with_limits
+        sources:
+          - {title: "Rhode Island General Laws 45-24-77", url: "https://webserver.rilegislature.gov/Statutes/TITLE45/45-24/45-24-77.htm", locator: "subsection (c)", quote: "within a one-quarter (¼) mile radius of an existing or planned regional mobility hub or a one-eighth (⅛) mile radius of an existing or planned frequent transit stop", accessed: "2026-12-12"}
+        limitations:
+          - "Most hubs and frequent stops are served by bus."
+      - id: tod_parking
+        challenge_requirement: "The model may assume parking requirements near transit are reduced or removed."
+        observed_position: "Towns may not require more than one off-street parking space per home in multifamily buildings within those distances."
+        status: supported_with_limits
+        in_effect_from: "2026-06-23"
+        sources:
+          - {title: "Rhode Island General Laws 45-24-33", url: "https://webserver.rilegislature.gov/Statutes/TITLE45/45-24/45-24-33.htm", locator: "subsection (a)(28)", quote: "there shall be no ordinance which mandates more than one off-street parking space per dwelling unit in a multi-family structure or development", accessed: "2026-12-12"}
+        limitations:
+          - "One space per home may still be required."
+    current_strength: 0.0
+    strength_rationale: >-
+      Rhode Island defines transit areas, funds housing in them and caps parking there, but it does
+      not require higher density near transit, so none of the benchmark is in law and all of it
+      would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule (tod_density differs: the pilot program is funding, with rules by the Department of Housing). tod_geography supported (hub 0.25 mile, frequent stop 0.125 mile, from the 2020 Transit Master Plan; mostly bus, which the engine's rail and ferry data do not count); tod_parking supported from 2026-06-23 (P.L. 2026 c.329, S 3303, and c.330, H 8005 Sub A, enacted 06/23/2026, effective on passage). Adaptive reuse (45-24-37(h)) allows unlimited density for conversions with 10% affordable homes anywhere, not tied to transit: not counted."
+
+  parking:
+    record:
+      law: R.I. Gen. Laws 45-24-33(a)(28), added by Public Laws 2026, chapters 329 and 330 (S 3303 and H 8005 Substitute
+        A)
+      summary: Since June 23, 2026, Rhode Island towns may not require more than one parking space per home for multifamily
+        buildings within a quarter mile of a regional mobility hub or an eighth of a mile of a frequent transit stop.
+        Elsewhere parking minimums are set locally.
+      quote: provided that there shall be no ordinance which mandates more than one off-street parking space per dwelling
+        unit in a multi-family structure or development, where the property is located in a transit oriented area
+        within a one-quarter (¼) mile radius of an existing regional mobility hub or a one-eighth (⅛) mile radius
+        of an existing frequent transit stop
+      url: https://webserver.rilegislature.gov/Statutes/TITLE45/45-24/45-24-33.htm
+      accessed: '2026-12-12'
+      in_effect: June 23, 2026.
+    features:
+    - id: parking_minimum
+      challenge_requirement: Reduce or remove parking minimums for new residential development.
+      observed_position: Minimums for multifamily buildings are capped at one space per home near regional mobility
+        hubs and frequent transit stops; elsewhere they are unchanged.
+      status: supported_with_limits
+      in_effect_from: '2026-06-23'
+      sources:
+      - title: Rhode Island General Laws 45-24-33
+        url: https://webserver.rilegislature.gov/Statutes/TITLE45/45-24/45-24-33.htm
+        locator: subsection (a)(28)
+        quote: there shall be no ordinance which mandates more than one off-street parking space per dwelling unit
+          in a multi-family structure or development
+        accessed: '2026-12-12'
+      - title: Rhode Island General Laws 45-24-37
+        url: https://webserver.rilegislature.gov/Statutes/TITLE45/45-24/45-24-37.htm
+        locator: subsection (h)(3)(ii)
+        quote: A local zoning ordinance shall not require a development under this section to provide more than one
+          off-street parking space for the first two (2) bedrooms of any dwelling unit
+        accessed: '2026-12-12'
+      limitations:
+      - Only land within a quarter mile of a regional mobility hub or an eighth of a mile of a frequent transit stop
+        is covered; most of these are bus stops.
+      - One space per home may still be required.
+      - Separate caps apply to conversions of commercial buildings and to low- and moderate-income housing applications.
+    - id: parking_provision
+      challenge_requirement: State how much parking developers provide without a mandate.
+      observed_position: The statutes do not address how much parking builders provide; the estimate's assumption
+        about the share of parking still built covers this.
+      status: unknown
+      sources:
+      - title: Rhode Island General Laws 45-24-33
+        url: https://webserver.rilegislature.gov/Statutes/TITLE45/45-24/45-24-33.htm
+        locator: subsection (a)(28)
+        quote: Specifying parking requirements for uses, unless otherwise set forth in this chapter
+        accessed: '2026-12-12'
+      limitations: []
+    current_strength: 0.01
+    strength_method: quantified
+    strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
+      and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
+      Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/RI.json, components.by_county):
+      Providence County 55.7, Kent County 18.5, Newport County 6.4, Washington County 4.5, of 85.1 in 5 counties.
+      Share each county''s benchmark the law removes: a cap of 1 spaces per home for those homes within 0.25 mile
+      of a stop, removing 1 - cap / required spaces, in force for 0.9053 of 2026-2030. Sum of weight x share / total
+      weight = 0.0105, stored 0.01.'
+    strength_rationale: From June 23, 2026, Rhode Island towns may require at most one parking space per home in apartment
+      buildings within a quarter mile of a regional mobility hub or an eighth of a mile of a frequent transit stop.
+      Only 2% of the apartment homes the parking estimate counts are within a quarter mile of a rail or ferry stop,
+      so 0.01 of the benchmark is in law and 0.99 newly affected. Most of the hubs and frequent stops are bus stops,
+      which the estimate's data does not map.
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'New entry 2026-12-12 (6m group G3). COVERAGE TO SETTLE and QUANTIFIED TO SETTLE: the stored 0.45 omits
+      coverage, as the brief directs for transit-only rules; with coverage (land within 1/4 mile of hubs and 1/8 mile
+      of frequent stops, a few percent of the state) and the cap (removes 1 - 1/spaces), the settled figure will be
+      far lower, likely under 0.05. Enacted: 2026-S 3303 (P.L. 2026 c.329) and 2026-H 8005 Sub A (P.L. 2026 c.330),
+      both ''Enacted 06/23/2026'', effective upon passage. Other caps not counted toward the gate: 45-24-37(h)(3)(ii)
+      adaptive reuse (1 space for the first two bedrooms; conversions only, 2023), 45-53-4 low and moderate income
+      housing applications (1 space per unit up to two bedrooms; affordable only), 45-24-33(a)(26)(iv) attached single-family
+      homes (1 space up to two bedrooms, 2 up to three; P.L. 2026 c.330), 45-24-73 ADUs. Trackers: the Parking Reform
+      Network''s July 2026 count (via Stateline/CT Mirror) does not list Rhode Island; the 2026 law post-dates or
+      is missing from it. The strength_rationale wording must be revised once coverage is settled. Settled 2026-12-13
+      by the 6m session: quantified on the reform''s own benchmark by county, with the planning window''s agreement
+      (strength_arithmetic); any ''to settle'' above is resolved there.'
+  fees:
+    record:
+      law: "R.I. Gen. Laws chapter 45-22.4 (Rhode Island Development Impact Fee Act)"
+      summary: "Rhode Island law limits impact fees to a proportionate share of the cost of public facilities a development needs and requires a needs assessment; it does not cut them."
+      quote: "The impact fees imposed must not exceed a proportionate share of the costs incurred or to be incurred by the governmental entity in accommodating the development."
+      url: https://webserver.rilegislature.gov/Statutes/TITLE45/45-22.4/45-22.4-4.htm
+      accessed: "2026-12-12"
+      in_effect: "In force; no fee reduction enacted."
+    features:
+      - id: fees_level
+        challenge_requirement: "Assume total fees of $50,000 per home for the challenge comparison."
+        observed_position: "State law does not set a fee level; fees are set by each town and are not measured here."
+        status: unknown
+        sources:
+          - {title: "Rhode Island General Laws 45-22.4-4", url: "https://webserver.rilegislature.gov/Statutes/TITLE45/45-22.4/45-22.4-4.htm", locator: "subsection (c)", quote: "The amount of each impact fee imposed shall be based upon actual cost of public facility expansion or improvements", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_cut
+        challenge_requirement: "Reduce total fees by 50%."
+        observed_position: "No statute reduces development fees; the law caps each impact fee at a proportionate share of facility costs."
+        status: differs
+        sources:
+          - {title: "Rhode Island General Laws 45-22.4-4", url: "https://webserver.rilegislature.gov/Statutes/TITLE45/45-22.4/45-22.4-4.htm", locator: "subsection (d)(2)", quote: "The impact fees imposed must not exceed a proportionate share of the costs incurred or to be incurred by the governmental entity in accommodating the development.", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_categories
+        challenge_requirement: "Cover planning, environmental review, building, and impact fees."
+        observed_position: "The statute governs impact fees only; planning and building permit fees are set separately."
+        status: differs
+        sources:
+          - {title: "Rhode Island General Laws 45-22.4-3", url: "https://webserver.rilegislature.gov/Statutes/TITLE45/45-22.4/45-22.4-3.htm", locator: "definition of impact fee", quote: "means the charge imposed upon new development by a governmental entity to fund all or a portion of the public facility’s capital improvements affected by the new development from which it is collected", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Rhode Island regulates how impact fees are set but has not cut them, so none of the 50% fee
+      cut is in law and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule. Chapter 45-22.4 (2000) is the state's main development-fee statute. Searched the 2025 and 2026 public-law titles (902 acts) for impact fee and fee acts on housing: none cuts fees generally. Inclusionary zoning fees in lieu (45-24-46.1) and low and moderate income housing rules concern affordable units only."

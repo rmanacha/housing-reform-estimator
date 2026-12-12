@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: checked 2026-12-12 against the official text (entries after adu).
 
 state: DE
 scenarios:
@@ -106,3 +107,126 @@ scenarios:
       comprehensive plan cycle, so there is no single binding date; this would matter only if a later law made the
       authorization parcel-level. SB 87 (2025), a direct ADU mandate (Title 25), stalled ''Out of Committee 5/7/25''
       and was not enacted. Strength 0 needs no coverage block.'
+
+  missing_middle:
+    record:
+      law: "29 Del. C. 9221 and 9222 (affordable housing plans), added by Senate Substitute 2 for Senate Bill 23 (2026), the Housing for Every Delawarean Act, 85 Del. Laws chapter 343"
+      summary: "Delaware's 2026 housing law requires each county and town of more than 2,000 people to adopt, with its next comprehensive plan, an affordable housing plan that authorizes duplexes, triplexes and other housing types without a conditional use permit or special exception. It does not require two or more homes on lots zoned for a single house."
+      quote: "Authorization for a mix of housing types, including single-family detached, single-family attached, duplexes, triplexes, multifamily dwellings, accessory dwelling units, cottage housing developments, and manufactured housing without the need for a conditional use permit or special exception."
+      url: https://delcode.delaware.gov/title29/c092/sc03/index.html
+      accessed: "2026-12-12"
+      in_effect: "Signed and effective July 13, 2026. Each county or town must adopt its first affordable housing plan with its next comprehensive plan; one that adopts a plan before February 1, 2027 may wait until its next five-year review. There is no fixed date for zoning changes."
+    features:
+      - id: mm_parcels
+        challenge_requirement: "Apply the reform to parcels currently limited to single-family use."
+        observed_position: "Each county and town of more than 2,000 people must plan to authorize duplexes, triplexes and other types without a conditional use permit or special exception, but the law does not say where, and does not require them on lots zoned for one house."
+        status: differs
+        sources:
+          - {title: "Delaware Code title 29, section 9222", url: "https://delcode.delaware.gov/title29/c092/sc03/index.html", locator: "section 9222(b)(2)", quote: "Authorization for a mix of housing types, including single-family detached, single-family attached, duplexes, triplexes, multifamily dwellings, accessory dwelling units, cottage housing developments, and manufactured housing without the need for a conditional use permit or special exception.", accessed: "2026-12-12"}
+          - {title: "Delaware Code title 29, section 9221", url: "https://delcode.delaware.gov/title29/c092/sc03/index.html", locator: "section 9221(c)", quote: "A local jurisdiction must adopt its initial affordable housing plan concurrently with its next comprehensive plan", accessed: "2026-12-12"}
+        limitations:
+          - "A planning requirement; zoning that towns adopt under their plans is not counted."
+          - "Counties and towns of 2,000 people or fewer are not covered."
+      - id: mm_units
+        challenge_requirement: "Allow two to six homes on each affected parcel."
+        observed_position: "The plan must authorize duplexes and triplexes somewhere; no number of homes per lot is required on single-family lots."
+        status: differs
+        sources:
+          - {title: "Delaware Code title 29, section 9222", url: "https://delcode.delaware.gov/title29/c092/sc03/index.html", locator: "section 9222(b)(2)", quote: "Authorization for a mix of housing types, including single-family detached, single-family attached, duplexes, triplexes, multifamily dwellings", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_height
+        challenge_requirement: "Allow buildings of up to three stories."
+        observed_position: "The plan must only evaluate maximum building heights; no height is required."
+        status: differs
+        sources:
+          - {title: "Delaware Code title 29, section 9222", url: "https://delcode.delaware.gov/title29/c092/sc03/index.html", locator: "section 9222(b)(3)", quote: "Evaluation of bulk standards, including minimum lot sizes, maximum lot widths, minimum setbacks, minimum unit size, maximum lot coverage, maximum building heights, and dedicated open space requirements", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_envelope
+        challenge_requirement: "The model may assume setbacks and lot coverage do not prevent two to six homes."
+        observed_position: "The plan must evaluate lot size, setback and lot coverage rules as they relate to the maximum density, but the law sets no test those rules must meet."
+        status: unknown
+        sources:
+          - {title: "Delaware Code title 29, section 9222", url: "https://delcode.delaware.gov/title29/c092/sc03/index.html", locator: "section 9222(b)(3)", quote: "as those standards relate to achieving maximum permitted residential density", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Delaware's 2026 housing law asks every county and town of more than 2,000 people to plan for
+      duplexes, triplexes and other housing types without special approvals, but it does not
+      require two or more homes on lots zoned for a single house, so none of the benchmark is in law
+      and all of it would be newly affected. Zoning that towns adopt under their plans is not counted.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule (a planning duty, as for the ADU entry). Codified text on delcode.delaware.gov (29 Del. C. ch. 92, subch. III, 85 Del. Laws c. 343 s.7). Delaware legislation database (153rd General Assembly, all 1,964 items listed through the site's JSON feed on 2026-12-12): SS 2 for SB 23 Signed; no other signed bill on middle housing, parking minimums or transit zoning. SJR 8 (signed) directs a State Housing Authority pilot on zoning reform (study, not counted). SB 87 (ADUs) stayed out of committee."
+
+  tod:
+    record:
+      law: "29 Del. C. 9222(c)(2) (optional transit-oriented zoning element of affordable housing plans), added by Senate Substitute 2 for Senate Bill 23 (2026), 85 Del. Laws chapter 343"
+      summary: "Delaware's 2026 housing law lists transit-oriented zoning with much higher density along bus and train routes as one of 11 options, of which each county and town of more than 2,000 people must put at least five in its affordable housing plan. No town must raise density near transit."
+      quote: "Creation of transit-oriented development zoning designations with significant increases in density along fixed transportation routes, including buses, trains, and other means of public transportation."
+      url: https://delcode.delaware.gov/title29/c092/sc03/index.html
+      accessed: "2026-12-12"
+      in_effect: "Signed and effective July 13, 2026; plans follow each jurisdiction's comprehensive plan cycle."
+    features:
+      - id: tod_density
+        challenge_requirement: "Increase permitted building height, floor area ratio, or both near major transit stops."
+        observed_position: "Transit-oriented zoning is one option on a menu; a jurisdiction may choose five other options instead, and the plan sets no density figure."
+        status: differs
+        sources:
+          - {title: "Delaware Code title 29, section 9222", url: "https://delcode.delaware.gov/title29/c092/sc03/index.html", locator: "section 9222(c)", quote: "An affordable housing plan must include at least 5 of the following elements for increasing housing production", accessed: "2026-12-12"}
+        limitations:
+          - "Zoning that towns adopt under their plans is not counted."
+      - id: tod_geography
+        challenge_requirement: "Define major transit stops and justify the distance threshold."
+        observed_position: "The law refers to fixed bus and train routes but defines no stops or distance."
+        status: differs
+        sources:
+          - {title: "Delaware Code title 29, section 9222", url: "https://delcode.delaware.gov/title29/c092/sc03/index.html", locator: "section 9222(c)(2)", quote: "along fixed transportation routes, including buses, trains, and other means of public transportation", accessed: "2026-12-12"}
+        limitations: []
+      - id: tod_parking
+        challenge_requirement: "The model may assume parking requirements near transit are reduced or removed."
+        observed_position: "Reduced parking appears only as an optional incentive for including affordable homes, not as a rule near transit."
+        status: differs
+        sources:
+          - {title: "Delaware Code title 29, section 9222", url: "https://delcode.delaware.gov/title29/c092/sc03/index.html", locator: "section 9222(c)(1)", quote: "reduced parking requirements, or reduced open space requirements, for including affordable housing units", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Delaware lists transit-oriented zoning as one optional element of local affordable housing
+      plans; no county or town must raise density near transit, so none of the benchmark is in law
+      and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule (menu option, as for Utah's plans). Searched the 153rd General Assembly list (1,964 items) for transit, zoning and density bills: only SS 2 for SB 23 signed."
+
+  parking:
+    record:
+      law: "No statewide parking-reform law found."
+      summary: "The team searched the Delaware Code and the 2019 to 2026 session laws on 2026-12-12 for a state rule that lowers or removes the parking cities and counties require for new homes, and found none."
+      url: https://delcode.delaware.gov/
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: parking, off-street parking, parking minimum, in the Delaware legislation database (153rd General Assembly, 2025-2026, all 1,964 items via the site's JSON feed; signed parking bills concern disability, veteran and truck parking) and the codified Affordable Housing Act (29 Del. C. 9220 to 9224). Earlier General Assemblies (150th to 152nd, 2019 to 2024; 1,106, 1,688 and 1,783 items) filtered the same way for signed bills: parking bills concern disability parking, fines and electric vehicle charging (SS 1 for SB 187, 2022; SS 1 for SB 103, 2024, charging in new homes); none caps or removes minimums. Considered and not counted: 29 Del. C. 9222(c)(1), reduced parking as one optional incentive for including affordable homes (menu item, affordable only). Trackers: the Parking Reform Network's July 2026 count (via Stateline/CT Mirror) does not list Delaware."
+
+  fees:
+    record:
+      law: No statewide fee-reduction law found.
+      summary: The team searched the Delaware Code and the 2019 to 2026 session laws on 2026-12-12 for a state rule
+        that cuts the fees charged on new homes, and found none.
+      url: https://delcode.delaware.gov/
+      accessed: '2026-12-12'
+    current_strength: 0.0
+    strength_rationale: No statewide law was found, so the whole reform counts as new.
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'Search terms: impact fee, permit fee, fee waiver, in the 153rd General Assembly list and 29 Del. C. ch.
+      92. Considered and not counted: 29 Del. C. 9222(c)(4) and (5), fee waivers or impact fee cuts for affordable
+      homes as optional plan elements (menu, affordable only); HS 1 for HB 450 (ROAD-DE Act, signed 2026), which has
+      the Department of Transportation set and collect transportation impact fees (adds a fee, cuts none); SB 176
+      (signed), Sussex County impact fee on building permits (one county, adds a fee); 2019 to 2024 signed bills (150th
+      to 152nd General Assemblies) add town impact fees (SB 105, 2024, Selbyville) or school assessments (SB 186,
+      2024, Sussex County); none cuts fees. A reviewer may prefer a full entry at strength 0 citing the ROAD-DE Act
+      as Delaware''s main impact-fee statute; its codified text was not read for this draft. Tracker: the Mullen list
+      of state impact fee enabling acts (2025) names Delaware''s (29 Del. C. 9121 to 9125, 2001); an enabling act
+      governs how impact fees are set and cuts none, so it does not count.'

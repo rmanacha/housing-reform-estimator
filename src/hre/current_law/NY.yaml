@@ -2,6 +2,7 @@
 # Checked through the 2026 session on 2026-11-03; what was searched and any bill that passed but only
 # enables or studies is in notes. Strength 0 by the rule (docs/methods/current_law.md); quotes checked by
 # hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: checked 2026-12-12 against the official text (entries after adu).
 
 state: NY
 scenarios:
@@ -109,3 +110,47 @@ scenarios:
       ADUs). FY2027 budget agreement (governor.ny.gov): SEQRA exemptions for housing, no ADU mention. Not enacted:
       S10217 (ADU incentives, referred to committee 2026-05-06), S5172A (2023-24), S5194/A3446 (housing action plans;
       ADU legalization only an optional concept), A11427A (tax exemption, auxiliary units).'
+
+  missing_middle:
+    record:
+      law: "No statewide middle-housing law found."
+      summary: "The team searched the Consolidated Laws of New York, through the full text of the bills signed in the 2019 to 2026 sessions, on 2026-12-12 for a state rule that lets lots zoned for one house hold two or more homes, and found none."
+      url: https://www.nysenate.gov/legislation/laws/CONSOLIDATED
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search (nysenate.gov advanced legislation search, status Signed by Governor, sessions 2019-20, 2021-22, 2023-24, 2025-26, exact-phrase full text, run in a browser on 2026-12-12 because the site blocks scripts): 'middle housing' 0, 'single-family zoning' 0 in every session; 'transit-oriented' and 'parking minimum' hits are only budget bills whose governor's versions carried the 2022 and 2023 housing proposals (S8006 Part EE 'Transit Oriented Development act of 2022' with ADU and lot-split rules; A3006 Part G 'transit-oriented development act of 2023', the Housing Compact with lot splits and parking caps), both dropped from the enacted budgets (the search returns only the earlier print numbers). Also considered: 2024 budget (Laws of 2024, chapter 56): New York City floor area cap lifted (Multiple Dwelling Law, enabling), office conversions tax program, ADU tax exemption option (see adu); 2026 budget 'Let Them Build' (signed May 26, 2026): environmental review exemptions for housing, which do not override local zoning. Pro-Housing Communities certification: incentive."
+
+  tod:
+    record:
+      law: "No statewide transit-area density law found."
+      summary: "The team searched the Consolidated Laws of New York, through the full text of the bills signed in the 2019 to 2026 sessions, on 2026-12-12 for a state rule that raises allowed height or density near train or bus stations, and found none."
+      url: https://www.nysenate.gov/legislation/laws/CONSOLIDATED
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search as for missing_middle: 'transit-oriented', 'transit oriented', 'major transit' in signed bills 2019 to 2026. Only hits: budget bills whose introduced versions held the Transit Oriented Development acts of 2022 (S8006, General City Law 20-h, Town Law 261-d) and 2023 (A3006 Part G, tiered density of 50 and 30 homes per acre near stations); neither survived into the enacted budgets. White Plains and Southampton parkland bills (local). The 2024 lift of New York City's floor area cap of 12 (Multiple Dwelling Law) lets the city upzone but requires nothing and is not tied to transit."
+
+  parking:
+    record:
+      law: "No statewide parking-reform law found."
+      summary: "The team searched the Consolidated Laws of New York, through the full text of the bills signed in the 2019 to 2026 sessions, on 2026-12-12 for a state rule that lowers or removes the parking cities and counties require for new homes, and found none."
+      url: https://www.nysenate.gov/legislation/laws/CONSOLIDATED
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search as for missing_middle: 'off-street parking' (signed: residential permit parking in villages, disability parking, electric vehicle charging in new buildings, S801 of 2025 and S1736 of 2023-24), 'parking requirements', 'parking minimum', 'minimum parking'. Not enacted: S10507 (2025-26, 'Parking Modernization and Housing Affordability Act', no minimums within half a mile of subway, rail or ferry stations), still pending when the 2026 session ended; the 2023 Housing Compact parking caps were dropped from the budget. Local reform (New York City's City of Yes, 2024) not counted. Trackers: the Parking Reform Network's July 2026 count (via Stateline/CT Mirror) does not list New York."
+
+  fees:
+    record:
+      law: "No statewide fee-reduction law found."
+      summary: "The team searched the Consolidated Laws of New York, through the full text of the bills signed in the 2019 to 2026 sessions, on 2026-12-12 for a state rule that cuts the fees charged on new homes, and found none."
+      url: https://www.nysenate.gov/legislation/laws/CONSOLIDATED
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search as for missing_middle: 'impact fee' 0 signed bills in every session; New York has no general impact-fee statute. Considered and not counted: the 2026 budget's environmental review exemptions for housing of up to 100 to 500 homes on previously disturbed land (FY2027 budget, signed May 26, 2026, effective immediately), which remove a review step and its study costs but cut no fee; property tax programs (485-x, 467-m, 421-p), which are taxes, not development fees."

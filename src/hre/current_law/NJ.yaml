@@ -2,6 +2,7 @@
 # Checked through the 2026 session on 2026-11-03; what was searched and any bill that passed but only
 # enables or studies is in notes. Strength 0 by the rule (docs/methods/current_law.md); quotes checked by
 # hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: checked 2026-12-12 against the official text (entries after adu).
 
 state: NJ
 scenarios:
@@ -96,3 +97,188 @@ scenarios:
       A3488, S2680 (introduced), A5543/S4764 (pre-vetted design program). If S1786 moves in the lame-duck weeks,
       redo this entry. The zoning quote is read from the search-result page of the official database (the section
       page itself needs a browser session); the same sentence is in STATUTES.TXT line 405556.'
+
+  missing_middle:
+    record:
+      law: "N.J.S.A. 40:55D-89.2 (special reexamination for state funding preference), enacted by P.L.2026, c.78 (A3877, approved August 27, 2026)"
+      summary: "A 2026 law lets a town direct its planning board to review its master plan and zoning and adopt housing strategies, such as two- and three-unit homes on lots limited to single homes, to earn a preference in competitive state grants. No town is required to adopt any of them."
+      quote: "permit development of a two-unit dwelling on lots in areas restricted to the development of single-unit dwellings"
+      url: https://pub.njleg.gov/bills/2026/AL26/78_.HTM
+      accessed: "2026-12-12"
+      in_effect: "Approved August 27, 2026; the review and every strategy are voluntary."
+    features:
+      - id: mm_parcels
+        challenge_requirement: "Apply the reform to parcels currently limited to single-family use."
+        observed_position: "A town may choose to allow two- or three-unit homes on lots limited to single homes and gain a preference for state grants if it does; nothing requires it."
+        status: differs
+        sources:
+          - {title: "P.L.2026, c.78 (N.J.S.A. 40:55D-89.2)", url: "https://pub.njleg.gov/bills/2026/AL26/78_.HTM", locator: "section 1.a", quote: "for the purpose of enabling the municipality to qualify for preferential status in the distribution of financial assistance competitively awarded by the State", accessed: "2026-12-12"}
+        limitations:
+          - "Zoning that towns adopt to earn the preference is local and is not counted."
+      - id: mm_units
+        challenge_requirement: "Allow two to six homes on each affected parcel."
+        observed_position: "Two- and three-unit homes on single-home lots are options on the law's list of strategies; none is required."
+        status: differs
+        sources:
+          - {title: "P.L.2026, c.78 (N.J.S.A. 40:55D-89.2)", url: "https://pub.njleg.gov/bills/2026/AL26/78_.HTM", locator: "section 1.b(2)(c)", quote: "permit development of a three-unit dwelling on lots in areas restricted to the development of single-unit dwellings", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_height
+        challenge_requirement: "Allow buildings of up to three stories."
+        observed_position: "No statute sets a height for homes on lots limited to single homes."
+        status: differs
+        sources:
+          - {title: "P.L.2026, c.78 (N.J.S.A. 40:55D-89.2)", url: "https://pub.njleg.gov/bills/2026/AL26/78_.HTM", locator: "section 1.b(2)", quote: "permit development of a two-unit dwelling on lots in areas restricted to the development of single-unit dwellings", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_envelope
+        challenge_requirement: "The model may assume setbacks and lot coverage do not prevent two to six homes."
+        observed_position: "Cutting minimum lot sizes is another option on the list; no statute limits the rules that would prevent more homes on single-home lots."
+        status: differs
+        sources:
+          - {title: "P.L.2026, c.78 (N.J.S.A. 40:55D-89.2)", url: "https://pub.njleg.gov/bills/2026/AL26/78_.HTM", locator: "section 1.b(2)(e)", quote: "eliminate or reduce minimum lot size requirements", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      New Jersey's 2026 law rewards towns that choose to allow two- or three-unit homes on lots
+      limited to single homes with a preference for state grants, but it requires no town to do so,
+      so none of the benchmark is in law and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule (incentive only). P.L.2026, c.78 (A3877 1R, approved August 27, 2026) adds 40:55D-89.2 (special reexamination; strategies (a) to (j): ADU beside a single-unit dwelling, two-unit and three-unit dwellings on single-unit lots, parking cuts, lot size cuts, manufactured homes, multi-unit or mixed use on commercial lots, multi-unit on 10% of developable land, higher density near transit, smaller minimum unit sizes) and preferences in Department of Community Affairs and other state competitive grants (52:27D-9a, 9b) and transportation funding (27:1B-25.1a). Found in the statutes full-text file (pub.njleg.gov/statutes/STATUTES-TEXT.zip, through P.L.2026, c.90) by searching 'accessory dwelling'; the 2026-11-03 ADU record searched the online database then updated only through c.50 and did not list it (it does not change the ADU reading: an optional strategy). Other searches: duplex, two-family, triplex, middle housing. Fair Housing Act amendments (P.L.2024, c.2) set affordable housing obligations, not single-family lot rules."
+
+  tod:
+    record:
+      law: "N.J.S.A. 40:55D-89.2(b)(2)(i) (higher density near transit as an optional strategy), enacted by P.L.2026, c.78 (A3877, approved August 27, 2026)"
+      summary: "New Jersey's 2026 law lists higher-density housing near transit stops among the strategies a town may adopt to earn a preference in competitive state grants. No town is required to raise density near transit."
+      quote: "permit higher density housing near transit stops"
+      url: https://pub.njleg.gov/bills/2026/AL26/78_.HTM
+      accessed: "2026-12-12"
+      in_effect: "Approved August 27, 2026; voluntary."
+    features:
+      - id: tod_density
+        challenge_requirement: "Increase permitted building height, floor area ratio, or both near major transit stops."
+        observed_position: "Higher density near transit stops is one optional strategy for a funding preference; no statute raises allowed height or density near transit."
+        status: differs
+        sources:
+          - {title: "P.L.2026, c.78 (N.J.S.A. 40:55D-89.2)", url: "https://pub.njleg.gov/bills/2026/AL26/78_.HTM", locator: "section 1.b(2)(i)", quote: "permit higher density housing near transit stops", accessed: "2026-12-12"}
+        limitations:
+          - "Local transit-area zoning, including transit village plans, is not counted."
+      - id: tod_geography
+        challenge_requirement: "Define major transit stops and justify the distance threshold."
+        observed_position: "The law does not define transit stops or a distance."
+        status: differs
+        sources:
+          - {title: "P.L.2026, c.78 (N.J.S.A. 40:55D-89.2)", url: "https://pub.njleg.gov/bills/2026/AL26/78_.HTM", locator: "section 1.b(2)(i)", quote: "permit higher density housing near transit stops", accessed: "2026-12-12"}
+        limitations: []
+      - id: tod_parking
+        challenge_requirement: "The model may assume parking requirements near transit are reduced or removed."
+        observed_position: "Cutting parking requirements is another optional strategy, not tied to transit. Under the state's site standards, reviewers may allow fewer spaces where transit access warrants, at their discretion."
+        status: differs
+        sources:
+          - {title: "P.L.2026, c.78 (N.J.S.A. 40:55D-89.2)", url: "https://pub.njleg.gov/bills/2026/AL26/78_.HTM", locator: "section 1.b(2)(d)", quote: "eliminate or reduce off-street parking requirements", accessed: "2026-12-12"}
+          - {title: "N.J.A.C. 5:21-4.14 (Residential Site Improvement Standards)", url: "https://www.nj.gov/dca/codes/codreg/pdf_regs/njac_5_21.pdf", locator: "subsection (c)1", quote: "Reviewers may allow fewer parking spaces, when warranted.", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      New Jersey rewards towns that choose higher-density housing near transit with a preference
+      for state grants, but it requires none to do so, so none of the benchmark is in law and all
+      of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule (menu option for a funding preference). Other statutes searched (full-text file through P.L.2026, c.90): transit-oriented, transit village, transit hub, station: only tax credit and grant programs near transit (34:1B-271, 34:1B-323 and following; 52:27D-489c and following) and regional planning (13:20-11). The Transit Village Initiative is a Department of Transportation designation program. Not enacted: S3605 (2022-2023, parking cuts near transit; Senate only)."
+
+  parking:
+    record:
+      law: Residential Site Improvement Standards, N.J.A.C. 5:21-4.14 (parking), as rewritten effective September
+        18, 2023 (R.2023 d.112), adopted under N.J.S.A. 40:55D-40.4
+      summary: New Jersey's statewide site standards set the most parking a town may require for each type and size
+        of home, for example 2.0 spaces for a two-bedroom garden apartment and 1.3 for a two-bedroom home in a high-rise,
+        and let reviewers allow fewer. They do not remove parking minimums.
+      quote: Table 4.4 specifies the maximum number of parking spaces planning boards and other local reviewers shall
+        require.
+      url: https://www.nj.gov/dca/codes/codreg/pdf_regs/njac_5_21.pdf
+      accessed: '2026-12-12'
+      in_effect: September 18, 2023.
+    features:
+    - id: parking_minimum
+      challenge_requirement: Reduce or remove parking minimums for new residential development.
+      observed_position: 'Towns may require no more parking than the state table sets for each type and size of home:
+        1.8 to 2.1 spaces in garden and mid-rise apartments and 0.8 to 1.9 in high-rises, depending on bedrooms. Reviewers
+        may allow fewer where household characteristics, transit access, location or off-site parking warrant it.'
+      status: differs
+      sources:
+      - title: N.J.A.C. 5:21-4.14 (Residential Site Improvement Standards)
+        url: https://www.nj.gov/dca/codes/codreg/pdf_regs/njac_5_21.pdf
+        locator: subsection (c)
+        quote: Table 4.4 specifies the maximum number of parking spaces planning boards and other local reviewers
+          shall require.
+        accessed: '2026-12-12'
+      - title: N.J.A.C. 5:21-4.14 (Residential Site Improvement Standards)
+        url: https://www.nj.gov/dca/codes/codreg/pdf_regs/njac_5_21.pdf
+        locator: subsection (c)1
+        quote: Reviewers may allow fewer parking spaces, when warranted.
+        accessed: '2026-12-12'
+      limitations:
+      - 'The caps are about as high as typical local requirements: 2.0 spaces for a two-bedroom garden apartment,
+        including guest parking.'
+      - Fewer spaces are allowed only at the reviewer's discretion.
+      - The state maximums are at or above the parking local codes require here, so they remove none of the spaces
+        the parking estimate removes.
+    - id: parking_provision
+      challenge_requirement: State how much parking developers provide without a mandate.
+      observed_position: The rules do not address how much parking builders provide without a requirement; the estimate's
+        assumption about the share of parking still built covers this.
+      status: unknown
+      sources:
+      - title: N.J.A.C. 5:21-4.14 (Residential Site Improvement Standards)
+        url: https://www.nj.gov/dca/codes/codreg/pdf_regs/njac_5_21.pdf
+        locator: subsection (a)
+        quote: An adequate number of on-street and off-street parking spaces shall be required in all developments
+          to accommodate residents and visitors.
+        accessed: '2026-12-12'
+      limitations: []
+    current_strength: 0.0
+    strength_rationale: New Jersey's site standards set the most parking a town may require, but the maximums for
+      apartment buildings, about 1.8 to 2.1 spaces per home, are at or above the 1.3 to 1.7 spaces the parking estimate
+      assumes local codes require here. So none of the benchmark is in law, and all of it would be newly affected.
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'New entry 2026-12-12 (6m group G3). QUANTIFIED TO SETTLE; if the 6m session prefers, read parking_minimum
+      as differs (the cap sits at or above most local requirements, so it removes little; before 2023 the same table
+      was the required number) -> 0. Source: the Department of Community Affairs'' posting of N.J.A.C. 5:21 (pdf_regs/njac_5_21.pdf,
+      ''includes all Regulations adopted and published through the New Jersey Register, Vol. 55 No. 21, November 6,
+      2023''); R.2023 d.112 ''Rewrote the section'' effective September 18, 2023. Authority and preemption: N.J.S.A.
+      40:55D-40.4 and 40:55D-40.5 (the standards supersede municipal site improvement standards; read in the statutes
+      full-text file). Statutes search for residential parking minimums (full text through P.L.2026, c.90): only electric
+      vehicle parking (40:55D-66.20, P.L.2021, c.171, amended 2026, c.51: EV spaces count toward minimums) and disability
+      parking. P.L.2026, c.78 (40:55D-89.2) lists ''eliminate or reduce off-street parking requirements'' as an optional
+      strategy for a state funding preference (not counted). Not enacted: S3605 (2022-2023, parking cuts of 20% to
+      50% near transit; Senate only), A4964 (2026, introduced). Trackers: the Parking Reform Network''s July 2026
+      count (via Stateline/CT Mirror) does not list New Jersey. Settled 2026-12-13 by the 6m session: read as differs,
+      as the group suggested; the quantified share (cap 1.9 against the engine''s 1.25 to 1.74 required spaces) is
+      0.'
+  fees:
+    record:
+      law: No statewide fee-reduction law found.
+      summary: The team searched the New Jersey Statutes (current through P.L.2026, c.90) and the 2019 to 2026 session
+        laws on 2026-12-12 for a state rule that cuts the fees charged on new homes, and found none.
+      url: https://lis.njleg.state.nj.us/nxt/gateway.dll?f=templates&fn=default.htm&vid=Publish:10.1048/Enu
+      accessed: '2026-12-12'
+    current_strength: 0.0
+    strength_rationale: No statewide law was found, so the whole reform counts as new.
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'Search terms (statutes full-text file): development fee, impact fee, application fee, waive, with residential.
+      Found only laws that set or govern fees: 40:55D-8 (land use application fees), 40:55D-42 (pro-rata share of
+      off-tract improvements), 52:27D-329.2 and following (affordable housing development fees on residential development),
+      40:55D-8.4 (non-residential development fee), Uniform Construction Code permit fees by rule. None cuts fees.
+      Considered and not counted: affordable-only fee rules. Also considered, from the Furman tracker fee tags: S1247
+      (2018-2019 session) became P.L.2018, c.74, which lets sewerage authorities charge added connection fees for
+      additions and changes in use and requires credits for reconnections and wider connection-fee reductions for
+      affordable housing; S1239 became P.L.2021, c.270, which lets municipal electric utilities charge a connection
+      fee; and A4 became P.L.2024, c.2, the Fair Housing Act overhaul, which moves rulemaking on residential and non-residential
+      affordable housing development fees to the Department of Community Affairs; none counts, because each authorizes
+      or governs fees and cuts them only for reconnections or affordable housing, not for new homes generally. Tracker:
+      the Mullen list of state impact fee enabling acts (2025) names New Jersey''s (N.J.S.A. 27:1C-1 and following,
+      1989, transportation impact fees; 40:55D-42); they govern how fees are set and cut none, so they do not count.'

@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: checked 2026-12-12 against the official text (entries after adu).
 
 state: CT
 scenarios:
@@ -256,3 +257,234 @@ scenarios:
         town except the 115 that opted out before 2023. No official list of opt-outs exists; the list is DesegregateCT''s
         September 2023 survey (14 of the 54 towns that stayed in are unconfirmed there). Bethlehem and Eastford
         have no zoning and are counted as covered, since nothing in their rules bars an ADU.'
+
+  missing_middle:
+    record:
+      law: "General Statutes 8-2s (transit community middle housing), as amended by November Special Session Public Act 25-1, section 16 (H.B. 8002, 2025); building types defined in General Statutes 8-13hh"
+      summary: "Since July 1, 2026, Connecticut zoning must allow buildings of two to nine homes, or mixed-use buildings, on every lot zoned for commercial or mixed use, with only a summary review. Allowing them on lots zoned for houses is a local option that earns credit toward a moratorium on affordable housing appeals."
+      quote: "shall allow for the development of a transit community middle housing development, as defined in section 8-13hh, or a mixed-use development, on any lot that is zoned for commercial or mixed-use development, subject only to summary review"
+      url: https://www.cga.ct.gov/2026/sup/chap_124.htm
+      accessed: "2026-12-12"
+      in_effect: "July 1, 2026, in every town, including towns that zone under special acts."
+    features:
+      - id: mm_parcels
+        challenge_requirement: "Apply the reform to parcels currently limited to single-family use."
+        observed_position: "The law requires buildings of two to nine homes only on lots zoned for commercial or mixed use. On lots zoned for houses a town may allow them, and earns credit toward a moratorium on affordable housing appeals if it does, but it need not."
+        status: differs
+        sources:
+          - {title: "Connecticut General Statutes 8-2s (2026 Supplement, version effective July 1, 2026)", url: "https://www.cga.ct.gov/2026/sup/chap_124.htm", locator: "section 8-2s(a)(2)", quote: "may allow for the development of a transit community middle housing development on any lot that allows for residential use subject only to such summary review", accessed: "2026-12-12"}
+        limitations:
+          - "Commercial and mixed-use lots are outside the benchmark, which concerns lots limited to single-family homes."
+      - id: mm_units
+        challenge_requirement: "Allow two to six homes on each affected parcel."
+        observed_position: "A transit community middle housing development is a building of two to nine homes, such as a duplex, triplex, townhouse or cottage cluster, but it is required only on commercial and mixed-use lots."
+        status: differs
+        sources:
+          - {title: "Connecticut General Statutes 8-13hh (2026 Supplement)", url: "https://www.cga.ct.gov/2026/sup/chap_124b.htm", locator: "section 8-13hh(a)(3)", quote: "means a residential building containing not less than two dwelling units but not more than nine such units", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_height
+        challenge_requirement: "Allow buildings of up to three stories."
+        observed_position: "The building types include a three-story building of six homes, but no height is required on lots zoned for houses."
+        status: differs
+        sources:
+          - {title: "Connecticut General Statutes 8-13hh (2026 Supplement)", url: "https://www.cga.ct.gov/2026/sup/chap_124b.htm", locator: "section 8-13hh(a)(5)", quote: "means a three-story residential building with a central entrance containing two dwelling units per story", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_envelope
+        challenge_requirement: "The model may assume setbacks and lot coverage do not prevent two to six homes."
+        observed_position: "The statute sets no rule on setbacks, lot coverage or floor area for these buildings. Zoning may not cap the number of middle-housing homes a town permits."
+        status: unknown
+        sources:
+          - {title: "Connecticut General Statutes 8-2 (2026 Supplement)", url: "https://www.cga.ct.gov/2026/sup/chap_124.htm", locator: "section 8-2(d)(8)", quote: "Place a fixed numerical or percentage cap on the number of dwelling units that constitute multifamily housing over four units, middle housing or mixed-use development that may be permitted in the municipality", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Connecticut requires buildings of two to nine homes on commercial and mixed-use lots, but not
+      on lots zoned for single-family homes, which the benchmark covers. Allowing them there is a
+      local option, so none of the benchmark is in law and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule (mm_parcels differs). Read on cga.ct.gov 2026 Supplement chapters 124 and 124b (cached by curl: Python's TLS check fails on cga.ct.gov). 8-2s before July 1, 2026 (P.A. 24-143 s.11) was a pure local option ('may allow ... on any lot that allows for residential use, commercial use or mixed-use'). Nov. Sp. Sess. P.A. 25-1 s.16 made commercial and mixed-use lots mandatory from July 1, 2026; 8-3o (s.20) extends it to special-act towns. 8-1a(b)(6) defines middle housing (duplexes, triplexes, quadplexes, cottage clusters, townhouses). 8-2(d)(8) (P.A. 23-142) bars caps on middle-housing unit counts. P.A. 25-1 s.27 also creates a DOH middle-housing grant program (towns up to 50,000 people): funding, not counted. H.B. 5002 (2025) was vetoed June 2025. 2026 session: OLR's 2026 Acts Affecting Housing and Real Estate (2026-R-0090, June 15, 2026) lists no further middle-housing change; S.B. 151 and H.B. 5502 (2026) are not among enacted acts there. Call to check: mm_parcels differs is firm (the mandatory part reaches only commercial and mixed-use lots); if a reviewer counted commercial lots, the benchmark would still not be met on single-family lots."
+
+  tod:
+    record:
+      law: "General Statutes 8-13hh (qualifying transit-oriented communities), enacted by November Special Session Public Act 25-1, section 11 (H.B. 8002, 2025)"
+      summary: "Connecticut lets towns opt in to transit-oriented districts near rail, rapid bus and regular bus stops, where buildings of up to nine homes and larger affordable projects are allowed as of right, in exchange for state infrastructure grants. No town is required to create one."
+      quote: "Nothing in this section shall be construed to (1) require that a municipality that has adopted a transit-oriented district be determined to be a qualifying transit-oriented community, or (2) authorize the secretary to deem a municipality a qualifying transit-oriented community without the approval of such municipality."
+      url: https://www.cga.ct.gov/2026/sup/chap_124b.htm
+      accessed: "2026-12-12"
+      in_effect: "January 1, 2026; the program is voluntary."
+    features:
+      - id: tod_density
+        challenge_requirement: "Increase permitted building height, floor area ratio, or both near major transit stops."
+        observed_position: "A town that opts in must allow buildings of up to nine homes, and larger developments with 30% affordable homes, as of right in its transit-oriented district, and becomes eligible for state grants. No town must raise density near transit."
+        status: differs
+        sources:
+          - {title: "Connecticut General Statutes 8-13hh (2026 Supplement)", url: "https://www.cga.ct.gov/2026/sup/chap_124b.htm", locator: "section 8-13hh(e)(1)", quote: "A qualifying transit-oriented community shall allow the following developments as of right in any transit-oriented district", accessed: "2026-12-12"}
+          - {title: "Connecticut General Statutes 8-13hh (2026 Supplement)", url: "https://www.cga.ct.gov/2026/sup/chap_124b.htm", locator: "section 8-13hh(b)", quote: "Any qualifying transit-oriented community shall be eligible to apply for funding from the housing growth program", accessed: "2026-12-12"}
+        limitations:
+          - "Transit-oriented districts that towns adopt are local choices and are not counted."
+      - id: tod_geography
+        challenge_requirement: "Define major transit stops and justify the distance threshold."
+        observed_position: "A district must include land within half a mile of a rapid transit station, meaning any rail or rapid bus station, or of a bus stop served at least hourly at peak times, or lie a reasonable distance from transit or downtown."
+        status: supported_with_limits
+        sources:
+          - {title: "Connecticut General Statutes 8-13hh (2026 Supplement)", url: "https://www.cga.ct.gov/2026/sup/chap_124b.htm", locator: "section 8-13hh(a)(7)", quote: "includes land of such municipality located within a one-half-mile radius of any such station", accessed: "2026-12-12"}
+          - {title: "Connecticut General Statutes 8-13hh (2026 Supplement)", url: "https://www.cga.ct.gov/2026/sup/chap_124b.htm", locator: "section 8-13hh(a)(9)", quote: "means any public transportation station serving any rail or rapid bus route", accessed: "2026-12-12"}
+        limitations:
+          - "The definitions apply only to towns that opt in."
+          - "Bus stops count as well as rail stations."
+      - id: tod_parking
+        challenge_requirement: "The model may assume parking requirements near transit are reduced or removed."
+        observed_position: "Since July 1, 2026, the statewide parking law applies near transit as it does everywhere: no rejection of a development of 16 or fewer homes for lacking parking, and for larger ones at most one or two spaces per home, or fewer if a parking study supports it."
+        status: supported_with_limits
+        in_effect_from: "2026-07-01"
+        sources:
+          - {title: "Connecticut General Statutes 8-3n (2026 Supplement)", url: "https://www.cga.ct.gov/2026/sup/chap_124.htm", locator: "section 8-3n(a), effective July 1, 2026", quote: "shall reject an application for any residential development solely on the basis that such development fails to conform with any requirement for off-street motor vehicle parking spaces", accessed: "2026-12-12"}
+        limitations:
+          - "The rule is statewide, not specific to transit areas."
+          - "Towns may keep minimums in up to two conservation and traffic mitigation districts."
+    current_strength: 0.0
+    strength_rationale: >-
+      Connecticut defines transit station areas and rewards towns that allow more homes near them,
+      but it requires no town to raise density there, so none of the benchmark is in law and all
+      of it would be newly affected. The statewide parking law applies near transit too, but it
+      does not count without the density increase.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule (tod_density differs: opt-in incentive, 8-13hh(h) and (j)(3) let a town decline or opt out and return grants). Features: tod_density differs; tod_geography supported (rail or rapid bus station, or bus stop with service at least every 60 minutes at peak, 0.5 mile radius; counts bus stops, which the engine's rail and ferry data do not); tod_parking supported from 2026-07-01 because 8-2(d)(9) and 8-3n are statewide and reach station areas (a reviewer may prefer differs because the rule is not transit-specific; no effect on strength while the gate is closed). Also considered: 8-13ee to 8-13gg priority housing development zones (opt-in overlay, 10 units/acre multifamily, moratorium incentive), 8-13bb housing growth plans (planning), P.A. 26-21 s.3 (2026 TOD status report): none requires density near transit. Local TOD districts not counted."
+
+  parking:
+    record:
+      law: General Statutes 8-2(d)(9) and 8-3n, as amended and enacted by November Special Session Public Act 25-1,
+        sections 18 and 19 (H.B. 8002, 2025); General Statutes 8-3o (towns that zone under special acts)
+      summary: Since July 1, 2026, Connecticut zoning may not set parking minimums for homes except as the parking
+        statute allows. A town may not reject a development of 16 or fewer homes for lacking parking, and for larger
+        developments may require at most one space per studio or one-bedroom home and two per larger home, or fewer
+        if the developer's parking study supports it.
+      quote: Require a minimum number of off-street motor vehicle parking spaces for any residential development except
+        as provided in section 8-3n
+      url: https://www.cga.ct.gov/2026/sup/chap_124.htm
+      accessed: '2026-12-12'
+      in_effect: July 1, 2026, in every town, including towns that zone under special acts. Before then, towns that
+        had not opted out could require at most one or two spaces per home.
+    features:
+    - id: parking_minimum
+      challenge_requirement: Reduce or remove parking minimums for new residential development.
+      observed_position: A town may not reject a residential development of 16 or fewer homes solely for lacking parking
+        unless it finds a specific harm to public health and safety that conditions cannot fix. For larger developments
+        a town may require at most one space per studio or one-bedroom home and two per larger home, or the number
+        recommended by a parking study the developer submits, whichever is less.
+      status: supported_with_limits
+      in_effect_from: '2026-07-01'
+      sources:
+      - title: Connecticut General Statutes 8-3n (2026 Supplement)
+        url: https://www.cga.ct.gov/2026/sup/chap_124.htm
+        locator: section 8-3n(a), effective July 1, 2026
+        quote: shall reject an application for any residential development solely on the basis that such development
+          fails to conform with any requirement for off-street motor vehicle parking spaces unless such officer or
+          commission finds that a lack of such parking spaces will have a specific adverse impact on public health
+          and safety
+        accessed: '2026-12-12'
+      - title: Connecticut General Statutes 8-3n (2026 Supplement)
+        url: https://www.cga.ct.gov/2026/sup/chap_124.htm
+        locator: section 8-3n(b)
+        quote: One such space for each studio or one-bedroom dwelling and two such spaces for each dwelling unit with
+          two or more bedrooms, or (2) the number of such spaces recommended for the development by the parking needs
+          assessment submitted pursuant to this section, whichever results in the least required number of off-street
+          parking spaces
+        accessed: '2026-12-12'
+      - title: Connecticut General Statutes 8-3o (2026 Supplement)
+        url: https://www.cga.ct.gov/2026/sup/chap_124.htm
+        locator: section 8-3o, effective July 1, 2026
+        quote: shall comply with the provisions of subdivision (9) of subsection (d) of section 8-2, section 8-2s,
+          subsection (g) of section 8-2t and section 8-3n
+        accessed: '2026-12-12'
+      limitations:
+      - Developments of more than 16 homes may still be required to provide one or two spaces per home unless the
+        developer's parking study shows fewer are needed.
+      - Towns may keep minimums for smaller developments in up to two conservation and traffic mitigation districts,
+        each no more than 4% of the town's land.
+      - A town may still require parking where it finds a specific harm to public health and safety.
+    - id: parking_provision
+      challenge_requirement: State how much parking developers provide without a mandate.
+      observed_position: The statutes do not address how much parking builders provide; the estimate's assumption
+        about the share of parking still built covers this.
+      status: unknown
+      sources:
+      - title: Connecticut General Statutes 8-3n (2026 Supplement)
+        url: https://www.cga.ct.gov/2026/sup/chap_124.htm
+        locator: section 8-3n(c)
+        quote: projected future needs for off-street parking for such proposed development
+        accessed: '2026-12-12'
+      limitations: []
+    current_strength: 0.47
+    strength_method: quantified
+    strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
+      and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
+      Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/CT.json, components.by_county):
+      Capitol Planning Region 192.0, South Central Connecticut Planning Region 143.7, Western Connecticut Planning
+      Region 99.4, Greater Bridgeport Planning Region 52.9, of 569.2 in 9 counties. Share each county''s benchmark
+      the law removes: no minimums for the county''s homes in buildings of 5 to 19 units (ACS B25024), the stand-in
+      for developments of 16 or fewer, in force for 0.9009 of 2026-2030; then a cap of 1.5 spaces per home on the
+      rest, removing 1 - cap / the engine''s required spaces (results factors.required_spaces), in force for 0.9009
+      of 2026-2030. Sum of weight x share / total weight = 0.4692, stored 0.47.'
+    strength_rationale: From July 1, 2026, Connecticut towns may not reject a development of 16 or fewer homes for
+      lacking parking, and in larger developments may require at most one space per small home and two per larger
+      home. The parking estimate assumes local codes require about 1.5 to 3 spaces per home here. Counting homes in
+      buildings of 5 to 19 units as the small developments and 1.5 spaces as the cap for the rest, the law removes
+      about half of the required parking; in force for nine tenths of 2026 to 2030, that is 0.47 of the benchmark
+      in law and 0.53 newly affected.
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'New entry 2026-12-12 (6m group G3). Proposed quantified (cap for 17+ unit developments, removal for 16
+      or fewer): see strength_arithmetic, TO SETTLE by the 6m session; the stored 0.45 is the rule result. Coverage
+      1: 8-2(d)(9) binds every town zoning under chapter 124 and 8-3o every special-act town; conservation and traffic
+      mitigation districts (8-3n(d)) are local, capped at two per town and 4% of land each, not subtracted. P.A. 26-129
+      s.3 (effective October 1, 2026, per OLR 2026-R-0090) aligns 8-3n(d) to developments of fewer than 17 homes;
+      the 2026 Supplement page still reads ''fewer than sixteen'' (published before that act). 8-2c fee in lieu of
+      parking narrowed by P.A. 25-1 s.21 to commercial and 16+ unit developments. Trackers: the Parking Reform Network''s
+      July 2026 count (via Stateline/CT Mirror, 2026-07-08) lists Connecticut among states that restricted parking
+      minimums; confirmed in the official text. Calls to check: (1) the 8-3n(a) ''specific adverse impact'' finding
+      is discretionary; a reviewer could read the small-development rule as a strong presumption rather than a removal,
+      which does not change the rule strength; (2) whether developments of 5 to 16 homes are a large share of 5+ unit
+      permits decides the quantified figure. Settled 2026-12-13 by the 6m session: quantified on the reform''s own
+      benchmark by county, with the planning window''s agreement (strength_arithmetic); any ''to settle'' above is
+      resolved there.'
+  fees:
+    record:
+      law: "General Statutes 8-1c (fees for land use applications), as amended by Public Act 21-29, section 2"
+      summary: "Connecticut lets towns set reasonable fees for zoning and planning applications and bars charging apartment buildings of four or more homes, or affordable housing developments, more than other homes. No statute cuts the fees charged on new homes."
+      quote: "No municipality may adopt a schedule of fees under subsection (a) of this section that results in higher fees for (1) development projects built using the provisions of section 8-30g, or (2) residential buildings containing four or more dwelling units, than for other residential dwellings"
+      url: https://www.cga.ct.gov/current/pub/chap_124.htm
+      accessed: "2026-12-12"
+      in_effect: "In force since 2021; no fee reduction enacted."
+    features:
+      - id: fees_level
+        challenge_requirement: "Assume total fees of $50,000 per home for the challenge comparison."
+        observed_position: "State law does not set a fee level; fees are set by each town and are not measured here."
+        status: unknown
+        sources:
+          - {title: "Connecticut General Statutes 8-1c", url: "https://www.cga.ct.gov/current/pub/chap_124.htm", locator: "section 8-1c(a)", quote: "establish a schedule of reasonable fees for the processing of applications by a municipal zoning commission", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_cut
+        challenge_requirement: "Reduce total fees by 50%."
+        observed_position: "No statute reduces fees on new homes. Since 2021, towns may not charge apartment buildings of four or more homes, or affordable housing developments, higher application fees than other homes."
+        status: differs
+        sources:
+          - {title: "Connecticut General Statutes 8-1c", url: "https://www.cga.ct.gov/current/pub/chap_124.htm", locator: "section 8-1c(c)", quote: "No municipality may adopt a schedule of fees under subsection (a) of this section that results in higher fees for (1) development projects built using the provisions of section 8-30g, or (2) residential buildings containing four or more dwelling units, than for other residential dwellings", accessed: "2026-12-12"}
+        limitations:
+          - "The rule requires equal treatment; it does not lower fees."
+      - id: fees_categories
+        challenge_requirement: "Cover planning, environmental review, building, and impact fees."
+        observed_position: "The statute covers zoning, planning, wetlands and consultant review fees for land use applications; building permit and utility connection fees are set under other laws, and none is cut."
+        status: differs
+        sources:
+          - {title: "Connecticut General Statutes 8-1c", url: "https://www.cga.ct.gov/current/pub/chap_124.htm", locator: "section 8-1c(b)", quote: "pay the cost of reasonable fees associated with any necessary review by consultants with expertise in land use", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Connecticut requires land use application fees to be reasonable and bars charging apartment
+      buildings or affordable housing more than other homes, but it has not cut fees, so none of
+      the 50% fee cut is in law and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule. 8-1c is the state's main development-fee statute (Connecticut has no general impact-fee act; sewer connection charges fall under 7-255). P.A. 21-29 s.2 added subsections (b) and (c). Nov. Sp. Sess. P.A. 25-1 has no fee reduction (OLR bill analysis, Nov. 12, 2025: only fees in lieu of parking, s.21). OLR 2026-R-0090 lists no 2026 fee change for development. Read on cga.ct.gov current (revised to January 1, 2025) chapter 124, cached by curl."
