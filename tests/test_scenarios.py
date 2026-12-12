@@ -80,6 +80,8 @@ def test_parking_by_hand(zz_results, ctx):
     alder = u5[0] * 0.75 * (1.5 * 0.21 * 52000) / (350000 * 1.2546)          # NZLUD 1.5 spaces
     birch = u5[1] * 0.75 * (1.0 * 0.21 * 52000) / (250000 * 1.2546) * 0.5    # fallback 1 space, density 0.5
     assert s["increment"]["estimate"]["mid"] == pytest.approx(alder + birch)
+    # the high end divides 0.3 x 0.5 by ZZ's own growth, 0.05 (3.00% per 1%), not the nation's 0.0529
+    assert s["increment"]["estimate"]["high"] == pytest.approx((alder + birch) * 3.0 / 0.75)
     assert s["factors"]["spaces_source"] == ["NZLUD 99900", "register fallback"]
 
 
@@ -89,6 +91,7 @@ def test_fees_by_hand(zz_results, ctx):
     want = base[0] * 0.75 * 25000 / (350000 * 1.2546) + base[1] * 0.75 * 25000 / (250000 * 1.2546)
     assert s["increment"]["estimate"]["mid"] == pytest.approx(want)
     assert s["increment"]["estimate"]["low"] == 0.0          # Mayer and Somerville: no significant effect
+    assert s["increment"]["estimate"]["high"] == pytest.approx(want * 3.0 / 0.75)   # 0.3 x 0.5 / ZZ's growth 0.05
     d = s["diagnostics"]
     assert d["actual_fee_variant"]["fee_cut"] == pytest.approx(0.5 * 13627)
     assert d["stock_route"]["ratio_to_flow"] > 1

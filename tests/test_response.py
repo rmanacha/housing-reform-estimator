@@ -9,7 +9,9 @@ from hre.model.response import (
     county_supply_elasticity,
     quantity_change,
     resolve_response,
+    state_growth_5yr,
     stock_route_response,
+    with_state_growth,
 )
 
 
@@ -24,6 +26,16 @@ def test_composite_by_hand():
 
 def test_stock_route_matches_v2_high():
     assert stock_route_response(0.3, 0.5, 0.0529) == pytest.approx(2.8355, abs=1e-4)
+
+
+def test_the_high_end_uses_the_states_own_growth(zz_state, params):
+    # ZZ's housing units, July 2020 to July 2025: (21,000 + 10,500) / (20,000 + 10,000) - 1 = 0.05
+    assert state_growth_5yr(zz_state) == pytest.approx(0.05)
+    p = with_state_growth(params, zz_state)
+    assert p.level_value("builder_response_override", "high") == pytest.approx(0.3 * 0.5 / 0.05)   # 3.0
+    assert p.display("builder_response_override", "high") == "3.00% per 1%"
+    assert [p.level_value("builder_response_override", lv) for lv in ("low", "mid")] == [0.0, 0.75]
+    assert params.level_value("builder_response_override", "high") == 2.84          # the register is untouched
 
 
 def test_quantity_change_nh_fee_example():

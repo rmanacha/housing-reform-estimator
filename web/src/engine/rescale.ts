@@ -217,8 +217,11 @@ export function adjust(
   settings: Record<string, Choice>,
   caseKey = 'register_default',
 ): Adjusted {
-  const changes = resolveChanges(s, register, settings);
   const c = s.components;
+  // this state's own low, mid and high for the linear ids (the builder response's high end follows its growth)
+  const reg = { ...register };
+  for (const [id, [low, mid, high]] of Object.entries(c.level_values ?? {})) if (reg[id]) reg[id] = { ...reg[id], low, mid, high };
+  const changes = resolveChanges(s, reg, settings);
   const base = caseKey === 'register_default' ? c.increment_mid_permits : s.cases[caseKey]?.estimate_permits.mid;
   if (base === undefined) {
     return { value: null, exactness: 'not_available', route: 'none', changes, reason: `No case "${caseKey}".` };
@@ -247,7 +250,7 @@ export function adjust(
   if (grid && other.every((ch) => grid.params.includes(ch.id) && typeof ch.value === 'number')) {
     const r = uniformRatio(c, linear);
     if (r === null) return { value: null, exactness: 'not_available', route: 'grid', changes, reason: REASONS.na };
-    const g = gridValue(grid, register, Object.fromEntries(other.map((ch) => [ch.id, ch.value as number])));
+    const g = gridValue(grid, reg, Object.fromEntries(other.map((ch) => [ch.id, ch.value as number])));
     if (g === null) return { value: null, exactness: 'not_available', route: 'grid', changes, reason: REASONS.outside };
     return {
       value: g.value * r,

@@ -12,8 +12,9 @@ and Burge and Ihlanfeldt note that some fees buy approvals that let building hap
 
 Diagnostics outside the band: the same formula with a typical actual fee (half of NAHB's
 $13,627); and the stock-elasticity route (stock x 0.3 x 0.5 x cut / price): the high end's
-long-run response applied to the state's own housing stock instead of scaled by national
-growth, so it exceeds the high end where a state builds more slowly than the nation.
+long-run response applied to the state's housing stock instead of its five years of permits,
+so it differs from the high end where the state's permits run ahead of or behind its growth in
+housing units since 2020.
 """
 
 from __future__ import annotations
@@ -82,9 +83,9 @@ def diagnostics(state: StateInputs, params: Params, ctx: dict[str, Any]) -> dict
         "stock_route": {"homes": stock_route, "flow_route_mid": flow, "outcome": "stock_change",
                         "ratio_to_flow": stock_route / flow if flow else None,
                         "reading": ("Stock route: housing stock x 0.3 x 0.5 x cut / price, the high end's long-run "
-                                    "response applied to this state's own housing stock instead of scaled by national "
-                                    "growth; where the state builds more slowly than the nation it exceeds the high "
-                                    "end. Shown for comparison only.")},
+                                    "response applied to this state's housing stock instead of its five years of "
+                                    "permits; it differs from the high end where the state's permits run ahead of or "
+                                    "behind its growth in housing units since 2020. Shown for comparison only.")},
     }
 
 

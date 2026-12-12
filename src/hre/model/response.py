@@ -10,7 +10,8 @@ Three routes, documented in docs/methods/builder_response.md:
    0 / 0.75 / 2.84 % per 1% (Mayer and Somerville 2000 for low and mid,
    Baum-Snow and Han 2024 for high; the arithmetic first set in the earlier build (v2.0),
    quoted from the papers in docs/methods/builder_response.md). Used whenever the entry
-   has ``primary: true``.
+   has ``primary: true``. ``with_state_growth`` puts each state's own growth in the high
+   end's denominator (2.84 is the U.S. value).
 
 2. Composite (diagnostic, shown per county):
        eps_s * |eps_d| / (eps_s + |eps_d|) * pass_through * adjustment_share
@@ -22,7 +23,7 @@ Three routes, documented in docs/methods/builder_response.md:
    about 8% per 1%); it is kept for its geographic pattern, not its level.
 
 3. Stock-elasticity diagnostic (the earlier build's): stock elasticity x realization share /
-   national five-year growth = 0.3 x 0.5 / 0.0529 = 2.84 (the high end of route 1;
+   five-year growth = 0.3 x 0.5 / 0.0529 = 2.84 for the nation (the high end of route 1;
    ``stock_route_response`` states the arithmetic, and the fee scenario's diagnostics
    apply the stock route to each state's housing stock).
 
@@ -52,6 +53,26 @@ def builder_response(eps_s: Any, eps_d: float, pass_through: float, adjustment_s
 def stock_route_response(stock_elasticity: float, realization_share: float, growth_5yr: float) -> float:
     """Stock-elasticity diagnostic: percent of five years' building per 1% cost fall."""
     return stock_elasticity * realization_share / growth_5yr
+
+
+def state_growth_5yr(state: StateInputs) -> float:
+    """The state's housing-unit growth over the five years to its latest PEP year (July 2020 to July 2025),
+    summed over the counties that have both years."""
+    last = max(k for c in state.counties for k in c.housing_units_pep if k.isdigit())
+    first = str(int(last) - 5)
+    both = [c.housing_units_pep for c in state.counties if first in c.housing_units_pep and last in c.housing_units_pep]
+    return sum(p[last] for p in both) / sum(p[first] for p in both) - 1
+
+
+def with_state_growth(params: Params, state: StateInputs) -> Params:
+    """The register with the builder response's high end at this state's own growth: the register's rule,
+    stock elasticity x realization share / growth, with the state's growth in place of the nation's."""
+    high = stock_route_response(float(params.level_value("stock_supply_elasticity", "mid")),
+                                float(params.level_value("stock_realization_share", "mid")), state_growth_5yr(state))
+    e = params.entry("builder_response_override")
+    entries = {**params.entries, "builder_response_override": {**e, "high": high,
+                                                               "levels": {**e["levels"], "high": f"{high:.2f}% per 1%"}}}
+    return Params(entries, params.levels, params.values)
 
 
 def quantity_change(base_units: Any, cost_cut: Any, price: Any, response: Any) -> Any:

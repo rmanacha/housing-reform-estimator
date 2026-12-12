@@ -129,6 +129,8 @@ export interface Components {
   formula: string;
   increment_mid_permits: number;
   linear_in: Record<string, number>;
+  /** Each linear id's [low, mid, high] as this state's run used them (absent in bundles before it was added). */
+  level_values?: Record<string, [number, number, number]>;
   linear_counties: Record<string, string[]>;
   newly_affected_share: number;
   ramp_mid: number[];

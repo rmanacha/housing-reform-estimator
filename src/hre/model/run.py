@@ -32,7 +32,7 @@ from hre.model.drivers import (
     scenario_narrative,
 )
 from hre.model.params import LEVELS, Params
-from hre.model.response import county_supply_elasticity
+from hre.model.response import county_supply_elasticity, with_state_growth
 from hre.model.scenarios import SPECS
 from hre.model.scenarios.common import run_scenario
 from hre.schema import OUTCOMES, PERMIT_KEYS, StateInputs
@@ -73,6 +73,7 @@ def run_state(state: StateInputs, params: Params, scenarios: list[str], meta: di
     if unknown:
         raise ValueError(f"unknown scenarios {unknown}; known: {KNOWN_SCENARIOS}")
     name = state_name or state.state
+    params = with_state_growth(params, state)
     b = baseline(state, params)
     b["narrative"] = baseline_narrative(b, name)
     b["alternative_band"]["narrative"] = alternative_band_narrative(b["alternative_band"], name)

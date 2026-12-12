@@ -510,6 +510,7 @@ def _run_one(code: str, wanted: list[str], dest: Path, processed_dir: Path, data
     from hre.data.fetch_bps import VINTAGE as BPS_VINTAGE
     from hre.data.fetch_hcd import VINTAGE as HCD_VINTAGE
     from hre.data.fetch_nrc import VINTAGE as NRC_VINTAGE
+    from hre.model.response import with_state_growth
     from hre.model.run import run_state, validate_results
     from hre.schema import StateInputs
 
@@ -528,7 +529,7 @@ def _run_one(code: str, wanted: list[str], dest: Path, processed_dir: Path, data
         text = src.read_text(encoding="utf-8")
         input_ref = str(src)
     inputs = StateInputs.from_json(text)
-    params = load_params()
+    params = with_state_growth(load_params(), inputs)   # so --level ...=high takes the state's own high
     user = {k: v for k, v in (overrides or {}).items() if v}
     if user:
         # A named level becomes that level's register value, so it holds in every assumption set

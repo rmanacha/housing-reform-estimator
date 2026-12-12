@@ -19,18 +19,18 @@
   "mid": 1670.0
  },
  "combined": {
-  "high": 785.4583,
+  "high": 804.115,
   "low": 4.1135,
   "mid": 182.2165
  },
  "fees": {
   "benchmark": {
-   "high": 288.7796,
+   "high": 305.0488,
    "low": 0.0,
    "mid": 76.2622
   },
   "increment": {
-   "high": 288.7796,
+   "high": 305.0488,
    "low": 0.0,
    "mid": 76.2622
   },
@@ -53,12 +53,12 @@
  },
  "parking": {
   "benchmark": {
-   "high": 42.3759,
+   "high": 44.7633,
    "low": 0.0,
    "mid": 11.1908
   },
   "increment": {
-   "high": 42.3759,
+   "high": 44.7633,
    "low": 0.0,
    "mid": 11.1908
   },

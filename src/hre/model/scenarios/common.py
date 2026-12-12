@@ -221,8 +221,9 @@ def components(spec: Spec, state: StateInputs, params: Params, mid: dict[str, An
 
     For every id in ``linear`` each county's increment is proportional to the value, so
     new = old x new_value / old_value, county by county. An id in ``linear_counties`` multiplies
-    only the counties listed there (FIPS); every other linear id multiplies all of them. Other
-    ids need a grid cell, a tornado bar or a rerun. ``hre run`` writes this block unrounded so
+    only the counties listed there (FIPS); every other linear id multiplies all of them.
+    ``level_values`` gives each linear id's [low, mid, high] as this state's run used them (the
+    builder response's high end is the state's own). Other ids need a grid cell, a tornado bar or a rerun. ``hre run`` writes this block unrounded so
     the front-end's rescale is exact (tests/test_rescale_contract.py, web/scripts/rescale_equality.mjs).
     """
     c = mid["core"]
@@ -230,6 +231,7 @@ def components(spec: Spec, state: StateInputs, params: Params, mid: dict[str, An
         "formula": spec.formula,
         "increment_mid_permits": mid["permits"],
         "linear_in": {pid: params[pid] for pid in spec.linear},
+        "level_values": {pid: [params.level_value(pid, lv) for lv in LEVELS] for pid in spec.linear},
         "linear_counties": {pid: [s.fips for s, keep in zip(state.counties, mask, strict=True) if keep]
                             for pid, mask in c.linear_counties.items()},
         "newly_affected_share": share,
