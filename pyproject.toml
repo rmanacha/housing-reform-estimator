@@ -27,7 +27,11 @@ pipeline = ["pandas>=2.2"]
 law = ["pypdf>=6.21.4"]
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.12"]
+dev = [
+    "mypy>=1.15,<1.16",
+    "pytest>=8",
+    "ruff>=0.12",
+]
 
 [build-system]
 requires = ["hatchling"]

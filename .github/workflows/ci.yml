@@ -26,15 +26,15 @@ jobs:
     steps:
       # Full history: tests/test_bundle.py diffs the engine files between the commit the web
       # bundle was built from (web/public/results/meta.json) and HEAD (decision 75).
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
 
@@ -62,7 +62,7 @@ jobs:
       # Web front-end (Phase 4): the locked npm packages, a type-checked build of web/dist, and
       # the web tests. The results bundle in web/public/results/ is committed (decision 74) and
       # only copied into the build; nothing here regenerates it.
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
           cache: npm
@@ -80,7 +80,7 @@ jobs:
   docker:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Build and start (docker compose up)
         run: docker compose up --build --detach --wait --wait-timeout 180

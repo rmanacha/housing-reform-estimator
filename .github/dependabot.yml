@@ -18,6 +18,11 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      # mypy 1.16 and later depend on pathspec, which is MPL-2.0 (copyleft, not allowed for
+      # dependencies); the type check stays on mypy 1.15.
+      - dependency-name: "mypy"
+        versions: [">=1.16"]
 
   # Web front-end (Vite + React + TypeScript) under /web, from Phase 4.
   - package-ecosystem: "npm"
