@@ -114,7 +114,7 @@ Overall, origins 2000-2020: **656 of 1071 inside (61%)**, 119 above, 296 below.
 | 2011-2015 | 255 | 161 | 92 | 2 | 63% |
 | 2016-2020 | 255 | 248 | 6 | 1 | 97% |
 
-For forecasts made in 2005-2010, the bust, the range held 56% of the time, and 75% for 2011-2015, the recovery, against 89% to 98% in other periods; a range fitted on history does not foresee a turn in the market. Redrawn each year with only the data known then, the range held 61% of the time for forecasts made in 2000-2020, and under 5% of the time for those made in 2005-2008.
+Drawn with hindsight, the range held 56% of the time for forecasts made in 2005-2010, the bust, and 75% for 2011-2015, the recovery, against 89% to 98% in other periods; a range fitted on history does not foresee a turn in the market. Redrawn each year with only the data known then, the range held 61% of the time for forecasts made in 2000-2020, and under 5% of the time for those made in 2005-2008.
 
 ## 3. Band rule B (the rule of the team's earlier prototype): slowest and fastest five-year totals of the prior 20 years
 

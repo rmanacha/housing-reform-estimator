@@ -83,8 +83,8 @@ def band_period_reading(by_period: list[dict[str, Any]]) -> str:
     if BUST not in d or RECOVERY not in d:
         raise ValueError(f"coverage_by_period needs the origins {BUST} and {RECOVERY}: the sentence names them")
     calm = [v for k, v in d.items() if k not in (BUST, RECOVERY)]
-    return (f"For forecasts made in 2005-2010, the bust, the range held {d[BUST]:.0%} of the time, and "
-            f"{d[RECOVERY]:.0%} for 2011-2015, the recovery, against {min(calm):.0%} to {max(calm):.0%} in other "
+    return (f"Drawn with hindsight, the range held {d[BUST]:.0%} of the time for forecasts made in 2005-2010, the bust, "
+            f"and {d[RECOVERY]:.0%} for 2011-2015, the recovery, against {min(calm):.0%} to {max(calm):.0%} in other "
             "periods; a range fitted on history does not foresee a turn in the market.")
 
 
