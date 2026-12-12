@@ -49,7 +49,7 @@ These commands work from a clean checkout (`docs/evidence/fresh_clone_2026-12.md
 | Step | Command | What it does |
 | ---- | ------- | ------------ |
 | Setup | `make setup` | Installs the exact pinned Python environment from `uv.lock` into `.venv`; downloads Python 3.12 if needed |
-| Run | `make run` | Builds the website (Node 22.18+) and serves it at http://localhost:8080; without Node it serves an existing `web/dist` |
+| Run | `make run` | Builds the website (Node 22.18+) and serves it at http://localhost:8080 |
 | Test | `make test` | The automated tests (pytest, offline, about a minute) |
 | Demo | `make demo` | Builds the synthetic state `ZZ` from committed fixtures and runs the baseline and all five reforms, with no network |
 | Data | `make data STATE=NH` | Downloads every input one state needs from keyless public sources and builds `data/processed/NH.json`; each file's URL and SHA-256 go to `data/manifests/` |
@@ -60,13 +60,13 @@ These commands work from a clean checkout (`docs/evidence/fresh_clone_2026-12.md
 | Law check | `make law-check` | Every current-law quote searched for on its official page, and every coverage share recomputed (network) |
 | Ledger | `make ledger` | The validation ledger as tables in `docs/evidence/validation.md` |
 | Check | `make check` | The submission checklist, item by item (`make check STRICT=1` for the final run: pending items fail) |
-| Any value | `uv run hre run --state UT --set builder_response_override=1.2` | Runs the engine with any assumption value (or `--level id=high`); the website shows this command for changes it doesn't compute itself |
+| Any value | `uv run hre run --state UT --set builder_response_override=1.2` | Runs the engine with any assumption value (or `--level id=high`); the value holds at low, mid and high, so setting an assumption that carries a range collapses that range to one number. The website shows this command for changes it doesn't compute itself |
 
 Also: `make lint` (the static checks CI runs), `make docs` (rewrites the generated tables in the documents from their sources), `make pages` (prints the two page-limited documents to PDF and stores the counts), `make sbom` (saves GitHub's SBOM). CI runs `scripts/setup.sh` and `scripts/test.sh`; `scripts/run.sh` runs `make run`.
 
 For maintainers, four targets rebuild the evidence behind the register: `make backtest` (the baseline backtest, both band rules, into `docs/evidence/baseline_backtest.md`; network), `make adu-tiers` (the ADU value tiers and city splits into `docs/evidence/adu_tiers.md`; needs `make hcd` first), `make nrc` (completions per permit from the Census into `docs/evidence/completions_per_permit.md`; network) and `make register-md` (the assumption register as Markdown in `docs/methods/register.md`).
 
-Environment: macOS or Linux (Windows through WSL), `make`, [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.11 or newer, and [Node](https://nodejs.org) 22.18 or newer for the website (or Docker instead). Nothing is installed into the system Python, and no key or secret is needed; `.env.example` lists the two optional settings.
+Environment: macOS or Linux (Windows through WSL), `make`, [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.11 or newer, and [Node](https://nodejs.org) 22.18 or newer for the website (or Docker instead). Nothing is installed into the system Python, and no key or secret is needed; `.env.example` lists the two optional settings. On macOS the downloads also trust the keychain's root certificates, so `make data` needs no certificate setting. CI runs on Ubuntu; macOS was checked by hand on 2026-12-12 (`docs/evidence/fresh_clone_2026-12.md`).
 
 ## Documentation
 
