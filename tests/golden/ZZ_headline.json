@@ -7,8 +7,8 @@
   },
   "increment": {
    "high": 134.3595,
-   "low": 4.1135,
-   "mid": 40.1731
+   "low": 3.3844,
+   "mid": 33.0527
   },
   "outcome": "completed_homes",
   "top_tornado": "adu_rate_tier_1"
@@ -20,8 +20,8 @@
  },
  "combined": {
   "high": 475.5088,
-  "low": 4.1135,
-  "mid": 154.5997
+  "low": 3.3844,
+  "mid": 147.4793
  },
  "fees": {
   "benchmark": {

@@ -1,7 +1,7 @@
 """ADU scenario: one accessory dwelling unit by right on every single-family lot.
 
     ADUs completed = detached homes x tier rate (by county median value) x 5 years;
-    increment = that x newly affected share x ramp; permits = increment x HCD permits per completion
+    increment = that x crowd-out scale x newly affected share x ramp; permits = increment x HCD permits per completion
 
 Exposure: ACS single-family detached homes by county (a parcel count replaces it in Phase 5
 where an adapter supplies one within tolerance). Rate: the HCD Table A2 completion rate of
@@ -9,8 +9,8 @@ California cities in the county's home-value tier (``tiers.county_adu_rates``). 
 in the high set a central metropolitan county in Seattle's home-value tier takes the
 larger of its tier high and Seattle's plateau; in the low set every county takes the smaller
 of its tier low and Maine's first year; both overlays are permit rates and are converted to
-completions with the mid HCD permits per completion. Market adjustment 1.0: the tiers are
-already price-dependent. Design modifiers (owner occupancy, ADU fees, discretionary review)
+completions with the mid HCD permits per completion. No price adjustment (the tiers are already
+price-dependent); the market factor is the crowd-out scale, ``common.crowd_out``. Design modifiers (owner occupancy, ADU fees, discretionary review)
 are not separate factors: the benchmark uses the challenge's terms, and a state's current
 law enters through the newly affected share.
 """
@@ -22,7 +22,7 @@ from typing import Any
 import numpy as np
 
 from hre.model.params import Params
-from hre.model.scenarios.common import Core, Spec, flat_years
+from hre.model.scenarios.common import Core, Spec, crowd_out, flat_years
 from hre.model.tiers import TIER_IDS, county_adu_rates, tier_bounds, tier_for
 from hre.schema import StateInputs
 
@@ -51,7 +51,7 @@ def core(state: StateInputs, params: Params, ctx: dict[str, Any]) -> Core:
     notes = [f"{c.fips} {c.name}: {n}" for c, n in zip(state.counties, t["notes"]) if n]
     return Core(
         benchmark_by_year=flat_years(exposure * rate, horizon),
-        market=np.ones(len(state.counties)),
+        market=crowd_out(state, params, ctx),
         conversion=float(params["adu_permits_per_completion"]),
         homes_per_permit=1.0 / float(params["adu_permits_per_completion"]),
         factors={"exposure": exposure.tolist(), "exposure_label": "single-family detached homes (ACS B25024)",
@@ -64,12 +64,12 @@ SPEC = Spec(
     name="adu",
     label="Accessory dwelling units by right",
     outcome="completed_homes",
-    ids=(*TIER_IDS, "ramp_adu", "adu_permits_per_completion"),
-    band=(*TIER_IDS, "ramp_adu"),
+    ids=(*TIER_IDS, "ramp_adu", "adu_permits_per_completion", "crowd_out_floor"),
+    band=(*TIER_IDS, "ramp_adu", "crowd_out_floor"),
     ramp_id="ramp_adu",
     core=core,
-    formula=("ADUs completed = detached homes x tier rate x 5 years; increment = that x newly affected "
-             "share x ramp; permits = increment x HCD permits per completion"),
+    formula=("ADUs completed = detached homes x tier rate x 5 years; increment = that x crowd-out scale x newly "
+             "affected share x ramp; permits = increment x HCD permits per completion"),
     interpretation=("What California cities with similar home values completed, transferred to this "
                     "state's detached homes; it does not subtract what current rules already produce."),
     conversion_text=("Completed ADUs x California HCD permits per completed ADU (two-year lag, 1.18 at "
@@ -79,7 +79,8 @@ SPEC = Spec(
         "not new-building permits), so the baseline and this increment are not measured the same way."),
         "Rates come from California cities and, at the high end, Seattle; uptake elsewhere may be slower.",
         "Results are statewide; the model does not say which places will build.",
-        "The increment adds to what would be built anyway: the model assumes no homes are crowded out.",
+        ("Where a county builds slower than the nation, the middle estimate keeps between half and all of its "
+        "increment by its permit rate; the high end assumes no homes are crowded out."),
         ("In the law check every benchmark feature counts equally; the model has no evidence on how much of the "
         "source policy's effect came from any one feature."),
         ("The current-law quotes were checked against the statute's page. The feature reading is the team's own, "

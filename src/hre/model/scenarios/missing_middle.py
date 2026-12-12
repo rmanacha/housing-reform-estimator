@@ -2,13 +2,14 @@
 
     net permits = detached homes in central metro counties x single-family-only share x rate per lot
                   (x net-new factor when the rate is the gross ceiling) x code penalty x 5 years;
-    increment = that x market adjustment x newly affected share x ramp
+    increment = that x market adjustment x crowd-out scale x newly affected share x ramp
 
 Exposure: single-family detached homes in counties with ``metro_role ==
 "central"``; all metropolitan counties are a sensitivity in ``diagnostics``. Block-group
 land area is null, so there is no density threshold. Rate: Portland's Residential Infill
 Project, net of demolitions (mid), a zero stress case (low) and the R2.5 gross ceiling
-(high). Market adjustment: clip((county value / Portland value) ** gamma, bounds).
+(high). Market adjustment: clip((county value / Portland value) ** gamma, bounds). Crowd-out scale:
+``common.crowd_out`` (the county's permits per existing home against the nation's, capped at 1).
 Outcome ``net_permits``; it is already in permits, so the conversion is 1. Completed homes per permit
 follow Portland's mix: the share of its homes in a sixplex at the 5+ rate, the rest at the 2-4 rate.
 """
@@ -20,10 +21,11 @@ from typing import Any
 import numpy as np
 
 from hre.model.params import Params
-from hre.model.scenarios.common import Core, Spec, flat_years, market_adjustment
+from hre.model.scenarios.common import Core, Spec, crowd_out, flat_years, market_adjustment
 from hre.schema import StateInputs
 
-IDS = ("mm_rate_per_lot", "mm_sf_only_share", "mm_net_new_factor", "mm_code_penalty", "ramp_missing_middle")
+IDS = ("mm_rate_per_lot", "mm_sf_only_share", "mm_net_new_factor", "mm_code_penalty", "ramp_missing_middle",
+       "crowd_out_floor")
 
 
 def eligible(state: StateInputs, rule: str = "central") -> np.ndarray:
@@ -50,17 +52,19 @@ def core(state: StateInputs, params: Params, ctx: dict[str, Any], rule: str = "c
     per_lot = float(params["mm_sf_only_share"]) * rate * float(params["mm_code_penalty"])
     horizon = int(params["horizon_years"])
     mkt = market_adjustment([c.median_value for c in state.counties], float(params["mm_source_city_value"]), params)
+    crowd = crowd_out(state, params, ctx)
     notes = [] if exp.any() else ["No central metropolitan county: the missing-middle exposure is zero."]
     return Core(
         benchmark_by_year=flat_years(exp * per_lot, horizon),
-        market=mkt,
+        market=mkt * crowd,
         conversion=1.0,
         homes_per_permit=((1 - float(params["mm_share_5_6_units"])) * float(params["completions_per_permit_2to4"])
                           + float(params["mm_share_5_6_units"]) * float(params["completions_per_permit_5plus"])),
         factors={"exposure": exp.tolist(), "exposure_label": "detached homes in central metropolitan counties",
                  "eligible": eligible(state, rule).tolist(), "rate_per_lot": rate, "rate_from_gross": from_gross,
                  "sf_only_share": float(params["mm_sf_only_share"]),
-                 "code_penalty": float(params["mm_code_penalty"]), "market": mkt.tolist(), "notes": notes},
+                 "code_penalty": float(params["mm_code_penalty"]), "market": mkt.tolist(),
+                 "crowd_out": crowd.tolist(), "notes": notes},
     )
 
 
@@ -73,7 +77,7 @@ def diagnostics(state: StateInputs, params: Params, ctx: dict[str, Any]) -> dict
            for lab, pid in (("Minneapolis gross", "mm_diag_minneapolis_gross"),
                             ("Spokane, Austin, Charlotte", "mm_diag_cluster"),
                             ("Arlington completed or under construction", "mm_diag_arlington"))}
-    allm = core(state, p, {}, rule="metropolitan")
+    allm = core(state, p, ctx, rule="metropolitan")
     out["all metropolitan counties (sensitivity)"] = {
         "exposure": float(sum(allm.factors["exposure"])),
         "five_year_benchmark": float(allm.benchmark_by_year.sum())}
@@ -85,11 +89,12 @@ SPEC = Spec(
     label="Missing middle: two to six homes on single-family lots",
     outcome="net_permits",
     ids=IDS,
-    band=("mm_rate_per_lot", "ramp_missing_middle"),
+    band=("mm_rate_per_lot", "ramp_missing_middle", "crowd_out_floor"),
     ramp_id="ramp_missing_middle",
     core=core,
     formula=("net permits = detached homes in central metro counties x single-family-only share x rate per lot "
-             "x code penalty x 5 years; increment = that x market adjustment x newly affected share x ramp"),
+             "x code penalty x 5 years; increment = that x market adjustment x crowd-out scale x newly affected "
+             "share x ramp"),
     interpretation=("What Portland's first year of middle housing would mean on this state's single-family "
                     "lots in central metropolitan counties, before any market adjustment."),
     conversion_text="Already in permits (net of demolitions), so the conversion is 1; the net count leaves "
@@ -100,7 +105,8 @@ SPEC = Spec(
         "The rate comes from one city's first year; Minneapolis saw almost no net effect and Arlington far less.",
         "Permits are not completions; about 92 of every 100 permitted homes are completed (Census NRC).",
         "Results are statewide; the model does not say which places will build.",
-        "The increment adds to what would be built anyway: the model assumes no homes are crowded out.",
+        ("Where a county builds slower than the nation, the middle estimate keeps between half and all of its "
+        "increment by its permit rate; the high end assumes no homes are crowded out."),
         ("In the law check every benchmark feature counts equally; the model has no evidence on how much of the "
         "source policy's effect came from any one feature."),
         ("The current-law quotes were checked against the statute's page. The feature reading is the team's own, "

@@ -11,7 +11,7 @@ that × newly affected share × ramp; permits = increment × HCD permits per com
 | Layer | Unit | How |
 |---|---|---|
 | Benchmark | completed ADUs (`completed_homes`) | ACS single-family detached homes × the completion rate of California cities in the county's home-value tier (HCD APR Table A2 2023-2025, `tiers.md`) × 5 |
-| Increment | completed ADUs, then permits | benchmark by year × (1 − current strength) × the ADU ramp (25/40/55/70/85% at mid); × HCD permits per completed ADU (1.00 / 1.18 / 1.40) |
+| Increment | completed ADUs, then permits | benchmark by year × crowd-out scale (as for missing middle: the county's permit rate over the nation's, kept between 0 / 0.5 / 1 and 1) × (1 − current strength) × the ADU ramp (25/40/55/70/85% at mid); × HCD permits per completed ADU (1.00 / 1.18 / 1.40) |
 | Total | permits | baseline + increment, low with low, high with high |
 
 **Overlays.** In the high set a central metropolitan county takes the
@@ -44,6 +44,6 @@ challenge's terms, and a state's own rules enter through the current-law strengt
   new-building permits), so the baseline and this increment are not measured the same way.
 - Rates come from California cities and, at the high end, Seattle; uptake elsewhere may be slower.
 - Results are statewide; the model does not say which places will build.
-- The increment adds to what would be built anyway: the model assumes no homes are crowded out.
+- Where a county builds slower than the nation, the middle estimate keeps between half and all of its increment by its permit rate; the high end assumes no homes are crowded out.
 - In a state with a statewide ADU law the baseline already carries current-law ADUs; the newly
   affected share removes that part.

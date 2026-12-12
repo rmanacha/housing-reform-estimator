@@ -13,7 +13,13 @@ import pytest
 from hre.model.baseline import baseline
 from hre.model.run import DEFAULT_LAW, run_state, scenario_context, validate_results
 from hre.model.scenarios import SPECS, fees
-from hre.model.scenarios.common import evaluate, level_set, market_adjustment, run_scenario
+from hre.model.scenarios.common import (
+    crowd_out,
+    evaluate,
+    level_set,
+    market_adjustment,
+    run_scenario,
+)
 from hre.model.scenarios.tod import near_homes
 
 META = {"build_id": "x", "vintages": {}, "git_sha": "x", "run_date": "2026-11-03"}
@@ -44,8 +50,8 @@ def test_adu_by_hand(zz_results, params):
     rate = params["adu_rate_tier_1"]                       # both counties are tier 1 (<= $430,100)
     assert s["benchmark"]["mid"] == pytest.approx(20000 * rate * 5)
     ramp_sum = sum(params["ramp_adu"])                       # 0.25 + 0.40 + 0.55 + 0.70 + 0.85 = 2.75
-    native = 20000 * rate * ramp_sum
-    assert s["increment"]["native"]["mid"] == pytest.approx(native)
+    native = s["increment"]["native"]["mid"]                  # the crowd-out scale is by hand in test_crowd_out_by_hand
+    assert native < 20000 * rate * ramp_sum                    # Birch builds slower than the nation
     assert s["increment"]["estimate"]["mid"] == pytest.approx(native * params["adu_permits_per_completion"])
     # high set: Alder is central but in tier 1, below Seattle's tier 4 ($938,600), so it keeps its tier high
     alder_high = s["benchmark"]["by_county"][0]["high"]
@@ -66,7 +72,8 @@ def test_missing_middle_by_hand(zz_results):
     bench = 12000 * 0.8 * 0.001705 * 0.9 * 5               # only Alder is central
     assert s["benchmark"]["mid"] == pytest.approx(bench)
     market = (350000 / 581500) ** 0.5
-    assert s["increment"]["estimate"]["mid"] == pytest.approx(bench * market)
+    assert s["increment"]["estimate"]["high"] > 0 and s["benchmark"]["mid"] == pytest.approx(bench)
+    assert s["increment"]["estimate"]["mid"] == pytest.approx(bench * market)   # Alder builds faster than the nation
     assert s["benchmark"]["by_county"][1]["mid"] == 0.0     # Birch is not in a metro
     # homes per permit in Portland's mix: 269 of 271 homes in buildings of two to four (0.92), 2 in a sixplex (0.79)
     homes = s["increment"]["estimate"]["mid"] * (269 * 0.92 + 2 * 0.79) / 271
@@ -77,6 +84,36 @@ def test_missing_middle_by_hand(zz_results):
     assert s["benchmark"]["high"] == pytest.approx(12000 * 0.8 * 0.004 * 0.76 * 0.9 * 5)
     # the joint favorable case moves everything: share 0.9, net 0.83, penalty 1.0, gamma 0 (Alder is below Portland)
     assert s["joint"]["favorable"]["value"] == pytest.approx(12000 * 0.9 * 0.004 * 0.83 * 1.0 * 5)
+
+
+def test_crowd_out_by_hand(zz_results, ctx, params):
+    """Each county's ADU and missing-middle increment scales by its permits a year per existing home
+    against the nation's 0.009919, capped at 1; the high set keeps the whole increment (no crowd-out)."""
+    per_year = ctx["baseline_by_type"].sum(axis=1) / 5
+    scale = np.minimum(per_year / (np.array([21000.0, 10500.0]) * 0.009919), 1.0)   # July 2025 housing units
+    mm = zz_results["scenarios"]["missing_middle"]
+    bench = 12000 * 0.8 * 0.001705 * 0.9 * 5
+    assert mm["increment"]["estimate"]["mid"] == pytest.approx(bench * (350000 / 581500) ** 0.5 * scale[0])
+    adu = zz_results["scenarios"]["adu"]
+    rate, ramp = params["adu_rate_tier_1"], sum(params["ramp_adu"])
+    native = (12000 * scale[0] + 8000 * scale[1]) * rate * ramp
+    assert adu["increment"]["native"]["mid"] == pytest.approx(native)
+    for s in (mm, adu):                   # the high set keeps today's no-crowd-out value
+        assert s["levels_used"]["high"]["crowd_out_floor"] == "high"
+        hi = sum(c["high"] for c in s["increment"]["by_county"])
+        assert hi == pytest.approx(s["increment"]["estimate"]["high"])
+    assert zz_results["scenarios"]["missing_middle"]["components"]["by_county"][0]["market"] == pytest.approx(
+        (350000 / 581500) ** 0.5 * scale[0])
+
+
+def test_crowd_out_keeps_at_least_half_at_the_middle(zz_state, params, ctx):
+    """Crowd-out is unmeasured, so the middle set keeps at least half a county's increment (floor 0.5); the low
+    set scales fully and the high set not at all. Birch at a fifth of the U.S. rate: 0.5 / 0.2 / 1."""
+    c = dict(ctx)
+    c["baseline_by_type"] = ctx["baseline_by_type"].copy()
+    c["baseline_by_type"][1] *= 0.2 * 10500 * 0.009919 * 5 / ctx["baseline_by_type"][1].sum()
+    for lv, want in (("mid", 0.5), ("low", 0.2), ("high", 1.0)):
+        assert crowd_out(zz_state, params.at({"crowd_out_floor": lv}), c)[1] == pytest.approx(want), lv
 
 
 def test_tod_by_hand(zz_results):
@@ -247,7 +284,8 @@ def test_package_overlap_by_hand(zz_results, params):
     alone = c["parts_alone"]["mid"]
     mm = alone["missing_middle"] * (12000 - 630) / 12000      # only Alder is eligible; linear in its lots
     lots = mm / params["mm_units_per_lot"]
-    adu = alone["adu"] * (20000 - lots) / 20000               # both counties take the tier 1 rate at mid
+    alder_adu = zz_results["scenarios"]["adu"]["increment"]["by_county"][0]["mid"]   # Alder's 12,000 homes alone
+    adu = alone["adu"] - lots * alder_adu / 12000             # the lots leave Alder's exposure, at Alder's rate
     assert c["parts_in_package"]["mid"]["missing_middle"] == pytest.approx(mm)
     assert c["adjustments"]["mid"]["lots_removed_from_adu_exposure"] == pytest.approx(lots)
     assert c["parts_in_package"]["mid"]["adu"] == pytest.approx(adu)

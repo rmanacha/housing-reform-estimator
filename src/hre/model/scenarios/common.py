@@ -95,6 +95,18 @@ def market_adjustment(values: list[int | None], source_value: float, params: Par
     return np.clip((v / source_value) ** gamma, lo, hi)
 
 
+def crowd_out(state: StateInputs, params: Params, ctx: dict[str, Any]) -> np.ndarray:
+    """[counties] the ADU and missing-middle increment's scale for local demand: the county's permits a year
+    per existing home against the nation's, clipped to [crowd_out_floor, 1] (the high set's floor 1 is no
+    crowd-out). 1 where the context has no baseline (a check that reads only the benchmark) or no stock."""
+    if "baseline_by_type" not in ctx:
+        return np.ones(len(state.counties))
+    per_year = ctx["baseline_by_type"].sum(axis=1) / int(params["horizon_years"])
+    stock = np.array([ctx["stock"].get(c.fips, 0) for c in state.counties], dtype=float)
+    rate = np.divide(per_year, stock, out=np.full(len(stock), np.inf), where=stock > 0)
+    return np.clip(rate / float(params["us_permits_per_home"]), float(params["crowd_out_floor"]), 1.0)
+
+
 def flat_years(per_year: np.ndarray, horizon: int) -> np.ndarray:
     """[counties] annual activity -> [horizon, counties]."""
     return np.repeat(np.asarray(per_year, dtype=float)[None, :], horizon, axis=0)
