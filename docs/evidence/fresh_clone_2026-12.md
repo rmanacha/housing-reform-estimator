@@ -55,6 +55,16 @@ This Mac has no Docker, so the container path is verified on GitHub's Ubuntu mac
 | test: `scripts/setup.sh`, `uv lock --check`, lint, `scripts/test.sh`, `make demo`, the checklist, `make web`, `make test-web` on a clean Ubuntu runner | success | 15:44:18, 15:45:04 | https://github.com/rmanacha/housing-reform-estimator/actions/runs/48816936768/job/150095038305 |
 | docker: `docker compose up --build`, requests for the site, the bundle and New Hampshire's results, the engine run inside the container | success | 15:44:18, 15:45:05 | https://github.com/rmanacha/housing-reform-estimator/actions/runs/48816936768/job/150095038995 |
 
+## The data rebuild on a fresh clone, 2026-12-12
+
+The same Mac (macOS 27.0.1, uv 0.11.29, Python 3.12.13 from uv), a fresh clone at commit `c376718`, an empty data cache and no `SSL_CERT_FILE` in the environment. uv's package cache was warm, so `make setup` took 1 second.
+
+| Step | Command | Exit | Seconds | What it printed |
+|---|---|---|---|---|
+| Data | `make data STATE=VT` | 0 | 178 | 280 MB downloaded from the sources' own sites (the transit host included, with no certificate error); `data/processed/VT.json: valid`; no warning |
+| Status | `git status --short` | 0 | | nothing: every downloaded file matched its committed manifest, so no manifest was rewritten |
+| Fingerprint | `shasum -a 256 data/processed/VT.json` | 0 | | `d0a9a127be5d3a54a274a51bf3080bd97d8fd102562e27ff0dfe01d9bcfa4446`, the `input_sha256` the committed bundle records for Vermont |
+
 ## What this does and does not show
 
-It shows that `make setup`, `make test`, `make demo`, `make check` and the website build that `make run` serves work from a clean copy with nothing cached, on macOS and on Ubuntu, and that the container builds and serves the site. It does not rebuild the data: `make data STATE=XX` downloads several hundred megabytes from public servers and is covered by the manifests in `data/manifests/`, which record every file's SHA-256.
+It shows that `make setup`, `make test`, `make demo`, `make check` and the website build that `make run` serves work from a clean copy with nothing cached, on macOS and on Ubuntu, and that the container builds and serves the site. The section above rebuilds one state's data on a stock Mac and gets the committed fingerprint; `make data STATE=XX` for other states downloads several hundred megabytes from public servers and is covered by the manifests in `data/manifests/`, which record every file's SHA-256. The on-demand workflow `.github/workflows/data.yml` repeats the Vermont rebuild on Ubuntu.
