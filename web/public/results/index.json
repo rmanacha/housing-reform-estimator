@@ -13,8 +13,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 51.2709,
-      "mid": 447.3698,
+      "low": 18.077,
+      "mid": 246.3532,
       "high": 1552.3741
      },
      "status": "register_default",
@@ -25,7 +25,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 401.5901,
+      "mid": 200.795,
       "high": 716.0316
      },
      "status": "register_default",
@@ -68,8 +68,8 @@
     }
    },
    "combined": {
-    "low": 51.2709,
-    "mid": 1007.8255,
+    "low": 18.077,
+    "mid": 606.364,
     "high": 4512.72
    }
   },
@@ -86,8 +86,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 332.267,
-      "mid": 3244.9882,
+      "low": 194.8056,
+      "mid": 2230.7316,
       "high": 10852.9104
      },
      "status": "register_default",
@@ -98,7 +98,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 4479.9756,
+      "mid": 3455.1117,
       "high": 7987.757
      },
      "status": "register_default",
@@ -141,8 +141,8 @@
     }
    },
    "combined": {
-    "low": 332.267,
-    "mid": 12373.1591,
+    "low": 194.8056,
+    "mid": 10335.023,
     "high": 37615.2531
    }
   },
@@ -159,8 +159,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 70.2576,
-      "mid": 686.1502,
+      "low": 37.6199,
+      "mid": 475.2636,
       "high": 2294.8394
      },
      "status": "register_default",
@@ -171,7 +171,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 1943.257,
+      "mid": 1584.102,
       "high": 3464.8101
      },
      "status": "register_default",
@@ -214,8 +214,8 @@
     }
    },
    "combined": {
-    "low": 70.2576,
-    "mid": 5988.6542,
+    "low": 37.6199,
+    "mid": 5419.1331,
     "high": 19416.5487
    }
   },
@@ -232,8 +232,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 310.626,
-      "mid": 1632.1808,
+      "low": 308.682,
+      "mid": 1614.2303,
       "high": 6933.5189
      },
      "status": "register_default",
@@ -244,7 +244,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 9624.3115,
+      "mid": 9591.3247,
       "high": 17160.0627
      },
      "status": "register_default",
@@ -287,8 +287,8 @@
     }
    },
    "combined": {
-    "low": 310.626,
-    "mid": 20516.839,
+    "low": 308.682,
+    "mid": 20465.9087,
     "high": 45001.2429
    }
   },
@@ -317,7 +317,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 15863.0782,
+      "mid": 11256.504,
       "high": 28283.729
      },
      "status": "register_default",
@@ -361,7 +361,7 @@
    },
    "combined": {
     "low": 0.0,
-    "mid": 25239.0345,
+    "mid": 20892.3726,
     "high": 78800.6313
    }
   },
@@ -378,8 +378,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 645.0657,
-      "mid": 3214.8418,
+      "low": 581.3686,
+      "mid": 2902.3574,
       "high": 11910.6793
      },
      "status": "register_default",
@@ -390,7 +390,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 7750.2908,
+      "mid": 7108.4669,
       "high": 13818.7003
      },
      "status": "register_default",
@@ -433,8 +433,8 @@
     }
    },
    "combined": {
-    "low": 645.0657,
-    "mid": 15098.2783,
+    "low": 581.3686,
+    "mid": 14157.9481,
     "high": 35953.3265
    }
   },
@@ -451,8 +451,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 302.7753,
-      "mid": 2105.8967,
+      "low": 167.2822,
+      "mid": 1217.261,
       "high": 6458.5652
      },
      "status": "register_default",
@@ -463,7 +463,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 4168.3165,
+      "mid": 2254.8683,
       "high": 7432.0717
      },
      "status": "register_default",
@@ -506,8 +506,8 @@
     }
    },
    "combined": {
-    "low": 302.7753,
-    "mid": 7248.3605,
+    "low": 167.2822,
+    "mid": 4493.1215,
     "high": 26185.0603
    }
   },
@@ -536,7 +536,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 274.6546,
+      "mid": 157.671,
       "high": 489.7067
      },
      "status": "register_default",
@@ -580,7 +580,7 @@
    },
    "combined": {
     "low": 0.0,
-    "mid": 491.168,
+    "mid": 408.4871,
     "high": 2426.9773
    }
   },
@@ -597,8 +597,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 56.4627,
-      "mid": 551.426,
+      "low": 43.1499,
+      "mid": 425.6531,
       "high": 1844.2524
      },
      "status": "register_default",
@@ -609,7 +609,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 824.4973,
+      "mid": 525.3889,
       "high": 1470.0714
      },
      "status": "register_default",
@@ -652,8 +652,8 @@
     }
    },
    "combined": {
-    "low": 56.4627,
-    "mid": 2343.0405,
+    "low": 43.1499,
+    "mid": 1920.0867,
     "high": 5951.498
    }
   },
@@ -670,8 +670,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 2084.9271,
-      "mid": 14595.4255,
+      "low": 1852.566,
+      "mid": 13227.694,
       "high": 54466.8471
      },
      "status": "register_default",
@@ -682,7 +682,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 24550.4143,
+      "mid": 22465.6084,
       "high": 43773.1727
      },
      "status": "register_default",
@@ -725,8 +725,8 @@
     }
    },
    "combined": {
-    "low": 2084.9271,
-    "mid": 72191.7528,
+    "low": 1852.566,
+    "mid": 68757.4677,
     "high": 172617.8155
    }
   },
@@ -743,8 +743,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 1018.8707,
-      "mid": 7465.2934,
+      "low": 906.2114,
+      "mid": 6582.9785,
       "high": 27582.8145
      },
      "status": "register_default",
@@ -755,7 +755,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 10024.1009,
+      "mid": 8733.0098,
       "high": 17872.8837
      },
      "status": "register_default",
@@ -798,8 +798,8 @@
     }
    },
    "combined": {
-    "low": 1018.8707,
-    "mid": 30231.2772,
+    "low": 906.2114,
+    "mid": 28074.1833,
     "high": 82083.5402
    }
   },
@@ -816,8 +816,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 356.6307,
-      "mid": 1842.9885,
+      "low": 221.8367,
+      "mid": 1209.5007,
       "high": 5953.8668
      },
      "status": "register_default",
@@ -828,7 +828,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 1624.6339,
+      "mid": 978.0511,
       "high": 2896.708
      },
      "status": "register_default",
@@ -871,8 +871,8 @@
     }
    },
    "combined": {
-    "low": 356.6307,
-    "mid": 3738.7337,
+    "low": 221.8367,
+    "mid": 2473.4116,
     "high": 11497.9233
    }
   },
@@ -901,7 +901,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 1873.1155,
+      "mid": 1595.4102,
       "high": 3339.7484
      },
      "status": "register_default",
@@ -945,7 +945,7 @@
    },
    "combined": {
     "low": 0.0,
-    "mid": 5195.1062,
+    "mid": 4917.4009,
     "high": 20857.3567
    }
   },
@@ -962,8 +962,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 255.2864,
-      "mid": 1440.6071,
+      "low": 244.7109,
+      "mid": 1383.299,
       "high": 5696.7593
      },
      "status": "register_default",
@@ -974,7 +974,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 1702.4733,
+      "mid": 1695.1328,
       "high": 3035.4949
      },
      "status": "register_default",
@@ -1017,8 +1017,8 @@
     }
    },
    "combined": {
-    "low": 255.2864,
-    "mid": 5576.239,
+    "low": 244.7109,
+    "mid": 5511.596,
     "high": 12679.0585
    }
   },
@@ -1035,8 +1035,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 653.7083,
-      "mid": 6384.2508,
+      "low": 225.6144,
+      "mid": 3561.8091,
       "high": 21352.2201
      },
      "status": "register_default",
@@ -1047,7 +1047,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 10467.765,
+      "mid": 6026.5523,
       "high": 18663.933
      },
      "status": "register_default",
@@ -1090,8 +1090,8 @@
     }
    },
    "combined": {
-    "low": 653.7083,
-    "mid": 20387.101,
+    "low": 225.6144,
+    "mid": 13679.3059,
     "high": 105748.6398
    }
   },
@@ -1108,8 +1108,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 444.7649,
-      "mid": 4343.6662,
+      "low": 286.0099,
+      "mid": 3025.9121,
       "high": 14527.4552
      },
      "status": "register_default",
@@ -1120,7 +1120,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 5605.3177,
+      "mid": 4226.4761,
       "high": 9994.2322
      },
      "status": "register_default",
@@ -1163,8 +1163,8 @@
     }
    },
    "combined": {
-    "low": 444.7649,
-    "mid": 16901.9592,
+    "low": 286.0099,
+    "mid": 14216.5364,
     "high": 57310.434
    }
   },
@@ -1181,8 +1181,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 191.1331,
-      "mid": 1866.6451,
+      "low": 123.2646,
+      "mid": 1389.3169,
       "high": 6243.0218
      },
      "status": "register_default",
@@ -1193,7 +1193,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 2062.1148,
+      "mid": 1817.6909,
       "high": 3676.7325
      },
      "status": "register_default",
@@ -1236,8 +1236,8 @@
     }
    },
    "combined": {
-    "low": 191.1331,
-    "mid": 6418.4348,
+    "low": 123.2646,
+    "mid": 5696.9087,
     "high": 25179.5821
    }
   },
@@ -1254,8 +1254,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 280.8415,
-      "mid": 2742.7561,
+      "low": 168.184,
+      "mid": 2008.4188,
       "high": 9173.188
      },
      "status": "register_default",
@@ -1266,7 +1266,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 2535.6112,
+      "mid": 2125.751,
       "high": 4520.9725
      },
      "status": "register_default",
@@ -1309,8 +1309,8 @@
     }
    },
    "combined": {
-    "low": 280.8415,
-    "mid": 9466.9898,
+    "low": 168.184,
+    "mid": 8323.2143,
     "high": 36513.8995
    }
   },
@@ -1327,8 +1327,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 283.4169,
-      "mid": 2767.9085,
+      "low": 170.5972,
+      "mid": 1936.2644,
       "high": 9257.3105
      },
      "status": "register_default",
@@ -1339,7 +1339,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 4020.8193,
+      "mid": 3031.4542,
       "high": 7169.0855
      },
      "status": "register_default",
@@ -1382,8 +1382,8 @@
     }
    },
    "combined": {
-    "low": 283.4169,
-    "mid": 10405.7065,
+    "low": 170.5972,
+    "mid": 8624.9001,
     "high": 35672.2698
    }
   },
@@ -1400,8 +1400,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 467.6381,
-      "mid": 2440.375,
+      "low": 199.2124,
+      "mid": 1253.0448,
       "high": 7392.0386
      },
      "status": "register_default",
@@ -1412,7 +1412,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 9008.1058,
+      "mid": 4552.4539,
       "high": 16061.3734
      },
      "status": "register_default",
@@ -1455,8 +1455,8 @@
     }
    },
    "combined": {
-    "low": 467.6381,
-    "mid": 12835.8289,
+    "low": 199.2124,
+    "mid": 7512.952,
     "high": 40909.1196
    }
   },
@@ -1473,8 +1473,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 859.3488,
-      "mid": 4920.9273,
+      "low": 531.1307,
+      "mid": 3162.155,
       "high": 17649.3758
      },
      "status": "register_default",
@@ -1485,7 +1485,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 5080.7418,
+      "mid": 2968.4297,
       "high": 9058.918
      },
      "status": "register_default",
@@ -1528,8 +1528,8 @@
     }
    },
    "combined": {
-    "low": 859.3488,
-    "mid": 12430.752,
+    "low": 531.1307,
+    "mid": 8645.4436,
     "high": 43250.1204
    }
   },
@@ -1546,8 +1546,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 48.6855,
-      "mid": 340.7676,
+      "low": 42.7057,
+      "mid": 288.52,
       "high": 1281.4437
      },
      "status": "register_default",
@@ -1558,7 +1558,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 491.9381,
+      "mid": 449.1803,
       "high": 877.1214
      },
      "status": "register_default",
@@ -1601,8 +1601,8 @@
     }
    },
    "combined": {
-    "low": 48.6855,
-    "mid": 2026.4862,
+    "low": 42.7057,
+    "mid": 1931.4993,
     "high": 7853.7458
    }
   },
@@ -1619,8 +1619,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 696.4964,
-      "mid": 6726.9258,
+      "low": 321.8112,
+      "mid": 3823.2329,
       "high": 22577.4329
      },
      "status": "register_default",
@@ -1631,7 +1631,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 8802.3374,
+      "mid": 4840.6135,
       "high": 15694.4901
      },
      "status": "register_default",
@@ -1674,8 +1674,8 @@
     }
    },
    "combined": {
-    "low": 696.4964,
-    "mid": 21139.6805,
+    "low": 321.8112,
+    "mid": 14279.5437,
     "high": 81547.4123
    }
   },
@@ -1692,8 +1692,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 372.6469,
-      "mid": 3470.7486,
+      "low": 278.1083,
+      "mid": 2653.0972,
       "high": 11785.3753
      },
      "status": "register_default",
@@ -1704,7 +1704,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 5146.6255,
+      "mid": 4100.2084,
       "high": 9176.388
      },
      "status": "register_default",
@@ -1747,8 +1747,8 @@
     }
    },
    "combined": {
-    "low": 372.6469,
-    "mid": 13056.6391,
+    "low": 278.1083,
+    "mid": 11219.1818,
     "high": 39052.1892
    }
   },
@@ -1765,8 +1765,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 409.383,
-      "mid": 3998.1193,
+      "low": 228.9442,
+      "mid": 2787.4723,
       "high": 13371.7685
      },
      "status": "register_default",
@@ -1777,7 +1777,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 5095.9548,
+      "mid": 3776.1258,
       "high": 9086.0425
      },
      "status": "register_default",
@@ -1820,8 +1820,8 @@
     }
    },
    "combined": {
-    "low": 409.383,
-    "mid": 13598.1652,
+    "low": 228.9442,
+    "mid": 11092.3169,
     "high": 52143.968
    }
   },
@@ -1838,8 +1838,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 191.1512,
-      "mid": 1866.8219,
+      "low": 85.3992,
+      "mid": 1245.8488,
       "high": 6243.613
      },
      "status": "register_default",
@@ -1850,7 +1850,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 1286.692,
+      "mid": 1053.3982,
       "high": 2294.1605
      },
      "status": "register_default",
@@ -1893,8 +1893,8 @@
     }
    },
    "combined": {
-    "low": 191.1512,
-    "mid": 5192.8467,
+    "low": 85.3992,
+    "mid": 4338.7966,
     "high": 19867.5928
    }
   },
@@ -1911,8 +1911,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 108.661,
-      "mid": 640.2163,
+      "low": 81.5453,
+      "mid": 519.191,
       "high": 2363.3557
      },
      "status": "register_default",
@@ -1923,7 +1923,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 487.3257,
+      "mid": 451.9748,
       "high": 868.8974
      },
      "status": "register_default",
@@ -1966,8 +1966,8 @@
     }
    },
    "combined": {
-    "low": 108.661,
-    "mid": 1759.5277,
+    "low": 81.5453,
+    "mid": 1603.1687,
     "high": 5530.0779
    }
   },
@@ -1984,8 +1984,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 778.5332,
-      "mid": 5948.1493,
+      "low": 744.1381,
+      "mid": 5658.826,
       "high": 21635.3025
      },
      "status": "register_default",
@@ -1996,7 +1996,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 9056.3042,
+      "mid": 8974.592,
       "high": 16147.3107
      },
      "status": "register_default",
@@ -2039,8 +2039,8 @@
     }
    },
    "combined": {
-    "low": 778.5332,
-    "mid": 31404.7182,
+    "low": 744.1381,
+    "mid": 31033.7499,
     "high": 73401.1632
    }
   },
@@ -2057,8 +2057,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 44.0233,
-      "mid": 429.9406,
+      "low": 21.1591,
+      "mid": 265.6124,
       "high": 1437.9425
      },
      "status": "register_default",
@@ -2069,7 +2069,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 452.8137,
+      "mid": 322.5168,
       "high": 807.3628
      },
      "status": "register_default",
@@ -2112,8 +2112,8 @@
     }
    },
    "combined": {
-    "low": 44.0233,
-    "mid": 1421.9012,
+    "low": 21.1591,
+    "mid": 1127.3964,
     "high": 4991.3552
    }
   },
@@ -2130,8 +2130,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 126.6312,
-      "mid": 1236.7068,
+      "low": 100.4351,
+      "mid": 1040.6516,
       "high": 4136.1839
      },
      "status": "register_default",
@@ -2142,7 +2142,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 1370.0712,
+      "mid": 1360.5952,
       "high": 2442.8249
      },
      "status": "register_default",
@@ -2185,8 +2185,8 @@
     }
    },
    "combined": {
-    "low": 126.6312,
-    "mid": 5255.2546,
+    "low": 100.4351,
+    "mid": 5049.732,
     "high": 16474.6725
    }
   },
@@ -2203,8 +2203,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 41.1071,
-      "mid": 276.898,
+      "low": 34.4394,
+      "mid": 219.1171,
       "high": 1057.1585
      },
      "status": "register_default",
@@ -2215,7 +2215,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 1034.8581,
+      "mid": 764.502,
       "high": 1845.1429
      },
      "status": "register_default",
@@ -2258,8 +2258,8 @@
     }
    },
    "combined": {
-    "low": 41.1071,
-    "mid": 2012.8917,
+    "low": 34.4394,
+    "mid": 1684.922,
     "high": 6957.2859
    }
   },
@@ -2276,8 +2276,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 1540.4187,
-      "mid": 8213.156,
+      "low": 1197.8632,
+      "mid": 6486.5541,
       "high": 32105.7054
      },
      "status": "register_default",
@@ -2288,7 +2288,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 10324.7669,
+      "mid": 8259.1705,
       "high": 18408.9686
      },
      "status": "register_default",
@@ -2331,8 +2331,8 @@
     }
    },
    "combined": {
-    "low": 1540.4187,
-    "mid": 22824.448,
+    "low": 1197.8632,
+    "mid": 19161.5046,
     "high": 109546.9583
    }
   },
@@ -2349,8 +2349,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 175.8121,
-      "mid": 1412.5097,
+      "low": 94.3844,
+      "mid": 887.8443,
       "high": 5044.5741
      },
      "status": "register_default",
@@ -2361,7 +2361,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 1646.3326,
+      "mid": 1079.009,
       "high": 2935.3965
      },
      "status": "register_default",
@@ -2404,8 +2404,8 @@
     }
    },
    "combined": {
-    "low": 175.8121,
-    "mid": 4188.1161,
+    "low": 94.3844,
+    "mid": 3099.7576,
     "high": 13423.2361
    }
   },
@@ -2422,8 +2422,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 507.3905,
-      "mid": 2431.3589,
+      "low": 502.9448,
+      "mid": 2402.371,
       "high": 10787.4818
      },
      "status": "register_default",
@@ -2477,8 +2477,8 @@
     }
    },
    "combined": {
-    "low": 507.3905,
-    "mid": 8760.2368,
+    "low": 502.9448,
+    "mid": 8731.2489,
     "high": 24059.3327
    }
   },
@@ -2495,8 +2495,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 2397.8346,
-      "mid": 13920.8535,
+      "low": 849.6897,
+      "mid": 7622.335,
       "high": 45871.4624
      },
      "status": "register_default",
@@ -2507,7 +2507,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 14643.9198,
+      "mid": 8021.679,
       "high": 26109.9801
      },
      "status": "register_default",
@@ -2550,8 +2550,8 @@
     }
    },
    "combined": {
-    "low": 2397.8346,
-    "mid": 36417.7601,
+    "low": 849.6897,
+    "mid": 24185.6093,
     "high": 146076.6427
    }
   },
@@ -2568,8 +2568,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 805.739,
-      "mid": 7513.1686,
+      "low": 399.0921,
+      "mid": 4705.024,
       "high": 25502.3366
      },
      "status": "register_default",
@@ -2580,7 +2580,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 9763.4335,
+      "mid": 6326.749,
       "high": 17408.116
      },
      "status": "register_default",
@@ -2623,8 +2623,8 @@
     }
    },
    "combined": {
-    "low": 805.739,
-    "mid": 25264.9599,
+    "low": 399.0921,
+    "mid": 19061.6886,
     "high": 112982.1712
    }
   },
@@ -2641,8 +2641,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 265.4961,
-      "mid": 2592.8904,
+      "low": 157.8145,
+      "mid": 1867.4655,
       "high": 8671.9598
      },
      "status": "register_default",
@@ -2653,7 +2653,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 2779.5753,
+      "mid": 2340.2712,
       "high": 4955.9584
      },
      "status": "register_default",
@@ -2696,8 +2696,8 @@
     }
    },
    "combined": {
-    "low": 265.4961,
-    "mid": 9134.6693,
+    "low": 157.8145,
+    "mid": 7970.3411,
     "high": 33383.1454
    }
   },
@@ -2714,8 +2714,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 443.9998,
-      "mid": 2266.2704,
+      "low": 347.2558,
+      "mid": 1769.2365,
       "high": 9283.514
      },
      "status": "register_default",
@@ -2726,7 +2726,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 2011.069,
+      "mid": 1608.2674,
       "high": 3585.7183
      },
      "status": "register_default",
@@ -2769,8 +2769,8 @@
     }
    },
    "combined": {
-    "low": 443.9998,
-    "mid": 6158.8719,
+    "low": 347.2558,
+    "mid": 5292.3769,
     "high": 21363.6574
    }
   },
@@ -2787,8 +2787,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 1100.7604,
-      "mid": 8106.0919,
+      "low": 495.482,
+      "mid": 4564.4517,
       "high": 29893.2305
      },
      "status": "register_default",
@@ -2799,7 +2799,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 10463.7501,
+      "mid": 6108.561,
       "high": 18656.7745
      },
      "status": "register_default",
@@ -2842,8 +2842,8 @@
     }
    },
    "combined": {
-    "low": 1100.7604,
-    "mid": 24490.1401,
+    "low": 495.482,
+    "mid": 16851.9444,
     "high": 103648.7722
    }
   },
@@ -2860,8 +2860,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 69.3532,
-      "mid": 418.8664,
+      "low": 24.4827,
+      "mid": 209.4332,
       "high": 1672.8567
      },
      "status": "register_default",
@@ -2872,7 +2872,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 1422.2667,
+      "mid": 711.1334,
       "high": 2535.889
      },
      "status": "register_default",
@@ -2915,8 +2915,8 @@
     }
    },
    "combined": {
-    "low": 69.3532,
-    "mid": 2082.291,
+    "low": 24.4827,
+    "mid": 1170.9137,
     "high": 8815.2629
    }
   },
@@ -2933,8 +2933,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 492.0513,
-      "mid": 3761.0087,
+      "low": 470.254,
+      "mid": 3592.0066,
       "high": 13677.7752
      },
      "status": "register_default",
@@ -2945,7 +2945,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 4587.4314,
+      "mid": 4563.5139,
       "high": 8179.3498
      },
      "status": "register_default",
@@ -2988,8 +2988,8 @@
     }
    },
    "combined": {
-    "low": 492.0513,
-    "mid": 17550.0636,
+    "low": 470.254,
+    "mid": 17357.1695,
     "high": 40993.6238
    }
   },
@@ -3006,8 +3006,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 56.1899,
-      "mid": 548.7625,
+      "low": 45.061,
+      "mid": 463.041,
       "high": 1835.3443
      },
      "status": "register_default",
@@ -3061,8 +3061,8 @@
     }
    },
    "combined": {
-    "low": 56.1899,
-    "mid": 2487.5115,
+    "low": 45.061,
+    "mid": 2401.79,
     "high": 5950.035
    }
   },
@@ -3079,8 +3079,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 544.4523,
-      "mid": 4754.8574,
+      "low": 452.9022,
+      "mid": 4050.9161,
       "high": 15516.3691
      },
      "status": "register_default",
@@ -3091,7 +3091,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 5822.1814,
+      "mid": 5128.1955,
       "high": 10380.8983
      },
      "status": "register_default",
@@ -3134,8 +3134,8 @@
     }
    },
    "combined": {
-    "low": 544.4523,
-    "mid": 19405.8411,
+    "low": 452.9022,
+    "mid": 18008.5496,
     "high": 47404.5056
    }
   },
@@ -3152,8 +3152,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 2585.2571,
-      "mid": 19153.6421,
+      "low": 2357.7093,
+      "mid": 17650.8308,
       "high": 70444.4393
      },
      "status": "register_default",
@@ -3164,7 +3164,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 25066.0509,
+      "mid": 24168.0158,
       "high": 44692.5483
      },
      "status": "register_default",
@@ -3207,8 +3207,8 @@
     }
    },
    "combined": {
-    "low": 2585.2571,
-    "mid": 88533.4908,
+    "low": 2357.7093,
+    "mid": 86133.4953,
     "high": 201452.169
    }
   },
@@ -3225,8 +3225,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 363.9027,
-      "mid": 1812.6816,
+      "low": 363.6742,
+      "mid": 1810.4505,
       "high": 7700.5533
      },
      "status": "register_default",
@@ -3280,8 +3280,8 @@
     }
    },
    "combined": {
-    "low": 363.9027,
-    "mid": 8564.3738,
+    "low": 363.6742,
+    "mid": 8562.1427,
     "high": 19431.2111
    }
   },
@@ -3298,8 +3298,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 741.5603,
-      "mid": 4732.506,
+      "low": 571.4924,
+      "mid": 3736.0852,
       "high": 15818.6274
      },
      "status": "register_default",
@@ -3310,7 +3310,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 7858.7144,
+      "mid": 6228.4104,
       "high": 14012.0186
      },
      "status": "register_default",
@@ -3353,8 +3353,8 @@
     }
    },
    "combined": {
-    "low": 741.5603,
-    "mid": 18556.597,
+    "low": 571.4924,
+    "mid": 15965.0656,
     "high": 58690.9364
    }
   },
@@ -3371,8 +3371,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 20.3455,
-      "mid": 145.0675,
+      "low": 16.0631,
+      "mid": 108.0293,
       "high": 541.6133
      },
      "status": "register_default",
@@ -3426,8 +3426,8 @@
     }
    },
    "combined": {
-    "low": 20.3455,
-    "mid": 644.8834,
+    "low": 16.0631,
+    "mid": 607.8452,
     "high": 3214.0232
    }
   },
@@ -3444,8 +3444,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 963.602,
-      "mid": 5058.0771,
+      "low": 911.6185,
+      "mid": 4763.7195,
       "high": 17780.2135
      },
      "status": "register_default",
@@ -3456,7 +3456,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 7097.459,
+      "mid": 6746.6231,
       "high": 12654.7069
      },
      "status": "register_default",
@@ -3499,8 +3499,8 @@
     }
    },
    "combined": {
-    "low": 963.602,
-    "mid": 15962.5816,
+    "low": 911.6185,
+    "mid": 15325.4447,
     "high": 42064.6344
    }
   },
@@ -3517,8 +3517,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 378.3515,
-      "mid": 3695.0595,
+      "low": 270.2336,
+      "mid": 2767.4627,
       "high": 12358.1804
      },
      "status": "register_default",
@@ -3529,7 +3529,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 4321.7204,
+      "mid": 3240.8249,
       "high": 7705.5895
      },
      "status": "register_default",
@@ -3572,8 +3572,8 @@
     }
    },
    "combined": {
-    "low": 378.3515,
-    "mid": 13355.2411,
+    "low": 270.2336,
+    "mid": 11349.2993,
     "high": 47042.5847
    }
   },
@@ -3590,8 +3590,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 90.4492,
-      "mid": 883.3452,
+      "low": 25.4486,
+      "mid": 510.256,
       "high": 2954.3611
      },
      "status": "register_default",
@@ -3602,7 +3602,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 986.9824,
+      "mid": 592.211,
       "high": 1759.7809
      },
      "status": "register_default",
@@ -3645,8 +3645,8 @@
     }
    },
    "combined": {
-    "low": 90.4492,
-    "mid": 2839.0605,
+    "low": 25.4486,
+    "mid": 2074.5267,
     "high": 15397.206
    }
   },
@@ -3663,8 +3663,8 @@
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 50.457,
-      "mid": 436.0622,
+      "low": 33.6082,
+      "mid": 321.9912,
       "high": 1370.3115
      },
      "status": "register_default",
@@ -3675,7 +3675,7 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 255.7796,
+      "mid": 208.5935,
       "high": 456.0527
      },
      "status": "register_default",
@@ -3718,8 +3718,8 @@
     }
    },
    "combined": {
-    "low": 50.457,
-    "mid": 996.973,
+    "low": 33.6082,
+    "mid": 835.7639,
     "high": 3267.9807
    }
   }

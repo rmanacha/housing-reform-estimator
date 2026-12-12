@@ -1775,6 +1775,78 @@
    }
   },
   {
+   "id": "crowd_out_floor",
+   "label": "Crowd-out, the least share of the ADU and missing-middle increment a slow-building county keeps",
+   "description": "Each county's ADU and missing-middle increment is scaled by its permits a year per existing home against the nation's (us_permits_per_home), capped at 1 and floored here: 0 scales fully, 1 is no crowd-out. Homes added where few are built now may partly replace building that would have happened anyway.",
+   "unit": "share of the increment",
+   "low": 0.0,
+   "mid": 0.5,
+   "high": 1.0,
+   "scope": "county",
+   "scenarios": [
+    "adu",
+    "missing_middle"
+   ],
+   "grade": "C",
+   "confidence": "low",
+   "direction": 1,
+   "sources": [
+    {
+     "title": "Housing Reform Estimator method note, missing middle (the crowd-out scale, a team judgment)",
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/methods/missing_middle.md",
+     "locator": "crowd-out scale = clip(county permits per home / U.S. permits per home, floor, 1)",
+     "accessed": "2026-12-12"
+    }
+   ],
+   "citation": "Judgment, not a measured value. Low: a county that permits homes at a third of the national rate keeps a third of its increment (Wayne County, Michigan, 0.35 of the national rate); a county at or above the national rate keeps all of it (Franklin County, Ohio, 1.41). High: no crowd-out, the value before this scale, so the published range shows the doubt. Middle: no study measures crowd-out (grade C), so it sits halfway between the two ends: every county keeps at least half (Wayne 0.5).",
+   "rationale": "Middle housing and ADUs follow demand; in places where little gets built, some new units replace others.",
+   "transferability": "Recent permits stand in for local demand; no study measures crowd-out for these reforms.",
+   "levels": {
+    "low": "scaled by the county's permit rate",
+    "mid": "at least half kept",
+    "high": "none"
+   }
+  },
+  {
+   "id": "us_permits_per_home",
+   "label": "U.S. permits a year per existing home, 2023-2025",
+   "description": "The national building rate each county's rate is compared with in the crowd-out scale.",
+   "unit": "permits a year per housing unit",
+   "low": 0.009919,
+   "mid": 0.009919,
+   "high": 0.009919,
+   "scope": "global",
+   "scenarios": [
+    "adu",
+    "missing_middle"
+   ],
+   "grade": "A",
+   "confidence": "high",
+   "direction": 0,
+   "sources": [
+    {
+     "title": "Census Bureau, Building Permits Survey, county annual files 2023-2025 (the baseline's own input)",
+     "url": "https://www2.census.gov/econ/bps/County/",
+     "locator": "every county with a housing-unit estimate, all structure types, 2023-2025 mean",
+     "accessed": "2026-12-12"
+    },
+    {
+     "title": "Census Bureau, Annual Estimates of Housing Units for Counties (CO-EST2025-HU)",
+     "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-counties-total.html",
+     "locator": "July 1, 2025, every county",
+     "accessed": "2026-12-12"
+    }
+   ],
+   "citation": "1,470,509 permits a year (the 2023-2025 mean, summed over the counties of all 51 jurisdictions that have a July 2025 housing-unit estimate) / 148,258,331 housing units on July 1, 2025 = 0.009919, about 1 new home for every 100 existing ones a year.",
+   "rationale": "The same permits the baseline continues, over the same stock the cross-check uses.",
+   "transferability": "Not applicable (a measured value).",
+   "levels": {
+    "low": "0.99%",
+    "mid": "0.99%",
+    "high": "0.99%"
+   }
+  },
+  {
    "id": "ramp_missing_middle",
    "label": "Missing-middle ramp, share of the source rate in years 1 to 5",
    "description": "The mid rate is Portland's first-year rate, so mid and high apply it from year 1; low follows Auckland's build-up after its 2016 upzoning.",
