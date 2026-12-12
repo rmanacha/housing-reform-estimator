@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: checked against the official text on 2026-12-12 (middle housing a full entry at 0; the others none found).
 
 state: KS
 scenarios:
@@ -95,3 +96,84 @@ scenarios:
       parking unknown to differs. the earlier prototype record''s enrolled-PDF URL (b2025_26/bills/download/?apn=...) replaced by the measures/documents
       URL that served the PDF to curl. Other sections of S.B. 418 (third-party review, small-house building rules,
       12-758(c) treating residential land as zoned for single-family use) do not touch ADUs.'
+
+  missing_middle:
+    record:
+      law: "K.S.A. 2026 Supp. 12-776 (the by-right housing development act) and S.B. 418 (2026, Session Laws chapter 76), sections 1 and 3"
+      summary: "Kansas requires cities and counties to approve, without discretionary review, homes that already meet local zoning, duplexes included, and to allow 3,000-square-foot lots for houses under 2,500 square feet. It does not require any place to allow more than one home on a single-family lot."
+      quote: "that meet the definition of a by-right housing development pursuant to subsection (b)(2) and the criteria outlined in the zoning code and land use regulations shall be approved by-right"
+      url: https://www.kslegislature.gov/li/b2025_26/measures/documents/sb418_enrolled.pdf
+      accessed: "2026-12-12"
+      in_effect: "July 1, 2026. It speeds approval of homes that local zoning already allows; it does not require middle housing."
+    features:
+      - id: mm_parcels
+        challenge_requirement: "Apply the reform to parcels currently limited to single-family use."
+        observed_position: "No statute requires single-family lots to allow more than one home. A duplex counts as a single-family home for faster approval, but only where local zoning already allows it."
+        status: differs
+        sources:
+          - {title: "Kansas S.B. 418 (2026), enrolled", url: "https://www.kslegislature.gov/li/b2025_26/measures/documents/sb418_enrolled.pdf", locator: "section 1(b)(3)", quote: "A semi-detached dwelling is also known as a duplex.", accessed: "2026-12-12"}
+          - {title: "Kansas S.B. 418 (2026), enrolled", url: "https://www.kslegislature.gov/li/b2025_26/measures/documents/sb418_enrolled.pdf", locator: "section 1(c)(1)", quote: "that meet the definition of a by-right housing development pursuant to subsection (b)(2) and the criteria outlined in the zoning code and land use regulations shall be approved by-right", accessed: "2026-12-12"}
+        limitations:
+          - "The 3,000-square-foot minimum lot for houses under 2,500 square feet allows smaller lots, each still for one house; it is not counted."
+      - id: mm_units
+        challenge_requirement: "Allow two to six homes on each affected parcel."
+        observed_position: "No number of homes per lot is required; the number allowed is left to local zoning."
+        status: differs
+        sources:
+          - {title: "Kansas S.B. 418 (2026), enrolled", url: "https://www.kslegislature.gov/li/b2025_26/measures/documents/sb418_enrolled.pdf", locator: "section 1(c)(1)", quote: "the criteria outlined in the zoning code and land use regulations shall be approved by-right", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_height
+        challenge_requirement: "Allow buildings of up to three stories."
+        observed_position: "No statute sets a height for middle housing; it is left to local zoning."
+        status: differs
+        sources:
+          - {title: "Kansas S.B. 418 (2026), enrolled", url: "https://www.kslegislature.gov/li/b2025_26/measures/documents/sb418_enrolled.pdf", locator: "section 1(c)(1)", quote: "the criteria outlined in the zoning code and land use regulations shall be approved by-right", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_envelope
+        challenge_requirement: "The model may assume setbacks and lot coverage do not prevent two to six homes."
+        observed_position: "The law limits minimum lot size only for single houses under 2,500 square feet; setbacks and lot coverage for buildings with more homes are left to local zoning."
+        status: differs
+        sources:
+          - {title: "Kansas S.B. 418 (2026), enrolled", url: "https://www.kslegislature.gov/li/b2025_26/measures/documents/sb418_enrolled.pdf", locator: "section 3(a)(4)", quote: "a minimum residential lot size of 3,000 square feet subject to any reasonable setback requirements", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Kansas speeds approval of homes, including duplexes, that local zoning already allows, and
+      allows smaller lots for small houses, but does not require any city or county to allow more
+      than one home on a single-family lot. So none of the benchmark is in law and all of it would
+      be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12; zero by the gate. All four features differ: section 1 (K.S.A. 12-776) is procedural and applies only to projects meeting local zoning; section 3 (houses under 2,500 square feet on their own lot: 3,000-square-foot minimum lot, single-car garages, IRC 2018 options) is a small-lot rule for one house per lot; section 5 amends K.S.A. 12-758(c) so land zoned for any residential use is also treated as zoned single-family (the reverse of middle housing). Effective date July 1, 2026 (publication in the statute book; Revisor's 2026 composite list, see ADU entry). No other Kansas middle-housing bill passed in 2025 or 2026 (search of the measure pages and news). Trackers: none lists Kansas for middle housing."
+
+  tod:
+    record:
+      law: "No statewide transit-area density law found."
+      summary: "The team searched the Kansas Statutes Annotated and the 2019 to 2026 session laws on 2026-12-12 for a state rule that raises allowed height or density near train or bus stations, and found none."
+      url: https://www.ksrevisor.gov/ksa.html
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: transit, station, transit-oriented, density. Statutes: K.S.A. chapter 12 section index (ksrevisor.gov, read 2026-12-12; planning and zoning, articles 7 and 22) and S.B. 418 (2026) read in full. Session laws: S.B. 418 is the only 2025-2026 housing zoning act found (measure pages and news searches). Kansas has no rail transit in the engine's stop data."
+
+  parking:
+    record:
+      law: "No statewide parking-reform law found."
+      summary: "The team searched the Kansas Statutes Annotated and the 2019 to 2026 session laws on 2026-12-12 for a state rule that lowers or removes the parking cities and counties require for new homes, and found none."
+      url: https://www.ksrevisor.gov/ksa.html
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: parking, off-street parking, parking minimum, garage. Statutes: K.S.A. chapter 12 section index (ksrevisor.gov, read 2026-12-12; planning and zoning, articles 7 and 22) and S.B. 418 (2026) read in full. Session laws: S.B. 418 is the only 2025-2026 housing zoning act found (measure pages and news searches). Considered and not counted: S.B. 418 section 3 requires cities to allow single-car garages for houses under 2,500 square feet; it does not limit parking minimums for apartments. K.S.A. 12-2201 et seq. concern public parking stations. Trackers: the Parking Reform Network statewide data (GitHub reform-map core.json, read 2026-12-12) does not list Kansas."
+
+  fees:
+    record:
+      law: "No statewide fee-reduction law found."
+      summary: "The team searched the Kansas Statutes Annotated and the 2019 to 2026 session laws on 2026-12-12 for a state rule that cuts the fees charged on new homes, and found none."
+      url: https://www.ksrevisor.gov/ksa.html
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: impact fee, development fee, excise tax, permit fee. Statutes: K.S.A. chapter 12 section index (ksrevisor.gov, read 2026-12-12; planning and zoning, articles 7 and 22) and S.B. 418 (2026) read in full. Session laws: S.B. 418 is the only 2025-2026 housing zoning act found (measure pages and news searches). Kansas has no general impact-fee statute in chapter 12. Considered and not counted: S.B. 418 section 2(c) bars an added fee for third-party plan review or inspection in cities that opt in; it does not cut existing fees."

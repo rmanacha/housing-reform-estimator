@@ -2,6 +2,7 @@
 # Checked through the 2026 session on 2026-11-03; what was searched and any bill that passed but only
 # enables or studies is in notes. Strength 0 by the rule (docs/methods/current_law.md); quotes checked by
 # hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: checked against the official text on 2026-12-12 (transit and parking full entries from the People Over Parking Act; middle housing and fees none found).
 
 state: IL
 scenarios:
@@ -88,3 +89,157 @@ scenarios:
       No 2025-2026 bill passed that enables or studies ADUs. A second exact quote on residential use, from the same
       page: to classify, regulate and restrict the location of trades and industries and the location of buildings
       designed for specified industrial, business, residential, and other uses'
+
+  missing_middle:
+    record:
+      law: "No statewide middle-housing law found."
+      summary: "The team searched the Illinois Compiled Statutes and the 2019 to 2026 session laws on 2026-12-12 for a state rule that lets lots zoned for one house hold two or more homes, and found none."
+      url: https://www.ilga.gov/Legislation/ILCS/Chapters
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: middle housing, duplex, two-family, single-family zoning. Statutes: 65 ILCS 5/11-13-1 (municipal zoning) has no rule on homes per lot. Bills that did not pass (ilga.gov bill status pages, read 2026-12-12): S.B. 640 (Hunter, middle housing; floor amendments May 2026, re-referred under Senate Rule 3-9(a) on 2026-06-01, co-sponsors added 2026-11-16 and 2026-11-17, no vote), S.B. 4060 (2026 BUILD zoning bill; referred to Assignments 2026-02-19, no action), H.B. 5626, H.B. 1814 and H.B. 3288 (no passage). News: the governor's middle-housing standard stalled in spring 2026 and was expected to wait for the next General Assembly; the 2027 budget funds missing-middle homes (money, not zoning). The November-December 2026 veto session was checked only through the bill status pages above. Trackers: none lists Illinois as enacted."
+
+  tod:
+    record:
+      law: "No statewide transit-area density law. Nearest law: the People Over Parking Act, Public Act 104-0457 (S.B. 2111, 2025), Article 5, which removes parking minimums near transit but does not raise allowed density."
+      summary: "From June 1, 2026, no city or county may require parking for new development within half a mile of a rail station, ferry terminal or frequent bus hub, or an eighth of a mile of a frequent bus corridor. Allowed height and density near transit are unchanged."
+      quote: "a unit of local government may not impose or enforce any minimum automobile parking requirements on a development project if the project is located within one-half mile of a public transportation hub or one-eighth mile of a public transportation corridor"
+      url: https://www.ilga.gov/Documents/legislation/publicacts/104/104-0457.htm
+      accessed: "2026-12-12"
+      in_effect: "June 1, 2026 (Public Act 104-0457, signed December 16, 2025)."
+    features:
+      - id: tod_density
+        challenge_requirement: "Increase permitted building height, floor area ratio, or both near major transit stops."
+        observed_position: "No statute raises allowed height or density near transit; the 2025 act removes only parking requirements there."
+        status: differs
+        sources:
+          - {title: "Public Act 104-0457, Article 5 (People Over Parking Act)", url: "https://www.ilga.gov/Documents/legislation/publicacts/104/104-0457.htm", locator: "Section 5-10", quote: "a unit of local government may not impose or enforce any minimum automobile parking requirements on a development project if the project is located within one-half mile of a public transportation hub or one-eighth mile of a public transportation corridor", accessed: "2026-12-12"}
+        limitations:
+          - "Local transit-area zoning, such as Chicago's, is not counted."
+      - id: tod_geography
+        challenge_requirement: "Define major transit stops and justify the distance threshold."
+        observed_position: "The act defines transit hubs (rail stations, ferry terminals served by bus or rail, and intersections of bus routes running every 15 minutes or better at peak) and frequent bus corridors, with reaches of half a mile and an eighth of a mile."
+        status: supported_with_limits
+        in_effect_from: "2026-06-01"
+        sources:
+          - {title: "Public Act 104-0457, Article 5 (People Over Parking Act)", url: "https://www.ilga.gov/Documents/legislation/publicacts/104/104-0457.htm", locator: "Section 5-5, definition of public transportation hub", quote: "a rail transit station, (ii) a boat or ferry terminal served by either a bus stop or rail transit station, and (iii) an intersection of 2 or more bus routes with a combined frequency of bus service interval of 15 minutes or less during the morning and afternoon peak commute periods", accessed: "2026-12-12"}
+        limitations:
+          - "The distances are set in the act without a stated reason."
+      - id: tod_parking
+        challenge_requirement: "The model may assume parking requirements near transit are reduced or removed."
+        observed_position: "Parking minimums are removed for new development near transit hubs and frequent bus corridors, including in home rule cities such as Chicago."
+        status: supported_with_limits
+        in_effect_from: "2026-06-01"
+        sources:
+          - {title: "Public Act 104-0457, Article 5 (People Over Parking Act)", url: "https://www.ilga.gov/Documents/legislation/publicacts/104/104-0457.htm", locator: "Section 5-90", quote: "A home rule unit may not regulate minimum automobile parking requirements in a manner inconsistent with this Act.", accessed: "2026-12-12"}
+        limitations:
+          - "Contracts and site plans approved before June 1, 2026 keep their parking terms."
+    current_strength: 0.0
+    strength_rationale: >-
+      Since June 1, 2026 Illinois bars parking minimums near transit, but no law raises the height
+      or density allowed there, the core of this reform. So none of the benchmark is in law and all
+      of it would be newly affected; the parking change is counted under the parking reform.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12; zero by the gate. tod_density differs; tod_geography supported with limits from 2026-06-01 (hubs include bus intersections and corridors, which the engine does not map; it counts rail and ferry stops); tod_parking supported with limits from 2026-06-01. If a reviewer reads the parking removal as a density increase, the gate would still be closed under the team's rule (the requirement is height or floor area). Public Act 104-0457 is the Northern Illinois Transit Authority Act package; its other articles fund transit and set planning duties (the Authority's grant criteria favor high-density development near stations, funding only). Effective date: Section 99-99 'This Act takes effect June 1, 2026'; ilga.gov bill status for S.B. 2111 lists Public Act 104-0457 and effective date June 1, 2026. ilga.gov fails Python's TLS check; page cached with curl for the quote check."
+
+  parking:
+    record:
+      law: People Over Parking Act, Public Act 104-0457 (S.B. 2111, 2025), Article 5
+      summary: From June 1, 2026, no city or county, home rule units included, may require parking for new development
+        within half a mile of a rail station, ferry terminal or frequent bus hub, or an eighth of a mile of a frequent
+        bus corridor.
+      quote: a unit of local government may not impose or enforce any minimum automobile parking requirements on a
+        development project if the project is located within one-half mile of a public transportation hub or one-eighth
+        mile of a public transportation corridor
+      url: https://www.ilga.gov/Documents/legislation/publicacts/104/104-0457.htm
+      accessed: '2026-12-12'
+      in_effect: June 1, 2026 (Public Act 104-0457, signed December 16, 2025).
+    features:
+    - id: parking_minimum
+      challenge_requirement: Reduce or remove parking minimums for new residential development.
+      observed_position: Parking minimums are removed for new housing and other development within half a mile of
+        a transit hub or an eighth of a mile of a frequent bus corridor, statewide and in home rule cities. Elsewhere
+        local minimums stand.
+      status: supported_with_limits
+      in_effect_from: '2026-06-01'
+      sources:
+      - title: Public Act 104-0457, Article 5 (People Over Parking Act)
+        url: https://www.ilga.gov/Documents/legislation/publicacts/104/104-0457.htm
+        locator: Section 5-10
+        quote: a unit of local government may not impose or enforce any minimum automobile parking requirements on
+          a development project if the project is located within one-half mile of a public transportation hub or one-eighth
+          mile of a public transportation corridor
+        accessed: '2026-12-12'
+      - title: Public Act 104-0457, Article 5 (People Over Parking Act)
+        url: https://www.ilga.gov/Documents/legislation/publicacts/104/104-0457.htm
+        locator: Section 5-5, definition of public transportation corridor
+        quote: means a street on which one or more bus routes have a combined frequency of bus service interval of
+          15 minutes or less during the morning and afternoon peak commute periods
+        accessed: '2026-12-12'
+      - title: Public Act 104-0457
+        url: https://www.ilga.gov/Documents/legislation/publicacts/104/104-0457.htm
+        locator: Section 99-99
+        quote: This Act takes effect June 1, 2026.
+        accessed: '2026-12-12'
+      limitations:
+      - Only near transit hubs and frequent bus corridors; elsewhere cities and counties keep their minimums.
+      - Contracts and site plans approved before June 1, 2026 keep their parking terms.
+    - id: parking_provision
+      challenge_requirement: State how much parking developers provide without a mandate.
+      observed_position: Builders may still provide parking voluntarily; how much they build is the estimate's assumption.
+      status: unknown
+      sources:
+      - title: Public Act 104-0457, Article 5 (People Over Parking Act)
+        url: https://www.ilga.gov/Documents/legislation/publicacts/104/104-0457.htm
+        locator: Section 5-15(c)
+        quote: A development project may voluntarily build additional parking that is not shared with the public.
+        accessed: '2026-12-12'
+      limitations: []
+    current_strength: 0.3
+    strength_method: quantified
+    strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
+      and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
+      Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/IL.json, components.by_county):
+      Cook County 703.9, Champaign County 165.0, Lake County 93.0, McHenry County 84.5, of 1,410.2 in 102 counties.
+      Share each county''s benchmark the law removes: no minimums for the county''s homes in buildings of 5 or more
+      units in block groups within 0.5 mile of a rail, streetcar or ferry stop, in force for 0.9173 of 2026-2030.
+      Sum of weight x share / total weight = 0.2987, stored 0.30.'
+    strength_rationale: From June 1, 2026, no Illinois city or county, home rule included, may require parking within
+      half a mile of a rail station or bus hub, or an eighth of a mile of a frequent bus corridor. Measured on the
+      apartment homes the parking estimate counts, weighted by county, 33% are within half a mile of a rail or ferry
+      stop; in force for 92% of 2026 to 2030, that is 0.30 of the benchmark in law and 0.70 newly affected. Bus hubs
+      and corridors are not in the estimate's data, so the share in law is higher than shown.
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'New entry 2026-12-12. COVERAGE TO SETTLE: the rule-based strength without coverage is 1/2 x 0.9173 (share
+      of 2026-2030 from June 1, 2026) = 0.4587, stored 0.46; it must be multiplied by the share of the parking benchmark
+      (new buildings of five or more homes) within one-half mile of a public transportation hub (rail transit station;
+      boat or ferry terminal served by a bus stop or rail station; intersection of 2 or more bus routes with combined
+      peak headways of 15 minutes or less) or one-eighth mile of a public transportation corridor (a street with combined
+      peak bus headways of 15 minutes or less), statewide, every unit of local government including home rule units
+      (Section 5-90). The engine maps rail and ferry stops only; the bus hubs and corridors (CTA, Pace, and frequent
+      routes in other cities) would add to the share. No coverage key expresses this; no PROVISIONAL share is proposed
+      because the engine''s stop data, not the census, is the right base. Features: parking_minimum supported with
+      limits from 2026-06-01; parking_provision unknown (team rule). The act covers ''development project'' including
+      housing development projects (residential only, or mixed use at least two-thirds residential); exceptions: pre-June-1-2026
+      contracts and approved site plans (5-15(b)); cities may still require car-share, shared or paid spaces when
+      parking is built voluntarily (5-15(a)) and may set maximums (5-15(e)). Trackers: the Parking Reform Network
+      statewide data (GitHub reform-map core.json, read 2026-12-12) lists Illinois ''rm_min'' adopted 2025-10-30 (passage
+      date), regional scope; this entry confirms it in the official text with the June 1, 2026 effective date. Chicago''s
+      2026 local removal is not counted. Settled 2026-12-13 by the 6m session: quantified on the reform''s own benchmark
+      by county, with the planning window''s agreement (strength_arithmetic); any ''to settle'' above is resolved
+      there.'
+  fees:
+    record:
+      law: "No statewide fee-reduction law found."
+      summary: "The team searched the Illinois Compiled Statutes and the 2019 to 2026 session laws on 2026-12-12 for a state rule that cuts the fees charged on new homes, and found none."
+      url: https://www.ilga.gov/Legislation/ILCS/Chapters
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: impact fee, development fee, permit fee, school impact fee. Considered and not counted: the Road Improvement Impact Fee Law (605 ILCS 5/5-901 and following; counties' road fees, not read here) governs how one kind of fee is set and does not cut it; Public Act 104-0457 has no fee provisions (searched for 'impact fee'). No 2025-2026 bill cutting fees on new homes passed (BUILD package stalled; see middle housing notes). Trackers: none lists Illinois."

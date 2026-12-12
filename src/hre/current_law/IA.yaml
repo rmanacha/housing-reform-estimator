@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: none found; searched 2026-12-12 (short entries). ADU entry unchanged: no law after 2026-11-03.
 
 state: IA
 scenarios:
@@ -125,3 +126,47 @@ scenarios:
       Changes from the earlier prototype''s record: the county paragraphs are now cross-checked (the parking and attached-or-detached
       rules match the city text); record URL moved to chapter 1013 to show the current wording. Coverage 1: binds
       every city and county. All features in force before 2026, so no in-effect dates.'
+
+  missing_middle:
+    record:
+      law: "No statewide middle-housing law found."
+      summary: "The team searched the Iowa Code and the 2019 to 2026 session laws on 2026-12-12 for a state rule that lets lots zoned for one house hold two or more homes, and found none."
+      url: https://www.legis.iowa.gov/law/iowaCode
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: duplex, two-family, middle housing, single-family zoning, minimum lot size. Chapter 414 mentions duplexes only in a ban on rental-permit caps (414.1). Statutes: Iowa Code 2026 chapters 414 (city zoning) and 335 (county zoning), legis.iowa.gov PDFs fetched 2026-12-12. Session laws: the Iowa League of Cities' 2025 and 2026 new-law summaries (candidate lists, not official) name 2025 S.F. 592 (ADUs), 2025 H.F. 652 (dimensional variances), 2026 S.F. 2369 (ADUs) and S.F. 2378 (rezoning conditions and board of adjustment appeals) as the zoning acts; none touches this reform, and news searches found no other. 2019-2024 covered through the 2026 Code. Considered and not counted: the 2025-2026 ADU law (counted under ADUs). Trackers: none lists Iowa for middle housing."
+
+  tod:
+    record:
+      law: "No statewide transit-area density law found."
+      summary: "The team searched the Iowa Code and the 2019 to 2026 session laws on 2026-12-12 for a state rule that raises allowed height or density near train or bus stations, and found none."
+      url: https://www.legis.iowa.gov/law/iowaCode
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: transit, station, density. Statutes: Iowa Code 2026 chapters 414 (city zoning) and 335 (county zoning), legis.iowa.gov PDFs fetched 2026-12-12. Session laws: the Iowa League of Cities' 2025 and 2026 new-law summaries (candidate lists, not official) name 2025 S.F. 592 (ADUs), 2025 H.F. 652 (dimensional variances), 2026 S.F. 2369 (ADUs) and S.F. 2378 (rezoning conditions and board of adjustment appeals) as the zoning acts; none touches this reform, and news searches found no other. 2019-2024 covered through the 2026 Code. Iowa has no rail transit in the engine's stop data."
+
+  parking:
+    record:
+      law: "No statewide parking-reform law found."
+      summary: "The team searched the Iowa Code and the 2019 to 2026 session laws on 2026-12-12 for a state rule that lowers or removes the parking cities and counties require for new homes, and found none."
+      url: https://www.legis.iowa.gov/law/iowaCode
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: parking, off-street parking, parking minimum. Chapters 414 and 335 mention parking only in variances (H.F. 652, 2025) and home businesses. Statutes: Iowa Code 2026 chapters 414 (city zoning) and 335 (county zoning), legis.iowa.gov PDFs fetched 2026-12-12. Session laws: the Iowa League of Cities' 2025 and 2026 new-law summaries (candidate lists, not official) name 2025 S.F. 592 (ADUs), 2025 H.F. 652 (dimensional variances), 2026 S.F. 2369 (ADUs) and S.F. 2378 (rezoning conditions and board of adjustment appeals) as the zoning acts; none touches this reform, and news searches found no other. 2019-2024 covered through the 2026 Code. Considered and not counted: the ADU law bars added parking for ADUs only (counted under ADUs). Trackers: the Parking Reform Network statewide data (GitHub reform-map core.json, read 2026-12-12) does not list Iowa."
+
+  fees:
+    record:
+      law: "No statewide fee-reduction law found."
+      summary: "The team searched the Iowa Code and the 2019 to 2026 session laws on 2026-12-12 for a state rule that cuts the fees charged on new homes, and found none."
+      url: https://www.legis.iowa.gov/law/iowaCode
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: impact fee, development fee, permit fee. Iowa has no general impact-fee statute in chapters 414 or 335. Statutes: Iowa Code 2026 chapters 414 (city zoning) and 335 (county zoning), legis.iowa.gov PDFs fetched 2026-12-12. Session laws: the Iowa League of Cities' 2025 and 2026 new-law summaries (candidate lists, not official) name 2025 S.F. 592 (ADUs), 2025 H.F. 652 (dimensional variances), 2026 S.F. 2369 (ADUs) and S.F. 2378 (rezoning conditions and board of adjustment appeals) as the zoning acts; none touches this reform, and news searches found no other. 2019-2024 covered through the 2026 Code."

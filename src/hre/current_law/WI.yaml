@@ -2,6 +2,7 @@
 # Checked through the 2026 session on 2026-11-03; what was searched and any bill that passed but only
 # enables or studies is in notes. Strength 0 by the rule (docs/methods/current_law.md); quotes checked by
 # hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: checked against the official text on 2026-12-12 (fees a full entry at 0; the others none found).
 
 state: WI
 scenarios:
@@ -78,3 +79,76 @@ scenarios:
       and AB 365 / SB 247 (local and private regulation) all ''Failed to pass pursuant to Senate Joint Resolution
       1'' on 2026-03-23 (AB 449 had passed the Assembly committee 13-1, SB 473 the Senate committee 5-0). These
       would have limited local rules; none enacted.'
+
+  missing_middle:
+    record:
+      law: "No statewide middle-housing law found."
+      summary: "The team searched the Wisconsin Statutes and the 2019 to 2026 session laws on 2026-12-12 for a state rule that lets lots zoned for one house hold two or more homes, and found none."
+      url: https://docs.legis.wisconsin.gov/statutes/prefaces/toc
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: duplex, two-family, middle housing, single-family. No text in ch. 62 or 66. Statutes: chapters 62 and 66 as published December 4, 2026 (docs.legis.wisconsin.gov PDFs, '2023-24 Wisconsin Statutes updated through 2025 Wis. Act 247'), searched for the terms. Session laws: 2025 Wisconsin Act 15 (the 2025-27 budget, S.B. 45; full act PDF docs.legis.wisconsin.gov/2025/related/acts/15.pdf searched for 66.0617, 66.10012, workforce housing, parking requirement and impact fee) has no parking, impact-fee or workforce-housing zoning text (a budget amendment, AB 50 ASA2-AA7, that would have created 66.10012 with parking, fee and density incentives did not survive); the April 2026 housing acts (Acts 235 to 239) are financing, tax-district and small-lot items per news and the governor's releases (not read one by one); 2025 AB 449 / SB 473 and AB 365 / SB 247 failed under Senate Joint Resolution 1 (ADU entry). Trackers: none lists Wisconsin for middle housing."
+
+  tod:
+    record:
+      law: "No statewide transit-area density law found."
+      summary: "The team searched the Wisconsin Statutes and the 2019 to 2026 session laws on 2026-12-12 for a state rule that raises allowed height or density near train or bus stations, and found none."
+      url: https://docs.legis.wisconsin.gov/statutes/prefaces/toc
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: transit, station, transit-oriented, density. Statutes: chapters 62 and 66 as published December 4, 2026 (docs.legis.wisconsin.gov PDFs, '2023-24 Wisconsin Statutes updated through 2025 Wis. Act 247'), searched for the terms. Session laws: 2025 Wisconsin Act 15 (the 2025-27 budget, S.B. 45; full act PDF docs.legis.wisconsin.gov/2025/related/acts/15.pdf searched for 66.0617, 66.10012, workforce housing, parking requirement and impact fee) has no parking, impact-fee or workforce-housing zoning text (a budget amendment, AB 50 ASA2-AA7, that would have created 66.10012 with parking, fee and density incentives did not survive); the April 2026 housing acts (Acts 235 to 239) are financing, tax-district and small-lot items per news and the governor's releases (not read one by one); 2025 AB 449 / SB 473 and AB 365 / SB 247 failed under Senate Joint Resolution 1 (ADU entry). Wisconsin has rail stops (Milwaukee Hop streetcar, Amtrak, Metra Kenosha) but no state transit-area zoning rule."
+
+  parking:
+    record:
+      law: "No statewide parking-reform law found."
+      summary: "The team searched the Wisconsin Statutes and the 2019 to 2026 session laws on 2026-12-12 for a state rule that lowers or removes the parking cities and counties require for new homes, and found none."
+      url: https://docs.legis.wisconsin.gov/statutes/prefaces/toc
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: parking, off-street parking, parking minimum. Ch. 66 parking text concerns municipal parking systems (66.0829) and parking ordinances; ch. 62 concerns acquiring parking areas. Statutes: chapters 62 and 66 as published December 4, 2026 (docs.legis.wisconsin.gov PDFs, '2023-24 Wisconsin Statutes updated through 2025 Wis. Act 247'), searched for the terms. Session laws: 2025 Wisconsin Act 15 (the 2025-27 budget, S.B. 45; full act PDF docs.legis.wisconsin.gov/2025/related/acts/15.pdf searched for 66.0617, 66.10012, workforce housing, parking requirement and impact fee) has no parking, impact-fee or workforce-housing zoning text (a budget amendment, AB 50 ASA2-AA7, that would have created 66.10012 with parking, fee and density incentives did not survive); the April 2026 housing acts (Acts 235 to 239) are financing, tax-district and small-lot items per news and the governor's releases (not read one by one); 2025 AB 449 / SB 473 and AB 365 / SB 247 failed under Senate Joint Resolution 1 (ADU entry). Trackers: the Parking Reform Network statewide data (GitHub reform-map core.json, read 2026-12-12) does not list Wisconsin. Furman tracker bills: 2023 A.B. 264, A.B. 265 and A.B. 268 (2023 Wisconsin Acts 14, 15 and 18, Wis. Stat. 234.66, 234.661 and 234.662; act PDFs on docs.legis.wisconsin.gov read 2026-12-12) create state housing revolving loan programs whose loans require the local government to have voluntarily cut costs for the funded project, for example by reducing parking, so they set no limit on any city's parking minimums and do not count."
+
+  fees:
+    record:
+      law: "Wis. Stat. 66.0617 (impact fees) and 66.10014 (new housing fee report)"
+      summary: "Wisconsin limits impact fees to a proportionate share of the cost of the public facilities new development needs, and lets cities exempt or reduce them for low-cost housing; it does not cut them."
+      quote: "May not exceed the proportionate share of the capital costs that are required to serve land development, as compared to existing uses of land within the municipality."
+      url: https://docs.legis.wisconsin.gov/document/statutes/66.0617
+      accessed: "2026-12-12"
+      in_effect: "In force; no fee reduction enacted."
+    features:
+      - id: fees_level
+        challenge_requirement: "Assume total fees of $50,000 per home for the challenge comparison."
+        observed_position: "State law does not set a fee level; each city, village and town sets its impact fees under the statute's rules, and they are not measured here."
+        status: unknown
+        sources:
+          - {title: "Wisconsin Statutes 66.0617", url: "https://docs.legis.wisconsin.gov/document/statutes/66.0617", locator: "subsection (2)(a)", quote: "A municipality may enact an ordinance under this section that imposes impact fees on developers to pay for the capital costs that are necessary to accommodate land development.", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_cut
+        challenge_requirement: "Reduce total fees by 50%."
+        observed_position: "No statute cuts the fees charged on new homes. Impact fees are capped at a proportionate share of capital costs, and a city may choose to exempt or reduce them for low-cost housing."
+        status: differs
+        sources:
+          - {title: "Wisconsin Statutes 66.0617", url: "https://docs.legis.wisconsin.gov/document/statutes/66.0617", locator: "subsection (6)(b)", quote: "May not exceed the proportionate share of the capital costs that are required to serve land development, as compared to existing uses of land within the municipality.", accessed: "2026-12-12"}
+          - {title: "Wisconsin Statutes 66.0617", url: "https://docs.legis.wisconsin.gov/document/statutes/66.0617", locator: "subsection (7)", quote: "An ordinance enacted under this section may provide for an exemption from, or a reduction in the amount of, impact fees on land development that provides low-cost housing", accessed: "2026-12-12"}
+        limitations:
+          - "The low-cost housing exemption is each city's option."
+      - id: fees_categories
+        challenge_requirement: "Cover planning, environmental review, building, and impact fees."
+        observed_position: "The statute governs impact fees only. Cities and villages of 10,000 or more must publish a yearly report of building permit, impact, park, plat and hookup fees, without any limit on them."
+        status: differs
+        sources:
+          - {title: "Wisconsin Statutes 66.10014", url: "https://docs.legis.wisconsin.gov/document/statutes/66.10014", locator: "subsection (2)", quote: "a municipality shall prepare a report of the municipality's residential development fees", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Wisconsin regulates how impact fees are set and requires larger cities to report their housing
+      fees, but has not cut them, so none of the 50% fee cut is in law and all of it would be newly
+      affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12; zero by the gate. 66.0617 is the state's main fee statute (as Arizona's and New Hampshire's entries use theirs); 66.0617(6)(g) also lets a developer defer impact fees over $75,000 for up to 4 years (a deferral, not a cut). 66.10014 (fee report, cities and villages of 10,000 or more) is reporting only. Pages are on docs.legis.wisconsin.gov, which fails Python's TLS check: cached with curl for the quote check. Session laws as listed under parking."

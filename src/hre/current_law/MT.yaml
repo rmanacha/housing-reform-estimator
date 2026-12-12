@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: new entries, checked against the official text on 2026-12-12.
 
 state: MT
 scenarios:
@@ -131,3 +132,314 @@ scenarios:
         consolidated city-counties; county zoning districts must also allow ADUs under MCA 76-2-215 but without
         the size and parking rules, and are left out. Towns without zoning cannot be told apart in the ACS, a slight
         over-count.'
+
+  missing_middle:
+    record:
+      law: MCA 76-2-304(3), added by S.B. 323 (2023)
+      summary: Cities of at least 5,000 people must allow a duplex as a permitted use on every lot where a single-family
+        home is a permitted use, under zoning rules no stricter than those for a single-family home.
+      quote: In a city with a population of at least 5,000 residents, duplex housing must be allowed as a permitted
+        use on a lot where a single-family residence is a permitted use
+      url: https://mca.legmt.gov/bills/mca/title_0760/chapter_0020/part_0030/section_0040/0760-0020-0030-0040.html
+      accessed: '2026-12-12'
+      in_effect: January 1, 2024. A district court blocked the law from December 29, 2023 until the Montana Supreme
+        Court lifted that order on September 3, 2024, and the Supreme Court upheld it on March 17, 2026.
+    features:
+    - id: mm_parcels
+      challenge_requirement: Apply the reform to parcels currently limited to single-family use.
+      observed_position: In cities of at least 5,000 people, every lot where a single-family home is a permitted use
+        must also allow a duplex as a permitted use.
+      status: supported_with_limits
+      sources:
+      - title: Montana Code Annotated 76-2-304
+        url: https://mca.legmt.gov/bills/mca/title_0760/chapter_0020/part_0030/section_0040/0760-0020-0030-0040.html
+        locator: subsection (3)
+        quote: In a city with a population of at least 5,000 residents, duplex housing must be allowed as a permitted
+          use on a lot where a single-family residence is a permitted use
+        accessed: '2026-12-12'
+      - title: Montana Code Annotated 76-25-105 (Montana Land Use Planning Act)
+        url: https://mca.legmt.gov/bills/mca/title_0760/chapter_0250/part_0010/section_0050/0760-0250-0010-0050.html
+        locator: subsection (4)
+        quote: A local government that complies with this chapter is not subject to any provision of Title 76, chapters
+          1, 2, 3, or 8.
+        accessed: '2026-12-12'
+      - title: Montana Code Annotated 76-25-301 (Montana Land Use Planning Act)
+        url: https://mca.legmt.gov/bills/mca/title_0760/chapter_0250/part_0030/section_0010/0760-0250-0030-0010.html
+        locator: subsection (3)
+        quote: The local government shall incorporate any existing zoning regulations adopted pursuant to Title 76,
+          chapter 2, into the zoning regulations meeting the requirements of this chapter.
+        accessed: '2026-12-12'
+      limitations:
+      - Cities and towns under 5,000 people and the areas outside cities are not covered.
+      - Cities of 5,000 or more in counties of 70,000 or more must rewrite their zoning under the Montana Land Use
+        Planning Act, and once they comply they are no longer bound by this section. They must carry their existing
+        rules, duplexes included, into the new code, but a duplex is then one of 14 options they may choose.
+    - id: mm_units
+      challenge_requirement: Allow two to six homes on each affected parcel.
+      observed_position: A duplex, two homes on the lot, must be allowed; three to six homes are not required.
+      status: supported_with_limits
+      sources:
+      - title: Montana Code Annotated 76-2-304
+        url: https://mca.legmt.gov/bills/mca/title_0760/chapter_0020/part_0030/section_0040/0760-0020-0030-0040.html
+        locator: subsection (7)(a)
+        quote: means a parcel or lot with two dwelling units that are designed for residential occupancy by not more
+          than two family units living independently from each other
+        accessed: '2026-12-12'
+      limitations:
+      - Up to two homes per lot, not six.
+    - id: mm_height
+      challenge_requirement: Allow buildings of up to three stories.
+      observed_position: The law sets no height for duplexes; they get the same height limit as a single-family home,
+        which may be less than three stories.
+      status: differs
+      sources:
+      - title: Montana Code Annotated 76-2-304
+        url: https://mca.legmt.gov/bills/mca/title_0760/chapter_0020/part_0030/section_0040/0760-0020-0030-0040.html
+        locator: subsection (3)
+        quote: zoning regulations that apply to the development or use of duplex housing may not be more restrictive
+          than zoning regulations that are applicable to single-family residences
+        accessed: '2026-12-12'
+      limitations: []
+    - id: mm_envelope
+      challenge_requirement: The model may assume setbacks and lot coverage do not prevent two to six homes.
+      observed_position: Zoning rules for a duplex may not be stricter than those for a single-family home, so setbacks,
+        lot coverage and lot size that allow a house also allow a duplex.
+      status: supported_with_limits
+      sources:
+      - title: Montana Code Annotated 76-2-304
+        url: https://mca.legmt.gov/bills/mca/title_0760/chapter_0020/part_0030/section_0040/0760-0020-0030-0040.html
+        locator: subsection (3)
+        quote: zoning regulations that apply to the development or use of duplex housing may not be more restrictive
+          than zoning regulations that are applicable to single-family residences
+        accessed: '2026-12-12'
+      limitations:
+      - The protection covers two homes; buildings of three to six homes are not addressed.
+    coverage:
+      share: 0.3827
+      rule:
+        min_population: 5000
+        unincorporated: none
+      basis: 'ACS 2020-2024: 139,204 detached homes in the 19 incorporated places of at least 5,000 people, including
+        the consolidated city-counties of Butte-Silver Bow and Anaconda-Deer Lodge, out of 363,783 in the state. The
+        statute does not name the population count; ACS populations are used. An upper bound: cities that comply with
+        the Montana Land Use Planning Act (Billings, Missoula, Great Falls, Bozeman, Helena, Kalispell and other cities
+        of 5,000 or more in counties of 70,000 or more) are no longer bound by this section once they comply, though
+        they must carry their duplex rules into the new code.'
+    current_strength: 0.43
+    strength_method: quantified
+    strength_arithmetic: 'Quantified because the middle-housing estimate counts detached homes in central metropolitan
+      counties, and measured there the law''s reach changes the rounded strength (current_law.md, coverage, the exposed-stock
+      clause). Weights: each county''s missing middle benchmark before current law (middle, net permits; web/public/results/MT.json,
+      components.by_county): Yellowstone County 297.8, Gallatin County 204.4, Missoula County 201.7, Cascade County
+      162.5, of 1,004.5 in 56 counties. Feature share 0.7500. Share each county''s benchmark the law reaches: its
+      detached homes in the places of coverage.rule (with any county''s later date). Sum of weight x share / total
+      weight = 0.4340, stored 0.43.'
+    strength_rationale: Montana requires cities of 5,000 or more to allow a duplex wherever a single-family home is
+      allowed, under rules no stricter than for a house; three stories are not required. Three of the four benchmark
+      features are in law, in cities that hold 58% of the middle-housing benchmark county by county, so 0.75 × 0.58
+      = 0.43 of the benchmark is in law and 0.57 newly affected. Cities that adopt codes under the 2023 Land Use Planning
+      Act are exempt from the duplex rule but must keep their existing zoning; this counts them as covered.
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'New entry 2026-12-12. Features: mm_parcels supported (cities of 5,000 or more; in force since the Montana
+      Supreme Court lifted the injunction on 2024-09-03, so no in_effect_from); mm_units supported with a maximum
+      of two (reviewer call: the brief counts two by right as supported); mm_height differs (no height floor; parity
+      with single-family only); mm_envelope supported (reviewer call: parity with single-family rules is the test,
+      with no floor-area floor; a duplex fits any envelope that fits a house). Reviewer call on coverage: MCA 76-25-105(4)
+      frees a city that complies with the Montana Land Use Planning Act (S.B. 382, 2023, chapter 500) from Title 76,
+      chapter 2, which includes 76-2-304(3); 76-25-301(3) makes it carry existing chapter 2 zoning into the new code,
+      and 76-25-302(1)(a) lists a duplex as one of 14 strategies (five required). Compliance was due May 17, 2026
+      (later for cities with a growth policy adopted 2018-2023). If the reviewer drops the land-use-act cities (Billings,
+      Missoula, Great Falls, Bozeman, Helena, Kalispell, Belgrade, Whitefish, Laurel, Columbia Falls; Lewis and Clark
+      County was 70,973 in the 2020 Census), coverage falls to the 9 other places of 5,000 or more (32,385 detached
+      homes, 8.9%) and the strength to about 0.07; which cities have complied, and whether each kept duplexes, was
+      not checked. Chapter numbers: the 76-2-304 history lists Ch. 445 and Ch. 499, L. 2023 for S.B. 245 and S.B.
+      323; which is which was not confirmed, so the record names the bills only. Effective date January 1, 2024 from
+      the Legislature''s 2023 land use legislation summary (Local Government Interim Committee, September 7, 2023).
+      Litigation: Montanans Against Irresponsible Densification v. State; injunction reversed 2024 MT 200; laws upheld
+      2026 MT 53 (news and the court''s case summaries; court PDF not read here). Coverage census: Hamilton (5,101
+      in the ACS) may fall under 5,000 in the 2020 Census; not checked. Second reviewer call: whether the consolidated
+      city-counties Butte-Silver Bow and Anaconda-Deer Lodge are ''a city'' under 76-2-304(3); they are counted (12,289
+      and 4,294 detached homes); leaving them out lowers coverage by 0.046 and the strength to about 0.25. Settled
+      2026-12-13 by the 6m session: quantified on the reform''s own benchmark by county, with the planning window''s
+      agreement (strength_arithmetic); any ''to settle'' above is resolved there.'
+  tod:
+    record:
+      law: "No statewide transit-area density law. Nearest statute: MCA 76-25-302 (Montana Land Use Planning Act, S.B. 382, 2023), which lists zoning for higher density near transit stations as one of 14 housing options."
+      summary: "Cities of 5,000 or more in counties of 70,000 or more must adopt at least five of 14 housing strategies; higher density near transit is one they may choose, and none is required."
+      quote: "zone for higher density housing near transit stations, places of employment, higher education facilities, and other appropriate population centers, as determined by the local government"
+      url: https://mca.legmt.gov/bills/mca/title_0760/chapter_0250/part_0030/section_0020/0760-0250-0030-0020.html
+      accessed: "2026-12-12"
+      in_effect: "Not applicable: the transit option is not required of any city."
+    features:
+      - id: tod_density
+        challenge_requirement: "Increase permitted building height, floor area ratio, or both near major transit stops."
+        observed_position: "No statute raises allowed height or density near transit. Higher density near transit stations is one of 14 strategies a covered city may pick, of which it must adopt at least five."
+        status: differs
+        sources:
+          - {title: "Montana Code Annotated 76-25-302 (Montana Land Use Planning Act)", url: "https://mca.legmt.gov/bills/mca/title_0760/chapter_0250/part_0030/section_0020/0760-0250-0030-0020.html", locator: "subsection (1)(b)", quote: "zone for higher density housing near transit stations, places of employment, higher education facilities, and other appropriate population centers, as determined by the local government", accessed: "2026-12-12"}
+          - {title: "Montana Code Annotated 76-25-302 (Montana Land Use Planning Act)", url: "https://mca.legmt.gov/bills/mca/title_0760/chapter_0250/part_0030/section_0020/0760-0250-0030-0020.html", locator: "subsection (1)", quote: "must include a minimum of five of the following housing strategies", accessed: "2026-12-12"}
+        limitations:
+          - "A 2025 law (S.B. 243) bars height limits under 60 feet in downtown commercial, heavy commercial and industrial zones of cities over 5,000 from October 1, 2026. It is not tied to transit and is not counted."
+      - id: tod_geography
+        challenge_requirement: "Define major transit stops and justify the distance threshold."
+        observed_position: "No statute defines transit stations or a distance for housing rules; the option leaves both to each city."
+        status: differs
+        sources:
+          - {title: "Montana Code Annotated 76-25-302 (Montana Land Use Planning Act)", url: "https://mca.legmt.gov/bills/mca/title_0760/chapter_0250/part_0030/section_0020/0760-0250-0030-0020.html", locator: "subsection (1)(b)", quote: "as determined by the local government", accessed: "2026-12-12"}
+        limitations: []
+      - id: tod_parking
+        challenge_requirement: "The model may assume parking requirements near transit are reduced or removed."
+        observed_position: "No parking rule is tied to transit. A separate statewide cap of one parking space per home in city zoning applies from October 1, 2026, and is read under the parking reform."
+        status: differs
+        sources:
+          - {title: "Montana Code Annotated 76-2-304", url: "https://mca.legmt.gov/bills/mca/title_0760/chapter_0020/part_0030/section_0040/0760-0020-0030-0040.html", locator: "subsection (5)(a)", quote: "more than one parking space for each residential dwelling unit", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Montana has no law that raises housing density near transit. Its Land Use Planning Act lets
+      large cities choose higher density near transit stations as one of 14 options but requires
+      none, so none of the benchmark is in law and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12; zero by the gate. Features: tod_density differs (menu option, as Utah's station area plans), tod_geography differs, tod_parking differs. S.B. 245 (2023, MCA 76-2-304(4)) makes cities over 5,000 allow apartment buildings and mixed use in commercial zones with water and sewer service, with at most one parking space per home; it has no transit element. S.B. 243 (2025, chapter 591, effective 2026-10-01) adds the 60-foot height floor in downtown commercial, heavy commercial and industrial zones (76-2-304(4)(b)(iii), 76-25-303(1)(i)); not transit-based. Montana has no rail transit in the engine's stop data."
+
+  parking:
+    record:
+      law: MCA 76-2-304(5) (city zoning) and 76-25-303(1)(j) (zoning under the Montana Land Use Planning Act), added
+        by H.B. 492 (2025, chapter 682); MCA 76-2-304(4)(b), added by S.B. 245 (2023)
+      summary: From October 1, 2026, city and town zoning may require at most one parking space per home, half a space
+        for homes under 1,200 square feet (none in cities under the Montana Land Use Planning Act), and none for deed-restricted
+        affordable housing. Since 2023 apartments in commercial zones of cities over 5,000 may face at most one space
+        per home.
+      quote: more than one parking space for each residential dwelling unit
+      url: https://mca.legmt.gov/bills/mca/title_0760/chapter_0020/part_0030/section_0040/0760-0020-0030-0040.html
+      accessed: '2026-12-12'
+      in_effect: October 1, 2026. The cap for apartments in commercial zones has applied since May 17, 2023.
+    features:
+    - id: parking_minimum
+      challenge_requirement: Reduce or remove parking minimums for new residential development.
+      observed_position: From October 1, 2026, zoning in every Montana city and town, and in any county that joins
+        the Montana Land Use Planning Act, may require at most one parking space per home, and none for deed-restricted
+        affordable housing or existing buildings changing use. Homes under 1,200 square feet may face at most half
+        a space, and none where the Land Use Planning Act applies.
+      status: supported_with_limits
+      in_effect_from: '2026-10-01'
+      sources:
+      - title: Montana Code Annotated 76-2-304
+        url: https://mca.legmt.gov/bills/mca/title_0760/chapter_0020/part_0030/section_0040/0760-0020-0030-0040.html
+        locator: subsection (5)(a) and (5)(c)
+        quote: more than one-half parking space for each residential unit under 1,200 square feet
+        accessed: '2026-12-12'
+      - title: Montana Code Annotated 76-25-303 (Montana Land Use Planning Act)
+        url: https://mca.legmt.gov/bills/mca/title_0760/chapter_0250/part_0030/section_0030/0760-0250-0030-0030.html
+        locator: subsection (1)(j)
+        quote: residential units under 1,200 square feet
+        accessed: '2026-12-12'
+      - title: Montana 2025 session laws, chapter 682 (H.B. 492), enrolled
+        url: https://archive.legmt.gov/content/Sessions/69th/Contractor_index/CH0682.pdf
+        locator: section 3
+        quote: is effective October 1, 2026
+        accessed: '2026-12-12'
+      - title: Montana Code Annotated 76-2-304
+        url: https://mca.legmt.gov/bills/mca/title_0760/chapter_0020/part_0030/section_0040/0760-0020-0030-0040.html
+        locator: subsection (4)(b)(i)
+        quote: more than one off-street parking space for each unit
+        accessed: '2026-12-12'
+      limitations:
+      - One space per home may still be required for homes of 1,200 square feet or more.
+      - Areas outside cities and towns are covered only in counties that join the Montana Land Use Planning Act; county
+        zoning districts are not covered.
+    - id: parking_provision
+      challenge_requirement: State how much parking developers provide without a mandate.
+      observed_position: Not addressed by state law beyond letting builders provide more spaces than required; the
+        estimate's assumption about the share of parking still built covers this.
+      status: unknown
+      sources:
+      - title: Montana Code Annotated 76-2-304
+        url: https://mca.legmt.gov/bills/mca/title_0760/chapter_0020/part_0030/section_0040/0760-0020-0030-0040.html
+        locator: subsection (6)
+        quote: Nothing in this part restricts a property owner, developer, or builder from providing more parking
+          spaces than the minimum number of parking spaces required in zoning regulations adopted under this part.
+        accessed: '2026-12-12'
+      limitations: []
+    coverage:
+      share: 0.4864
+      rule:
+        places: all
+        unincorporated: none
+      basis: 'ACS 2020-2024: 176,933 detached homes in the 127 incorporated places (cities, towns and consolidated
+        city-counties) = 48.6% of 363,783. Areas outside cities are left out: county zoning under Title 76, chapter
+        2, part 2 is not covered, and no county that joined the Montana Land Use Planning Act is counted. Towns without
+        zoning cannot be told apart in the ACS, a slight over-count.'
+    current_strength: 0.03
+    strength_method: quantified
+    strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
+      and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
+      Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/MT.json, components.by_county):
+      Gallatin County 30.1, Missoula County 24.5, Yellowstone County 14.6, Flathead County 11.8, of 103.3 in 56 counties.
+      Share each county''s benchmark the law removes: within the places of coverage.rule (each county''s share of
+      its detached homes in them); a cap of 1 spaces per home on the rest, removing 1 - cap / the engine''s required
+      spaces (results factors.required_spaces), in force for 0.8505 of 2026-2030. Sum of weight x share / total weight
+      = 0.0274, stored 0.03.'
+    strength_rationale: 'From October 1, 2026, zoning in every Montana city and town may require at most one parking
+      space per home. The parking estimate assumes one space per home in most of Montana, so the cap removes little:
+      0.03 of the benchmark is in law and 0.97 newly affected. Homes under 1,200 square feet may face at most half
+      a space; whether that reaches apartments is not counted here.'
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'New entry 2026-12-12. Features: parking_minimum supported with limits from 2026-10-01 (H.B. 492, chapter
+      682; effective date in section 3); parking_provision unknown (team rule). Proposed quantified strength: the
+      cap reaches buildings of five or more homes (no size limit on the one-space cap). Most new apartments are under
+      1,200 square feet, so the effective cap for them is half a space (no minimum in land-use-act cities: Billings,
+      Missoula, Great Falls, Bozeman, Helena, Kalispell and other cities of 5,000 or more in counties of 70,000 or
+      more, once they comply). The 6m session should compute 1 - cap/required by county as for New Hampshire, then
+      rewrite strength_rationale to match. Earlier partial cap: S.B. 245 (2023; 76-2-304(4)(b)) limits apartments
+      and mixed use in commercial zones of cities over 5,000 to one space per home since 2023-05-17; not given its
+      own date here because the feature is binary, which errs toward a larger increment for 2026. Coverage: places
+      all (every city and town that zones); the land-use-act parking limit (76-25-303) also binds any county that
+      opts in under 76-25-105(3); none is counted. The quoted 76-25-303 text joins items (i) and (ii); if the checker
+      misses it because of the item marker, use ''residential units under 1,200 square feet''. Settled 2026-12-13
+      by the 6m session: quantified on the reform''s own benchmark by county, with the planning window''s agreement
+      (strength_arithmetic); any ''to settle'' above is resolved there.'
+  fees:
+    record:
+      law: "MCA 7-6-1601 to 7-6-1604 (impact fees), amended by S.B. 133 (2025, chapter 556)"
+      summary: "Montana limits impact fees to a proportionate share of the cost of serving new development and, since 2025, bars increases above inflation and any added administration charge; it does not cut fees."
+      quote: "The impact fees imposed may not exceed a proportionate share of the costs incurred or to be incurred by the governmental entity in accommodating the development."
+      url: https://mca.legmt.gov/bills/mca/title_0070/chapter_0060/part_0160/section_0020/0070-0060-0160-0020.html
+      accessed: "2026-12-12"
+      in_effect: "In force; no fee reduction enacted."
+    features:
+      - id: fees_level
+        challenge_requirement: "Assume total fees of $50,000 per home for the challenge comparison."
+        observed_position: "State law does not set a fee level; each city, town and county sets its impact fees under the statute's rules, and they are not measured here."
+        status: unknown
+        sources:
+          - {title: "Montana Code Annotated 7-6-1602", url: "https://mca.legmt.gov/bills/mca/title_0070/chapter_0060/part_0160/section_0020/0070-0060-0160-0020.html", locator: "subsection (5)(a)", quote: "the amount of each impact fee imposed must be based on the actual cost of public facility expansion or improvements", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_cut
+        challenge_requirement: "Reduce total fees by 50%."
+        observed_position: "No statute cuts the fees charged on new homes. Impact fees are capped at a proportionate share of costs and may rise no faster than inflation. Cities under the Montana Land Use Planning Act may choose, as one of 14 options, to remove impact fees for ADUs and apartment buildings or cut them by at least 25%."
+        status: differs
+        sources:
+          - {title: "Montana Code Annotated 7-6-1602", url: "https://mca.legmt.gov/bills/mca/title_0070/chapter_0060/part_0160/section_0020/0070-0060-0160-0020.html", locator: "subsection (5)(b)", quote: "may not be increased more than the rate of inflation", accessed: "2026-12-12"}
+          - {title: "Montana Code Annotated 76-25-302 (Montana Land Use Planning Act)", url: "https://mca.legmt.gov/bills/mca/title_0760/chapter_0250/part_0030/section_0020/0760-0250-0030-0020.html", locator: "subsection (1)(d)", quote: "eliminate impact fees for accessory dwelling units or developments that include multi-unit dwellings or reduce the fees by at least 25%", accessed: "2026-12-12"}
+        limitations:
+          - "The 2025 law removed an allowed administration charge of up to 5% of the impact fee; it does not otherwise reduce fees."
+      - id: fees_categories
+        challenge_requirement: "Cover planning, environmental review, building, and impact fees."
+        observed_position: "The statute governs impact fees only; plan review, inspection and permit charges are excluded from it and not addressed."
+        status: differs
+        sources:
+          - {title: "Montana Code Annotated 7-6-1601", url: "https://mca.legmt.gov/bills/mca/title_0070/chapter_0060/part_0160/section_0010/0070-0060-0160-0010.html", locator: "subsection (5)(b)(i)", quote: "a charge or fee to pay for administration, plan review, or inspection costs associated with a permit required for development", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Montana regulates how impact fees are set and how fast they may rise but has not cut them, so
+      none of the 50% fee cut is in law and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12; zero by the gate. S.B. 133 (2025, chapter 556) removed the up-to-5% administration charge from the impact fee definition and added the inflation cap (7-6-1602(5)(b)); no effective-date section, so Montana's default date, October 1, 2025. The land-use-act fee option (76-25-302(1)(d)) is a menu item, enabling only. 76-25-303(1)(b) bars inclusionary-housing fees under the land-use act; not a fee cut on new homes."

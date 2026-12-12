@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: checked against the official text on 2026-12-12 (middle housing, parking and fees full entries at 0 from House Enrolled Act 1001; transit none found).
 
 state: IN
 scenarios:
@@ -99,3 +100,134 @@ scenarios:
       corrections). Quote check caveat: iga.in.gov serves only a JavaScript shell to scripts; the checker needs
       a browser, or the underlying file https://iga.in.gov/ic/2026/Title_36.html fetched from within the site. the earlier prototype record''s
       ''effective July 1, 2026'' for the act was not verified (enrolled PDF not read).'
+
+  missing_middle:
+    record:
+      law: "IC 36-7-4.3-3 (public hearing to review local zoning for more housing), added by House Enrolled Act 1001 (2026), Public Law 73-2026; no statewide requirement to allow middle housing"
+      summary: "Indiana requires every county, city and town to hold a public hearing by January 1, 2027 to review its zoning with the goal of more housing, and lists duplexes, triplexes and fourplexes in single-family areas among the factors to consider. It does not require any place to allow them."
+      quote: "Providing for higher density development of duplexes, triplexes, and fourplexes in areas designated for single family homes."
+      url: https://iga.in.gov/pdf-documents/124/2026/house/bills/HB1001/HB1001.06.ENRS.pdf
+      accessed: "2026-12-12"
+      in_effect: "Hearing and report due January 1, 2027 (section effective July 1, 2026). The law requires a review, not middle housing."
+    features:
+      - id: mm_parcels
+        challenge_requirement: "Apply the reform to parcels currently limited to single-family use."
+        observed_position: "No statute requires single-family lots to allow more than one home. Each county, city and town must review its zoning in a public hearing, with duplexes, triplexes and fourplexes in single-family areas one of nine listed factors, and report the results; changing the rules is left to each place."
+        status: differs
+        sources:
+          - {title: "Indiana House Enrolled Act 1001 (2026), adding IC 36-7-4.3", url: "https://iga.in.gov/pdf-documents/124/2026/house/bills/HB1001/HB1001.06.ENRS.pdf", locator: "section 25, IC 36-7-4.3-3(1)", quote: "Providing for higher density development of duplexes, triplexes, and fourplexes in areas designated for single family homes.", accessed: "2026-12-12"}
+          - {title: "Indiana House Enrolled Act 1001 (2026), adding IC 36-7-4.3", url: "https://iga.in.gov/pdf-documents/124/2026/house/bills/HB1001/HB1001.06.ENRS.pdf", locator: "section 25, IC 36-7-4.3-3, opening", quote: "with the goal of increasing housing development by using the following factors", accessed: "2026-12-12"}
+        limitations:
+          - "Local ordinances that allow middle housing, including any adopted after the hearings, are not counted."
+      - id: mm_units
+        challenge_requirement: "Allow two to six homes on each affected parcel."
+        observed_position: "No number of homes per lot is required; two to four homes are named only as a factor for the review."
+        status: differs
+        sources:
+          - {title: "Indiana House Enrolled Act 1001 (2026), adding IC 36-7-4.3", url: "https://iga.in.gov/pdf-documents/124/2026/house/bills/HB1001/HB1001.06.ENRS.pdf", locator: "section 25, IC 36-7-4.3-3(1)", quote: "Providing for higher density development of duplexes, triplexes, and fourplexes in areas designated for single family homes.", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_height
+        challenge_requirement: "Allow buildings of up to three stories."
+        observed_position: "No height is required; waiving height limits is another factor for the review."
+        status: differs
+        sources:
+          - {title: "Indiana House Enrolled Act 1001 (2026), adding IC 36-7-4.3", url: "https://iga.in.gov/pdf-documents/124/2026/house/bills/HB1001/HB1001.06.ENRS.pdf", locator: "section 25, IC 36-7-4.3-3(5)(G)", quote: "property height limitations", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_envelope
+        challenge_requirement: "The model may assume setbacks and lot coverage do not prevent two to six homes."
+        observed_position: "No limit on setbacks or lot size is required; waiving minimum lot sizes and larger setbacks are factors for the review."
+        status: differs
+        sources:
+          - {title: "Indiana House Enrolled Act 1001 (2026), adding IC 36-7-4.3", url: "https://iga.in.gov/pdf-documents/124/2026/house/bills/HB1001/HB1001.06.ENRS.pdf", locator: "section 25, IC 36-7-4.3-3(5)(C) and (D)", quote: "minimum lot size and square footage", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Indiana requires its counties, cities and towns to review their zoning in a public hearing,
+      with duplexes, triplexes and fourplexes in single-family areas among the options to consider,
+      but does not require any of them to allow these homes. So none of the benchmark is in law and
+      all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12; zero by the gate (review duty, as the ADU entry reads the same section). Source is the enrolled act PDF (iga.in.gov pdf-documents, HB1001.06.ENRS), which curl and a script can read, instead of the JavaScript code viewer; the enrolled text reads 'a unit conduct a public hearing' (the word 'shall' is missing in the enrolled print; the code viewer, per the ADU entry, reads 'shall conduct'). News summaries of an earlier version described statewide default rules with a local opt-out for lot size and parking; the enrolled act has none (searched for parking, duplex, transit). 2025 H.E.A. 1005 (housing; permit timelines and regulatory fees) was not read in full; IC Title 36 as published for 2026 (iga.in.gov/ic/2026/Title_36.html) has 'duplex' only in IC 36-7-4.3-3. Trackers: none lists Indiana as enacted."
+
+  parking:
+    record:
+      law: "IC 36-7-4.3-3, added by House Enrolled Act 1001 (2026); no statewide limit on parking minimums"
+      summary: "Indiana's required zoning review, due January 1, 2027, lists waiving off-street parking requirements among the factors each county, city and town must consider; it does not limit the parking any place may require."
+      quote: "Waiving or eliminating regulations such as requirements for"
+      url: https://iga.in.gov/pdf-documents/124/2026/house/bills/HB1001/HB1001.06.ENRS.pdf
+      accessed: "2026-12-12"
+      in_effect: "Hearing and report due January 1, 2027. The law requires a review, not a parking limit."
+    features:
+      - id: parking_minimum
+        challenge_requirement: "Reduce or remove parking minimums for new residential development."
+        observed_position: "No statute limits parking minimums. Waiving off-street parking requirements is one factor the required zoning review must consider; changing them is left to each place."
+        status: differs
+        sources:
+          - {title: "Indiana House Enrolled Act 1001 (2026), adding IC 36-7-4.3", url: "https://iga.in.gov/pdf-documents/124/2026/house/bills/HB1001/HB1001.06.ENRS.pdf", locator: "section 25, IC 36-7-4.3-3(5)(E)", quote: "Waiving or eliminating regulations such as requirements for", accessed: "2026-12-12"}
+        limitations:
+          - "Local parking reforms, including any adopted after the hearings, are not counted."
+      - id: parking_provision
+        challenge_requirement: "State how much parking developers provide without a mandate."
+        observed_position: "Not addressed by state law; the estimate's assumption about the share of parking still built covers this."
+        status: unknown
+        sources:
+          - {title: "Indiana House Enrolled Act 1001 (2026), adding IC 36-7-4.3", url: "https://iga.in.gov/pdf-documents/124/2026/house/bills/HB1001/HB1001.06.ENRS.pdf", locator: "section 25, IC 36-7-4.3-3(5)(E)", quote: "off-street parking", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Indiana asks each county, city and town to consider waiving parking requirements in a zoning
+      review but limits none of them, so none of the benchmark is in law and all of it would be newly
+      affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12; zero by the gate (review factor only). IC Title 36 (2026) has no other parking-minimum text (searched 'off-street parking', 'minimum parking', 'parking space'). Trackers: the Parking Reform Network statewide data (GitHub reform-map core.json, read 2026-12-12) does not list Indiana."
+
+  fees:
+    record:
+      law: "IC 36-7-2.3 (limits on building and construction related fees), added by House Enrolled Act 1001 (2026); impact fees under IC 36-7-4-1300 and following, amended by the same act"
+      summary: "After December 31, 2026, Indiana caps permit, application, inspection and similar fees at the cost of the work and lets them rise only with inflation once every five years; impact fees remain tied to the infrastructure new development needs. No fee is cut by a set share."
+      quote: "a unit may not assess a fee in an amount that is more than is reasonably necessary to cover the applicable cost to the unit to"
+      url: https://iga.in.gov/pdf-documents/124/2026/house/bills/HB1001/HB1001.06.ENRS.pdf
+      accessed: "2026-12-12"
+      in_effect: "Fee limits apply after December 31, 2026; impact fee changes from July 1, 2026."
+    features:
+      - id: fees_level
+        challenge_requirement: "Assume total fees of $50,000 per home for the challenge comparison."
+        observed_position: "State law does not set a fee level; each county, city and town sets its fees under the statute's rules, and they are not measured here."
+        status: unknown
+        sources:
+          - {title: "Indiana House Enrolled Act 1001 (2026), amending IC 36-7-4-1311", url: "https://iga.in.gov/pdf-documents/124/2026/house/bills/HB1001/HB1001.06.ENRS.pdf", locator: "section 21, IC 36-7-4-1311(a)", quote: "The legislative body of a unit may adopt an ordinance imposing an impact fee on new development", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_cut
+        challenge_requirement: "Reduce total fees by 50%."
+        observed_position: "No statute cuts the fees charged on new homes by a set share. From 2027 permit and application fees may not exceed the cost of the work and may rise only with inflation once every five years, and a unit that misses permit deadlines must refund its fees."
+        status: differs
+        sources:
+          - {title: "Indiana House Enrolled Act 1001 (2026), adding IC 36-7-2.3", url: "https://iga.in.gov/pdf-documents/124/2026/house/bills/HB1001/HB1001.06.ENRS.pdf", locator: "section 17, IC 36-7-2.3-3(1)", quote: "a unit may not assess a fee in an amount that is more than is reasonably necessary to cover the applicable cost to the unit to", accessed: "2026-12-12"}
+          - {title: "Indiana House Enrolled Act 1001 (2026), adding IC 36-7-2.5-23.5", url: "https://iga.in.gov/pdf-documents/124/2026/house/bills/HB1001/HB1001.06.ENRS.pdf", locator: "section 18, IC 36-7-2.5-23.5(a)", quote: "forfeit any regulatory fee owed by the applicant", accessed: "2026-12-12"}
+        limitations:
+          - "Fees set above cost may fall to cost after December 31, 2026; the law sets no share of reduction, and impact fees are not capped this way."
+      - id: fees_categories
+        challenge_requirement: "Cover planning, environmental review, building, and impact fees."
+        observed_position: "The cost limit reaches permit, application, inspection and processing fees for building and zoning approvals; impact fees are governed separately and are not reduced."
+        status: differs
+        sources:
+          - {title: "Indiana House Enrolled Act 1001 (2026), adding IC 36-7-2.3", url: "https://iga.in.gov/pdf-documents/124/2026/house/bills/HB1001/HB1001.06.ENRS.pdf", locator: "section 17, IC 36-7-2.3-1", quote: "application fee, inspection fee, processing fee, or by another name", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      From 2027 Indiana holds permit and application fees to the cost of the work and slows their
+      increases, but it does not cut fees on new homes by a set share, so none of the 50% fee cut is
+      in law and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12; zero by the gate. Reviewer call: IC 36-7-2.3-3 (after 2026-12-31) caps processing, permit, inspection and similar fees at cost with CPI increases once every five years; a reviewer could read this as a partial cut for planning and building fees set above cost, but the size of any cut is unknown and impact fees (usually the largest part) are untouched, so fees_cut differs. Impact fees: IC 36-7-4-1311(e) (from 2026-07-01) lets fees be collected only under an ordinance meeting the new impact-zone rules in 36-7-4-1316.5 (zone contiguous to the development or within 5 miles of the facility; 45-day notice before increases); 36-7-4-1312 adds builders and a realtor to the advisory committee. 2025 H.E.A. 1005 (P.L. 223-2025) changed permit timelines; not read in full. Trackers: none lists Indiana for fees."
+
+  tod:
+    record:
+      law: "No statewide transit-area density law found."
+      summary: "The team searched the Indiana Code and the 2019 to 2026 session laws on 2026-12-12 for a state rule that raises allowed height or density near train or bus stations, and found none."
+      url: https://iga.in.gov/laws/2026/ic/titles/36
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: transit, station, transit-oriented, density. IC Title 36 as published for 2026 (iga.in.gov/ic/2026/Title_36.html, fetched with curl 2026-12-12) has transit text only in transportation and planning-content sections (36-7-4-503 lists mass transit as a plan element); House Enrolled Act 1001 (2026) has none. Considered and not counted: Indianapolis and the Northern Indiana Commuter Transportation District transit-development districts (tax-increment financing, not zoning; not read here). Trackers: none lists Indiana."
