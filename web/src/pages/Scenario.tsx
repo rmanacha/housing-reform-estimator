@@ -276,7 +276,7 @@ function Cases({ s }: { s: Scenario }) {
       </p>
       <div className="table-wrap">
         <table className="data-table cases-table">
-          <caption>Middle increment, permits over 2026-2030, by share newly affected and delay</caption>
+          <caption>Middle increment, permits over 2026-2030, by share newly affected and delay; each case starts at the full source rate, with no phase-in</caption>
           <thead>
             <tr>
               <th scope="col">Newly affected</th>
