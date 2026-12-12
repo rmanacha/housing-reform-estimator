@@ -42,7 +42,10 @@ def test_nh_adu_worked_example():
 def test_missing_file_or_scenario_gives_the_default(tmp_path):
     r = current_strength("WY", "adu", tmp_path)             # an empty folder: no file at all
     assert (r["current_strength"], r["newly_affected_share"], r["note"]) == (0.0, 1.0, DEFAULT_NOTE)
-    r = current_strength("WY", "fees")          # WY file exists (ADU only), fees not assessed
+    doc = yaml.safe_load((HERE / "WY.yaml").read_text())
+    del doc["scenarios"]["fees"]
+    (tmp_path / "WY.yaml").write_text(yaml.safe_dump(doc))
+    r = current_strength("WY", "fees", tmp_path)   # the file exists, but without this reform
     assert r["current_strength"] == 0.0 and r["file"] == "WY.yaml" and r["note"] == DEFAULT_NOTE
 
 

@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: checked against the official text on 2026-12-12; open calls are in the group notes.
 
 state: NV
 scenarios:
@@ -142,3 +143,73 @@ scenarios:
         removing 3,829 on tribal land) = 85.3% of 800,558. Cities of 60,000 or more and the unincorporated parts
         of Clark and Washoe counties (2020 Census, NRS 0.050), less tribal land. The Tahoe Regional Planning Agency
         area (Incline Village and Crystal Bay) is excluded by the law but not subtracted here, a small over-count.'
+
+  missing_middle:
+    record:
+      law: "No statewide middle-housing law found."
+      summary: "The team searched the Nevada Revised Statutes and the 2019 to 2026 session laws on 2026-12-12 for a state rule that lets lots zoned for one house hold two or more homes, and found none."
+      url: https://www.leg.state.nv.us/NRS/
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search: full text of NRS chapter 278 (planning and zoning, current through the 2025 regular and special sessions) read 2026-12-12 for duplex, multifamily, middle housing, parking, transit; news and tracker searches on the 2025 session (Nevada Independent policy tracker, governor's signing statements). Nevada held no regular session in 2026. Considered and not counted: NRS 278.257 (ADUs, A.B. 396, 2025, counted in the ADU entry); NRS 278.02071 (A.B. 241, 2025: by-right multifamily or mixed use on commercial land by March 1, 2026), commercial land only; NRS 278.02072 (A.B. 540, 2025: expedited review and incentives for attainable housing), process only."
+
+  tod:
+    record:
+      law: "No statewide transit-area density law found."
+      summary: "The team searched the Nevada Revised Statutes and the 2019 to 2026 session laws on 2026-12-12 for a state rule that raises allowed height or density near train or bus stations, and found none."
+      url: https://www.leg.state.nv.us/NRS/
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Same search. Considered and not counted: NRS 278.235(1)(i) (financial incentives or density bonuses for transit-oriented housing, one of the measures a city or county may choose for attainable housing) and NRS 278.02535 (regional planning coalition to study incentives for transit-oriented development): menu and study only, like Utah's station area plans."
+
+  parking:
+    record:
+      law: "No statewide parking-reform law found."
+      summary: "The team searched the Nevada Revised Statutes and the 2019 to 2026 session laws on 2026-12-12 for a state rule that lowers or removes the parking cities and counties require for new homes, and found none."
+      url: https://www.leg.state.nv.us/NRS/
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Same search; in NRS chapter 278 'parking' appears for ADUs (278.257(2)(b), at most one added space), tiny house parks and commercial incentives only. The Parking Reform Network state legislation map (revised February 11, 2026) does not list Nevada. S.B. 138 (2021; Statutes of Nevada 2021, page 1032) amended NRS 278A.320 so that the state's floor of one parking space per home in a planned unit development applies only unless the city or county ordinance provides otherwise; it does not count because it hands planned-unit-development parking to local ordinances and does not reduce or cap any local minimum."
+
+  fees:
+    record:
+      law: "NRS chapter 278B (impact fees for new development)"
+      summary: "Nevada law limits what local impact fees may pay for and how they are set; it does not cut them."
+      quote: "A local government may by ordinance impose an impact fee in a service area to pay the cost of constructing a capital improvement or facility expansion necessitated by and attributable to new development."
+      url: https://www.leg.state.nv.us/NRS/NRS-278B.html
+      accessed: "2026-12-12"
+      in_effect: "In force since 1989; no fee reduction enacted (checked through the 2025 regular and special sessions; no session in 2026)."
+    features:
+      - id: fees_level
+        challenge_requirement: "Assume total fees of $50,000 per home for the challenge comparison."
+        observed_position: "State law does not set a fee level; each local government sets its fees by ordinance under a capital improvements plan, and they are not measured here."
+        status: unknown
+        sources:
+          - {title: "Nevada Revised Statutes 278B.160", url: "https://www.leg.state.nv.us/NRS/NRS-278B.html", locator: "NRS 278B.160 subsection 1", quote: "A local government may by ordinance impose an impact fee in a service area to pay the cost of constructing a capital improvement or facility expansion necessitated by and attributable to new development.", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_cut
+        challenge_requirement: "Reduce total fees by 50%."
+        observed_position: "No statute cuts impact fees on new homes; the chapter limits the costs a fee may include."
+        status: differs
+        sources:
+          - {title: "Nevada Revised Statutes 278B.160", url: "https://www.leg.state.nv.us/NRS/NRS-278B.html", locator: "NRS 278B.160 subsection 1", quote: "A local government may by ordinance impose an impact fee in a service area to pay the cost of constructing a capital improvement or facility expansion necessitated by and attributable to new development.", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_categories
+        challenge_requirement: "Cover planning, environmental review, building, and impact fees."
+        observed_position: "The chapter governs impact fees for capital improvements; planning, environmental review and building permit fees are not addressed."
+        status: differs
+        sources:
+          - {title: "Nevada Revised Statutes 278B.160", url: "https://www.leg.state.nv.us/NRS/NRS-278B.html", locator: "NRS 278B.160 subsection 1", quote: "A local government may by ordinance impose an impact fee in a service area to pay the cost of constructing a capital improvement or facility expansion necessitated by and attributable to new development.", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Nevada regulates what impact fees may pay for but has not cut them, so none of the 50% fee cut
+      is in law and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m, G1); zero by the gate rule. NRS 278B (1989 c 845, amended 1995 and 2007). Considered and not counted: NRS 278.235 measures (fee waivers or reductions for attainable housing as one menu option, affordable only) and NRS 278.02072 incentives for attainable housing (A.B. 540, 2025)."

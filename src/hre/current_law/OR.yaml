@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: checked against the official text on 2026-12-12; open calls are in the group notes.
 
 state: OR
 scenarios:
@@ -110,3 +111,538 @@ scenarios:
         than 15,000 as a stand-in for unincorporated land inside urban growth boundaries (the law''s reach in counties).
         Cities alone give 62.2%; rural CDPs outside the boundaries are over-counted. The law uses Portland State
         University''s certified populations; the ACS is used here.'
+
+  missing_middle:
+    record:
+      law: ORS 197A.420 (middle housing), enacted by H.B. 2001 (2019, chapter 639) and amended by H.B. 2138 (2025,
+        chapter 476); ORS 197A.421 (added units with an affordable or accessible unit), added by H.B. 2138; siting
+        and design rules in OAR 660-046
+      summary: Cities of 25,000 people or more, cities of 1,000 or more within Metro, and counties on their urban
+        land must allow duplexes, triplexes, quadplexes, cottage clusters and townhouses on every lot inside an urban
+        growth boundary that is zoned for homes and allows a detached house; other cities of 2,500 or more must allow
+        a duplex on those lots.
+      quote: each county, each city with a population of 25,000 or greater, and each city with a population of 1,000
+        or greater within Metro, shall allow the development of all middle housing types on each lot or parcel zoned
+        for residential use.
+      url: https://www.oregonlegislature.gov/bills_laws/ors/ors197A.html
+      accessed: '2026-12-12'
+      in_effect: 'Cities of 10,000 to 25,000: since June 30, 2021. Cities of 25,000 or more and Metro: since June
+        30, 2022. Cities of 2,500 to 10,000: since June 30, 2025. The 2025 amendments, which add county urban land
+        statewide and the added units for an affordable or accessible unit, must be in local codes by January 1, 2027
+        (cottage cluster changes by January 1, 2028). Where a city or county has not acted, the state''s model code
+        applies directly.'
+    features:
+    - id: mm_parcels
+      challenge_requirement: Apply the reform to parcels currently limited to single-family use.
+      observed_position: 'Covered cities and counties must allow middle housing on each lot inside the urban growth
+        boundary that is zoned for homes and allows a detached house: all five types in cities of 25,000 or more,
+        in Metro cities of 1,000 or more and on county urban land, and a duplex in other cities of 2,500 or more.'
+      status: supported_with_limits
+      sources:
+      - title: Oregon Revised Statutes 197A.420
+        url: https://www.oregonlegislature.gov/bills_laws/ors/ors197A.html
+        locator: 197A.420(2)
+        quote: each county, each city with a population of 25,000 or greater, and each city with a population of 1,000
+          or greater within Metro, shall allow the development of all middle housing types on each lot or parcel zoned
+          for residential use.
+        accessed: '2026-12-12'
+      - title: Oregon Revised Statutes 197A.420
+        url: https://www.oregonlegislature.gov/bills_laws/ors/ors197A.html
+        locator: 197A.420(3)
+        quote: Each city not within Metro with a population of 2,500 or greater and less than 25,000 shall allow the
+          development of a duplex on each lot or parcel zoned for residential use.
+        accessed: '2026-12-12'
+      - title: Oregon Revised Statutes 197A.420
+        url: https://www.oregonlegislature.gov/bills_laws/ors/ors197A.html
+        locator: 197A.420(1)(j)(C)
+        quote: Allows the development of a detached single-unit dwelling
+        accessed: '2026-12-12'
+      - title: Oregon Laws 2019, chapter 639, section 3, as amended (note after ORS 197A.420)
+        url: https://www.oregonlegislature.gov/bills_laws/ors/ors197A.html
+        locator: section 3(3)
+        quote: shall directly apply the model ordinance developed by the commission under subsection (2) of this section
+        accessed: '2026-12-12'
+      limitations:
+      - Cities of fewer than 2,500 people (fewer than 1,000 within Metro) are not covered, except in Tillamook County,
+        nor is land outside urban growth boundaries. Populations are Portland State University's certified estimates.
+      - Cities may regulate siting and design, and may limit middle housing to meet hazard, natural resource and historic
+        protections; a city with deficient water, sewer, drainage or road service may get a time extension for the
+        affected areas.
+      - County urban land outside Metro is covered under the 2025 amendments, due in local codes by January 1, 2027.
+    - id: mm_units
+      challenge_requirement: Allow two to six homes on each affected parcel.
+      observed_position: Cities of 25,000 or more and Metro cities must allow up to four homes on a lot (a quadplex),
+        townhouses, and cottage clusters of up to eight cottages per courtyard; from January 1, 2027, a fifth and
+        sixth home where one unit is affordable or accessible. Cities of 2,500 to 25,000 outside Metro must allow
+        two homes (a duplex).
+      status: supported_with_limits
+      sources:
+      - title: Oregon Revised Statutes 197A.420
+        url: https://www.oregonlegislature.gov/bills_laws/ors/ors197A.html
+        locator: 197A.420(1)(g)
+        quote: four attached or detached dwellings in any configuration on a lot or parcel
+        accessed: '2026-12-12'
+      - title: Oregon Revised Statutes 197A.421
+        url: https://www.oregonlegislature.gov/bills_laws/ors/ors197A.html
+        locator: 197A.421(3)(b)
+        quote: resulting in additional townhouse or cottage cluster units or attached or detached five-unit or six-unit
+          developments
+        accessed: '2026-12-12'
+      - title: Oregon Administrative Rules 660-046-0205
+        url: https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=5988
+        locator: 660-046-0205(3)(d)(B)
+        quote: A Large City must allow up to eight cottages per common courtyard subject to applicable siting or design
+          standards
+        accessed: '2026-12-12'
+      limitations:
+      - Two homes per lot in cities of 2,500 to 25,000 outside Metro; up to four in larger cities and Metro, and six
+        only with an affordable or accessible unit.
+    - id: mm_height
+      challenge_requirement: Allow buildings of up to three stories.
+      observed_position: Cities may not set a lower height limit for triplexes and quadplexes than for a detached
+        house in the same zone, and not below 25 feet or two stories. Townhouses must be allowed three stories only
+        where a city requires covered parking; three stories are not required otherwise.
+      status: differs
+      sources:
+      - title: Oregon Administrative Rules 660-046-0220
+        url: https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=5988
+        locator: 660-046-0220(2)(d)
+        quote: A Large City may not apply lower maximum height standards than those applicable to detached single-unit
+          dwellings in the same zone, except a maximum height may not be less than 25 feet or two stories.
+        accessed: '2026-12-12'
+      limitations: []
+    - id: mm_envelope
+      challenge_requirement: The model may assume setbacks and lot coverage do not prevent two to six homes.
+      observed_position: Setbacks may be no greater, minimum lot sizes no larger, and lot coverage and floor area
+        limits no tighter than for a detached house in the same zone; density caps may not be applied to duplexes,
+        triplexes or quadplexes; and local rules may not, alone or together, discourage middle housing through unreasonable
+        cost or delay.
+      status: supported_with_limits
+      sources:
+      - title: Oregon Administrative Rules 660-046-0220
+        url: https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=5988
+        locator: 660-046-0220(2)(c)
+        quote: A Large City may not require setbacks greater than those applicable to detached single-unit dwellings
+          in the same zone.
+        accessed: '2026-12-12'
+      - title: Oregon Administrative Rules 660-046-0220
+        url: https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=5988
+        locator: 660-046-0220(2)(f)
+        quote: it may not establish a cumulative Lot or Parcel coverage or floor area ratio for Triplexes or Quadplexes
+          that is less than established for detached single-unit dwelling in the same zone.
+        accessed: '2026-12-12'
+      - title: Oregon Revised Statutes 197A.420
+        url: https://www.oregonlegislature.gov/bills_laws/ors/ors197A.html
+        locator: 197A.420(5)(a)
+        quote: provided that the regulations do not individually or cumulatively discourage, through unreasonable
+          costs or delay, the development of all middle housing types permitted in the area
+        accessed: '2026-12-12'
+      limitations:
+      - The homes must fit within the setbacks, lot coverage and floor area allowed for a detached house; there is
+        no separate floor area minimum.
+    coverage:
+      share: 0.7445
+      rule:
+        min_population: 2500
+        unincorporated: cdp
+      basis: 'Approximate. ACS 2020-2024: 723,853 detached homes in 112 incorporated places of 2,500 people or more
+        + 143,117 in census-designated places = 74.5% of 1,164,457. Cities of 2,500 or more, with census-designated
+        places standing in for county urban land inside urban growth boundaries. Leans high: rural census-designated
+        places outside the boundaries are counted, and county land outside Metro is counted from 2026 although its
+        deadline is January 1, 2027. Leans low: Metro cities of 1,000 to 2,500 people and Tillamook County''s small
+        cities, covered regardless of size, are left out. The law uses Portland State University''s certified populations;
+        the ACS is used here.'
+    current_strength: 0.61
+    strength_method: quantified
+    strength_arithmetic: 'Quantified because the middle-housing estimate counts detached homes in central metropolitan
+      counties, and measured there the law''s reach changes the rounded strength (current_law.md, coverage, the exposed-stock
+      clause). Weights: each county''s missing middle benchmark before current law (middle, net permits; web/public/results/OR.json,
+      components.by_county): Multnomah County 1,207.5, Washington County 855.1, Clackamas County 722.2, Lane County
+      637.6, of 5,453.3 in 36 counties. Feature share 0.7500. Share each county''s benchmark the law reaches: its
+      detached homes in the places of coverage.rule (with any county''s later date). Sum of weight x share / total
+      weight = 0.6059, stored 0.61.'
+    strength_rationale: Oregon requires cities of 25,000 or more, Portland-area cities of 1,000 or more and urban
+      county land to allow every middle housing type on residential lots, and other cities of 2,500 or more to allow
+      duplexes, under rules no stricter than for a house; three-story height is not required. Three of the four benchmark
+      features are in law, in places that hold 81% of the middle-housing benchmark county by county, so 0.75 × 0.81
+      = 0.61 of the benchmark is in law and 0.39 newly affected.
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'New entry 2026-12-12 (6m, G1). Features: mm_parcels supported (ORS 197A.420(2),(3)); mm_units supported,
+      maximum two in duplex-only cities (a reviewer call: the brief counts two by right as supported); mm_height differs
+      (OAR 660-046-0220(2)(d): 25 feet or two stories; (3)(e): three stories for townhouses only where covered parking
+      is required); mm_envelope supported on ''no stricter than a detached house'' for setbacks, lot size, coverage
+      and floor area plus no density cap (OAR 660-046-0120, 660-046-0220) and the unreasonable cost or delay test
+      in ORS 197A.420(5)(a); no floor area floor, so a reviewer may prefer unknown (strength would fall to 0.37).
+      OAR division 46 was amended by LCDD 11-2026 (effective 2026-09-14) and LCDD 14-2026 (effective 2026-11-17) to
+      implement H.B. 2138; the quotes are from the current OARD text; the project checker reads the OARD page (a curl
+      with a browser user agent gets a script challenge, the checker does not), so no hand check is needed. Coverage
+      is a union (counties statewide plus cities of 25,000 or more plus Metro cities of 1,000 or more for all types,
+      cities of 2,500 to 25,000 for duplexes), approximated by one rule; see coverage to settle. The lead in the brief
+      said cities of 10,000 to 25,000 for duplexes; the current text says 2,500 (2023 amendment, due June 30, 2025).
+      H.B. 2138 also requires counties outside Metro, which the 2019 text did not name. ORS 197A.420 was not amended
+      in the 2026 session (2026 A&R table). Settled 2026-12-13 by the 6m session: quantified on the reform''s own
+      benchmark by county, with the planning window''s agreement (strength_arithmetic); any ''to settle'' above is
+      resolved there.'
+  tod:
+    record:
+      law: OAR 660-012-0310 to 660-012-0320 (climate-friendly areas) and OAR 660-012-0440 (parking near transit),
+        adopted by the Land Conservation and Development Commission in 2022 and amended in 2023
+      summary: In the seven metropolitan areas outside Portland, cities and urban counties of more than 5,000 people
+        must zone climate-friendly areas, sited where transit service is or will be frequent, that allow apartments
+        outright with no density cap and buildings of 50 to 85 feet; in all eight metropolitan areas, parking may
+        not be required near frequent transit lines and rail stops.
+      quote: Development regulations may not include a maximum density limitation.
+      url: https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=3062
+      accessed: '2026-12-12'
+      in_effect: Climate-friendly area zoning was due December 31, 2024, with later dates approved for some cities;
+        the transit parking rule applies to development applications filed after December 31, 2022.
+    features:
+    - id: tod_density
+      challenge_requirement: Increase permitted building height, floor area ratio, or both near major transit stops.
+      observed_position: Covered cities and counties must zone climate-friendly areas sized for 30% of their housing
+        need (25 acres where 10,000 people or fewer), where apartments are allowed outright, no density cap applies,
+        and buildings of at least 50 feet are allowed (60 feet where 25,000 to 50,000 people, and 85 feet in at least
+        one area where more than 50,000). The areas must be in centers or corridors served, or planned to be served,
+        by frequent transit, but the rule does not tie them to stations.
+      status: supported_with_limits
+      sources:
+      - title: Oregon Administrative Rules 660-012-0310
+        url: https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=3062
+        locator: 660-012-0310(2)(c)
+        quote: The locations shall be in areas that are served, or planned for service, by high quality pedestrian,
+          bicycle, and transit services.
+        accessed: '2026-12-12'
+      - title: Oregon Administrative Rules 660-012-0320
+        url: https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=3062
+        locator: 660-012-0320(8)(c)
+        quote: Maximum building height no less than 85 feet.
+        accessed: '2026-12-12'
+      - title: Oregon Administrative Rules 660-012-0320
+        url: https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=3062
+        locator: 660-012-0320(6)
+        quote: Development regulations may not include a maximum density limitation.
+        accessed: '2026-12-12'
+      limitations:
+      - 'Applies only in the metropolitan areas of Albany, Bend, Corvallis, Eugene-Springfield, Grants Pass, Medford
+        and Salem-Keizer. The Portland area, where Oregon''s rail lines are, is not covered: its centers are set under
+        Metro''s regional plan, which is not state law.'
+      - Each city chooses where its areas go; they need not be near a rail or bus station.
+    - id: tod_geography
+      challenge_requirement: Define major transit stops and justify the distance threshold.
+      observed_position: 'The transit parking rule defines its reach: lots within three-quarters of a mile of rail
+        stops and half a mile of frequent transit corridors, which have at least four trips an hour at peak. Climate-friendly
+        areas are not drawn by distance from stations.'
+      status: supported_with_limits
+      sources:
+      - title: Oregon Administrative Rules 660-012-0440
+        url: https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=3062
+        locator: 660-012-0440(3)(b)
+        quote: Corridors with transit service arriving with a scheduled frequency of at least four times an hour during
+          peak service
+        accessed: '2026-12-12'
+      limitations:
+      - Frequent transit corridors include bus lines, which the estimate does not count.
+    - id: tod_parking
+      challenge_requirement: The model may assume parking requirements near transit are reduced or removed.
+      observed_position: In all eight metropolitan areas, cities and urban counties that keep parking minimums may
+        not enforce them on lots within three-quarters of a mile of rail stops or half a mile of frequent transit
+        corridors, and in climate-friendly areas must remove them or cap them at half a space per home.
+      status: supported_with_limits
+      sources:
+      - title: Oregon Administrative Rules 660-012-0440
+        url: https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=3062
+        locator: 660-012-0440(2)
+        quote: Cities and counties may not enforce parking mandates for developments on a lot or parcel that includes
+          lands within three-quarters mile of rail transit stops.
+        accessed: '2026-12-12'
+      - title: Oregon Administrative Rules 660-012-0435
+        url: https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=3062
+        locator: 660-012-0435(2)(b)(B)
+        quote: Adopting land use regulations requiring no more than one-half off-street parking space per dwelling
+          unit in the area that is not a townhouse or rowhouse
+        accessed: '2026-12-12'
+      limitations:
+      - Where no line runs four trips an hour, the most frequent line counts if it runs at least hourly.
+    coverage:
+      share: 0.2042
+      rule:
+        counties:
+        - '003'
+        - '017'
+        - 029
+        - '033'
+        - 039
+        - '043'
+        - '047'
+        - '053'
+        above_population: 5000
+        exclude_places:
+        - Redmond city
+        - Florence city
+        - Cottage Grove city
+        - Junction City city
+        - Creswell city
+        - Veneta city
+        - Lebanon city
+        - Sweet Home city
+        - Woodburn city
+        - Silverton city
+        - Stayton city
+        - Dallas city
+        - Monmouth city
+        - Independence city
+        unincorporated: cdp
+        cdp_min_population: 5000
+      basis: 'Approximate. ACS 2020-2024: 219,309 detached homes in the 14 cities of more than 5,000 people inside
+        the Albany, Bend, Corvallis, Eugene-Springfield, Grants Pass (Middle Rogue), Medford (Rogue Valley) and Salem-Keizer
+        metropolitan planning areas + 18,470 in census-designated places of 5,000 or more in those counties = 20.4%
+        of 1,164,457. The counties (Benton, Deschutes, Jackson, Josephine, Lane, Linn, Marion, Polk) stand in for
+        the planning areas, less the named cities of more than 5,000 that lie outside them; census-designated places
+        of 5,000 or more stand in for urban county areas of 5,000 or more. Measured against all detached homes as
+        the method sets; measured against homes near rail stops, nearly all in the Portland area, the share would
+        be close to zero.'
+    current_strength: 0.0
+    strength_method: quantified
+    strength_arithmetic: 'Quantified because the transit estimate counts homes near rail and ferry stops, which the
+      law''s places hold in a different share than they hold of the state''s detached homes. Weights: each county''s
+      tod benchmark before current law (middle, homes added; web/public/results/OR.json, components.by_county): Multnomah
+      County 68.2, Washington County 16.3, Clackamas County 5.3, Baker County 0.0, of 89.8 in 36 counties. Feature
+      share 1.0000 (equal features, density from its date). Share each county''s benchmark the law reaches: its detached
+      homes in the places of coverage.rule. Sum of weight x share / total weight = 0.0000, stored 0.00.'
+    strength_rationale: State rules require climate-friendly areas, with heights of at least 50 to 85 feet and no
+      density cap, in seven metropolitan areas outside Portland, and remove parking near rail stops and frequent transit.
+      All three benchmark features are in law there. But the transit estimate counts homes near rail and ferry stops,
+      and nearly all of Oregon's are in the Portland area, which the density rules do not reach. Measured on those
+      homes, none of the benchmark is in law, and all of it would be newly affected.
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'New entry 2026-12-12 (6m, G1). Administrative rules with force of law (OAR chapter 660, division 12, current
+      OARD text; parking and climate-friendly rules last amended LCDD 9-2023; only 660-012-0065 amended since). Features:
+      tod_density supported is a reviewer call, like Massachusetts 40A section 3A: the rule requires zoning (not a
+      plan) with stated heights and no density cap in areas that must be transit-served, but chooses no stations and
+      excludes the Portland Metropolitan Area (660-012-0310(1)(a)). If a reviewer reads it as differs, the strength
+      is 0. tod_geography supported on 660-012-0440 (3/4 mile of rail stops, 1/2 mile of frequent transit corridors;
+      walking or straight-line distance), which serves the parking rule rather than the density rule; a reviewer may
+      prefer differs (strength 0.14). tod_parking supported (660-012-0440, 660-012-0435). The law counts bus corridors;
+      the engine counts rail and ferry stops only. Coverage to settle: one coverage per entry, set by the gate''s
+      places (climate-friendly areas); the parking features reach all eight metropolitan areas (0.5339). Engine caveat:
+      the strength is applied statewide, so it would trim the Portland area''s rail-stop increment although the density
+      rule does not apply there; the exposed-stock denominator (homes near rail stops) would give close to 0. Alternative
+      dates under 660-012-0012(3) were approved for some cities (not listed here). OAR quotes found by the project
+      checker on the OARD page. Settled 2026-12-13 by the 6m session: quantified on the reform''s own benchmark by
+      county, with the planning window''s agreement (strength_arithmetic); any ''to settle'' above is resolved there.'
+  parking:
+    record:
+      law: OAR 660-012-0400 to 660-012-0450 (parking management in metropolitan areas), adopted by the Land Conservation
+        and Development Commission in 2022 and amended in 2023
+      summary: In Oregon's eight metropolitan areas, cities and urban counties that keep parking minimums may require
+        no more than one space per home in buildings with more than one home, none for homes under 750 square feet
+        or affordable housing, and none within half a mile of frequent transit or three-quarters of a mile of rail
+        stops.
+      quote: Cities and counties may not require more than one parking space per unit in residential developments
+        with more than one dwelling unit on a single legally-established property.
+      url: https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=3062
+      accessed: '2026-12-12'
+      in_effect: The transit and building-type rules apply to applications filed after December 31, 2022; the rest
+        was due June 30, 2023, and a city or county that missed that date may not enforce parking minimums at all.
+    features:
+    - id: parking_minimum
+      challenge_requirement: Reduce or remove parking minimums for new residential development.
+      observed_position: In the metropolitan areas, minimums are capped at one space per home for buildings of two
+        or more homes and removed for homes under 750 square feet, affordable housing, and lots near frequent transit
+        or rail stops. Cities may instead remove all minimums, and cities of more than 100,000 people must either
+        remove them or price some on-street parking.
+      status: supported_with_limits
+      sources:
+      - title: Oregon Administrative Rules 660-012-0430
+        url: https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=3062
+        locator: 660-012-0430(2)
+        quote: Cities and counties may not require more than one parking space per unit in residential developments
+          with more than one dwelling unit on a single legally-established property.
+        accessed: '2026-12-12'
+      - title: Oregon Administrative Rules 660-012-0430
+        url: https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=3062
+        locator: 660-012-0430(3)(d)
+        quote: Residential units smaller than 750 square feet;
+        accessed: '2026-12-12'
+      - title: Oregon Administrative Rules 660-012-0400
+        url: https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=3062
+        locator: 660-012-0400(1)
+        quote: 'OAR 660-012-0400 through OAR 660-012-0450 apply to:'
+        accessed: '2026-12-12'
+      - title: Oregon Administrative Rules 660-012-0012
+        url: https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=3062
+        locator: 660-012-0012(4)(f)
+        quote: If a city or county has not done so, it may not enforce parking mandates after that date.
+        accessed: '2026-12-12'
+      limitations:
+      - Applies only in the metropolitan areas of Albany, Bend, Corvallis, Eugene-Springfield, Grants Pass, Medford,
+        Portland and Salem-Keizer, in their cities and in urban county areas of 5,000 people or more.
+      - Away from frequent transit, one space per home may still be required for most apartments.
+    - id: parking_provision
+      challenge_requirement: State how much parking developers provide without a mandate.
+      observed_position: The rules do not address how much parking builders provide; the estimate's assumption about
+        the share of parking still built covers this.
+      status: unknown
+      sources:
+      - title: Oregon Administrative Rules 660-012-0420
+        url: https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=3062
+        locator: 660-012-0420(1)
+        quote: Cities and counties that adopt land use regulations that do not include parking mandates are exempt
+          from OAR 660-012-0425 through OAR 660-012-0450.
+        accessed: '2026-12-12'
+      limitations: []
+    coverage:
+      share: 0.5339
+      rule:
+        counties:
+        - '003'
+        - '005'
+        - '017'
+        - 029
+        - '033'
+        - 039
+        - '043'
+        - '047'
+        - '051'
+        - '053'
+        - '067'
+        places: all
+        exclude_places:
+        - Canby city
+        - Sandy city
+        - Molalla city
+        - Estacada city
+        - Barlow city
+        - Redmond city
+        - Sisters city
+        - La Pine city
+        - Shady Cove city
+        - Butte Falls town
+        - Cave Junction city
+        - Florence city
+        - Cottage Grove city
+        - Junction City city
+        - Creswell city
+        - Veneta city
+        - Oakridge city
+        - Dunes City city
+        - Lowell city
+        - Westfir city
+        - Lebanon city
+        - Sweet Home city
+        - Harrisburg city
+        - Brownsville city
+        - Mill City city
+        - Lyons city
+        - Halsey city
+        - Scio city
+        - Sodaville city
+        - Waterloo town
+        - Gates city
+        - Idanha city
+        - Woodburn city
+        - Silverton city
+        - Stayton city
+        - Aumsville city
+        - Sublimity city
+        - Hubbard city
+        - Mount Angel city
+        - Gervais city
+        - Aurora city
+        - Donald city
+        - Detroit city
+        - St. Paul city
+        - Scotts Mills city
+        - Dallas city
+        - Monmouth city
+        - Independence city
+        - Falls City city
+        - Willamina city
+        - Monroe city
+        - North Plains city
+        - Banks city
+        - Gaston city
+        unincorporated: cdp
+        cdp_min_population: 5000
+      basis: 'Approximate. ACS 2020-2024: 540,937 detached homes in the cities of the eight metropolitan planning
+        areas + 80,717 in census-designated places of 5,000 people or more in those counties = 53.4% of 1,164,457.
+        The eleven counties (Benton, Clackamas, Deschutes, Jackson, Josephine, Lane, Linn, Marion, Multnomah, Polk,
+        Washington) stand in for the planning areas, less the 54 named cities that lie outside them; census-designated
+        places of 5,000 or more stand in for urban county areas of 5,000 or more inside an urban growth boundary (some
+        rural ones, such as Deschutes River Woods, are over-counted).'
+    current_strength: 0.37
+    strength_method: quantified
+    strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
+      and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
+      Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/OR.json, components.by_county):
+      Multnomah County 119.7, Marion County 116.0, Lane County 110.9, Deschutes County 90.3, of 614.5 in 36 counties.
+      Share each county''s benchmark the law removes: within the places of coverage.rule (each county''s share of
+      its detached homes in them); no minimums for the county''s homes in buildings of 5 or more units in block groups
+      within 0.5 mile of a rail, streetcar or ferry stop; then a cap of 1 spaces per home on the rest, removing 1
+      - cap / the engine''s required spaces (results factors.required_spaces). Sum of weight x share / total weight
+      = 0.3713, stored 0.37.'
+    strength_rationale: In Oregon's eight metropolitan areas, state rules since 2023 cap parking at one space per
+      home for buildings of two or more homes, and remove it near rail stops and frequent transit and for small and
+      affordable homes. The parking estimate assumes about 1.6 to 2 spaces per home there. Counting the rail-stop
+      removal and the one-space cap in the metropolitan areas, which hold two thirds of the parking benchmark, 0.37
+      of the benchmark is in law and 0.63 newly affected. The removals near frequent bus routes and for small and
+      affordable homes are not counted, so the share in law is higher than shown.
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'New entry 2026-12-12 (6m, G1). Climate-Friendly and Equitable Communities rules (OAR 660-012-0400 to -0450;
+      LCDD 3-2022, amended LCDD 9-2023; no later amendment on OARD 2026-12-12). A city may instead remove all mandates
+      (0420) or choose a fair parking or reduced regulation package (0445, which can cap multi-unit housing at 1/2
+      space per unit). Quantified strength proposed: the 1-space cap removes 1 - 1/spaces of each metropolitan county''s
+      benchmark, and the transit, small-unit and affordable-housing exemptions remove more; the 6m session settles
+      the arithmetic and whether the transit removal needs its own coverage. Considered and not counted: Oregon Laws
+      2024, chapter 110, section 38 (mandatory adjustments, which make cities grant a requested adjustment to parking
+      minimums for qualifying housing inside urban growth boundaries, repealed January 2, 2032): an applicant-by-applicant
+      adjustment, not a statewide cap; ORS 197A.425 (no added ADU parking) and OAR 660-046 middle housing parking
+      caps (two to four units); ORS 197A.445(6)(d) (commercial conversions). OAR quotes found by the project checker
+      on the OARD page. Settled 2026-12-13 by the 6m session: quantified on the reform''s own benchmark by county,
+      with the planning window''s agreement (strength_arithmetic); any ''to settle'' above is resolved there.'
+  fees:
+    record:
+      law: "ORS 223.297 to 223.316 (system development charges)"
+      summary: "Oregon law sets how cities, counties and districts compute and spend system development charges; it does not cut them for new homes generally."
+      quote: "is to provide a uniform framework for the imposition of system development charges by local governments"
+      url: https://www.oregonlegislature.gov/bills_laws/ors/ors223.html
+      accessed: "2026-12-12"
+      in_effect: "In force; no general fee reduction enacted (checked through the 2026 session)."
+    features:
+      - id: fees_level
+        challenge_requirement: "Assume total fees of $50,000 per home for the challenge comparison."
+        observed_position: "State law does not set a fee level; charges are set by each city, county or district under the statute's method rules and are not measured here."
+        status: unknown
+        sources:
+          - {title: "Oregon Revised Statutes 223.304", url: "https://www.oregonlegislature.gov/bills_laws/ors/ors223.html", locator: "223.304(2)(b)", quote: "Be calculated to obtain the cost of capital improvements for the projected need for available system capacity for future users.", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_cut
+        challenge_requirement: "Reduce total fees by 50%."
+        observed_position: "No statute cuts system development charges or permit fees on new homes. The narrow limits are a bar on charges for home fire sprinklers, a limit on charges when commercial buildings become homes, and a duty for cities adopting middle housing rules to consider waiving or deferring charges."
+        status: differs
+        sources:
+          - {title: "Oregon Revised Statutes 223.301", url: "https://www.oregonlegislature.gov/bills_laws/ors/ors223.html", locator: "223.301(5)", quote: "may not impose or increase a system development charge for", accessed: "2026-12-12"}
+          - {title: "Oregon Laws 2019, chapter 639, section 3, as amended (note after ORS 197A.420)", url: "https://www.oregonlegislature.gov/bills_laws/ors/ors197A.html", locator: "section 3(4)(a)", quote: "Waiving or deferring system development charges", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_categories
+        challenge_requirement: "Cover planning, environmental review, building, and impact fees."
+        observed_position: "The statute governs system development charges, which pay for water, sewer, drainage, transportation and parks; planning, environmental review and building permit fees are not addressed."
+        status: differs
+        sources:
+          - {title: "Oregon Revised Statutes 223.299", url: "https://www.oregonlegislature.gov/bills_laws/ors/ors223.html", locator: "223.299(4)(a)", quote: "assessed or collected at the time of increased usage of a capital improvement or issuance of a development permit, building permit or connection to the capital improvement", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Oregon regulates how system development charges are set and spent but has not cut them, so
+      none of the 50% fee cut is in law and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m, G1); zero by the gate rule. ORS 223.297 to 223.316 not amended in the 2026 session (2026 A&R table); 223.299 amended by 2025 c.476 (definition) and 223.301 by 2025 c.83 (fire sprinklers). Considered and not counted: ORS 197A.445(6)(c) (charges on commercial-to-residential conversions), 2026 c.79 (S.B. 1521, local affordable housing requirements, which list fee waivers as an incentive) and 2026 c.108 (H.B. 4037, funding programs that may pay system development charges for eligible affordable projects): affordable-only or conversion-only."

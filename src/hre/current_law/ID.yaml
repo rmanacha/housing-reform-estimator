@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: checked against the official text on 2026-12-12; open calls are in the group notes.
 
 state: ID
 scenarios:
@@ -131,3 +132,74 @@ scenarios:
       basis: 'ACS 2020-2024: 313,591 detached homes in 25 covered places = 53.4% of 586,652. Cities of more than
         10,000 people; counties are not named. The statute does not say which count; the ACS is used here, and Middleton
         and Rathdrum, just over 10,000 in the ACS, may be under it in the 2020 Census.'
+
+  missing_middle:
+    record:
+      law: "No statewide middle-housing law found."
+      summary: "The team searched the Idaho Statutes and the 2019 to 2026 session laws on 2026-12-12 for a state rule that lets lots zoned for one house hold two or more homes, and found none."
+      url: https://legislature.idaho.gov/statutesrules/idstat/
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search: Idaho Code title 67 chapter 65 (Local Land Use Planning Act) table of sections read 2026-12-12 (newest sections 67-6539 short-term rentals, 67-6540 telecommunications, 67-6541 ADUs, 67-6542 starter home subdivisions); 2026 bill pages on legislature.idaho.gov; news searches ('Idaho 2026 duplex law'; Reason, Spokesman-Review, Sightline coverage of the 2026 package). Died: 2026 S.1353 (twin homes and duplexes wherever a house is allowed) passed the Senate 23-12 on March 20, 2026 and was referred to House Business with no further action; 2026 S.1280 (same subject) was never heard. Considered and not counted: S.1352 (2026, Session Law chapter 264, Idaho Code 67-6542), smaller lots for detached starter homes in subdivisions of four acres or more in cities over 10,000, one home per lot; H.0800 (2026, chapter 171), manufactured homes, including a manufactured duplex on land zoned for multifamily; Idaho Code 67-6541 (ADUs, counted in the ADU entry)."
+
+  tod:
+    record:
+      law: "No statewide transit-area density law found."
+      summary: "The team searched the Idaho Statutes and the 2019 to 2026 session laws on 2026-12-12 for a state rule that raises allowed height or density near train or bus stations, and found none."
+      url: https://legislature.idaho.gov/statutesrules/idstat/
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Same code and bill search as missing middle; Idaho Code 67-6541(2)(b) mentions transit only as a reason cities may require ADU parking. No tracker lists Idaho."
+
+  parking:
+    record:
+      law: "No statewide parking-reform law found."
+      summary: "The team searched the Idaho Statutes and the 2019 to 2026 session laws on 2026-12-12 for a state rule that lowers or removes the parking cities and counties require for new homes, and found none."
+      url: https://legislature.idaho.gov/statutesrules/idstat/
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Same search. The Parking Reform Network state legislation map (revised February 11, 2026) does not list Idaho. Considered and not counted: Idaho Code 67-6541(2)(b) (no ADU parking unless near transit, jobs or shops; ADUs only) and 67-6539 (no added parking for short-term rentals)."
+
+  fees:
+    record:
+      law: "Idaho Code 67-8201 to 67-8216 (Idaho Development Impact Fee Act)"
+      summary: "Idaho law sets how local governments compute development impact fees and caps each at a proportionate share of system costs; it does not cut them."
+      quote: "A development impact fee shall not exceed a proportionate share of the cost of system improvements determined in accordance with section 67-8207"
+      url: https://legislature.idaho.gov/statutesrules/idstat/title67/t67ch82/sect67-8204/
+      accessed: "2026-12-12"
+      in_effect: "In force since 1992; no fee reduction enacted (checked through the 2026 session)."
+    features:
+      - id: fees_level
+        challenge_requirement: "Assume total fees of $50,000 per home for the challenge comparison."
+        observed_position: "State law does not set a fee level; each local government sets its fees by ordinance under the act, and they are not measured here."
+        status: unknown
+        sources:
+          - {title: "Idaho Code 67-8204", url: "https://legislature.idaho.gov/statutesrules/idstat/title67/t67ch82/sect67-8204/", locator: "opening paragraph", quote: "Governmental entities which comply with the requirements of this chapter may impose by ordinance development impact fees as a condition of development approval on all developments.", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_cut
+        challenge_requirement: "Reduce total fees by 50%."
+        observed_position: "No statute cuts development impact fees; the act caps each fee at a proportionate share of system costs and lets a local government exempt affordable housing if other revenue covers the cost."
+        status: differs
+        sources:
+          - {title: "Idaho Code 67-8204", url: "https://legislature.idaho.gov/statutesrules/idstat/title67/t67ch82/sect67-8204/", locator: "subsection (1)", quote: "A development impact fee shall not exceed a proportionate share of the cost of system improvements determined in accordance with section 67-8207", accessed: "2026-12-12"}
+          - {title: "Idaho Code 67-8204", url: "https://legislature.idaho.gov/statutesrules/idstat/title67/t67ch82/sect67-8204/", locator: "subsection (10)", quote: "may exempt all or part of a particular development project from development impact fees provided that such project is determined to create affordable housing", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_categories
+        challenge_requirement: "Cover planning, environmental review, building, and impact fees."
+        observed_position: "The act governs development impact fees for public facilities; planning, environmental review and building permit fees are not addressed."
+        status: differs
+        sources:
+          - {title: "Idaho Code 67-8202", url: "https://legislature.idaho.gov/statutesrules/idstat/title67/t67ch82/sect67-8202/", locator: "subsection (4)", quote: "Ensure that those who benefit from new growth and development are required to pay no more than their proportionate share of the cost of public facilities needed to serve new growth and development", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Idaho regulates how development impact fees are set but has not cut them, so none of the 50%
+      fee cut is in law and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m, G1); zero by the gate rule. Idaho Development Impact Fee Act (1992 c 282). The affordable-housing exemption is optional and funded from other revenue. ADU fee limits, if any, are in the ADU statute and not counted here."

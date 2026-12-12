@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: checked against the official text on 2026-12-12; open calls are in the group notes.
 
 state: WA
 scenarios:
@@ -187,3 +188,484 @@ scenarios:
         a lower bound). Benton, Chelan, Douglas, Franklin, Kittitas, Spokane, Walla Walla and Yakima are reached
         from December 31, 2026, and Columbia, Garfield, Grant, Pacific, Pend Oreille and Stevens from June 30, 2027;
         their homes count for the share of 2026-2030 the law is in force there.'
+
+  missing_middle:
+    record:
+      law: RCW 36.70A.635 (minimum residential density), enacted by E2SHB 1110 (2023, chapter 332) and amended in
+        2024 (chapter 152) and 2025 (chapters 148 and 301); model ordinance under RCW 36.70A.636
+      summary: Cities that plan under the Growth Management Act with 25,000 people or more, and smaller cities in
+        the urban area of the largest city of a county of more than 275,000, must allow at least two homes per lot
+        (four in cities of 75,000 or more) on all lots zoned mainly for homes, and more near major transit stops or
+        with affordable units.
+      quote: The development of at least two units per lot on all lots zoned predominantly for residential use, unless
+        zoning permitting higher densities or intensities applies
+      url: https://app.leg.wa.gov/RCW/default.aspx?cite=36.70A.635
+      accessed: '2026-12-12'
+      in_effect: 'Each city must comply at its periodic plan update: cities in King, Kitsap, Pierce and Snohomish
+        counties by December 31, 2024; Clallam, Clark, Island, Jefferson, Lewis, Mason, San Juan, Skagit, Thurston
+        and Whatcom by December 31, 2025; Benton, Chelan, Douglas, Franklin, Kittitas, Spokane, Walla Walla and Yakima
+        by December 31, 2026; Columbia, Garfield, Grant, Pacific, Pend Oreille and Stevens by June 30, 2027. Where
+        a city has not acted, the state''s model ordinance applies.'
+    features:
+    - id: mm_parcels
+      challenge_requirement: Apply the reform to parcels currently limited to single-family use.
+      observed_position: 'Covered cities must allow more than one home on all lots zoned mainly for homes: cities
+        of 25,000 or more that plan under the Growth Management Act, and smaller cities in the contiguous urban growth
+        area of the largest city of a county of more than 275,000 people.'
+      status: supported_with_limits
+      sources:
+      - title: Revised Code of Washington 36.70A.635
+        url: https://app.leg.wa.gov/RCW/default.aspx?cite=36.70A.635
+        locator: subsection (1)(a)(i)
+        quote: The development of at least two units per lot on all lots zoned predominantly for residential use,
+          unless zoning permitting higher densities or intensities applies
+        accessed: '2026-12-12'
+      - title: Revised Code of Washington 36.70A.635
+        url: https://app.leg.wa.gov/RCW/default.aspx?cite=36.70A.635
+        locator: subsection (1)(c)
+        quote: For cities with a population of less than 25,000, that are within a contiguous urban growth area with
+          the largest city in a county with a population of more than 275,000
+        accessed: '2026-12-12'
+      - title: Revised Code of Washington 36.70A.636
+        url: https://app.leg.wa.gov/RCW/default.aspx?cite=36.70A.636
+        locator: subsection (2)(b)
+        quote: the model ordinance supersedes, preempts, and invalidates local development regulations until the city
+          takes all actions necessary to implement RCW 36.70A.635
+        accessed: '2026-12-12'
+      limitations:
+      - 'Only cities are covered: those of 25,000 or more in the 28 counties that fully plan under the Growth Management
+        Act, and the smaller cities next to the largest city''s urban area in counties of more than 275,000. County
+        land and other small cities are not.'
+      - A city may apply the rule to 75% of its lots zoned for houses instead of all of them; lots with critical areas,
+        some drinking water watersheds and land near Seattle-Tacoma airport can be excluded.
+    - id: mm_units
+      challenge_requirement: Allow two to six homes on each affected parcel.
+      observed_position: At least two homes per lot in cities of 25,000 to 75,000 and the covered smaller cities,
+        and four in cities of 75,000 or more; four (six in the larger cities) within a quarter mile of a major transit
+        stop or where one (two) units are affordable for 50 years. Cities must allow six of the nine middle housing
+        types.
+      status: supported_with_limits
+      sources:
+      - title: Revised Code of Washington 36.70A.635
+        url: https://app.leg.wa.gov/RCW/default.aspx?cite=36.70A.635
+        locator: subsection (1)(a)(ii)
+        quote: The development of at least four units per lot on all lots zoned predominantly for residential use,
+          unless zoning permitting higher densities or intensities applies, within one-quarter mile walking distance
+          of a major transit stop
+        accessed: '2026-12-12'
+      - title: Revised Code of Washington 36.70A.635
+        url: https://app.leg.wa.gov/RCW/default.aspx?cite=36.70A.635
+        locator: subsection (5)
+        quote: must allow at least six of the nine types of middle housing to achieve the unit density required in
+          subsection (1) of this section
+        accessed: '2026-12-12'
+      limitations:
+      - Two homes per lot in cities under 75,000 away from major transit stops unless a unit is affordable; four in
+        larger cities, and six only near major transit stops or with affordable units.
+    - id: mm_height
+      challenge_requirement: Allow buildings of up to three stories.
+      observed_position: The law sets no height. Middle housing may be held to the same rules as a detached house
+        in the zone, so a two-story limit for houses applies to it too.
+      status: differs
+      sources:
+      - title: Revised Code of Washington 36.70A.635
+        url: https://app.leg.wa.gov/RCW/default.aspx?cite=36.70A.635
+        locator: subsection (6)(b)
+        quote: shall not require through development regulations any standards for middle housing that are more restrictive
+          than those required for detached single-family residences
+        accessed: '2026-12-12'
+      limitations: []
+    - id: mm_envelope
+      challenge_requirement: The model may assume setbacks and lot coverage do not prevent two to six homes.
+      observed_position: Cities may not hold middle housing to stricter standards than a detached house, but may apply
+        the house's setbacks, lot coverage and tree rules; they need not allow lots below 1,000 square feet after
+        a split.
+      status: supported_with_limits
+      sources:
+      - title: Revised Code of Washington 36.70A.635
+        url: https://app.leg.wa.gov/RCW/default.aspx?cite=36.70A.635
+        locator: subsection (6)(b)
+        quote: but may apply any objective development regulations that are required for detached single-family residences,
+          including, but not limited to, set-back, lot coverage, stormwater, clearing, and tree canopy and retention
+          requirements
+        accessed: '2026-12-12'
+      limitations:
+      - The homes must fit within the setbacks and lot coverage allowed for a detached house; there is no floor area
+        minimum.
+    coverage:
+      share: 0.4023
+      rule:
+        counties:
+        - '005'
+        - '007'
+        - 009
+        - '011'
+        - '013'
+        - '017'
+        - '021'
+        - '023'
+        - '025'
+        - 029
+        - '031'
+        - '033'
+        - '035'
+        - '037'
+        - '041'
+        - '045'
+        - 049
+        - '051'
+        - '053'
+        - '055'
+        - '057'
+        - '061'
+        - '063'
+        - '065'
+        - '067'
+        - '071'
+        - '073'
+        - '077'
+        min_population: 25000
+        unincorporated: none
+        county_in_effect_from:
+          '005': '2026-12-31'
+          '007': '2026-12-31'
+          '017': '2026-12-31'
+          '021': '2026-12-31'
+          '037': '2026-12-31'
+          '063': '2026-12-31'
+          '071': '2026-12-31'
+          '077': '2026-12-31'
+          '013': '2027-06-30'
+          '023': '2027-06-30'
+          '025': '2027-06-30'
+          049: '2027-06-30'
+          '051': '2027-06-30'
+          '065': '2027-06-30'
+      basis: 'Cities of 25,000 or more in the 28 counties that fully plan under the Growth Management Act, the 14
+        later counties counted from their dates. Leaves out the smaller cities in the contiguous urban growth area
+        of the largest city of King, Pierce, Snohomish, Spokane and Clark counties (about 84,000 more detached homes),
+        so it under-counts. ACS 2020-2024: 823,644 detached homes in 45 covered places = 40.2% of 2,047,311. The strength
+        is measured on the reform''s own benchmark county by county (strength_arithmetic).'
+    current_strength: 0.35
+    strength_method: quantified
+    strength_arithmetic: 'Quantified because the middle-housing estimate counts detached homes in central metropolitan
+      counties, and measured there the law''s reach changes the rounded strength (current_law.md, coverage, the exposed-stock
+      clause). Weights: each county''s missing middle benchmark before current law (middle, net permits; web/public/results/WA.json,
+      components.by_county): King County 3,080.5, Pierce County 1,479.9, Snohomish County 1,300.2, Spokane County
+      926.0, of 10,726.2 in 39 counties. Feature share 0.7500. Share each county''s benchmark the law reaches: its
+      detached homes in the places of coverage.rule (with any county''s later date). Sum of weight x share / total
+      weight = 0.3516, stored 0.35.'
+    strength_rationale: Washington requires cities of 25,000 or more in counties that plan under the Growth Management
+      Act to allow two to four homes per lot, more near major transit stops, under rules no stricter than for a house;
+      three stories are not required. Three of the four benchmark features are in law. Counting those cities, with
+      compliance dates from 2024 to mid-2027, the law reaches 47% of the middle-housing benchmark county by county,
+      so 0.75 × 0.47 = 0.35 of the benchmark is in law and 0.65 newly affected. Smaller cities next to the largest
+      city in five counties are also covered and are not counted, so the share in law is a little higher.
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'New entry 2026-12-12 (6m, G1). Features: mm_parcels supported (RCW 36.70A.635(1)); mm_units supported
+      with a maximum of two in cities under 75,000 (reviewer call); mm_height differs (no height rule; (6)(b) lets
+      cities apply house standards); mm_envelope supported on ''no more restrictive than detached single-family''
+      in (6)(b), with no floor area floor (reviewer call: unknown would give 0.22). Compliance dates: (11)(a) ''on
+      the latter of'' the next periodic update (RCW 36.70A.130(5): December 31, 2024 / 2025 / 2026, June 30, 2027)
+      or 12 months after a progress report for cities crossing a threshold; the model ordinance applies directly after
+      that (36.70A.636(2)(b)). Coverage to settle: the contiguous-urban-growth-area small cities have no coverage
+      key; my list (King: Covington, Kenmore, Lake Forest Park, Newcastle, Tukwila, Woodinville, Normandy Park, Pacific,
+      Clyde Hill, Medina, Algona, Yarrow Point, Milton, Hunts Point, Beaux Arts Village; Pierce: Bonney Lake, Edgewood,
+      DuPont, Sumner, Fircrest, Steilacoom, Fife, Milton, Ruston; Snohomish: Mukilteo, Mountlake Terrace, Mill Creek,
+      Brier, Woodway; Spokane: Liberty Lake, Airway Heights, Millwood; Clark: Washougal) is a judgment from county
+      urban growth area maps I did not open; Kitsap (near 275,000) and Thurston were left out. 2025 c 301 (lot splitting)
+      and 2025 c 148 amended the section; no 2026 amendment (RCW page, history note). Considered: 2026 H.B. 2269 (county
+      middle housing in rural areas), a county option, not counted. Settled 2026-12-13 by the 6m session: quantified
+      on the reform''s own benchmark by county, with the planning window''s agreement (strength_arithmetic); any ''to
+      settle'' above is resolved there.'
+  tod:
+    record:
+      law: RCW 36.70A.840 and 36.70A.842 (transit-oriented development), enacted by 3SHB 1491 (2025, chapter 267);
+        station areas defined in RCW 36.70A.030
+      summary: Cities that plan under the Growth Management Act must allow homes and mixed-use buildings at an average
+        floor area ratio of at least 3.5 within half a mile of light rail and commuter rail stations and 2.5 within
+        a quarter mile of bus rapid transit stops, with no density cap, and may not require parking there.
+      quote: Cities planning under RCW 36.70A.040 must allow new residential and mixed-use development within any
+        station area at the transit-oriented development density of
+      url: https://app.leg.wa.gov/RCW/default.aspx?cite=36.70A.840
+      accessed: '2026-12-12'
+      in_effect: 'Parking rule in force since July 27, 2025. Density rule: by December 31, 2029 in King, Kitsap, Pierce
+        and Snohomish counties, where the rail stations are; elsewhere six months after each city''s 2025, 2026 or
+        2027 plan update. Where a city has not acted by then, the state''s model ordinance, due June 30, 2027, applies.'
+    features:
+    - id: tod_density
+      challenge_requirement: Increase permitted building height, floor area ratio, or both near major transit stops.
+      observed_position: Cities must allow new homes and mixed-use buildings in station areas at an average floor
+        area ratio of at least 3.5 near rail stations and 2.5 near bus rapid transit stops (1.5 more for fully affordable
+        buildings), may not cap density by units per acre, and may not bar apartments where other homes are allowed.
+      status: supported_with_limits
+      in_effect_from: '2029-12-31'
+      sources:
+      - title: Revised Code of Washington 36.70A.840
+        url: https://app.leg.wa.gov/RCW/default.aspx?cite=36.70A.840
+        locator: subsection (2)(a)(i)
+        quote: At least 3.5 floor area ratio, on average, within a rail station area
+        accessed: '2026-12-12'
+      - title: Revised Code of Washington 36.70A.840
+        url: https://app.leg.wa.gov/RCW/default.aspx?cite=36.70A.840
+        locator: subsection (2)(c)(ii)
+        quote: A maximum residential density, measured in residential units per acre or other metric of land area
+          within a station area.
+        accessed: '2026-12-12'
+      - title: Revised Code of Washington 36.70A.840
+        url: https://app.leg.wa.gov/RCW/default.aspx?cite=36.70A.840
+        locator: subsection (15)(a)
+        quote: must comply with the requirements of this section by the earlier of December 31, 2029, or its first
+          implementation progress report due after December 31, 2024
+        accessed: '2026-12-12'
+      limitations:
+      - In King, Kitsap, Pierce and Snohomish counties, where the rail stations are, cities have until December 31,
+        2029.
+      - New buildings must keep 10% of homes affordable (or 20% for workforce housing) for 50 years unless a local
+        program applies; cities may set lower ratios in parts of a station area if the average holds, may exempt critical
+        areas, historic districts and tsunami zones, and may get five-year extensions where displacement risk is high.
+    - id: tod_geography
+      challenge_requirement: Define major transit stops and justify the distance threshold.
+      observed_position: A rail station area is the lots within half a mile walking distance of a light rail station,
+        a commuter rail stop in a city of more than 15,000 people or a streetcar stop west of the Cascades; a bus
+        station area is the lots within a quarter mile of a bus rapid transit stop.
+      status: supported_with_limits
+      sources:
+      - title: Revised Code of Washington 36.70A.030
+        url: https://app.leg.wa.gov/RCW/default.aspx?cite=36.70A.030
+        locator: definition of rail station area
+        quote: Fully or partially within one-half mile walking distance of an entrance to a train station with a stop
+          on a light rail system, a commuter rail stop in a city with a population greater than 15,000, or a stop
+          on a rail trolley operated west of the crest of the Cascade mountains
+        accessed: '2026-12-12'
+      limitations:
+      - Bus rapid transit stops count, which the estimate does not.
+    - id: tod_parking
+      challenge_requirement: The model may assume parking requirements near transit are reduced or removed.
+      observed_position: Cities may not require off-street parking for homes or mixed-use buildings in station areas.
+      status: supported_with_limits
+      sources:
+      - title: Revised Code of Washington 36.70A.842
+        url: https://app.leg.wa.gov/RCW/default.aspx?cite=36.70A.842
+        locator: subsection (1)
+        quote: may not require off-street automobile parking as a condition of permitting residential or mixed-use
+          development within a station area
+        accessed: '2026-12-12'
+      limitations:
+      - A city can keep its parking rules where a state-certified safety study shows they are needed, and within a
+        mile of Seattle-Tacoma airport.
+    coverage:
+      share: 0.5635
+      rule:
+        counties:
+        - '005'
+        - '007'
+        - 009
+        - '011'
+        - '013'
+        - '017'
+        - '021'
+        - '023'
+        - '025'
+        - 029
+        - '031'
+        - '033'
+        - '035'
+        - '037'
+        - '041'
+        - '045'
+        - 049
+        - '051'
+        - '053'
+        - '055'
+        - '057'
+        - '061'
+        - '063'
+        - '065'
+        - '067'
+        - '071'
+        - '073'
+        - '077'
+        places: all
+        unincorporated: none
+      basis: 'ACS 2020-2024: 1,153,751 detached homes in the 285 incorporated places of the 28 counties that fully
+        plan under the Growth Management Act = 56.4% of 2,047,311. The law binds cities only. Measured against all
+        detached homes, as the method sets; nearly all of the state''s rail stations are in these cities, so against
+        homes near rail stations the share would be close to 100%.'
+    current_strength: 0.59
+    strength_method: quantified
+    strength_arithmetic: 'Quantified because the transit estimate counts homes near rail and ferry stops, which the
+      law''s places hold in a different share than they hold of the state''s detached homes. Weights: each county''s
+      tod benchmark before current law (middle, homes added; web/public/results/WA.json, components.by_county): King
+      County 105.1, Pierce County 9.4, Snohomish County 4.8, Kitsap County 1.7, of 122.2 in 39 counties. Feature share
+      0.7335 (equal features, density from its date). Share each county''s benchmark the law reaches: its detached
+      homes in the places of coverage.rule. Sum of weight x share / total weight = 0.5912, stored 0.59.'
+    strength_rationale: Washington requires cities with rail stations to allow an average floor area ratio of 3.5
+      in rail station areas from December 31, 2029, in the Puget Sound counties where its rail stations are, and since
+      July 2025 bars parking minimums there. With the density rule in force for the last fifth of 2026 to 2030, the
+      three features give 0.73. The cities these rules bind hold 81% of the homes near rail stops that the transit
+      estimate counts, so 0.73 × 0.81 = 0.59 of the benchmark is in law and 0.41 newly affected.
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'New entry 2026-12-12 (6m, G1). Features: tod_density supported, in_effect_from 2029-12-31 (RCW 36.70A.840(15)(a):
+      King, Kitsap, Pierce, Snohomish cities, where Link, Sounder and the streetcars are; the (b), (c), (d) county
+      groups must comply six months after their 2025, 2026 and 2027 updates, that is June 30, 2026, June 30, 2027
+      and December 31, 2027, but have bus rapid transit only, which the engine does not count); horizon share 0.2004.
+      tod_geography supported (RCW 36.70A.030 rail and bus station areas). tod_parking supported, in force since July
+      27, 2025 (36.70A.842 has no compliance date of its own). Arithmetic: (0.2004 + 1 + 1) / 3 x 0.5635 = 0.4133.
+      Coverage to settle: the method''s denominator (all detached homes) dilutes a law that reaches nearly every rail
+      station; the exposed-stock denominator (homes near rail stops) would give about (0.2004 + 2) / 3 = 0.73. The
+      law counts bus rapid transit stops; the engine counts rail and ferry only. Ferry terminals are not station areas
+      under this law. Settled 2026-12-13 by the 6m session: quantified on the reform''s own benchmark by county, with
+      the planning window''s agreement (strength_arithmetic); any ''to settle'' above is resolved there.'
+  parking:
+    record:
+      law: RCW 35.21.994 (cities), 35A.21.445 (code cities) and 36.01.397 (counties), enacted by ESSB 5184 (2025,
+        chapter 204); RCW 36.70A.842 (no parking in station areas)
+      summary: Cities of more than 30,000 people and counties may require no more than half a parking space per apartment
+        or condominium and one per house, and none for homes under 1,200 square feet, affordable housing or senior
+        housing; cities may require none near rail and bus rapid transit stations.
+      quote: A city may not require more than 0.5 parking space per multifamily dwelling unit or more than one parking
+        space per single-family home.
+      url: https://app.leg.wa.gov/RCW/default.aspx?cite=35.21.994
+      accessed: '2026-12-12'
+      in_effect: Act effective July 27, 2025. Cities and counties of 50,000 people or more must comply by January
+        27, 2027, and those of 30,000 to 50,000 by July 27, 2028. The station-area rule has applied since July 27,
+        2025.
+    features:
+    - id: parking_minimum
+      challenge_requirement: Reduce or remove parking minimums for new residential development.
+      observed_position: In cities of more than 30,000 people and in counties, minimums are capped at half a space
+        per apartment or condominium and removed for homes under 1,200 square feet, affordable housing and senior
+        housing. In rail and bus rapid transit station areas of cities that plan under the Growth Management Act,
+        no parking may be required.
+      status: supported_with_limits
+      in_effect_from: '2027-01-27'
+      sources:
+      - title: Revised Code of Washington 35.21.994
+        url: https://app.leg.wa.gov/RCW/default.aspx?cite=35.21.994
+        locator: subsection (1)
+        quote: A city may not require more than 0.5 parking space per multifamily dwelling unit or more than one parking
+          space per single-family home.
+        accessed: '2026-12-12'
+      - title: Revised Code of Washington 35.21.994
+        url: https://app.leg.wa.gov/RCW/default.aspx?cite=35.21.994
+        locator: subsection (3)(a)
+        quote: Residences under 1,200 square feet;
+        accessed: '2026-12-12'
+      - title: Revised Code of Washington 35.21.994
+        url: https://app.leg.wa.gov/RCW/default.aspx?cite=35.21.994
+        locator: subsections (6)(a) and (11)
+        quote: Cities with a population of 50,000 or greater shall implement the requirements of chapter 204, Laws
+          of 2025 within 18 months of July 27, 2025.
+        accessed: '2026-12-12'
+      - title: Revised Code of Washington 36.01.397
+        url: https://app.leg.wa.gov/RCW/default.aspx?cite=36.01.397
+        locator: subsection (1)
+        quote: A county may not require more than 0.5 parking space per multifamily dwelling unit or more than one
+          parking space per single-family home.
+        accessed: '2026-12-12'
+      limitations:
+      - Cities of 30,000 people or fewer are not covered; cities and counties of 30,000 to 50,000 have until July
+        27, 2028.
+      - A city or county can keep higher minimums where a state-certified safety study shows they are needed, and
+        within a mile of Seattle-Tacoma airport; counties may require parking where roads are below city standards.
+    - id: parking_provision
+      challenge_requirement: State how much parking developers provide without a mandate.
+      observed_position: Not addressed by state law; the estimate's assumption about the share of parking still built
+        covers this.
+      status: unknown
+      sources:
+      - title: Revised Code of Washington 35.21.994
+        url: https://app.leg.wa.gov/RCW/default.aspx?cite=35.21.994
+        locator: subsection (1)
+        quote: A city may not require more than 0.5 parking space per multifamily dwelling unit or more than one parking
+          space per single-family home.
+        accessed: '2026-12-12'
+      limitations: []
+    coverage:
+      share: 0.7947
+      rule:
+        above_population: 30000
+        unincorporated: all
+        county_min_population: 30000
+      basis: 'ACS 2020-2024: 841,117 detached homes in the 40 cities of more than 30,000 people + 785,906 outside
+        incorporated places in counties of 30,000 or more = 79.5% of 2,047,311. Counties under 30,000 are left out
+        because the law gives them no compliance date. The law uses Office of Financial Management estimates; the
+        ACS is used here.'
+    current_strength: 0.5
+    strength_method: quantified
+    strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
+      and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
+      Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/WA.json, components.by_county):
+      King County 360.4, Spokane County 237.7, Pierce County 129.2, Clark County 125.6, of 1,323.2 in 39 counties.
+      Share each county''s benchmark the law removes: within the places of coverage.rule (each county''s share of
+      its detached homes in them); no minimums for the county''s homes in buildings of 5 or more units in block groups
+      within 0.5 mile of a rail, streetcar or ferry stop; then a cap of 0.5 spaces per home on the rest, removing
+      1 - cap / the engine''s required spaces (results factors.required_spaces), in force for 0.7859 of 2026-2030.
+      Sum of weight x share / total weight = 0.5003, stored 0.50.'
+    strength_rationale: Since July 27, 2025, Washington cities that plan under the Growth Management Act may not require
+      parking in rail and bus rapid transit station areas. From January 27, 2027, cities of more than 30,000 people
+      and counties may require at most half a space per apartment. The parking estimate assumes about 1.5 to 2 spaces
+      per home in the metro areas. Counting both rules in the places they bind, which hold 85% of the parking benchmark,
+      0.50 of the benchmark is in law and 0.50 newly affected. Homes under 1,200 square feet need no parking at all;
+      that rule is not counted, so if it reaches apartments the share in law is higher.
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'New entry 2026-12-12 (6m, G1). ESSB 5184 (2025 c 204) sections 2 to 4, codified RCW 35.21.994, 35A.21.445,
+      36.01.397; it repealed RCW 36.70A.620 (the older limits near frequent transit), effective July 27, 2025. Reviewer
+      calls: (1) whether ''residences under 1,200 square feet'' covers apartment units (then nearly every new apartment
+      has no minimum and the quantified strength approaches the full removal); (2) counties under 30,000 (no compliance
+      date) left out of coverage; (3) the 30,000 to 50,000 group''s later date is not weighted (over-count of about
+      0.5 x 0.09 x 0.30 = 0.01). Also in law and counted under transit: RCW 36.70A.842 (no parking in station areas).
+      Considered: RCW 36.70A.817 (2025 c 139, no parking for affordable, passive house, modular and mass timber housing,
+      GMA cities and counties), RCW 36.70A.622 (2024 c 274, parking space rules), RCW 36.70A.635(6)(d) to (f) (middle
+      housing), RCW 36.70A.681 (ADUs). PRN state legislation map lists Washington. Settled 2026-12-13 by the 6m session:
+      quantified on the reform''s own benchmark by county, with the planning window''s agreement (strength_arithmetic);
+      any ''to settle'' above is resolved there.'
+  fees:
+    record:
+      law: "RCW 82.02.050 to 82.02.090 (impact fees under the Growth Management Act), as amended by 3SHB 1491 (2025, chapter 267)"
+      summary: "Washington law limits impact fees to a proportionate share of new facilities and requires lower fees for smaller homes; the only required cut is half the fees for station-area projects that use the affordable multifamily tax exemption."
+      quote: "Shall not exceed a proportionate share of the costs of system improvements that are reasonably related to the new development"
+      url: https://app.leg.wa.gov/RCW/default.aspx?cite=82.02.050
+      accessed: "2026-12-12"
+      in_effect: "In force; the station-area reduction takes effect six months after each jurisdiction's next periodic plan update. No general fee reduction enacted (checked through the 2026 session)."
+    features:
+      - id: fees_level
+        challenge_requirement: "Assume total fees of $50,000 per home for the challenge comparison."
+        observed_position: "State law does not set a fee level; each city and county sets its schedule under the statute's rules, and the fees are not measured here."
+        status: unknown
+        sources:
+          - {title: "Revised Code of Washington 82.02.060", url: "https://app.leg.wa.gov/RCW/default.aspx?cite=82.02.060", locator: "subsection (1)", quote: "The schedule shall be based upon a formula or other method of calculating such impact fees.", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_cut
+        challenge_requirement: "Reduce total fees by 50%."
+        observed_position: "No statute cuts fees on new homes generally. Fees must be proportionally lower for smaller homes and cut by half for station-area projects that claim the affordable multifamily property tax exemption; cities may exempt low-income housing."
+        status: differs
+        sources:
+          - {title: "Revised Code of Washington 82.02.060", url: "https://app.leg.wa.gov/RCW/default.aspx?cite=82.02.060", locator: "subsection (10)", quote: "Shall provide a 50 percent reduction of the impact fees specified in the schedule of impact fees for system improvements under RCW 82.02.090 (7)(a) if the project is within a station area and claiming a multiple-unit housing property tax exemption", accessed: "2026-12-12"}
+          - {title: "Revised Code of Washington 82.02.060", url: "https://app.leg.wa.gov/RCW/default.aspx?cite=82.02.060", locator: "subsection (1)", quote: "in order to produce a proportionally lower impact fee for smaller housing units", accessed: "2026-12-12"}
+        limitations:
+          - "The 50% cut reaches only station-area projects with income-restricted units."
+      - id: fees_categories
+        challenge_requirement: "Cover planning, environmental review, building, and impact fees."
+        observed_position: "The statute governs impact fees for streets, parks, schools and fire facilities; planning, environmental review and building permit fees are not addressed."
+        status: differs
+        sources:
+          - {title: "Revised Code of Washington 82.02.090", url: "https://app.leg.wa.gov/RCW/default.aspx?cite=82.02.090", locator: "subsection (7)", quote: "means the following capital facilities owned or operated by government entities", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Washington regulates how impact fees are set and cuts them only for station-area projects
+      with income-restricted homes, so none of the general 50% fee cut is in law and all of it would
+      be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m, G1); zero by the gate rule. RCW 82.02.060 amended by 2025 c 267 s 20 (subsection (10), station areas) and 2023 c 337 (proportionally lower fees for smaller units); ADU impact fees are limited under RCW 36.70A.681 (not counted). 2026 session: H.B. 2418 (permit review; utility districts that miss deadlines refund 20% of a review fee) is not a fee cut on new homes. Impact fees are authorized only for counties and cities planning under RCW 36.70A.040 (82.02.050(2))."

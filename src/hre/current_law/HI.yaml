@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: checked against the official text on 2026-12-12; open calls are in the group notes.
 
 state: HI
 scenarios:
@@ -117,3 +118,104 @@ scenarios:
       added (county deadline). No coverage block: the law binds all four counties, but it reaches only urban-district
       residential zones and lets a county pick districts instead, which the place-based coverage rule cannot measure;
       the reviewer may want a coverage discount. current_strength 0.20 = 0.8007 / 4.'
+
+  missing_middle:
+    record:
+      law: "No statewide middle-housing law found."
+      summary: "The team searched the Hawaii Revised Statutes and the 2019 to 2026 session laws on 2026-12-12 for a state rule that lets lots zoned for one house hold two or more homes, and found none."
+      url: https://data.capitol.hawaii.gov/hrscurrent/
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search: HRS chapter 46 table of sections (county zoning, sections 46-4 to 46-4.8 and part VIII) read 2026-12-12; the 2026 bill-draft directory on data.capitol.hawaii.gov; news and tracker searches. Considered and not counted: HRS 46-4.8 (Act 39, 2024; at least two ADUs 'or the reasonable equivalent' on residential lots in the urban district from December 31, 2026), counted in the ADU entry; a reviewer may ask whether 'reasonable equivalent' (for example a duplex) should also count here. Not enacted: 2024 H.B. 1630 (more units per lot in the urban district; no 2024 act other than Act 39, the ADU law, amended HRS 46-4.8, per the section history); 2026 S.B. 2423 (SD1 only) and H.B. 1734 (HD1 only), lot and dwelling standards in the urban district, no later drafts and no new HRS chapter 46 section; 2025 H.B. 516 and H.B. 541 (repeal or amend 46-4.8) never passed their first committees. HRS 46-4.6 and 46-4.7 (housing in commercial zones, adaptive reuse) concern commercial land."
+
+  tod:
+    record:
+      law: "HRS 206E-246 (transit-oriented development infrastructure program) and HRS 226-63 (interagency council for transit-oriented development), as amended by Act 159 (H.B. 1409) and Act 252 (H.B. 1007), Session Laws of Hawaii 2025"
+      summary: "Hawaii law defines a transit-supportive density near rail stations and directs state infrastructure planning and funding toward areas that reach it, but it does not require counties to allow more height or density near transit."
+      quote: "the authority shall consider the infrastructure needs of transit-supportive density requirements"
+      url: https://data.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0206E/HRS_0206E-0246.htm
+      accessed: "2026-12-12"
+      in_effect: "Act 159 took effect on approval, June 3, 2025; no density requirement on counties."
+    features:
+      - id: tod_density
+        challenge_requirement: "Increase permitted building height, floor area ratio, or both near major transit stops."
+        observed_position: "A transit-supportive density is defined as county rules allowing a floor area ratio of 4.0 in a county-designated transit area, 6.0 within half a mile of a rail station and 7.0 within a quarter mile; the state uses it to plan and fund infrastructure, but no county must adopt it."
+        status: differs
+        sources:
+          - {title: "Hawaii Revised Statutes 206E-246", url: "https://data.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0206E/HRS_0206E-0246.htm", locator: "subsection (a) and definition of transit-supportive density", quote: "With development standards that allow a floor area ratio of at least", accessed: "2026-12-12"}
+        limitations:
+          - "County transit-oriented development plans and special districts, such as Honolulu's, are local and are not counted."
+      - id: tod_geography
+        challenge_requirement: "Define major transit stops and justify the distance threshold."
+        observed_position: "A county-designated transit-oriented development area generally covers land within half a mile of a transit hub or station, and the density definition uses half a mile and a quarter mile of a rail station."
+        status: supported_with_limits
+        sources:
+          - {title: "Hawaii Revised Statutes 226-63", url: "https://data.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0226/HRS_0226-0063.htm", locator: "subsection (d)", quote: "that generally consists of lands within a one-half-mile radius of a transit hub or transit station", accessed: "2026-12-12"}
+          - {title: "Hawaii Revised Statutes 206E-246", url: "https://data.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0206E/HRS_0206E-0246.htm", locator: "definition of transit-supportive density, paragraph (1)(B)", quote: "within one-half mile of a station of a locally preferred alternative for a mass transit project", accessed: "2026-12-12"}
+        limitations:
+          - "Each county draws its own areas; the statute's distances guide planning only."
+      - id: tod_parking
+        challenge_requirement: "The model may assume parking requirements near transit are reduced or removed."
+        observed_position: "No statute reduces parking requirements near transit."
+        status: differs
+        sources:
+          - {title: "Hawaii Revised Statutes 206E-246", url: "https://data.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0206E/HRS_0206E-0246.htm", locator: "definition of transit-supportive density, paragraph (4)", quote: "Where funds collected pursuant to section 46-16.8 have been expended in the county-designated transit-oriented development area in which the development is located.", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Hawaii defines station areas and a transit-supportive density, but it does not require
+      counties to allow higher density near transit, so none of the benchmark is in law and all of
+      it would be newly affected. Densities that counties adopt in their own transit plans are not
+      counted.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m, G1); zero by the gate rule, as Utah's station-area entry (geography supported, density differs). Act 159 (2025, H.B. 1409, approved June 3, 2025) amended HRS 201H-202 and 201H-204 (mixed-income subaccount priority for projects meeting transit-supportive density, sections repealed June 30, 2030), 206E-246 and 226-63 (council to delineate TOD areas for each county); Act 252 (2025, H.B. 1007) moved the program to the Hawaii Community Development Authority. Planning and funding only, like Utah's station area plans. The density definition is tied to stations of 'a locally preferred alternative for a mass transit project' (Honolulu rail)."
+
+  parking:
+    record:
+      law: "No statewide parking-reform law found."
+      summary: "The team searched the Hawaii Revised Statutes and the 2019 to 2026 session laws on 2026-12-12 for a state rule that lowers or removes the parking cities and counties require for new homes, and found none."
+      url: https://data.capitol.hawaii.gov/hrscurrent/
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search: HRS chapter 46 table of sections (no parking-minimum section); 2026 bill drafts and status. The Parking Reform Network state legislation map (revised February 11, 2026) lists Hawaii among states with parking bills; none enacted. Died: 2026 H.B. 1919 (counties could require at most 0.5 stalls per home from July 1, 2027) failed third reading in the House on March 10, 2026 (capitol.hawaii.gov status page, read in a browser); 2026 S.B. 2981 (no minimums for certain developments) passed the Senate and reached HD1 with a placeholder effective date of July 1, 3000, with no later draft or conference report. Considered and not counted: HRS 46-4.7 (adaptive reuse of commercial buildings; exemption from added off-street parking where existing parking meets half the county requirement), conversions only; HRS 46-4.8 (ADUs) has no parking rule; Act 111 (2025, S.B. 1008) concerns enforcement of accessible and EV stalls. H.B. 2090 (2024), enacted as Act 37 (approved May 28, 2024) and codified as HRS 46-4.6 and 46-4.7, makes homes a permitted use in commercial zones from January 1, 2025 and has counties exempt the adaptive reuse of existing commercial buildings from added off-street parking where the existing parking meets half the county requirement; it does not count because the parking exemption reaches only conversions of existing commercial buildings, not new residential buildings, as with Arizona's conversion rule."
+
+  fees:
+    record:
+      law: "HRS 46-141 to 46-148 (county impact fees)"
+      summary: "Hawaii law sets how counties and water boards compute impact fees and requires them to be proportionate; it does not cut them."
+      quote: "An impact fee shall be substantially related to the needs arising from the development and shall not exceed a proportionate share of the costs incurred or to be incurred in accommodating the development."
+      url: https://data.capitol.hawaii.gov/hrscurrent/Vol02_Ch0046-0115/HRS0046/HRS_0046-0143.htm
+      accessed: "2026-12-12"
+      in_effect: "In force; no fee reduction enacted (checked through the 2026 session)."
+    features:
+      - id: fees_level
+        challenge_requirement: "Assume total fees of $50,000 per home for the challenge comparison."
+        observed_position: "State law does not set a fee level; each county sets its fees after a needs assessment study, and they are not measured here."
+        status: unknown
+        sources:
+          - {title: "Hawaii Revised Statutes 46-142", url: "https://data.capitol.hawaii.gov/hrscurrent/Vol02_Ch0046-0115/HRS0046/HRS_0046-0142.htm", locator: "subsection (a)", quote: "Impact fees may be assessed, imposed, levied, and collected by:", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_cut
+        challenge_requirement: "Reduce total fees by 50%."
+        observed_position: "No statute cuts impact fees on new homes; the law caps each fee at a proportionate share of the facility costs a development causes, and counts a project's square footage."
+        status: differs
+        sources:
+          - {title: "Hawaii Revised Statutes 46-143", url: "https://data.capitol.hawaii.gov/hrscurrent/Vol02_Ch0046-0115/HRS0046/HRS_0046-0143.htm", locator: "subsection (d)", quote: "An impact fee shall be substantially related to the needs arising from the development and shall not exceed a proportionate share of the costs incurred or to be incurred in accommodating the development.", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_categories
+        challenge_requirement: "Cover planning, environmental review, building, and impact fees."
+        observed_position: "The statute governs impact fees for public facility capital improvements; planning, environmental review and building permit fees are not addressed."
+        status: differs
+        sources:
+          - {title: "Hawaii Revised Statutes 46-143", url: "https://data.capitol.hawaii.gov/hrscurrent/Vol02_Ch0046-0115/HRS0046/HRS_0046-0143.htm", locator: "subsection (d)(8)", quote: "The square footage of the development", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Hawaii regulates how county impact fees are set but has not cut them, so none of the 50% fee
+      cut is in law and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m, G1); zero by the gate rule. HRS 46-142 history: L 1992 c 282, am 1996 and 2001; 46-143 includes square footage and conversion credits. Considered and not counted: fee exemptions for affordable housing projects (affordable only; not read in detail)."
