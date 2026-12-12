@@ -1,7 +1,8 @@
 // The view lives in the URL hash, so a link restores it exactly (share links, step 5):
 //   #/<page>?st=NH&sc=adu&case=50-1&set=builder_response_override:high,fee_cut_share:0.3
 // `tour=N` opens the site tour at stop N (the tour keeps its place here, never in browser storage);
-// `at=<section id>` scrolls to a section once the page has rendered and is then dropped from the link.
+// `at=<section id>` scrolls to a section once the page has rendered and is then dropped from the link;
+// `vs=<state>` puts a second state's chart beside the first on the state page.
 // Hash routing needs no server rewrite rules, so it works on GitHub Pages, Docker and http.server.
 import type { Choice } from '../engine/rescale.ts';
 import { LEVELS, SCENARIOS, type Level, type ScenarioName } from '../types/results.ts';
@@ -33,6 +34,8 @@ export interface View {
   tour: number;
   /** A section id to scroll to once the page has rendered (the "On this page" list); cleared after the jump. */
   at: string | null;
+  /** A second state whose chart the state page shows beside the first (`vs=`). */
+  compare: string | null;
 }
 
 export const DEFAULT_VIEW: View = {
@@ -43,6 +46,7 @@ export const DEFAULT_VIEW: View = {
   settings: {},
   tour: 0,
   at: null,
+  compare: null,
 };
 
 /** The key of a case in a scenario's `cases` block. */
@@ -108,6 +112,7 @@ export function parseHash(hash: string): View {
   const page = (PAGES as readonly string[]).includes(path) ? (path as Page) : 'explore';
   const st = q.get('st');
   const sc = q.get('sc');
+  const vs = q.get('vs');
   return {
     page,
     state: st && /^[A-Za-z]{2}$/.test(st) ? st.toUpperCase() : null,
@@ -116,6 +121,7 @@ export function parseHash(hash: string): View {
     settings: decodeSettings(q.get('set')),
     tour: /^[1-9]$/.test(q.get('tour') ?? '') ? Number(q.get('tour')) : 0,
     at: /^[a-z-]+$/.test(q.get('at') ?? '') ? q.get('at') : null,
+    compare: vs && /^[A-Za-z]{2}$/.test(vs) ? vs.toUpperCase() : null,
   };
 }
 
@@ -144,6 +150,7 @@ export function buildHash(v: View): string {
   if (s) q.set('set', s);
   if (v.tour) q.set('tour', String(v.tour));
   if (v.at) q.set('at', v.at);
+  if (v.compare) q.set('vs', v.compare);
   const qs = q.toString().replace(/%3A/g, ':').replace(/%2C/g, ',');
   return `#/${v.page}${qs ? `?${qs}` : ''}`;
 }

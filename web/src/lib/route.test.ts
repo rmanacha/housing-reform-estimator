@@ -60,3 +60,10 @@ test('a link to a page or reform the site does not have is named, so the page ca
   assert.deepEqual(unknownPart('#/scenario?st=WI&sc=bogus'), { kind: 'reform', name: 'bogus' });
   for (const ok of ['', '#/', '#/explore', '#/scenario?st=WI&sc=fees', '#/brief?st=wi']) assert.equal(unknownPart(ok), null);
 });
+
+test('the second state for the side-by-side chart is kept in the link as vs=, in either case', () => {
+  const v = parseHash('#/explore?st=WI&vs=ma');
+  assert.deepEqual(v, { ...DEFAULT_VIEW, state: 'WI', compare: 'MA' });
+  assert.equal(buildHash(v), '#/explore?st=WI&vs=MA');
+  assert.equal(buildHash({ ...v, compare: null }), '#/explore?st=WI');
+});

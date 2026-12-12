@@ -1,7 +1,8 @@
 // The state page, the simple tier (decision: two tiers): a navy banner with the baseline, one ranked
 // chart of the five reforms in permits with a plain reading line under each bar and a chip to the
 // reform page, one line for all five together, two columns (what moves the numbers, what the tool
-// can't say), four buttons and a footer line. No tags, no model vocabulary, no unit but permits;
+// can't say), four buttons and a footer line. A second state picked above the chart puts that state's
+// chart beside the first (`vs=`). No tags, no model vocabulary, no unit but permits;
 // everything that defends a number is on the reform page. Without a state, the
 // landing: the hero with the state picker, the five reforms on Navy, every state's baseline, the close.
 import { useMemo, useState } from 'react';
@@ -172,9 +173,10 @@ function Bar({ low, mid, high, max }: { low: number; mid: number; high: number; 
 
 function Row({ r, v, name, max }: { r: Results; v: ScenarioView; name: string; max: number }) {
   const { registers } = useShared();
-  const { href } = useView();
+  const { view, href } = useView();
   const law = v.lawSource === 'register' ? registers.current_law[r.meta.state]?.scenarios?.[v.name] : undefined;
   const note = readingNote(r, v.name, name);
+  const second = r.meta.state !== view.state; // the row sits in the second state's chart
   const a = v.adjusted;
   const computed = a.exactness !== 'unchanged' && a.value !== null;
   const mid = computed ? (a.value as number) : v.increment.mid;
@@ -190,7 +192,7 @@ function Row({ r, v, name, max }: { r: Results; v: ScenarioView; name: string; m
           {fmtCount(v.increment.low)} to {fmtCount(v.increment.high)}
         </div>
         {words && <div className="bar-range-n">{words}</div>}
-        <a className="chip" href={href({ page: 'scenario', scenario: v.name })}>
+        <a className="chip" href={href({ page: 'scenario', scenario: v.name, ...(second && { state: r.meta.state, compare: null }) })}>
           How we got this number
         </a>
       </div>
@@ -210,14 +212,16 @@ function Chart({ r, views, name, order, flips }: { r: Results; views: ScenarioVi
   const nChanged = Object.keys(view.settings).length;
   const caseOn = views[0]?.caseKey !== 'register_default';
   const combined = r.combined;
+  const second = r.meta.state !== view.state;
+  const paired = second || (view.compare !== null && view.compare !== view.state);
   return (
-    <section aria-labelledby="chart-h" data-tour="compare" className="sec">
-      <h2 id="chart-h">Which reform adds the most?</h2>
+    <section aria-labelledby={`chart-h-${r.meta.state}`} data-tour="compare" className="sec">
+      <h2 id={`chart-h-${r.meta.state}`}>Which reform adds the most{paired && ` in ${name}`}?</h2>
       <p className="small muted">
         More homes permitted over {y[0]} to {y[y.length - 1]} than under today's law. The bar is the middle estimate; the paler
         band behind it runs to the high end of the evidence.
       </p>
-      {(nChanged > 0 || caseOn) && (
+      {!second && (nChanged > 0 || caseOn) && (
         <p className="note">
           {nChanged > 0 && `You changed ${nChanged} assumption${nChanged > 1 ? 's' : ''}; the bars show the result where this page can compute it. `}
           {caseOn && `You chose the case "${views[0].caseLabel}" on a reform page; the bars show it. `}
@@ -352,18 +356,49 @@ function Actions({ r, views }: { r: Results; views: ScenarioView[] }) {
   );
 }
 
-function ExploreState({ r }: { r: Results }) {
+/** One state's five reforms under the reader's view, ranked: the state page's chart, and the second state's beside it. */
+function useRanked(r: Results) {
   const { registers, index } = useShared();
   const { view } = useView();
-  const name = stateName(index, r.meta.state);
   const reg = useMemo(() => registerLookup(registers.assumptions), [registers]);
   const views = SCENARIOS.map((n) => scenarioView(r, n, reg, view.settings, view.caseSel));
-  const { order, flips } = rankIncrements(views.map((v) => ({ name: v.name, increment: v.increment })));
+  return { name: stateName(index, r.meta.state), views, ...rankIncrements(views.map((v) => ({ name: v.name, increment: v.increment }))) };
+}
+
+function SecondChart({ r }: { r: Results }) {
+  const { name, views, order, flips } = useRanked(r);
+  return <Chart r={r} views={views} name={name} order={order} flips={flips} />;
+}
+
+/** The second state picker: its chart goes beside the first, and the choice is kept in the link. */
+function ComparePicker({ state }: { state: string }) {
+  const { index } = useShared();
+  const { view, update } = useView();
+  return (
+    <Select
+      className="state-picker compare-picker no-print"
+      label="Compare with"
+      placeholder="Another state…"
+      value={view.compare ?? ''}
+      options={index.states.filter((s) => s.state !== state).map((s) => ({ value: s.state, label: s.name }))}
+      onChange={(e) => update({ compare: e.target.value || null })}
+    />
+  );
+}
+
+function ExploreState({ r }: { r: Results }) {
+  const { view } = useView();
+  const { name, views, order, flips } = useRanked(r);
+  const vs = view.compare !== r.meta.state ? view.compare : null;
   return (
     <>
       <Banner r={r} name={name} />
       <div className="page sections">
-        <Chart r={r} views={views} name={name} order={order} flips={flips} />
+        <ComparePicker state={r.meta.state} />
+        <div className={vs ? 'compare' : undefined}>
+          <Chart r={r} views={views} name={name} order={order} flips={flips} />
+          {vs && <StateResults state={vs}>{(r2) => <SecondChart r={r2} />}</StateResults>}
+        </div>
         <Columns r={r} order={order} />
         <Actions r={r} views={views} />
         <p className="small muted page-foot">

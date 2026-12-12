@@ -346,6 +346,9 @@ section[id] { scroll-margin-top: var(--space-4); }
 .bar-reading { grid-column: 1 / -1; margin: var(--space-0); font-size: var(--fs-small); max-width: var(--measure); }
 .package-line { border-top: var(--border-thin) solid var(--border-subtle); padding-top: var(--space-4); margin-top: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: baseline; }
 .package-n { font-weight: var(--fw-bold); color: var(--cs-navy); }
+/* two states side by side (the second state picker): each chart in its own column, its rows stacked */
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gutter); }
+.compare .bar-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
 .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
 .columns .sec > h2 { font-size: var(--fs-h3); }
 .columns p { margin: var(--space-2) var(--space-0); font-size: var(--fs-small); }
@@ -375,7 +378,7 @@ section[id] { scroll-margin-top: var(--space-4); }
 .close .ds-button { align-self: flex-start; }
 
 @media (max-width: 760px) {
-  .two-col, .columns, .five, .close .band-inner, .number, .layers, .law-grid, .assume, .glossary > div { grid-template-columns: minmax(0, 1fr); }
+  .two-col, .columns, .five, .close .band-inner, .number, .layers, .law-grid, .assume, .glossary > div, .compare { grid-template-columns: minmax(0, 1fr); }
   .law-check { order: 1; }
   .statute { order: 2; }
   .bar-row { grid-template-columns: 1fr; gap: var(--space-1); }
