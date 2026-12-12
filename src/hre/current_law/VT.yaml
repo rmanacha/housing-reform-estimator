@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: checked against the official text on 2026-12-12 (new entries).
 
 state: VT
 scenarios:
@@ -102,3 +103,229 @@ scenarios:
       lets towns require one space per dwelling unit in sewered districts and sets no cap elsewhere (the older one-space-per-bedroom
       ADU sentence in 4414(4) is no longer in the statute). Forms kept as supported with limits; ''appurtenant''
       is undefined. Coverage 1: 4412 applies ''in every municipality''; towns without bylaws do not restrict ADUs.'
+
+  missing_middle:
+    record:
+      law: "24 V.S.A. 4412(1)(D) and (12), as amended by S.100 (2023, Act 47), H.687 (2024, Act 181) and S.328 (2026, Act 179)"
+      summary: "In every Vermont municipality, duplexes must be allowed wherever year-round housing is allowed, under dimensional rules and lot sizes no stricter than for a single-family home; where municipal sewer and water serve, buildings of up to four homes are a permitted use on the same size lot."
+      quote: "duplexes shall be a permitted use with dimensional standards that are not more restrictive than is required for a single-unit dwelling, including no additional land or lot area than would be required for a single-unit dwelling"
+      url: https://legislature.vermont.gov/statutes/section/24/117/04412
+      accessed: "2026-12-12"
+      in_effect: "Duplexes required as an allowed use since July 1, 2023 and as a permitted use since July 1, 2026; up to four homes a permitted use in districts with municipal sewer and water since July 1, 2023, on the same size lot as a single-family home since June 17, 2024."
+    features:
+      - id: mm_parcels
+        challenge_requirement: "Apply the reform to parcels currently limited to single-family use."
+        observed_position: "Every district that allows year-round housing, including districts zoned for single-family homes, must allow duplexes; districts served by municipal sewer and water must allow buildings of up to four homes."
+        status: supported_with_limits
+        sources:
+          - {title: "Vermont Statutes 24 V.S.A. 4412", url: "https://legislature.vermont.gov/statutes/section/24/117/04412", locator: "subdivision (1)(D)", quote: "In any district that allows year-round residential development, duplexes shall be a permitted use", accessed: "2026-12-12"}
+          - {title: "Act 47 of 2023 (S.100), section 47", url: "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT047/ACT047%20As%20Enacted.pdf", locator: "section 47(1), effective dates", quote: "except for subdivision (1)(D) of Sec. 2, which shall take effect on July 1, 2023", accessed: "2026-12-12"}
+        limitations:
+          - "Flood hazard and river corridor rules still apply, and the lot must have enough wastewater capacity under state permits."
+      - id: mm_units
+        challenge_requirement: "Allow two to six homes on each affected parcel."
+        observed_position: "Since July 1, 2026 a duplex is a permitted use, approved without discretionary review, in every district that allows year-round housing; before then it was an allowed use that could require conditional use review. Where municipal sewer and water serve, buildings of up to four homes have been a permitted use since July 1, 2023."
+        status: supported_with_limits
+        in_effect_from: "2026-07-01"
+        sources:
+          - {title: "Vermont Statutes 24 V.S.A. 4412", url: "https://legislature.vermont.gov/statutes/section/24/117/04412", locator: "subdivision (1)(D)", quote: "multiunit dwellings with four or fewer units shall be a permitted use on the same size lot as a single-unit dwelling", accessed: "2026-12-12"}
+          - {title: "Act 179 of 2026 (S.328), sections 9 and 14", url: "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT179/ACT179%20As%20Enacted.pdf", locator: "section 14, effective dates", quote: "This act shall take effect on July 1, 2026, except that Sec. 9a shall take effect on January 1, 2028.", accessed: "2026-12-12"}
+        limitations:
+          - "Two homes per lot statewide and four where municipal sewer and water serve, not six."
+      - id: mm_height
+        challenge_requirement: "Allow buildings of up to three stories."
+        observed_position: "The statute sets no height for duplexes or small multiunit buildings; they get the same dimensional standards as a single-unit dwelling. Only affordable housing developments in sewered areas may exceed height limits, by one floor."
+        status: differs
+        sources:
+          - {title: "Vermont Statutes 24 V.S.A. 4412", url: "https://legislature.vermont.gov/statutes/section/24/117/04412", locator: "subdivision (13)", quote: "which shall include exceeding maximum height limitations by one floor", accessed: "2026-12-12"}
+        limitations:
+          - "Height follows each town's single-family limit; three stories are not required."
+      - id: mm_envelope
+        challenge_requirement: "The model may assume setbacks and lot coverage do not prevent two to six homes."
+        observed_position: "A duplex may face no stricter dimensional standards, and need no more land, than a single-unit dwelling. Where sewer and water serve, buildings of up to four homes are allowed on the same size lot, density and lot size rules for them may be no stricter than for single-family homes, and bylaws must allow at least five homes per acre."
+        status: supported_with_limits
+        sources:
+          - {title: "Vermont Statutes 24 V.S.A. 4412", url: "https://legislature.vermont.gov/statutes/section/24/117/04412", locator: "subdivision (1)(D)", quote: "including no additional land or lot area than would be required for a single-unit dwelling", accessed: "2026-12-12"}
+          - {title: "Vermont Statutes 24 V.S.A. 4412", url: "https://legislature.vermont.gov/statutes/section/24/117/04412", locator: "subdivision (12)", quote: "Density and minimum lot size standards for multiunit dwellings shall not be more restrictive than those required for single-family dwellings.", accessed: "2026-12-12"}
+        limitations:
+          - "Outside districts with municipal sewer and water, buildings of three or four homes get no such protection."
+    current_strength: 0.73
+    strength_rationale: >-
+      Three of the four benchmark features are in Vermont law in every municipality: lots zoned
+      for a single home must allow a duplex, and up to four homes where municipal sewer and water
+      serve, under dimensional rules and lot sizes no stricter than for a single-family home.
+      Duplexes became a permitted use, approved without discretionary review, on July 1, 2026, so
+      that feature counts for the 90% of 2026 to 2030 it is in force. The fourth feature, a
+      three-story height, is not in law. So (1 + 0.90 + 0 + 1) / 4 = 0.73 of the benchmark is
+      already in law and 0.27 would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m G4). Features: mm_parcels supported (Act 47 sec. 2, 4412(1)(D) effective July 1, 2023); mm_units supported from 2026-07-01 (Act 179 sec. 9 changed duplexes from 'an allowed use' to 'a permitted use'; the 2023 text 'allowed use' includes conditional uses); mm_height differs; mm_envelope supported (Act 47 'same dimensional standards'; Act 181 sec. 52, eff. June 17, 2024, 'no additional land or lot area' and 4412(12)). Arithmetic (1 + 0.9009 + 0 + 1) / 4 = 0.7252. Coverage 1: 4412 applies 'in every municipality'. Call: if four-unit buildings as a permitted use in sewered districts since 2023 are read as enough for mm_units (most homes the missing-middle estimate exposes are in Chittenden County, largely sewered), the date drops and the strength is 0.75. The statute page shows a version of (1)(D) effective January 1, 2028 (Act 179 sec. 9a) that adds back 'unless that district specifically requires multiunit structures to have more than four dwelling units'; no change to the reading. Not counted: 4412(13) affordable housing density bonus (40% and one floor) in sewered areas."
+
+  tod:
+    record:
+      law: "No statewide transit-area density law found. Nearest statute: 10 V.S.A. 6081(dd)(2) (state Act 250 permit exemption for housing near transit routes), as amended by H.687 (2024, Act 181)."
+      summary: "Vermont law does not raise allowed height or density near transit stops. Until January 1, 2028, housing projects of 50 or fewer homes within a quarter mile of a transit route in urbanized areas of more than 50,000 people need no state Act 250 permit; local zoning still applies."
+      quote: "areas of a municipality that are within a census-designated urbanized area with over 50,000 residents and within one-quarter mile of a transit route"
+      url: https://legislature.vermont.gov/statutes/section/10/151/06081
+      accessed: "2026-12-12"
+      in_effect: "Not applicable: no transit-area density law. The permit exemption runs until January 1, 2028."
+    features:
+      - id: tod_density
+        challenge_requirement: "Increase permitted building height, floor area ratio, or both near major transit stops."
+        observed_position: "No statute raises allowed height or density near transit. The exemption near transit routes removes only the state Act 250 permit for projects of 50 or fewer homes; local height and density limits still apply."
+        status: differs
+        sources:
+          - {title: "Vermont Statutes 10 V.S.A. 6081", url: "https://legislature.vermont.gov/statutes/section/10/151/06081", locator: "subsection (dd)(2)(A)(ii)", quote: "areas of a municipality that are within a census-designated urbanized area with over 50,000 residents and within one-quarter mile of a transit route", accessed: "2026-12-12"}
+        limitations:
+          - "Vermont has no rail transit beyond intercity trains; the exemption counts bus routes and applies only in the Burlington area."
+      - id: tod_geography
+        challenge_requirement: "Define major transit stops and justify the distance threshold."
+        observed_position: "A transit route is any route with regularly scheduled public transit, and the exemption reaches a quarter mile from it. The definition serves only the state permit exemption, not a density rule, and does not identify major stops."
+        status: differs
+        sources:
+          - {title: "Act 181 of 2024 (H.687), section 32", url: "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT181/ACT181%20As%20Enacted.pdf", locator: "section 32, adding 10 V.S.A. 6001(51)", quote: "means a set route or network of routes on which a public transit service as defined in 24 V.S.A. § 5088 operates a regular schedule", accessed: "2026-12-12"}
+        limitations: []
+      - id: tod_parking
+        challenge_requirement: "The model may assume parking requirements near transit are reduced or removed."
+        observed_position: "No transit-area parking rule. In districts served by municipal sewer and water, towns may require at most one space per home wherever the site is; the exception for 1.5 spaces turns on distance from public parking, not from transit."
+        status: differs
+        sources:
+          - {title: "Vermont Statutes 24 V.S.A. 4414", url: "https://legislature.vermont.gov/statutes/section/24/117/04414", locator: "subdivision (4)", quote: "a municipality shall not require more than one parking space per dwelling unit", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Vermont has no law that raises housing height or density near transit stops, so none of the
+      benchmark is in law and all of it would be newly affected. A temporary exemption from the
+      state Act 250 permit for housing near Burlington-area bus routes leaves local zoning limits
+      in place and is not counted.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule. The (dd)(2) exemption was added by Act 181 sec. 31 (until July 1, 2027), and the current text runs until January 1, 2028 (2025 Act 152 or 161, adjourned session; history line of 10 V.S.A. 6081). The only Vermont urbanized area over 50,000 is Burlington. Call: tod_geography could be read as supported (the law defines transit routes and a quarter-mile distance for a housing rule); the gate keeps the strength at 0 either way. Searched: Title 24 chapter 117 and Title 10 chapter 151 for transit, station, density; Acts 47 (2023), 181 (2024), 179 and 163 (2026)."
+
+  parking:
+    record:
+      law: 24 V.S.A. 4414(4), as amended by S.100 (2023, Act 47) and H.687 (2024, Act 181); 24 V.S.A. 4428 (parking
+        bylaws), added by Act 181
+      summary: In districts served by municipal sewer and water, Vermont towns may not require more than one parking
+        space per home, though they may require 1.5 spaces for duplexes and multiunit buildings more than a quarter
+        mile from public parking.
+      quote: In any district that is served by municipal sewer and water infrastructure that allows residential uses,
+        a municipality shall not require more than one parking space per dwelling unit.
+      url: https://legislature.vermont.gov/statutes/section/24/117/04414
+      accessed: '2026-12-12'
+      in_effect: July 1, 2024
+    features:
+    - id: parking_minimum
+      challenge_requirement: Reduce or remove parking minimums for new residential development.
+      observed_position: Minimums are capped at one space per home, including in apartment buildings, in districts
+        served by municipal sewer and water. Towns may require 1.5 spaces for duplexes and multiunit buildings in
+        areas without sewer and water and in areas more than a quarter mile from public parking.
+      status: supported_with_limits
+      sources:
+      - title: Vermont Statutes 24 V.S.A. 4414
+        url: https://legislature.vermont.gov/statutes/section/24/117/04414
+        locator: subdivision (4)
+        quote: In any district that is served by municipal sewer and water infrastructure that allows residential
+          uses, a municipality shall not require more than one parking space per dwelling unit.
+        accessed: '2026-12-12'
+      - title: Vermont Statutes 24 V.S.A. 4414
+        url: https://legislature.vermont.gov/statutes/section/24/117/04414
+        locator: subdivision (4)
+        quote: However, a municipality may require 1.5 parking spaces for duplexes and multiunit dwellings in areas
+          not served by sewer and water, and in areas that are located more than one-quarter mile away from public
+          parking.
+        accessed: '2026-12-12'
+      - title: Vermont Statutes 24 V.S.A. 4414
+        url: https://legislature.vermont.gov/statutes/section/24/117/04414
+        locator: history note
+        quote: 2023, No. 47, § 1, eff. July 1, 2024
+        accessed: '2026-12-12'
+      limitations:
+      - One space per home may still be required, and 1.5 for duplexes and multiunit buildings more than a quarter
+        mile from public parking.
+      - Districts without municipal sewer and water are not covered.
+    - id: parking_provision
+      challenge_requirement: State how much parking developers provide without a mandate.
+      observed_position: The statute does not address how much parking builders provide; the estimate's assumption
+        about the share of parking still built covers this.
+      status: unknown
+      sources:
+      - title: Vermont Statutes 24 V.S.A. 4414
+        url: https://legislature.vermont.gov/statutes/section/24/117/04414
+        locator: subdivision (4)
+        quote: These bylaws may also include provisions covering the location, size, design, access, landscaping,
+          and screening of those facilities.
+        accessed: '2026-12-12'
+      limitations: []
+    coverage:
+      share: 0.3009
+      rule:
+        places: all
+        unincorporated: cdp
+      basis: 'Approximate: districts served by municipal sewer and water cannot be mapped with Census geography. Vermont''s
+        cities and incorporated villages plus census-designated village centers stand in for them, ACS 2020-2024:
+        32,402 + 36,257 = 30.1% of 228,189 detached homes. Sewered areas outside village centers are missed and unsewered
+        village centers are counted; apartments, which the parking estimate covers, are mostly built where sewer serves,
+        so the share of the parking benchmark reached is likely higher.'
+    current_strength: 0.14
+    strength_method: quantified
+    strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
+      and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
+      Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/VT.json, components.by_county):
+      Chittenden County 75.8, Orleans County 4.9, Windsor County 4.6, Franklin County 4.2, of 98.6 in 14 counties.
+      Share each county''s benchmark the law removes: within the places of coverage.rule (each county''s share of
+      its detached homes in them); a cap of 1 spaces per home on the rest, removing 1 - cap / the engine''s required
+      spaces (results factors.required_spaces). Sum of weight x share / total weight = 0.1431, stored 0.14.'
+    strength_rationale: Vermont towns may require at most one parking space per home in districts served by municipal
+      sewer and water. The parking estimate assumes about 1.7 spaces per home in the Burlington area and one elsewhere,
+      so the cap removes the part above one where it applies. Counting cities and village centers as the sewered districts,
+      0.14 of the benchmark is in law and 0.86 newly affected.
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'New entry 2026-12-12 (6m G4). parking_minimum supported (Act 47 sec. 1, effective July 1, 2024 after Act
+      181 sec. 56; Act 181 sec. 55 rewrote the 1.5-space sentence); parking_provision unknown. QUANTIFIED TO SETTLE
+      and COVERAGE TO SETTLE. Reading of the 1.5 sentence: it lets towns require 1.5 spaces for duplexes and multiunit
+      buildings (i) in areas without sewer and water and (ii) in areas more than a quarter mile from public parking,
+      which can include sewered districts; within a quarter mile of public parking in sewered districts the cap is
+      1. Act 181 sec. 54 (24 V.S.A. 4428) also caps the size of a required space at 9 by 18 feet and lets existing
+      nonconforming spaces count. The ADU entry reads the same subdivision for ADU parking. Settled 2026-12-13 by
+      the 6m session: quantified on the reform''s own benchmark by county, with the planning window''s agreement (strength_arithmetic);
+      any ''to settle'' above is resolved there.'
+  fees:
+    record:
+      law: "24 V.S.A. 5203 (impact fees), chapter 131"
+      summary: "Vermont lets municipalities with a capital budget levy impact fees no larger than the share of a capital project's cost attributable to the development; it does not cut them."
+      quote: "The fee shall be equal to or less than the portion of the capital cost of a capital project that will benefit or is attributable to the development"
+      url: https://legislature.vermont.gov/statutes/section/24/131/05203
+      accessed: "2026-12-12"
+      in_effect: "In force; no fee reduction enacted."
+    features:
+      - id: fees_level
+        challenge_requirement: "Assume total fees of $50,000 per home for the challenge comparison."
+        observed_position: "State law does not set a fee level; fees are set by each town and are not measured here."
+        status: unknown
+        sources:
+          - {title: "Vermont Statutes 24 V.S.A. 5203", url: "https://legislature.vermont.gov/statutes/section/24/131/05203", locator: "subsection (a)", quote: "A municipality may levy an impact fee on any new development within its borders provided that it has", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_cut
+        challenge_requirement: "Reduce total fees by 50%."
+        observed_position: "No statute reduces development fees; the law caps impact fees at the share of a capital project's cost attributable to the development."
+        status: differs
+        sources:
+          - {title: "Vermont Statutes 24 V.S.A. 5203", url: "https://legislature.vermont.gov/statutes/section/24/131/05203", locator: "subsection (b)", quote: "The fee shall be equal to or less than the portion of the capital cost of a capital project that will benefit or is attributable to the development", accessed: "2026-12-12"}
+        limitations:
+          - "A state wastewater permit fee of at most $50 applies to housing in designated centers; it is one state permit fee, not a cut in total fees."
+      - id: fees_categories
+        challenge_requirement: "Cover planning, environmental review, building, and impact fees."
+        observed_position: "The statute governs impact fees only; local permit fees are set by each town."
+        status: differs
+        sources:
+          - {title: "Vermont Statutes 24 V.S.A. 5203", url: "https://legislature.vermont.gov/statutes/section/24/131/05203", locator: "subsection (b)", quote: "shall not include costs attributable to the operation, administration, or maintenance of a capital project", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Vermont limits impact fees to the share of capital costs a development causes but has not cut
+      fees, so none of the 50% fee cut is in law and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule. The $50 state wastewater permit fee for residential development in designated centers (Act 181, Step Two center benefits, under 3 V.S.A. 2822) is a narrow state fee and does not open the gate. Searched Title 24 chapters 117 and 131 and Acts 47 (2023), 181 (2024), 179 and 163 (2026) for fee, impact fee, waiver."

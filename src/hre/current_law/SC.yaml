@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: checked against the official text on 2026-12-12 (new entries).
 
 state: SC
 scenarios:
@@ -92,3 +93,76 @@ scenarios:
       4, eff May 23, 2007''); bill number of Act 31 not confirmed. Enacted acts 2023 to 2026 checked by title on
       scstatehouse.gov/listofacts.php; ADU bills found by full-text search (H. 5372 of 2024, H. 3469 of 2025-2026)
       are property tax incentives and were not enacted.'
+
+  missing_middle:
+    record:
+      law: "No statewide middle-housing law found."
+      summary: "The team searched the South Carolina Code of Laws and the 2019 to 2026 session laws on 2026-12-12 for a state rule that lets lots zoned for one house hold two or more homes, and found none."
+      url: https://www.scstatehouse.gov/code/statmast.php
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: duplex, middle housing, single-family, by right, multifamily (Title 6 chapters 1 and 29, history notes checked for 2023 to 2026 acts; scstatehouse.gov bill search and list of acts, 2019 to 2026). Considered and not counted: 2023 Act No. 57 (S.284) added a workforce housing analysis to the comprehensive plan's housing element (6-29-510(D)(6)), a planning duty; 2026 Act No. 241 (H.5113) protects replacement of nonconforming manufactured homes; neither lets single-family lots hold more homes."
+
+  tod:
+    record:
+      law: "No statewide transit-area density law found."
+      summary: "The team searched the South Carolina Code of Laws and the 2019 to 2026 session laws on 2026-12-12 for a state rule that raises allowed height or density near train or bus stations, and found none."
+      url: https://www.scstatehouse.gov/code/statmast.php
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: transit, transit-oriented, station, rail, density, height (Title 6 chapter 29; bill search 2019 to 2026). The comprehensive plan's transportation element (6-29-510(D)(8)) asks plans to consider transit projects; a planning duty, not a density rule."
+
+  parking:
+    record:
+      law: "No statewide parking-reform law found."
+      summary: "The team searched the South Carolina Code of Laws and the 2019 to 2026 session laws on 2026-12-12 for a state rule that lowers or removes the parking cities and counties require for new homes, and found none."
+      url: https://www.scstatehouse.gov/code/statmast.php
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: parking, off-street parking, minimum parking (Title 6 chapter 29; bill search 2019 to 2026). 6-29-720(A)(5) lets zoning set the amount of off-street parking; no state cap. Trackers: the Parking Reform Network's state map refused a scripted read (403) on 2026-12-12; the Stateline/CT Mirror survey of state parking laws (July 8, 2026) does not name South Carolina."
+
+  fees:
+    record:
+      law: "S.C. Code 6-1-910 to 6-1-2010 (South Carolina Development Impact Fee Act, 1999 Act No. 118)"
+      summary: "South Carolina limits development impact fees to a proportionate share of the cost of the system improvements that serve new development, and lets local governments exempt affordable housing they fund another way; it does not cut fees."
+      quote: "The impact fee imposed upon a fee payor may not exceed a proportionate share of the costs incurred by the governmental entity in providing system improvements to serve the new development."
+      url: https://www.scstatehouse.gov/code/t06c001.php
+      accessed: "2026-12-12"
+      in_effect: "In force since 1999; no fee reduction enacted."
+    features:
+      - id: fees_level
+        challenge_requirement: "Assume total fees of $50,000 per home for the challenge comparison."
+        observed_position: "State law does not set a fee level; fees are set by each local government and are not measured here."
+        status: unknown
+        sources:
+          - {title: "South Carolina Code 6-1-940", url: "https://www.scstatehouse.gov/code/t06c001.php", locator: "section 6-1-940", quote: "A governmental entity imposing an impact fee must provide in the impact fee ordinance the amount of impact fee due for each unit of development", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_cut
+        challenge_requirement: "Reduce total fees by 50%."
+        observed_position: "No statute reduces development fees; the law caps each impact fee at a proportionate share of system improvement costs. Affordable housing may be exempted only if its share is paid from another source."
+        status: differs
+        sources:
+          - {title: "South Carolina Code 6-1-990", url: "https://www.scstatehouse.gov/code/t06c001.php", locator: "section 6-1-990(A)", quote: "The impact fee imposed upon a fee payor may not exceed a proportionate share of the costs incurred by the governmental entity in providing system improvements to serve the new development.", accessed: "2026-12-12"}
+          - {title: "South Carolina Code 6-1-970", url: "https://www.scstatehouse.gov/code/t06c001.php", locator: "section 6-1-970(7)", quote: "the exempt development's proportionate share of system improvements is funded through a revenue source other than development impact fees", accessed: "2026-12-12"}
+        limitations:
+          - "The affordable housing exemption is optional and reaches only affordable homes."
+      - id: fees_categories
+        challenge_requirement: "Cover planning, environmental review, building, and impact fees."
+        observed_position: "The act governs development impact fees only; planning and building permit fees are set locally."
+        status: differs
+        sources:
+          - {title: "South Carolina Code 6-1-930", url: "https://www.scstatehouse.gov/code/t06c001.php", locator: "section 6-1-930(A)(1)", quote: "A governmental entity may not impose an impact fee, regardless of how it is designated, except as provided in this article.", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      South Carolina limits impact fees to a proportionate share of the cost of serving new
+      development but has not cut fees, so none of the 50% fee cut is in law and all of it would
+      be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule. 6-1-930(A)(2) requires a report on the effect of impact fees on affordable housing before fees are imposed on homes. History notes show no 2023 to 2026 amendment to the impact fee act (last: 2016 Act No. 229). H.4008 (2025-2026, impact fees) was found in a search and not enacted as of the Code page read."

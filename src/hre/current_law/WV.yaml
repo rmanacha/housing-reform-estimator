@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: checked against the official text on 2026-12-12 (new entries).
 
 state: WV
 scenarios:
@@ -132,3 +133,97 @@ scenarios:
         unincorporated: none
       basis: 'ACS 2020-2024: 216,992 detached homes in 231 covered places = 35.5% of 610,791. Cities, towns and
         villages; counties have no duty under this chapter.'
+
+  missing_middle:
+    record:
+      law: "No statewide middle-housing law found."
+      summary: "The team searched the West Virginia Code and the 2019 to 2026 session laws on 2026-12-12 for a state rule that lets lots zoned for one house hold two or more homes, and found none."
+      url: https://code.wvlegislature.gov/
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: duplex, triplex, middle housing, single-family, by right, multifamily (West Virginia Code chapters 7, 8 and 8A; the legislature's bill status search, 2019 to 2026 regular sessions). Considered and not counted: S.B. 671 (2025, Creating By-Right Housing Development Act) stayed in House committee (planning association review used only to find it); H.B. 4711 (2026, land use planning) not found enacted; S.B. 659 (2026, chapter 241, W. Va. Code 8-42) is the ADU law, counted under ADU."
+
+  tod:
+    record:
+      law: "No statewide transit-area density law found."
+      summary: "The team searched the West Virginia Code and the 2019 to 2026 session laws on 2026-12-12 for a state rule that raises allowed height or density near train or bus stations, and found none."
+      url: https://code.wvlegislature.gov/
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: transit, transit-oriented, station, rail, density, height (chapters 7, 8 and 8A; bill status search 2019 to 2026). No state law ties zoning to transit stops; the state's rail service is Amtrak and the MARC Brunswick line's stations in the Eastern Panhandle."
+
+  parking:
+    record:
+      law: "No statewide cap or repeal of residential parking minimums. Partial rule: W. Va. Code 8-42-2(d)(1) (no added parking for ADUs in cities, towns and villages), enacted by S.B. 659 (2026, chapter 241)"
+      summary: "West Virginia limits parking requirements only for ADUs in cities, towns and villages; minimums for apartment buildings are set by each city and county."
+      quote: "Require that a lot or parcel have additional parking to accommodate an accessory dwelling unit or require fees in lieu of additional parking"
+      url: https://code.wvlegislature.gov/8-42-2/
+      accessed: "2026-12-12"
+      in_effect: "Not applicable: no general law. The ADU parking rule applies from January 1, 2027."
+    features:
+      - id: parking_minimum
+        challenge_requirement: "Reduce or remove parking minimums for new residential development."
+        observed_position: "No statute reduces minimums for apartment buildings of five or more homes, the buildings the parking estimate covers. The ADU law's parking rule does not reach them."
+        status: differs
+        sources:
+          - {title: "West Virginia Code 8-42-2", url: "https://code.wvlegislature.gov/8-42-2/", locator: "subsection (d)(1)", quote: "Require that a lot or parcel have additional parking to accommodate an accessory dwelling unit or require fees in lieu of additional parking", accessed: "2026-12-12"}
+        limitations:
+          - "Local parking reforms are not counted."
+      - id: parking_provision
+        challenge_requirement: "State how much parking developers provide without a mandate."
+        observed_position: "The statutes do not address how much parking builders provide; the estimate's assumption about the share of parking still built covers this."
+        status: unknown
+        sources:
+          - {title: "West Virginia Code 8-42-2", url: "https://code.wvlegislature.gov/8-42-2/", locator: "subsection (d)(1)", quote: "Require that a lot or parcel have additional parking to accommodate an accessory dwelling unit", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      West Virginia limits parking only for ADUs. Minimums for apartment buildings, which the
+      parking estimate covers, are untouched, so none of the benchmark is in law and all of it
+      would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule, as in Arizona's ADU-only parking rule. Searched chapters 7, 8 and 8A for parking; no general parking law."
+
+  fees:
+    record:
+      law: "W. Va. Code 7-20-4 (county impact fees), chapter 7, article 20; W. Va. Code 8-42-2(d)(4) caps impact fees on an ADU at $250 in cities, towns and villages"
+      summary: "West Virginia lets counties charge new development a proportionate share of the capital costs it causes, and caps impact fees on an ADU at $250 from 2027; it does not cut the fees charged on new homes in general."
+      quote: "Such fees shall not exceed a proportionate share of such costs required to accommodate any such new development."
+      url: https://code.wvlegislature.gov/7-20-4/
+      accessed: "2026-12-12"
+      in_effect: "In force; no general fee reduction enacted. The ADU fee cap applies from January 1, 2027."
+    features:
+      - id: fees_level
+        challenge_requirement: "Assume total fees of $50,000 per home for the challenge comparison."
+        observed_position: "State law does not set a fee level; fees are set by each county and city and are not measured here."
+        status: unknown
+        sources:
+          - {title: "West Virginia Code 7-20-4", url: "https://code.wvlegislature.gov/7-20-4/", locator: "single paragraph", quote: "are hereby authorized to require the payment of fees for any new development projects constructed therein", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_cut
+        challenge_requirement: "Reduce total fees by 50%."
+        observed_position: "No statute reduces development fees in general. The only cap found is the $250 limit on impact fees for an ADU in cities, towns and villages."
+        status: differs
+        sources:
+          - {title: "West Virginia Code 7-20-4", url: "https://code.wvlegislature.gov/7-20-4/", locator: "single paragraph", quote: "Such fees shall not exceed a proportionate share of such costs required to accommodate any such new development.", accessed: "2026-12-12"}
+          - {title: "West Virginia Code 8-42-2", url: "https://code.wvlegislature.gov/8-42-2/", locator: "subsection (d)(4)", quote: "Assess development impact fees in excess of $250 on the construction of an accessory dwelling unit", accessed: "2026-12-12"}
+        limitations:
+          - "The ADU fee cap reaches only ADUs."
+      - id: fees_categories
+        challenge_requirement: "Cover planning, environmental review, building, and impact fees."
+        observed_position: "The county statute governs impact fees for capital improvements only; planning and building permit fees are set locally."
+        status: differs
+        sources:
+          - {title: "West Virginia Code 7-20-4", url: "https://code.wvlegislature.gov/7-20-4/", locator: "single paragraph", quote: "in the event any costs associated with capital improvements or the provision of other services are attributable to such project", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      West Virginia limits county impact fees to a proportionate share of capital costs and caps
+      only the impact fee on an ADU, so none of the 50% fee cut is in law and all of it would be
+      newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule. Chapter 7, article 20 is the Local Powers Act for counties; S.B. 530 (2024) concerns county comprehensive zoning, not fee levels (found in a search; not read). Searched chapters 7, 8 and 8A and the bill status search 2019 to 2026 for impact fee, permit fee, waiver."

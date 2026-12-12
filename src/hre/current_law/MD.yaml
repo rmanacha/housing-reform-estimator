@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: checked against the official text on 2026-12-12 (new entries).
 
 state: MD
 scenarios:
@@ -102,3 +103,223 @@ scenarios:
       and HB 1538 (Generational Housing Act) got hearings only; no 2026 change. If the reviewer reads 4-504 as a
       per-lot mandate, per-lot and forms would be supported from 2026-10-01 and strength 0.43 (2 x 1553/1826 / 4
       = 0.425).'
+
+  missing_middle:
+    record:
+      law: "Maryland Land Use Article 7-501, 7-502 and 7-504 (Housing Expansion and Affordability Act), added by H.B. 538 (2024, chapter 122) and applied to charter counties by Land Use 1-401(b)"
+      summary: "Maryland lets qualifying affordable housing projects on land owned by a nonprofit, or on certain former State or federal military land, include duplexes, triplexes, quadplexes, cottage clusters and town houses in single-family zones. Other single-family lots gain no right to more than one home."
+      quote: "In an area zoned for single-family residential use, a qualified project may include middle housing units."
+      url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=7-504&enactments=false
+      accessed: "2026-12-12"
+      in_effect: "January 1, 2025, for qualified projects only."
+    features:
+      - id: mm_parcels
+        challenge_requirement: "Apply the reform to parcels currently limited to single-family use."
+        observed_position: "Only qualified projects may add middle housing in single-family zones: projects on land owned by a nonprofit, or on certain former State or federal military land, that keep at least 25% of their homes affordable at 60% of area median income for 40 years. Other single-family lots gain no right to more homes."
+        status: differs
+        sources:
+          - {title: "Maryland Land Use Article 7-504", url: "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=7-504&enactments=false", locator: "subsection (a)(4)(ii) to (iv)", quote: "is deed-restricted to include 25% of units that are affordable dwelling units for a period of at least 40 years", accessed: "2026-12-12"}
+          - {title: "Maryland Land Use Article 7-504", url: "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=7-504&enactments=false", locator: "subsection (b)(2)", quote: "In an area zoned for single-family residential use, a qualified project may include middle housing units.", accessed: "2026-12-12"}
+        limitations:
+          - "Local zoning that allows more homes on single-family lots is not counted."
+      - id: mm_units
+        challenge_requirement: "Allow two to six homes on each affected parcel."
+        observed_position: "Duplexes through quadplexes, cottage clusters and town houses are allowed only in qualified projects; the statute sets no number of homes for other single-family lots."
+        status: differs
+        sources:
+          - {title: "Maryland Land Use Article 7-501", url: "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=7-501&enactments=false", locator: "subsection (h)", quote: "(1) duplexes; (2) triplexes; (3) quadplexes; (4) cottage clusters; or (5) town houses.", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_height
+        challenge_requirement: "Allow buildings of up to three stories."
+        observed_position: "Not addressed for single-family lots. Qualified projects are protected only from unreasonable height limits."
+        status: differs
+        sources:
+          - {title: "Maryland Land Use Article 7-505", url: "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=7-505&enactments=false", locator: "single paragraph", quote: "A local jurisdiction may not impose any unreasonable limitation or requirements on a qualified project under this subtitle", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_envelope
+        challenge_requirement: "The model may assume setbacks and lot coverage do not prevent two to six homes."
+        observed_position: "Not addressed for single-family lots; counties and towns set lot sizes and setbacks. Qualified projects are protected from unreasonable setback, bulk and dimensional limits."
+        status: unknown
+        sources:
+          - {title: "Maryland Land Use Article 7-505", url: "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=7-505&enactments=false", locator: "items (2), (3) and (5)", quote: "(5) loading, dimensional, or area; or", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Maryland lets only qualifying affordable housing projects on nonprofit-owned or former public
+      land add middle housing in single-family zones, so single-family lots in general gain no
+      right to two to six homes. None of the benchmark is in law and all of it would be newly
+      affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule (mm_parcels differs: the right is limited to nonprofit-owned or former State or military land with 25% affordable units, the kind of affordable-only rule the team does not count). 7-502 (former State land, former military reservation) has the same single-family clause. 7-503 (near rail stations) excludes areas zoned single-family. Land Use 4-104(d) (manufactured and modular homes in single-family zones) does not add homes per lot. 2026 session: H.B. 1538 (Generational Housing Act) had a hearing only. Title 7 Subtitle 5 applies to charter counties through 1-401(b)(29)."
+
+  tod:
+    record:
+      law: "Maryland Land Use Article 7-503 (density near rail stations), added by H.B. 538 (2024, chapter 122); Land Use 4-104(c) and (e) (parking and mixed use near rail stations), added by H.B. 894 (2026, chapter 592, the Maryland Transit and Housing Opportunity Act); both applied to charter counties by Land Use 1-401(b)"
+      summary: "Within three-quarters of a mile of any Maryland rail station, local governments must let housing projects that keep at least 15% of their homes affordable exceed zoned density: 30% more homes in multifamily and mixed-use zones, and multifamily density in commercial zones. From October 1, 2026, they may not require parking for housing within a quarter mile of a station with at least hourly weekday service."
+      quote: "is on property that is located within three-quarters of a mile of a rail station located in the State"
+      url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=7-503&enactments=false
+      accessed: "2026-12-12"
+      in_effect: "Density rule since January 1, 2025; no parking minimums within a quarter mile of frequent rail stations from October 1, 2026."
+    features:
+      - id: tod_density
+        challenge_requirement: "Increase permitted building height, floor area ratio, or both near major transit stops."
+        observed_position: "Within three-quarters of a mile of a rail station, a project that keeps at least 15% of its homes affordable for 40 years (20% where a county already required that much) must be allowed 30% more density than its multifamily or mixed-use zone allows, or the highest multifamily density in a commercial zone, free of unreasonable height, setback or bulk limits."
+        status: supported_with_limits
+        sources:
+          - {title: "Maryland Land Use Article 7-503", url: "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=7-503&enactments=false", locator: "subsection (c)(1) and (3)", quote: "a local jurisdiction shall allow the density of a qualified project to exceed the density otherwise authorized in a district or zone", accessed: "2026-12-12"}
+          - {title: "Maryland Land Use Article 7-503", url: "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=7-503&enactments=false", locator: "subsection (a)(2)(iii)", quote: "contains at least 15% of units that are affordable dwelling units", accessed: "2026-12-12"}
+          - {title: "Maryland Land Use Article 7-505", url: "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=7-505&enactments=false", locator: "single paragraph", quote: "A local jurisdiction may not impose any unreasonable limitation or requirements on a qualified project under this subtitle", accessed: "2026-12-12"}
+        limitations:
+          - "Only projects that keep 15% to 20% of their homes affordable at 60% of area median income for 40 years qualify; projects without affordable homes get no added density."
+          - "Land zoned for single-family homes on January 1, 2024, stations on college campuses, and properties only partly within the distance are excluded."
+      - id: tod_geography
+        challenge_requirement: "Define major transit stops and justify the distance threshold."
+        observed_position: "The law defines rail stations (present or planned MARC, Baltimore Metro and Light Rail, Metrorail and any other passenger rail station) and uses a distance of three-quarters of a mile; the 2026 parking and mixed-use rules use stations with at least hourly weekday service and distances of a quarter and half a mile."
+        status: supported_with_limits
+        sources:
+          - {title: "Maryland Land Use Article 7-503", url: "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=7-503&enactments=false", locator: "subsection (a)(3)", quote: "Metrorail system station in the State; or", accessed: "2026-12-12"}
+          - {title: "Maryland Land Use Article 4-104", url: "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=4-104&enactments=false", locator: "subsection (c)(2)", quote: "a rail transit station that receives at least hourly service on average from 8:00 a.m. until 6:00 p.m. Monday through Friday", accessed: "2026-12-12"}
+        limitations:
+          - "The statute does not explain the choice of distances."
+      - id: tod_parking
+        challenge_requirement: "The model may assume parking requirements near transit are reduced or removed."
+        observed_position: "From October 1, 2026, local governments may not impose minimum parking on residential or mixed-use development within a quarter mile of a rail station with at least hourly weekday service, unless a parking study the State Department of Transportation agrees with supports it."
+        status: supported_with_limits
+        in_effect_from: "2026-10-01"
+        sources:
+          - {title: "Maryland Land Use Article 4-104", url: "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=4-104&enactments=false", locator: "subsection (c)(2)", quote: "may not impose a minimum off-street parking requirement on a residential or mixed-use development that is located within 0.25 miles of a rail transit station", accessed: "2026-12-12"}
+        limitations:
+          - "Areas zoned single-family on January 1, 2026 are excluded, and a local parking study approved by the Department of Transportation can restore minimums."
+    current_strength: 0.95
+    strength_rationale: >-
+      All three benchmark features are in Maryland law: near rail stations, projects that keep at
+      least 15% of their homes affordable must be allowed 30% more density; the law defines the
+      stations and the distance; and from October 1, 2026 parking minimums are barred within a
+      quarter mile of stations with frequent service, which counts for the 85% of 2026 to 2030 it
+      is in force. So (1 + 1 + 0.85) / 3 = 0.95 of the benchmark is in law. The added density is
+      open only to projects with affordable homes, and land zoned for single-family homes near
+      stations is excluded.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m G4). FIRST CALL FOR A POLICY REVIEWER: tod_density is read as supported because 7-503 requires local governments to allow a stated density (30% above the zone) near every rail station, for any developer who sets aside 15% (or 20%) affordable units for 40 years; the gate rule then gives 0.95. If the reviewer treats an affordability-conditioned bonus like an affordable-only fee waiver (differs), the gate closes and the strength is 0. Middle ground not available under the rule. Features: tod_density supported (7-503, in force January 1, 2025, chapter 122 section 3); tod_geography supported (7-503(a)(3) rail stations, 0.75 mile; 4-104(b)(2) and (c)(2) 0.25 and 0.5 mile, hourly service); tod_parking supported from 2026-10-01 (4-104(c)(2), chapter 592, approved May 26, 2026). Arithmetic (1 + 1 + 0.8505) / 3 = 0.9502. Coverage 1: 7-503 and 4-104(c), (e), (f) bind every county (charter counties through 1-401(b)(9), (11), (12) and (29), with 1-401(c) superseding Division II for Montgomery and Prince George's) and Baltimore City (10-103(b)). Also in chapter 592: 4-104(e) mixed use must be allowed within half a mile of frequent stations (prospective, for rezonings after October 1, 2026); 4-104(f) no height or setback limits on State, Baltimore City or WMATA transportation land with an approved transit-oriented development plan. The engine counts rail stops; the law counts only rail, so no bus-stop caveat."
+
+  parking:
+    record:
+      law: Maryland Land Use Article 4-104(c)(2) and (3), added by H.B. 894 (2026, chapter 592, the Maryland Transit
+        and Housing Opportunity Act), applied to charter counties by Land Use 1-401(b) and to Baltimore City by Land
+        Use 10-103(b)
+      summary: From October 1, 2026, Maryland local governments may not impose minimum parking on residential or mixed-use
+        development within a quarter mile of a rail station with at least hourly weekday service, unless a parking
+        study the State Department of Transportation agrees with supports it.
+      quote: may not impose a minimum off-street parking requirement on a residential or mixed-use development that
+        is located within 0.25 miles of a rail transit station
+      url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=4-104&enactments=false
+      accessed: '2026-12-12'
+      in_effect: October 1, 2026
+    features:
+    - id: parking_minimum
+      challenge_requirement: Reduce or remove parking minimums for new residential development.
+      observed_position: Minimums are removed for residential and mixed-use development, including apartment buildings,
+        within a quarter mile of a rail station with at least hourly service from 8 a.m. to 6 p.m. on weekdays. Elsewhere
+        minimums are untouched.
+      status: supported_with_limits
+      in_effect_from: '2026-10-01'
+      sources:
+      - title: Maryland Land Use Article 4-104
+        url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=4-104&enactments=false
+        locator: subsection (c)(2)
+        quote: may not impose a minimum off-street parking requirement on a residential or mixed-use development that
+          is located within 0.25 miles of a rail transit station
+        accessed: '2026-12-12'
+      - title: Maryland Land Use Article 1-401
+        url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=1-401&enactments=false
+        locator: subsection (b)(9)
+        quote: § 4-104(c) (Limitations - Parking);
+        accessed: '2026-12-12'
+      - title: Chapter 592 of 2026 (H.B. 894)
+        url: https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_592_hb0894e.pdf
+        locator: section 6 and approval line
+        quote: Approved by the Governor, May 26, 2026.
+        accessed: '2026-12-12'
+      limitations:
+      - Only land within a quarter mile of rail stations with frequent service is covered.
+      - Areas zoned single-family on January 1, 2026, stations on college campuses and properties partly outside the
+        distance are excluded, and a local parking study the Department of Transportation agrees with can restore
+        minimums.
+    - id: parking_provision
+      challenge_requirement: State how much parking developers provide without a mandate.
+      observed_position: The statute does not address how much parking builders provide; the estimate's assumption
+        about the share of parking still built covers this.
+      status: unknown
+      sources:
+      - title: Maryland Land Use Article 4-104
+        url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=4-104&enactments=false
+        locator: subsection (a)(2)
+        quote: are justified to address local parking issues
+        accessed: '2026-12-12'
+      limitations: []
+    current_strength: 0.1
+    strength_method: quantified
+    strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
+      and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
+      Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/MD.json, components.by_county):
+      Baltimore city 322.6, Montgomery County 181.2, Baltimore County 106.4, Prince George''s County 94.9, of 947.3
+      in 24 counties. Share each county''s benchmark the law removes: no minimums for the county''s homes in buildings
+      of 5 or more units in block groups within 0.25 mile of a rail, streetcar or ferry stop, in force for 0.8505
+      of 2026-2030. Sum of weight x share / total weight = 0.1000, stored 0.10.'
+    strength_rationale: From October 1, 2026, Maryland localities may not require parking for homes within a quarter
+      mile of a rail station with at least hourly weekday service. Measured on the apartment homes the parking estimate
+      counts, weighted by county, 12% are within a quarter mile of a rail stop; in force for 85% of 2026 to 2030,
+      that is 0.10 of the benchmark in law and 0.90 newly affected.
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'New entry 2026-12-12 (6m G4). COVERAGE TO SETTLE: the stored 0.43 is the rule-based strength without coverage
+      (0.5 x 0.8505 = 0.4252). Rule in words: residential or mixed-use development within 0.25 mile of a rail transit
+      station (MARC, Metro SubwayLink, Light RailLink, Metrorail, other passenger rail) with at least hourly service
+      8 a.m. to 6 p.m. weekdays; excludes campus stations, parcels partly outside 0.25 mile and areas zoned single-family
+      on 2026-01-01; minimums return where a local parking study is concurred in by MDOT (deemed concurrence after
+      45 days). Applies statewide (charter counties via 1-401(b)(9), Baltimore City via 10-103(b)). Coverage should
+      be the share of the parking benchmark (5+ unit permits) within 0.25 mile of such stations; no coverage key exists.
+      Register medians: Baltimore 2.17, Washington 2.34 spaces per home. Not counted: 7-505 bars only ''unreasonable''
+      parking requirements for qualified projects; the ADU law lets local laws add ADU parking. Settled 2026-12-13
+      by the 6m session: quantified on the reform''s own benchmark by county, with the planning window''s agreement
+      (strength_arithmetic); any ''to settle'' above is resolved there.'
+  fees:
+    record:
+      law: "Maryland Local Government Article 20-128 (collection of development impact fees and excise taxes), added by S.B. 325 and H.B. 548 (2026, chapters 590 and 591, the Maryland Housing Certainty Act)"
+      summary: "From October 1, 2026, Maryland counties and towns may not collect development impact fees or excise taxes on housing until construction is complete and the requirements for occupancy are met; the fees themselves are not reduced."
+      quote: "any development excise tax or development impact fee imposed on a residential real estate project may not be collected until after"
+      url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glg&section=20-128&enactments=false
+      accessed: "2026-12-12"
+      in_effect: "October 1, 2026; no fee reduction enacted."
+    features:
+      - id: fees_level
+        challenge_requirement: "Assume total fees of $50,000 per home for the challenge comparison."
+        observed_position: "State law does not set a fee level; counties and towns set impact fees and excise taxes under local laws and are not measured here."
+        status: unknown
+        sources:
+          - {title: "Maryland Local Government Article 20-128", url: "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glg&section=20-128&enactments=false", locator: "subsection (b)", quote: "a municipality that imposes, by local law, development impact fees, surcharges, or development excise taxes", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_cut
+        challenge_requirement: "Reduce total fees by 50%."
+        observed_position: "No statute reduces development fees. From October 1, 2026, impact fees and excise taxes on housing are deferred until construction is complete, which changes when they are paid, not how much."
+        status: differs
+        sources:
+          - {title: "Maryland Local Government Article 20-128", url: "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glg&section=20-128&enactments=false", locator: "subsection (c)(1)", quote: "any development excise tax or development impact fee imposed on a residential real estate project may not be collected until after", accessed: "2026-12-12"}
+        limitations:
+          - "The deferral lowers a builder's financing cost but leaves the amount due unchanged."
+      - id: fees_categories
+        challenge_requirement: "Cover planning, environmental review, building, and impact fees."
+        observed_position: "The deferral covers development impact fees and excise taxes only; planning and building permit fees are not addressed."
+        status: differs
+        sources:
+          - {title: "Maryland Local Government Article 20-128", url: "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glg&section=20-128&enactments=false", locator: "subsection (a)(3)", quote: "means a fee imposed by a county or municipality for the purpose of financing any of the capital costs of additional or expanded public works, improvements, and facilities required to accommodate new construction or development", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Maryland now defers the collection of impact fees and excise taxes on housing until
+      construction is complete, but it has not cut them, so none of the 50% fee cut is in law and
+      all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule (a deferral is differs under the team's rule). Chapters 590 (S.B. 325) and 591 (H.B. 548), approved May 26, 2026, effective October 1, 2026; chapter 592 section 3 (a narrower transit-area deferral) was contingent on their failure and is void. Maryland has no general state impact fee statute; county fees rest on public local laws. Not counted: the 2026 ADU law's limits; H.B. 538's 2024 bill text on impact fee limits for ADUs was struck before passage (see the ADU entry notes)."

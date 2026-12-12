@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: checked against the official text on 2026-12-12 (new entries).
 
 state: NC
 scenarios:
@@ -140,3 +141,230 @@ scenarios:
       basis: 'ACS 2020-2024: 870,013 detached homes in 20 covered places = 27.2% of 3,196,105. Cities of 50,000
         or more outside the 20 coastal-area counties (which removes Wilmington and Jacksonville). The section names
         no census year; the ACS is used, and Mooresville and Wake Forest are just over 50,000 in the ACS.'
+
+  missing_middle:
+    record:
+      law: "No statewide middle-housing law found."
+      summary: "The team searched the North Carolina General Statutes and the 2019 to 2026 session laws on 2026-12-12 for a state rule that lets lots zoned for one house hold two or more homes, and found none."
+      url: https://www.ncleg.gov/Laws/GeneralStatutes
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: middle housing, duplex, triplex, townhouse, single-family, by right (Chapter 160D; ncleg.gov bill search, 2019 to 2026 sessions; session laws 2025-1 to 2026-65 read by title). Considered and not counted: S.B. 497 (2025, Expand Middle Housing) referred to Senate Rules in March 2025 and not enacted; S.L. 2026-59 section 44 (G.S. 160D-917, ADUs) is counted under ADU; S.L. 2026-59 section 43 (G.S. 160D-703.1) allows homes by right on commercial land being redeveloped in large cities, not on single-family lots. Furman tracker candidate H.B. 488 (S.L. 2023-108, law on August 16, 2023 over the Governor's veto) reorganizes the Building Code Council and, in section 9, directs the Residential Code Council to bring triplexes and quadplexes within the Residential Code's construction standards; it is a building code rule that does not let lots zoned for one house hold more homes, so it does not count."
+
+  tod:
+    record:
+      law: "No statewide transit-area density law found."
+      summary: "The team searched the North Carolina General Statutes and the 2019 to 2026 session laws on 2026-12-12 for a state rule that raises allowed height or density near train or bus stations, and found none."
+      url: https://www.ncleg.gov/Laws/GeneralStatutes
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: transit, transit-oriented, station, rail, light rail, density, height (Chapter 160D and Chapter 136; bill search 2019 to 2026). Considered and not counted: G.S. 160D-703.1 (S.L. 2026-59 section 43) requires cities of 80,000 or more in counties of 1,000,000 or more (Charlotte, Raleigh) to allow housing by right, with a height limit of no less than 60 feet, on commercial land being redeveloped; it is not tied to transit. Furman tracker candidate S.B. 316 (S.L. 2019-144, approved July 19, 2019) only required municipalities of 90,000 or more to report by October 1, 2019 on their affordable housing strategies, including whether they encourage higher density near major transit corridors; a one-time reporting duty that changes no zoning, so it does not count."
+
+  parking:
+    record:
+      law: G.S. 160D-702(c)(2a), added by H.B. 162 (Session Law 2026-39, approved July 6, 2026)
+      summary: From January 1, 2027, North Carolina cities and counties outside the 20 coastal counties may not require
+        a minimum number of parking spaces for any development; coastal local governments may still require them except
+        on historic properties.
+      quote: Require an off-street parking lot to meet a minimum number of parking spaces per development or structure,
+        regardless of occupancy or use.
+      url: https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160D/GS_160D-702.html
+      accessed: '2026-12-12'
+      in_effect: January 1, 2027
+    features:
+    - id: parking_minimum
+      challenge_requirement: Reduce or remove parking minimums for new residential development.
+      observed_position: From January 1, 2027, no zoning or other development regulation may require a minimum number
+        of parking spaces for any development or use, including apartment buildings, outside the coastal area.
+      status: supported_with_limits
+      in_effect_from: '2027-01-01'
+      sources:
+      - title: North Carolina General Statutes 160D-702
+        url: https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160D/GS_160D-702.html
+        locator: subsection (c)(2a), effective January 1, 2027
+        quote: Require an off-street parking lot to meet a minimum number of parking spaces per development or structure,
+          regardless of occupancy or use.
+        accessed: '2026-12-12'
+      - title: North Carolina General Statutes 160D-702
+        url: https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160D/GS_160D-702.html
+        locator: subsection (c)(2a)
+        quote: The limitations of this subdivision shall not, however, apply to local governments located in the coastal
+          area, as those terms are defined under G.S. 113A-103
+        accessed: '2026-12-12'
+      - title: North Carolina General Statutes 160D-702
+        url: https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160D/GS_160D-702.html
+        locator: subsection (c) heading
+        quote: (Effective January 1, 2027) A zoning or other development regulation shall not do any of the following
+        accessed: '2026-12-12'
+      limitations:
+      - Cities and counties in the 20 coastal counties may still require parking, except on historic properties there.
+      - The text bars a minimum number of spaces; whether a city may still require some parking lot is not settled
+        by the text.
+    - id: parking_provision
+      challenge_requirement: State how much parking developers provide without a mandate.
+      observed_position: The statute does not address how much parking builders provide; the estimate's assumption
+        about the share of parking still built covers this.
+      status: unknown
+      sources:
+      - title: North Carolina General Statutes 160D-702
+        url: https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160D/GS_160D-702.html
+        locator: subsection (c)(2)
+        quote: Require an off-street parking space to be larger than 9 feet wide by 20 feet long
+        accessed: '2026-12-12'
+      limitations: []
+    coverage:
+      share: 0.8748
+      rule:
+        counties:
+        - '001'
+        - '003'
+        - '005'
+        - '007'
+        - 009
+        - '011'
+        - '017'
+        - '021'
+        - '023'
+        - '025'
+        - '027'
+        - '033'
+        - '035'
+        - '037'
+        - 039
+        - '043'
+        - '045'
+        - '047'
+        - '051'
+        - '057'
+        - 059
+        - '061'
+        - '063'
+        - '065'
+        - '067'
+        - 069
+        - '071'
+        - '075'
+        - '077'
+        - 079
+        - 081
+        - 083
+        - 085
+        - 087
+        - 089
+        - 093
+        - 097
+        - 099
+        - '101'
+        - '103'
+        - '105'
+        - '107'
+        - '109'
+        - '111'
+        - '113'
+        - '115'
+        - '117'
+        - '119'
+        - '121'
+        - '123'
+        - '125'
+        - '127'
+        - '131'
+        - '135'
+        - '145'
+        - '147'
+        - '149'
+        - '151'
+        - '153'
+        - '155'
+        - '157'
+        - '159'
+        - '161'
+        - '163'
+        - '165'
+        - '167'
+        - '169'
+        - '171'
+        - '173'
+        - '175'
+        - '179'
+        - '181'
+        - '183'
+        - '185'
+        - '189'
+        - '191'
+        - '193'
+        - '195'
+        - '197'
+        - '199'
+        places: all
+        unincorporated: all
+      basis: 'ACS 2020-2024: 1,528,042 detached homes in 552 places + 1,268,047 outside incorporated places in the
+        80 counties outside the coastal area = 87.5% of 3,196,105. The coastal area is the 20 counties of G.S. 113A-103
+        (Beaufort, Bertie, Brunswick, Camden, Carteret, Chowan, Craven, Currituck, Dare, Gates, Hertford, Hyde, New
+        Hanover, Onslow, Pamlico, Pasquotank, Pender, Perquimans, Tyrrell, Washington). Historic properties in those
+        counties, which the law still reaches, are not added (a small under-count).'
+    current_strength: 0.73
+    strength_method: quantified
+    strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
+      and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
+      Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/NC.json, components.by_county):
+      Wake County 819.1, Mecklenburg County 787.8, Guilford County 459.3, Buncombe County 370.0, of 4,281.2 in 100
+      counties. Share each county''s benchmark the law removes: within the places of coverage.rule (each county''s
+      share of its detached homes in them); no minimums, in force for 0.8001 of 2026-2030. Sum of weight x share /
+      total weight = 0.7303, stored 0.73.'
+    strength_rationale: From January 1, 2027, no North Carolina zoning rule may require a minimum number of parking
+      spaces outside the 20 coastal counties. Those counties hold 9% of the parking benchmark, and the rule is in
+      force for 80% of 2026 to 2030, so 0.73 of the benchmark is in law and 0.27 newly affected.
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'New entry 2026-12-12 (6m G4). parking_minimum supported from 2027-01-01 (S.L. 2026-39 section 1(b)); parking_provision
+      unknown. Arithmetic 0.5 x 0.8001 x 0.8748 = 0.3500. A full removal, so the rule (not a quantified cap) applies.
+      The UNC School of Government blog (used only to find the law) notes the text bars a minimum number of spaces
+      but says nothing of parking maximums. Ratified July 1, 2026; approved July 6, 2026 (session law page). S.L.
+      2026-65 (became law November 30, 2026) does not change 160D-702. Also in law and not counted toward the gate:
+      G.S. 160D-917(b)(3) (no ADU parking requirements in large inland cities, from January 15, 2027). Settled 2026-12-13
+      by the 6m session: quantified on the reform''s own benchmark by county, with the planning window''s agreement
+      (strength_arithmetic); any ''to settle'' above is resolved there.'
+  fees:
+    record:
+      law: "G.S. 162A-200 to 162A-215 (Public Water and Sewer System Development Fee Act, Session Law 2017-138); G.S. 160D-402.1 (development fee transparency), added by S.B. 445 (Session Law 2026-59, section 49)"
+      summary: "North Carolina requires water and sewer system development fees to rest on a written analysis and, from 2026, requires local governments to publish their fee schedules and give applicants binding fee estimates; it does not cut fees."
+      quote: "A local governmental unit may adopt a system development fee for water or sewer service only in accordance with the conditions and limitations of this Article."
+      url: https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_162A/GS_162A-203.html
+      accessed: "2026-12-12"
+      in_effect: "In force; no fee reduction enacted."
+    features:
+      - id: fees_level
+        challenge_requirement: "Assume total fees of $50,000 per home for the challenge comparison."
+        observed_position: "State law does not set a fee level; fees are set by each local government and are not measured here."
+        status: unknown
+        sources:
+          - {title: "North Carolina General Statutes 162A-205", url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_162A/GS_162A-205.html", locator: "subdivision (6)", quote: "Calculates a final system development fee per service unit of new development", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_cut
+        challenge_requirement: "Reduce total fees by 50%."
+        observed_position: "No statute reduces development fees. The 2026 transparency law requires published fee schedules and binding estimates and says it does not limit the power to impose fees."
+        status: differs
+        sources:
+          - {title: "North Carolina Session Law 2026-59, section 49", url: "https://www.ncleg.gov/EnactedLegislation/SessionLaws/PDF/2025-2026/SL2026-59.pdf", locator: "section 49(c)", quote: "Nothing in this section shall be construed to limit or otherwise affect the power or authority of a local government to impose fees", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_categories
+        challenge_requirement: "Cover planning, environmental review, building, and impact fees."
+        observed_position: "The system development fee act governs water and sewer capacity fees only; other fees are set locally, and impact fees exist only where a local act allows them."
+        status: differs
+        sources:
+          - {title: "North Carolina General Statutes 162A-203", url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_162A/GS_162A-203.html", locator: "subsection (a)", quote: "A local governmental unit may adopt a system development fee for water or sewer service only in accordance with the conditions and limitations of this Article.", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      North Carolina sets rules for how water and sewer development fees are calculated and now
+      requires fee schedules and binding estimates, but it has not cut fees, so none of the 50% fee
+      cut is in law and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule. G.S. 160D-402.1 is not yet on the codified-statutes site (404 on 2026-12-12), so the session law is cited; S.L. 2026-65 section 1.24 later changed only its reporting subsection. North Carolina has no general impact fee authority; impact fees rest on local acts. Searched Chapters 160D and 162A and session laws 2019 to 2026 for fee, impact fee, system development fee, waiver."

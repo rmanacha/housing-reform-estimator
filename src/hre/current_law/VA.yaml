@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: checked against the official text on 2026-12-12 (new entries).
 
 state: VA
 scenarios:
@@ -118,3 +119,212 @@ scenarios:
       rule above is an upper bound, and the true share needs an inventory of Virginia localities with an ADU ordinance
       adopted before 2026 (many large counties and cities have one), removed from both places and unincorporated
       county areas. Until that inventory exists, treat coverage as unknown and possibly small.'
+
+  missing_middle:
+    record:
+      law: "No statewide middle-housing requirement found. Nearest: Va. Code 15.2-2288.9 (affordable housing on land of religious and nonprofit organizations), enacted by S.B. 388 and H.B. 1279 (2026, chapters 1009 and 1096)"
+      summary: "From January 1, 2027 to January 1, 2031, Virginia localities must allow by right housing built by religious and nonprofit organizations on land they have owned for five years when at least 60% of the homes are affordable. Other single-family lots gain no right to two to six homes."
+      quote: "shall allow by right, and not require a rezoning or other legislative approval as a precondition to the review or approval of a site plan or subdivision plat, the development or construction of a mixed-use or residential project by a property tax-exempt religious organization or a 501(c)(3) property tax-exempt nonprofit organization"
+      url: https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2288.9/
+      accessed: "2026-12-12"
+      in_effect: "January 1, 2027 until January 1, 2031, for qualifying projects only."
+    features:
+      - id: mm_parcels
+        challenge_requirement: "Apply the reform to parcels currently limited to single-family use."
+        observed_position: "No statute gives single-family lots in general the right to more than one home. From 2027 to 2031, land owned for five years by a religious or nonprofit organization may be built with housing by right, in any zone except industrial, if at least 60% of the homes are affordable."
+        status: differs
+        sources:
+          - {title: "Code of Virginia 15.2-2288.9", url: "https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2288.9/", locator: "subsection C.1 and C.2", quote: "At least 60 percent of the mixed use or residential project's total housing units are for affordable housing", accessed: "2026-12-12"}
+        limitations:
+          - "Local zoning that allows more homes on single-family lots is not counted."
+      - id: mm_units
+        challenge_requirement: "Allow two to six homes on each affected parcel."
+        observed_position: "Not addressed for single-family lots in general. Qualifying religious and nonprofit projects may build detached, attached and multifamily homes at 20 units an acre or more."
+        status: differs
+        sources:
+          - {title: "Code of Virginia 15.2-2288.9", url: "https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2288.9/", locator: "subsection D(ii)", quote: "a density of 20 units per acre, or the most intensive existing residential unit density within 500 feet of the property line of the proposed project, whichever is greater", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_height
+        challenge_requirement: "Allow buildings of up to three stories."
+        observed_position: "Not addressed for single-family lots in general. Qualifying religious and nonprofit projects get at least 45 feet."
+        status: differs
+        sources:
+          - {title: "Code of Virginia 15.2-2288.9", url: "https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2288.9/", locator: "subsection D(i)", quote: "a building height of 45 feet, or the height of the tallest existing building within 500 feet, whichever is greater", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_envelope
+        challenge_requirement: "The model may assume setbacks and lot coverage do not prevent two to six homes."
+        observed_position: "Not addressed for single-family lots in general; localities set lot sizes and setbacks."
+        status: unknown
+        sources:
+          - {title: "Code of Virginia 15.2-2288.9", url: "https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2288.9/", locator: "subsection D", quote: "No additional requirements shall be imposed regarding floor-area ratio, minimum unit size, or minimum lot size.", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Virginia has no law giving single-family lots the right to two to six homes. A 2026 law lets
+      religious and nonprofit organizations build mostly affordable housing by right on their own
+      land from 2027 to 2031, but it does not reach other lots. So none of the benchmark is in law
+      and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule (affordable-only, land-owner-specific law). 15.2-2288.9 also excludes land zoned for or next to industrial use and military air zones, and covers 2026 chapters 1009 and 1096 (S.B. 388 and H.B. 1279). 2026 session: H.B. 816 and S.B. 454 (housing on commercial land near jobs) failed; no duplex or small-lot bill enacted (YIMBY Action session summary used only to find candidates; LIS code pages read). The 2026 ADU law (15.2-2292.4) is counted under ADU."
+
+  tod:
+    record:
+      law: "No statewide transit-area density law found. Nearest statutes: Va. Code 15.2-2209.4 (parking near transit stations), enacted by H.B. 888 (2026, chapter 1075), and Va. Code 15.2-2223.1 (optional urban development areas)"
+      summary: "Virginia does not raise allowed height or density near transit stations. From July 1, 2026, localities may not require more than half a parking space per apartment within half a mile of a transit station, and they may choose to plan higher-density urban development areas near transportation."
+      quote: "Any locality may amend its comprehensive plan to incorporate one or more urban development areas."
+      url: https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2223.1/
+      accessed: "2026-12-12"
+      in_effect: "Not applicable: no transit-area density law. The parking limit is effective July 1, 2026."
+    features:
+      - id: tod_density
+        challenge_requirement: "Increase permitted building height, floor area ratio, or both near major transit stops."
+        observed_position: "No statute raises allowed height or density near transit. Localities may designate urban development areas in their comprehensive plans at stated densities, which is a planning option and changes no zoning."
+        status: differs
+        sources:
+          - {title: "Code of Virginia 15.2-2223.1", url: "https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2223.1/", locator: "subsection B", quote: "Any locality may amend its comprehensive plan to incorporate one or more urban development areas.", accessed: "2026-12-12"}
+        limitations: []
+      - id: tod_geography
+        challenge_requirement: "Define major transit stops and justify the distance threshold."
+        observed_position: "For the parking limit, the law defines a designated area as any parcel within half a mile of the entrance to a transit station or facility, including bus rapid transit and bus stations with a building or enhanced structure."
+        status: supported_with_limits
+        in_effect_from: "2026-07-01"
+        sources:
+          - {title: "Code of Virginia 15.2-2209.4", url: "https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2209.4/", locator: "subsection A", quote: "means any parcel located within one-half mile of the entrance to a mass transit or public transportation station or facility", accessed: "2026-12-12"}
+        limitations:
+          - "The definition serves only the parking limit; no reason for the distance is given."
+      - id: tod_parking
+        challenge_requirement: "The model may assume parking requirements near transit are reduced or removed."
+        observed_position: "From July 1, 2026, localities may not require more than half a space per home for apartment or mixed-use buildings, or one per home for houses, duplexes and town houses, within half a mile of a transit station."
+        status: supported_with_limits
+        in_effect_from: "2026-07-01"
+        sources:
+          - {title: "Code of Virginia 15.2-2209.4", url: "https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2209.4/", locator: "subsection B.1", quote: "One-half of one parking space per dwelling unit for multifamily or mixed-use residential development", accessed: "2026-12-12"}
+        limitations:
+          - "Half a space per home may still be required, and localities of more than 600,000 people may require more near their own bus stops."
+    current_strength: 0.0
+    strength_rationale: >-
+      Virginia has no law that raises housing height or density near transit stations, so none of
+      the benchmark is in law and all of it would be newly affected. A 2026 law caps parking near
+      transit stations, but that does not count without added density.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule. 15.2-2209.4 counts bus stations and bus rapid transit (the engine counts rail and ferry stops only). 15.2-2223.1 urban development areas: 'any locality may' (a menu option, differs). Searched Title 15.2 chapter 22 and 2024 to 2026 chapters for transit-oriented, station, density bonus."
+
+  parking:
+    record:
+      law: Va. Code 15.2-2209.4 (minimum off-street parking requirements; designated areas; administrative reductions),
+        enacted by H.B. 888 (2026, chapter 1075)
+      summary: From July 1, 2026, Virginia localities may not require more than half a parking space per home for
+        apartment and mixed-use buildings, or one per home for houses, duplexes and town houses, within half a mile
+        of a transit station. Localities of more than 20,000 people must also offer an administrative path to cut
+        parking by at least 20% elsewhere.
+      quote: shall not require, as a condition of zoning approval, minimum off-street parking for residential, multifamily,
+        or mixed-use development located within a designated area in amounts exceeding the following
+      url: https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2209.4/
+      accessed: '2026-12-12'
+      in_effect: July 1, 2026
+    features:
+    - id: parking_minimum
+      challenge_requirement: Reduce or remove parking minimums for new residential development.
+      observed_position: Within half a mile of a transit station, minimums for apartment and mixed-use buildings are
+        capped at half a space per home. Localities of more than 600,000 people may require more near their own bus
+        stops if they offer an administrative cut of at least 25%. Elsewhere, localities of more than 20,000 people
+        must let developers request a cut of at least 20% through administrative review.
+      status: supported_with_limits
+      in_effect_from: '2026-07-01'
+      sources:
+      - title: Code of Virginia 15.2-2209.4
+        url: https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2209.4/
+        locator: subsection B
+        quote: shall not require, as a condition of zoning approval, minimum off-street parking for residential, multifamily,
+          or mixed-use development located within a designated area in amounts exceeding the following
+        accessed: '2026-12-12'
+      - title: Code of Virginia 15.2-2209.4
+        url: https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2209.4/
+        locator: subsection E
+        quote: establish an administrative review process in which developers may request a reduction of minimum off-street
+          parking requirements of not less than 20 percent
+        accessed: '2026-12-12'
+      limitations:
+      - The cap reaches only parcels within half a mile of a transit station, and half a space per home may still
+        be required there.
+      - Outside those areas the 20% cut is available only on request, under criteria each locality sets.
+    - id: parking_provision
+      challenge_requirement: State how much parking developers provide without a mandate.
+      observed_position: The statute does not address how much parking builders provide; the estimate's assumption
+        about the share of parking still built covers this.
+      status: unknown
+      sources:
+      - title: Code of Virginia 15.2-2209.4
+        url: https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2209.4/
+        locator: subsection C
+        quote: No locality shall adopt or enforce any provision of a zoning ordinance that imposes minimum off-street
+          parking requirements
+        accessed: '2026-12-12'
+      limitations: []
+    current_strength: 0.05
+    strength_method: quantified
+    strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
+      and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
+      Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/VA.json, components.by_county):
+      Richmond city 319.5, Fairfax County 208.6, Henrico County 194.9, Chesterfield County 125.6, of 1,720.3 in 133
+      counties. Share each county''s benchmark the law removes: a cap of 0.5 spaces per home for those homes within
+      0.5 mile of a stop, removing 1 - cap / required spaces, in force for 0.9009 of 2026-2030. Sum of weight x share
+      / total weight = 0.0515, stored 0.05.'
+    strength_rationale: From July 1, 2026, Virginia localities may require at most half a parking space per home for
+      apartment and mixed-use buildings within half a mile of a transit station. Only 7% of the apartment homes the
+      parking estimate counts are within half a mile of a rail or ferry stop; with the cap in force for 90% of 2026
+      to 2030, 0.05 of the benchmark is in law and 0.95 newly affected. Stations served only by bus are not in the
+      estimate's data.
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'New entry 2026-12-12 (6m G4). QUANTIFIED TO SETTLE and COVERAGE TO SETTLE. Rule in words: localities with
+      zoning; parcels within 0.5 mile of the entrance to a station or facility (a building or enhanced structure where
+      the public boards fixed-route transit, including bus and BRT; excludes microtransit, school and charter buses);
+      cap 0.5 spaces per unit for multifamily or mixed-use, 1 per unit for one- and two-family homes and town houses;
+      localities over 600,000 (Fairfax County) may exceed it near locality-managed bus stops with an administrative
+      25% reduction; localities over 20,000 must offer an administrative reduction of at least 20% outside designated
+      areas (subsection E, not counted toward coverage because it depends on local criteria). The code page cites
+      2026, c. 1075; the approval date (April 22, 2026) comes from a tracker search and was not read on LIS. Not counted:
+      the 2026 ADU law lets localities require ADU parking. Settled 2026-12-13 by the 6m session: quantified on the
+      reform''s own benchmark by county, with the planning window''s agreement (strength_arithmetic); any ''to settle''
+      above is resolved there.'
+  fees:
+    record:
+      law: "Va. Code 15.2-2317 to 15.2-2327 (road impact fees); Va. Code 15.2-2292.4 caps the ADU permit fee at $500 from July 1, 2027"
+      summary: "Virginia lets fast-growing localities charge impact fees for road improvements that benefit new development, and caps the permit fee for an ADU at $500 from 2027; it does not cut the fees charged on new homes in general."
+      quote: "assess and impose impact fees on new development to pay all or a part of the cost of reasonable road improvements that benefit the new development"
+      url: https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2319/
+      accessed: "2026-12-12"
+      in_effect: "In force; no general fee reduction enacted."
+    features:
+      - id: fees_level
+        challenge_requirement: "Assume total fees of $50,000 per home for the challenge comparison."
+        observed_position: "State law does not set a fee level; fees are set by each locality and are not measured here."
+        status: unknown
+        sources:
+          - {title: "Code of Virginia 15.2-2317", url: "https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2317/", locator: "single paragraph", quote: "has a population of at least 20,000 and has a population growth rate of at least 5%", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_cut
+        challenge_requirement: "Reduce total fees by 50%."
+        observed_position: "No statute reduces development fees in general. The only cap found is the $500 limit on the ADU permit fee from July 1, 2027."
+        status: differs
+        sources:
+          - {title: "Code of Virginia 15.2-2319", url: "https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2319/", locator: "first paragraph", quote: "assess and impose impact fees on new development to pay all or a part of the cost of reasonable road improvements that benefit the new development", accessed: "2026-12-12"}
+          - {title: "Code of Virginia 15.2-2292.4", url: "https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2292.4/", locator: "ADU permit", quote: "for which the locality may charge a fee of no more than $500", accessed: "2026-12-12"}
+        limitations:
+          - "The ADU fee cap reaches only ADU permits."
+      - id: fees_categories
+        challenge_requirement: "Cover planning, environmental review, building, and impact fees."
+        observed_position: "The impact fee statute covers road improvements only; planning and building permit fees are set locally."
+        status: differs
+        sources:
+          - {title: "Code of Virginia 15.2-2319", url: "https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2319/", locator: "first paragraph", quote: "assess and impose impact fees on new development to pay all or a part of the cost of reasonable road improvements that benefit the new development", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Virginia lets fast-growing localities charge road impact fees and caps only the ADU permit
+      fee, so none of the 50% fee cut is in law and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule. Cash proffers (15.2-2303.4) also govern charges on residential rezonings; not a cut. H.B. 594 (2026, an administrative approval process for income-restricted housing, found in a tracker and not read) was not counted. Searched Title 15.2 chapter 22 articles 7 and 8 and the 2024 to 2026 chapters for impact fee, permit fee, waiver."
