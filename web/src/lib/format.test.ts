@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fmtCount, fmtShare, horizonText, outcomeLabel } from './format.ts';
+import { fmtCount, fmtShare, horizonText, midText, outcomeLabel } from './format.ts';
 
 test('counts, shares and labels', () => {
   assert.equal(fmtCount(24250), '24,250');
@@ -12,6 +12,13 @@ test('counts, shares and labels', () => {
   assert.equal(fmtShare(0.000126), 'under 0.1%');
   assert.equal(outcomeLabel('cost_response_proxy'), 'cost-response permits');
   assert.equal(outcomeLabel('completed_homes'), 'completed homes');
+});
+
+test('every page shows the middle of an increment the same way: about 0 below 50 permits', () => {
+  assert.equal(midText(1.6), 'about 0'); // Wisconsin's transit middle: "2" on the brief before
+  assert.equal(midText(49.4), 'about 0');
+  assert.equal(midText(50), '+50');
+  assert.equal(midText(1035.4), '+1,035');
 });
 
 test('a standalone permit count names its years, never a per-year average', () => {

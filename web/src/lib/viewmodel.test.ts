@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { cardLimitations, equalWeightsText, FEATURE_STATUS, featureStatusText, flipsText, humanReviewText, lawCheckLead, lawClause, lawHeadline, rankIncrements, readingNote, registerLookup, scenarioView } from './viewmodel.ts';
+import { cardLimitations, equalWeightsText, FEATURE_STATUS, featureStatusText, flipsText, humanReviewText, lawCheckLead, lawClause, lawHeadline, rankIncrements, readingNote, registerLookup, scenarioView, yearsNote } from './viewmodel.ts';
 import type { Registers, Results } from '../types/results.ts';
 
 const DIR = fileURLToPath(new URL('../../public/results/', import.meta.url));
@@ -76,7 +76,7 @@ test('the flips line names, for each end, the reform that rises above another', 
   const { flips } = rankIncrements(Object.values(NH.scenarios).map((s, i) => ({ name: Object.keys(NH.scenarios)[i] as 'adu', increment: s.increment.estimate })));
   assert.equal(
     flipsText(flips),
-    "The order isn't fixed: at the low end, ADUs by right ranks above Missing middle and Fees cut in half; at the high end, Fees cut in half ranks above Missing middle.",
+    "The bars use the middle assumptions; with the low ones, ADUs by right ranks above Missing middle and Fees cut in half; with the high ones, Fees cut in half ranks above Missing middle.",
   );
   assert.equal(flipsText([]), '');
   // two reforms rising at the same end share one clause (Montana's line read "at the high end" twice)
@@ -86,11 +86,11 @@ test('the flips line names, for each end, the reform that rises above another', 
       { above: 'adu', below: 'missing_middle', level: 'high' },
       { above: 'adu', below: 'fees', level: 'high' },
     ]),
-    "The order isn't fixed: at the high end, Missing middle ranks above Fees cut in half and ADUs by right, and Fees cut in half above ADUs by right.",
+    "The bars use the middle assumptions; with the high ones, Missing middle ranks above Fees cut in half and ADUs by right, and Fees cut in half above ADUs by right.",
   );
   // the same flip at both ends is said once (Washington's line said it twice)
   const wa = rankIncrements(Object.values(WA.scenarios).map((s, i) => ({ name: Object.keys(WA.scenarios)[i] as 'adu', increment: s.increment.estimate })));
-  assert.equal(flipsText(wa.flips), "The order isn't fixed: at both ends, ADUs by right ranks above Missing middle.");
+  assert.equal(flipsText(wa.flips), 'The bars use the middle assumptions; with the low or the high ones, ADUs by right ranks above Missing middle.');
 });
 
 test('the law-check lead sentence counts the features in law, the coverage and the strength', () => {
@@ -135,4 +135,10 @@ test('a law record says what was checked: team reading, or who signed', () => {
   });
   assert.deepEqual(humanReviewText({ status: 'reviewed', by: 'A. Name', date: '2026-12-20' }), { tag: 'Reviewed', text: 'Reviewed by A. Name on 2026-12-20.' });
   assert.equal(humanReviewText(null), null);
+});
+
+test('the year chart says the years are unequal only when the years shown differ', () => {
+  assert.equal(yearsNote([1277.2, 1277.2, 1277.2, 1277.2, 1277.2]), undefined); // fees: no phase-in
+  assert.equal(yearsNote([1.5, 1.6, 1.7, 2.2, 2.4]), undefined); // all show as 2
+  assert.match(yearsNote([336, 537, 739, 941, 1142]) ?? '', /^The years are unequal because activity builds up/);
 });

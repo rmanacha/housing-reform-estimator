@@ -3,7 +3,7 @@
 // its law clause and reading notes. Pure functions (no React), so the rules are tested in
 // viewmodel.test.ts.
 import { adjust, type Adjusted, type RegisterValues } from '../engine/rescale.ts';
-import { fmtShare, horizonText, joinWords } from './format.ts';
+import { fmtCount, fmtShare, horizonText, joinWords } from './format.ts';
 import { SHORT } from './names.ts';
 import { caseKey, type CaseSel, type Settings } from './route.ts';
 import {
@@ -236,9 +236,16 @@ export function flipsText(flips: Flip[]): string {
   });
   const [low, high] = clauses;
   // the same flip at both ends is said once (Washington's line said it twice)
-  if (low && low === high) return `The order isn't fixed: at both ends, ${low}.`;
-  const parts = [low && `at the low end, ${low}`, high && `at the high end, ${high}`].filter(Boolean);
-  return parts.length ? `The order isn't fixed: ${parts.join('; ')}.` : '';
+  if (low && low === high) return `The bars use the middle assumptions; with the low or the high ones, ${low}.`;
+  const parts = [low && `with the low ones, ${low}`, high && `with the high ones, ${high}`].filter(Boolean);
+  return parts.length ? `The bars use the middle assumptions; ${parts.join('; ')}.` : '';
+}
+
+/** The year chart's caption, only when the years shown differ (a reform with no phase-in has equal years). */
+export function yearsNote(mid: number[]): string | undefined {
+  return new Set(mid.map(fmtCount)).size > 1
+    ? 'The years are unequal because activity builds up after a law passes; no per-year average is shown.'
+    : undefined;
 }
 
 export function registerLookup(entries: RegisterValues[]): Record<string, RegisterValues> {

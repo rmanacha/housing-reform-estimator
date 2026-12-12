@@ -12,6 +12,11 @@ export function fmtCount(n: number | null | undefined): string {
   return whole.format(Math.round(n));
 }
 
+/** An increment's middle as every page shows it: "+1,035", or "about 0" below 50 permits. */
+export function midText(mid: number): string {
+  return Math.round(mid) < 50 ? 'about 0' : `+${fmtCount(mid)}`;
+}
+
 /** A share (0.137 -> "13.7%"): one decimal below 10%, none above. */
 export function fmtShare(x: number | null | undefined): string {
   if (x === null || x === undefined || Number.isNaN(x)) return 'n/a';

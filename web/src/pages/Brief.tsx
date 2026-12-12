@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { useShared, useView } from '../app/context.tsx';
 import { NeedState, StateResults } from '../components/StateResults.tsx';
 import { cliCommand } from '../engine/rescale.ts';
-import { fmtCount, horizonText } from '../lib/format.ts';
+import { fmtCount, horizonText, midText } from '../lib/format.ts';
 import { SHORT, stateName } from '../lib/names.ts';
 import { registerLookup, scenarioView } from '../lib/viewmodel.ts';
 import { SITE_URL } from '../content/site.ts';
@@ -59,7 +59,7 @@ function BriefBody({ r }: { r: Results }) {
               <th scope="row">{SHORT[v.name]}</th>
               <td className="num-col">{fmtCount(v.increment.low)}</td>
               <td className="num-col">
-                {fmtCount(v.increment.mid)}
+                {midText(v.increment.mid)}
                 {v.adjusted.exactness !== 'unchanged' && v.adjusted.value !== null && (
                   <span className="small"> (your assumptions: {fmtCount(v.adjusted.value)}, {v.adjusted.exactness})</span>
                 )}
@@ -108,7 +108,7 @@ function BriefBody({ r }: { r: Results }) {
             the engine, so its vintage reads "excluded" and is left out here (the About page lists every vintage) */}
         {Object.entries(r.meta.vintages)
           .filter(([k]) => k !== 'aclf')
-          .map(([k, v]) => `${k}: ${v}`)
+          .map(([k, v]) => `${registers.sources.find((s) => s.id === k.split('_')[0])?.title ?? k}: ${v}`)
           .join('. ')}
         . Every assumption, source and locator: {SITE_URL} (Assumptions and data). {r.no_llm}
       </p>

@@ -19,10 +19,10 @@ import { ChartTable } from '../components/Figure.tsx';
 import { TornadoChart, YearChart } from '../components/charts.tsx';
 import { GradeLine, SourceList } from '../components/Sources.tsx';
 import { acceptsValue, isMultiplicative, relevantIds } from '../engine/rescale.ts';
-import { fmtCount, fmtNumber, fmtShare, horizonText, outcomeLabel } from '../lib/format.ts';
+import { fmtCount, fmtNumber, fmtShare, horizonText, midText, outcomeLabel } from '../lib/format.ts';
 import { SCENARIO_TERM, SHORT, stateName } from '../lib/names.ts';
 import { DELAYS, SHARES, caseKey, type CaseSel } from '../lib/route.ts';
-import { cardLimitations, equalWeightsText, humanReviewText, lawCheckLead, lawHeadline, registerLookup, scenarioView, type ScenarioView } from '../lib/viewmodel.ts';
+import { cardLimitations, equalWeightsText, humanReviewText, lawCheckLead, lawHeadline, registerLookup, scenarioView, yearsNote, type ScenarioView } from '../lib/viewmodel.ts';
 import { SCENARIOS, type Results, type Scenario, type ScenarioName } from '../types/results.ts';
 
 const ON_PAGE: Array<{ id: string; label: string }> = [
@@ -83,7 +83,7 @@ function Headline({ r, s, v }: { r: Results; s: Scenario; v: ScenarioView }) {
           <div className="motif motif--sm" aria-hidden="true" />
         </div>
         <p className="headline-number">
-          <span className="num-value">+{fmtCount(v.increment.mid)}</span>
+          <span className="num-value">{midText(v.increment.mid)}</span>
           <span className="number-words">more homes permitted {horizonText(years)}</span>
         </p>
         <p className="small">
@@ -97,7 +97,7 @@ function Headline({ r, s, v }: { r: Results; s: Scenario; v: ScenarioView }) {
       </div>
       <div className="number-chart">
       <ChartTable
-        note="The years are unequal because activity builds up after a law passes; no per-year average is shown."
+        note={yearsNote(yearsPermits.mid)}
         title={`Year by year, permits (${cs.label})`}
         chart={<YearChart years={years} low={yearsPermits.low} mid={yearsPermits.mid} high={yearsPermits.high} unit="permits" ariaLabel={`Increment by year in permits: ${years.map((y, i) => `${y} ${fmtCount(yearsPermits.mid[i])}`).join(', ')}`} />}
         table={
@@ -178,7 +178,9 @@ function Built({ r, s, v }: { r: Results; s: Scenario; v: ScenarioView }) {
                 {' '}
                 About <Num value={v.homes.mid} outcome="completed_homes" linked={false} /> (
                 <Term term="completed-homes-equivalent">completed-homes equivalent</Term>; range {fmtCount(v.homes.low)} to{' '}
-                {fmtCount(v.homes.high)}).
+                {fmtCount(v.homes.high)}). It is below the benchmark because uptake phases in: at the middle,{' '}
+                {fmtShare(s.increment.ramp.years.mid[0])} of the full rate in the first year and{' '}
+                {fmtShare(s.increment.ramp.years.mid[s.increment.ramp.years.mid.length - 1])} in the last.
               </span>
             )}
           </dd>

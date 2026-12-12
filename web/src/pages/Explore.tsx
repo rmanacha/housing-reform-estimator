@@ -13,7 +13,7 @@ import { TOUR_START } from '../components/Tour.tsx';
 import { moverPhrase } from '../content/movers.ts';
 import { readingText } from '../content/readings.ts';
 import { THREE_LIMITS } from '../content/site.ts';
-import { fmtCount } from '../lib/format.ts';
+import { fmtCount, fmtShare, midText } from '../lib/format.ts';
 import { SHORT, stateName } from '../lib/names.ts';
 import { flipsText, lawClause, rankIncrements, readingNote, registerLookup, scenarioView, type Flip, type ScenarioView } from '../lib/viewmodel.ts';
 import { countyTable, saveFile, toCSV, viewTable } from '../lib/downloads.ts';
@@ -147,17 +147,13 @@ function Banner({ r, name }: { r: Results; name: string }) {
         <h1 id="banner-h">If nothing changes, {fmtCount(b.state.mid)} new homes get permitted in the next five years</h1>
         <p>
           Range {fmtCount(b.state.low)} to {fmtCount(b.state.high)}, as wide as{' '}
-          <a href={href({ page: 'validation' })}>35 years of history</a> say it should be. A permit is a town's approval to build one
+          <a href={href({ page: 'validation' })}>35 years of history</a> say it should be, though a range redrawn each year with only
+          the data known then held {fmtShare(b.band_rule.coverage_realtime.share_inside)} of the time. A permit is a town's approval to build one
           home. Each bar below shows how many more a reform would add.
         </p>
       </div>
     </section>
   );
-}
-
-/** "+1,035", or "about 0" when the middle rounds below 50 permits. */
-function midText(mid: number): string {
-  return Math.round(mid) < 50 ? 'about 0' : `+${fmtCount(mid)}`;
 }
 
 /** One bar on a shared scale: the middle as the bar, the low-to-high range as a paler band behind it. */
