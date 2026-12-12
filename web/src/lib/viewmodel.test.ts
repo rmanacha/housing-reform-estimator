@@ -73,6 +73,19 @@ test('a "none found" entry has no features: the clause and headline say none of 
   assert.equal(lawHeadline(short, 'Alabama'), 'None of this is Alabama law today');
 });
 
+test('a quantified strength is measured where the reform would build: the sentences never state a reach that contradicts it', () => {
+  const f = (id: string) => ({ id, challenge_requirement: '', observed_position: '', status: 'supported_with_limits', sources: [] });
+  const base = { record: { law: '', summary: '', url: 'https://example.gov', accessed: '2026-12-12' }, features: [f('tod_density'), f('tod_geography'), f('tod_parking')], strength_rationale: '', strength_method: 'quantified' };
+  // in law, but not where the transit estimate's homes are (Oregon's rules leave out the Portland area)
+  const none = { ...base, coverage: { share: 0.2, basis: '' }, current_strength: 0 } as LawScenario;
+  assert.equal(lawHeadline(none, 'Oregon'), '3 of 3 parts are Oregon law, but not where the homes would be built');
+  assert.equal(lawClause(none, 'Oregon'), 'Oregon has 3 of the 3 parts of this reform, but not where its homes would be built, so the estimate counts none of it as in place.');
+  assert.equal(lawCheckLead(none, 'Oregon', YEARS), '3 of 3 benchmark features are in Oregon law, but not where this reform\'s homes would be built, so none of the reform counts as in law: all of it is new.');
+  // 80% in law although the law reaches 37% of the state's detached homes
+  const most = { ...base, coverage: { share: 0.37, basis: '' }, current_strength: 0.8 } as LawScenario;
+  assert.equal(lawCheckLead(most, 'California', YEARS), '3 of 3 benchmark features are in California law; weighted by where this reform\'s homes would be built, 80% of the reform is already in law and 20% is new.');
+});
+
 test('the reading notes fire only where a bundle field supports them', () => {
   // the fee line always carries the engine's one fee sentence (the bundle's limit that names $50,000)
   assert.ok(feeNote(NH).includes('$50,000') && NH.scenarios.fees.limits.includes(feeNote(NH)));
@@ -114,7 +127,7 @@ test('the law-check lead sentence counts the features in law, the coverage and t
   const nhParking = REGISTERS.current_law.NH.scenarios.parking!;
   assert.equal(
     lawCheckLead(nhParking, 'New Hampshire', YEARS),
-    "1 of 2 benchmark features is in New Hampshire law; the law reaches 100% of the state's detached homes over 2026-2030; 43% of the reform is already in law and 57% is new.",
+    "1 of 2 benchmark features is in New Hampshire law; weighted by where this reform's homes would be built, 43% of the reform is already in law and 57% is new.",
   );
   // the gate: a feature in law without the core one counts nothing
   assert.equal(

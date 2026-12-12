@@ -343,6 +343,8 @@ export interface LawScenario {
   /** The share of the state's detached homes the law binds; 1 when absent. */
   coverage?: { share: number; basis: string } | null;
   current_strength: number;
+  /** "quantified" when the strength is measured on the reform's own homes by county (docs/methods/current_law.md). */
+  strength_method?: string;
   strength_rationale: string;
   human_review?: unknown;
   [extra: string]: unknown;

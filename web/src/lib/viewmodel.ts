@@ -62,10 +62,13 @@ export function lawCheckLead(law: LawScenario, stateName: string, years: number[
   const { total, inLaw } = lawCounts(law);
   const count = `${inLaw} of ${total} benchmark features ${inLaw === 1 ? 'is' : 'are'} in ${stateName} law`;
   const s = law.current_strength;
+  const quantified = law.strength_method === 'quantified';   // measured on the reform's own homes, county by county
   if (s === 0) {
-    const why = inLaw > 0 ? ', but not the core one, so none of the reform counts as in law' : ', so none of the reform counts as in law';
+    const where = quantified ? ", but not where this reform's homes would be built" : ', but not the core one';
+    const why = inLaw > 0 ? `${where}, so none of the reform counts as in law` : ', so none of the reform counts as in law';
     return `${count}${why}: all of it is new.`;
   }
+  if (quantified) return `${count}; weighted by where this reform's homes would be built, ${fmtShare(s)} of the reform is already in law and ${fmtShare(1 - s)} is new.`;
   const cov = law.coverage?.share ?? 1;
   return `${count}; the law reaches ${fmtShare(cov)} of the state's detached homes ${horizonText(years)}; ${fmtShare(s)} of the reform is already in law and ${fmtShare(1 - s)} is new.`;
 }
@@ -78,6 +81,9 @@ export function lawClause(law: LawScenario | undefined, stateName: string): stri
   if (!law) return 'Not checked: the estimate assumes none of this is law yet.';
   const { total, inLaw } = lawCounts(law);
   if (law.current_strength === 0) {
+    if (inLaw > 0 && law.strength_method === 'quantified') {
+      return `${stateName} has ${inLaw} of the ${total} parts of this reform, but not where its homes would be built, so the estimate counts none of it as in place.`;
+    }
     return inLaw > 0
       ? `${stateName} has ${inLaw} of the ${total} parts of this reform but not the main one, so the estimate counts none of it as in place.`
       : `None of this is ${stateName} law today.`;
@@ -109,7 +115,10 @@ export function lawHeadline(law: LawScenario | undefined, stateName: string): st
   if (!law) return 'Not checked';
   const { total, inLaw } = lawCounts(law);
   const count = `${inLaw} of ${total} parts ${inLaw === 1 ? 'is' : 'are'} ${stateName} law`;
-  if (law.current_strength === 0) return inLaw > 0 ? `${count}, but not the main one` : `None of this is ${stateName} law today`;
+  if (law.current_strength === 0) {
+    if (inLaw > 0 && law.strength_method === 'quantified') return `${count}, but not where the homes would be built`;
+    return inLaw > 0 ? `${count}, but not the main one` : `None of this is ${stateName} law today`;
+  }
   return count;
 }
 
