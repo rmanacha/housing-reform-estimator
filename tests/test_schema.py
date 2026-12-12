@@ -33,7 +33,6 @@ def _county(fips="33001", **over):
         "vacant": 10000,
         "median_value": 350000,
         "median_rent": 1300,
-        "hpi": {"2024": 410.5, "2025": 425.1},
         "land_sqmi": 401.912,
         "notes": [],
     }

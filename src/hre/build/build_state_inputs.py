@@ -21,7 +21,6 @@ from hre.data import (
     fetch_cbsa,
     fetch_cenpop,
     fetch_ct_crosswalk,
-    fetch_fhfa,
     fetch_gazetteer,
     fetch_nzlud,
     fetch_pep,
@@ -46,7 +45,6 @@ def required_files(state: StateRef, data_dir: Path | None) -> dict[str, Path]:
         "pep": fetch_pep.pep_path(data_dir),
         "acs b25024": fetch_acs.table_path("b25024", data_dir),
         "acs b25001": fetch_acs.table_path("b25001", data_dir),
-        "fhfa": fetch_fhfa.fhfa_path(data_dir),
         "cenpop": fetch_cenpop.cenpop_path(state.fips, data_dir),
         "transit stops": fetch_transit.stops_path(state.fips, data_dir),
         "nzlud": fetch_nzlud.nzlud_dir(data_dir) / "nzlud_msa.csv",
@@ -97,7 +95,6 @@ def build_state(code: str, data_dir: Path | None = None, *, lenient: bool = Fals
     history = {y: sum(v.values()) for y, v in sorted(fetch_bps.load_state_permits(state.fips, data_dir).items())}
     pep = fetch_pep.load_pep(state.name, gaz, data_dir) if fetch_pep.pep_path(data_dir).exists() else {}
     acs_county = fetch_acs.load_county_acs(state.fips, data_dir)
-    fhfa = fetch_fhfa.load_fhfa(state.fips, data_dir) if fetch_fhfa.fhfa_path(data_dir).exists() else {}
     aclf_series, ratio_rows, aclf_note = _aclf_block(state, data_dir, pep)
     notes.append(aclf_note)
 
@@ -121,7 +118,6 @@ def build_state(code: str, data_dir: Path | None = None, *, lenient: bool = Fals
             c.notes.append("housing_units_pep: county name did not join to the PEP table.")
         for k, v in acs_county.get(f, {}).items():
             setattr(c, k, v)
-        c.hpi = fhfa.get(f, {})
         c.address_units = {v: by_fips.get(f, 0) for v, by_fips in aclf_series.items()}
         counties.append(c)
 
@@ -183,7 +179,7 @@ def build_state(code: str, data_dir: Path | None = None, *, lenient: bool = Fals
         vintages={
             "bps": fetch_bps.VINTAGE, "acs": fetch_acs.VINTAGE, "pep": fetch_pep.VINTAGE,
             "aclf": ", ".join(sorted(aclf_series)) if aclf_series else "excluded",
-            "cenpop": fetch_cenpop.VINTAGE, "fhfa": fetch_fhfa.VINTAGE, "cbsa": fetch_cbsa.VINTAGE,
+            "cenpop": fetch_cenpop.VINTAGE, "cbsa": fetch_cbsa.VINTAGE,
             "nzlud": fetch_nzlud.VINTAGE, "gazetteer": fetch_gazetteer.GAZ_YEAR,
             "transit": "National Transit Map stops as cached (see data/manifests/transit.json)",
         },

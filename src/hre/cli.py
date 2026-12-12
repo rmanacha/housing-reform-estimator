@@ -75,7 +75,6 @@ def fetch(
         fetch_cbsa,
         fetch_cenpop,
         fetch_ct_crosswalk,
-        fetch_fhfa,
         fetch_gazetteer,
         fetch_hcd,
         fetch_nzlud,
@@ -95,13 +94,12 @@ def fetch(
             raise typer.BadParameter(f"{code} is the synthetic demo state; nothing to fetch")
     t0 = time.time()
     if codes:
-        typer.echo("national files: gazetteer, cbsa, bps, pep, acs, fhfa, nzlud")
+        typer.echo("national files: gazetteer, cbsa, bps, pep, acs, nzlud")
         fetch_gazetteer.fetch_gazetteer(dd, force=force)
         fetch_cbsa.fetch_cbsa(dd, force=force)
         fetch_bps.fetch_bps(dd, force=force)
         fetch_pep.fetch_pep(dd, force=force)
         fetch_acs.fetch_acs(dd, force=force)
-        fetch_fhfa.fetch_fhfa(dd, force=force)
         fetch_nzlud.fetch_nzlud(dd, force=force)
     for code in codes:
         st = lookup(code)

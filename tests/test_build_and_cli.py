@@ -19,7 +19,6 @@ def test_build_zz_end_to_end(sample_dir):
     assert alder.metro_role == "central" and alder.cbsa == "99900" and alder.land_sqmi == 500.0
     assert alder.permits["2025"] == {"u1": 190, "u2": 10, "u34": 6, "u5": 80}
     assert alder.housing_units_pep["2025"] == 21000 and alder.sf_detached == 12000
-    assert alder.hpi["2025"] == pytest.approx(100 * 1.05**12, abs=0.05)
     birch = si.county("99003")
     assert birch.metro_role == "none" and birch.cbsa is None
     assert any("2017" in n for n in birch.notes)  # no BPS row that year, flagged not zeroed

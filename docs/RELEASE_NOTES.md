@@ -32,4 +32,4 @@ make check     # the submission checklist, item by item
 
 ## Licence and disclosures
 
-Apache-2.0. Every dependency is under a permissive licence. AI assistance (Claude Code) is disclosed in [DISCLOSURES.md](DISCLOSURES.md); no language model runs inside the tool. This product uses Census Bureau and FHFA data but is neither endorsed nor certified by either agency.
+Apache-2.0. Every dependency is under a permissive licence. AI assistance (Claude Code) is disclosed in [DISCLOSURES.md](DISCLOSURES.md); no language model runs inside the tool. This product uses Census Bureau data but is neither endorsed nor certified by the Census Bureau.

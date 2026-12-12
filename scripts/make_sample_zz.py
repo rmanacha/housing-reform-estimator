@@ -219,26 +219,6 @@ def acs() -> None:
     w(ROOT / "acs" / "Geos20245YR.txt", "\n".join(geos) + "\n")
 
 
-def fhfa() -> None:
-    wb = openpyxl.Workbook()
-    ws = wb.active
-    ws.title = "county"
-    ws.append(["HPI for Counties (All-Transactions Index)\nExperimental Indexes Showing Cumulative (Nominal) Annual Appreciation"])
-    ws.append([None])
-    ws.append(["* These annual county indexes should be considered developmental."])
-    ws.append(["Last updated: March 31, 2026."])
-    ws.append(["Not Seasonally Adjusted (NSA) "])
-    ws.append(["State", "County", "FIPS code", "Year", "Annual Change (%)", "HPI", "HPI with 1990 base", "HPI with 2000 base"])
-    ws.append(["NH", "Belknap", "33001", 2025, 5.0, 420.0, 400.0, 300.0])
-    for fips, c in COUNTIES.items():
-        hpi = 100.0
-        for y in range(2014, 2026):
-            hpi = round(hpi * (1.05 if fips == "99001" else 1.03), 2)
-            cell = "." if (fips == "99003" and y == 2016) else hpi
-            ws.append(["ZZ", c["name"].replace(" County", ""), fips if fips == "99001" else int(fips), y, 3.0, cell, None, None])
-    save_xlsx(wb, ROOT / "fhfa" / "hpi_at_county.xlsx")
-
-
 def cenpop() -> None:
     lines = ["﻿STATEFP,COUNTYFP,TRACTCE,BLKGRPCE,POPULATION,LATITUDE,LONGITUDE"]
     for geoid, pop, lat, lon in BLOCK_GROUPS:
@@ -340,7 +320,7 @@ def hcd() -> None:
 
 
 def main() -> None:
-    for fn in (gazetteer, cbsa, bps, pep, acs, fhfa, cenpop, aclf, transit, nzlud, hcd):
+    for fn in (gazetteer, cbsa, bps, pep, acs, cenpop, aclf, transit, nzlud, hcd):
         fn()
     total = sum(p.stat().st_size for p in ROOT.rglob("*") if p.is_file())
     print(f"wrote fixtures under {ROOT} ({total:,} bytes)")

@@ -208,7 +208,7 @@ Every input is a public file anyone can download without a key or an account. `h
 | California HCD Annual Progress Report, Table A2 | ADU permits and completions by city, for the rates and the permit conversion | report years 2018-2025 |
 | Utah Housing Unit Inventory; Maricopa and Pinal assessors | county counts of single-family parcels (Utah, Arizona) | as fetched 2026-11-03 |
 | State statutes and session laws | the current-law register | each file's access date |
-| FHFA county house price index; National Transit Database | carried in the input file; FHFA feeds no estimate in this version, and the NTD flags rail agencies with no stop on the map | 2025; 2024 |
+| National Transit Database | flags rail agencies with no stop on the map | 2024 |
 
 Cleaning, in brief (code in `src/hre/data/` and `src/hre/build/`):
 

@@ -35,25 +35,11 @@
       "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25003.dat",
       "vintage": "ACS 5-year 2020-2024 (2024 release)"
     },
-    "acs/acsdt5y2024-b25004.dat": {
-      "bytes": 35329608,
-      "fetched_at": "2026-11-03T15:45:20Z",
-      "sha256": "cbc82f087ece808cf269ce8e9eb1c3227c28d82206726339a9a34dda8398ec49",
-      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25004.dat",
-      "vintage": "ACS 5-year 2020-2024 (2024 release)"
-    },
     "acs/acsdt5y2024-b25024.dat": {
       "bytes": 47866463,
       "fetched_at": "2026-11-03T15:45:20Z",
       "sha256": "26ff26c645d1abc55c3b47998931cea45af40600a6e8d36228d3ed7493add2ef",
       "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25024.dat",
-      "vintage": "ACS 5-year 2020-2024 (2024 release)"
-    },
-    "acs/acsdt5y2024-b25034.dat": {
-      "bytes": 50103592,
-      "fetched_at": "2026-11-03T15:45:21Z",
-      "sha256": "806d6cb18e8e6c0855e065eca99164b07334cc32f521899aa45a4415ef7d380e",
-      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat",
       "vintage": "ACS 5-year 2020-2024 (2024 release)"
     },
     "acs/acsdt5y2024-b25064.dat": {

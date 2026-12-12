@@ -86,9 +86,9 @@ Evidence: [baseline backtest](docs/evidence/baseline_backtest.md), [ADU tiers an
 
 ## Data
 
-Every input is a keyless public download: Census Building Permits Survey, American Community Survey bulk files, Population Estimates, New Residential Construction, 2020 centers of population, the Gazetteer, OMB metro delineations, FHFA county house prices, the National Transit Map and National Transit Database, the National Zoning and Land Use Database, California HCD's ADU reports, county parcel counts for Utah and Arizona, and each state's statutes. Nothing large is committed; [data/README.md](data/README.md) explains the layout.
+Every input is a keyless public download: Census Building Permits Survey, American Community Survey bulk files, Population Estimates, New Residential Construction, 2020 centers of population, the Gazetteer, OMB metro delineations, the National Transit Map and National Transit Database, the National Zoning and Land Use Database, California HCD's ADU reports, county parcel counts for Utah and Arizona, and each state's statutes. Nothing large is committed; [data/README.md](data/README.md) explains the layout.
 
-This product uses Census Bureau data but is neither endorsed nor certified by the Census Bureau. This product uses FHFA data but is neither endorsed nor certified by FHFA.
+This product uses Census Bureau data but is neither endorsed nor certified by the Census Bureau.
 
 ## Team
 

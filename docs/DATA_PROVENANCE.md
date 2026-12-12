@@ -15,7 +15,7 @@ Every source is a keyless public download; no API key or account is required.
 | Dataset | Source | Version / vintage | Access date | License / terms | Category |
 | ------- | ------ | ----------------- | ----------- | --------------- | -------- |
 | Building Permits Survey, county and state annual files | U.S. Census Bureau, `https://www2.census.gov/econ/bps/County/co{YYYY}a.txt` and `.../State/st{YYYY}a.txt` | county 2016-2025, state 1980-2025 (2025 posted 2026-05-14) | 2026-11-03 | U.S. government work, public domain; no licence statement published | public |
-| American Community Survey 5-year, table-based summary files B01003 (population, current-law coverage thresholds only), B25001, B25002, B25003, B25004, B25024, B25034, B25064, B25077 and the geography file | U.S. Census Bureau, `https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-{table}.dat` | 2020-2024 (2024 release) | 2026-11-03 | public domain; catalog entry tagged CC0 1.0 | public |
+| American Community Survey 5-year, table-based summary files B01003 (population, current-law coverage thresholds only), B25001, B25002, B25003, B25024, B25064, B25077 and the geography file | U.S. Census Bureau, `https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-{table}.dat` | 2020-2024 (2024 release) | 2026-11-03 | public domain; catalog entry tagged CC0 1.0 | public |
 | Population Estimates, housing units by county | U.S. Census Bureau, `https://www2.census.gov/programs-surveys/popest/tables/2020-2025/housing/totals/CO-EST2025-HU.xlsx` | Vintage 2025 (July 1 2020 to July 1 2025) | 2026-11-03 | public domain | public |
 | New Residential Construction, annual units authorized and completed (United States, by units in structure) | U.S. Census Bureau, `https://www.census.gov/construction/nrc/xls/permits_cust.xlsx`, `comps_permits_cust.xlsx`, `comps_cust.xlsx` | annual series through 2025 | 2026-11-03 | public domain | public |
 | Address Count Listing Files (block-level housing-unit counts from the Master Address File) | U.S. Census Bureau, `https://www2.census.gov/geo/pvs/addcountlisting/{year}/{FIPS}_{State}_AddressBlockCountList_{mmyyyy}.txt` | 062022, 072023, 122023, 072024, 122024, 072025, 122025, 072026 | 2026-11-03 | public domain | public |
@@ -23,7 +23,6 @@ Every source is a keyless public download; no API key or account is required.
 | Connecticut 2022 county subdivisions to 2020 block groups (relationship file) | U.S. Census Bureau, `https://www2.census.gov/geo/docs/maps-data/data/rel2022/acs22_cousub22_blkgrp20_st09.txt` | ACS 2022 relationship files (2022 towns, 2020 block groups) | 2026-11-03 | public domain | public |
 | Gazetteer, counties and places | U.S. Census Bureau, `https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_counties_national.zip` and `.../2025_Gaz_place_national.zip` (place land area, used only for the near-downtown upper bound in current-law coverage) | 2025 | 2026-11-03 | public domain | public |
 | Core-based statistical area delineation | OMB Bulletin 23-01 via Census, `https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx` | July 2023 | 2026-11-03 | public domain | public |
-| House Price Index, county, annual, all-transactions | Federal Housing Finance Agency, `https://www.fhfa.gov/hpi/download/annual/hpi_at_county.xlsx` | through 2025 (updated 2026-03-31) | 2026-11-03 | freely available; cite "Source: FHFA HPI". **This product uses FHFA data but is neither endorsed nor certified by FHFA.** "FHFA HPI" is a registered trademark and is not part of our product name | public |
 | National Transit Map, stops | Bureau of Transportation Statistics (NTAD), `https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Transit_Map_Stops/FeatureServer/0` | feeds compiled September 2026 (per-stop `download_date` in the manifest) | 2026-11-03 | public domain for 1,237 of 1,239 agency feeds, CC-BY-3.0 US for 2; attribution to BTS/NTAD | public |
 | CTrail Hartford Line GTFS (stations only) | Connecticut DOT, `https://ctrides.com/hlgtfs.zip` (linked from `https://www.cttransit.com/about/developers`) | feed current on the fetch date (service 2026-10-05 to 2027-10-04) | 2026-11-03 | CTtransit GTFS Data Terms of Use: non-exclusive, limited, revocable right to use, reproduce and redistribute; no CTtransit trademarks; as is | public (state) |
 | Amtrak GTFS, Shore Line East stations only (agency 1230) | Amtrak, `https://content.amtrak.com/content/gtfs/GTFS.zip` (named by CTtransit as the current Shore Line East feed) | feed current on the fetch date (service 2026-11-04 to 2027-11-01) | 2026-11-03 | no licence or terms published for the feed; only station coordinates are used and the file is not redistributed | public (federal corporation) |
@@ -38,10 +37,7 @@ Every source is a keyless public download; no API key or account is required.
 | City of Austin, Issued Construction Permits (frozen ADU holdout, counts only) | City of Austin, `https://data.austintexas.gov/resource/3syk-w9eu.json` (SoQL grouped counts by year; `validation/austin_adu_2023_2025/`) | dataset as of the fetch | 2026-11-04 | Public Domain U.S. Government (stated on the dataset) | public (city) |
 | Synthetic demo state `ZZ` | this repository, `scripts/make_sample_zz.py` | n/a | n/a | Apache-2.0 (invented numbers, no real place) | team-created |
 
-Tables B25004 (vacancy status) and B25034 (year built) are downloaded and cached,
-but no field of the processed file is built from them. The FHFA county index is
-carried in the processed file (`hpi`) and no estimate uses it in this version; the
-National Transit Database only flags rail agencies that have no stop on the map.
+The National Transit Database only flags rail agencies that have no stop on the map.
 
 # Cleaning and Preparation
 
@@ -117,10 +113,6 @@ attached to the wrong points, which is why Amtrak's feed is used for that line.
 
 **OMB delineation.** County to CBSA, with `metro_role` "central" or "outlying"
 only inside metropolitan statistical areas; micropolitan counties are "none".
-
-**FHFA HPI.** Five title rows skipped; FIPS zero-padded; years 2015-2025 kept;
-blank or "." cells dropped. The index is the county's own series with base 100
-at its first recorded year.
 
 **NZLUD.** Metro values (`parking_median`, `parking_mode`, `adu`,
 `min_lot_size`, `responses`) are attached to each county's CBSA code. NZLUD
@@ -222,9 +214,6 @@ present for counties.
 **Transit:** bus rapid transit cannot be identified in GTFS and is not
 counted; service frequency is unknown; only stops in current feeds appear.
 Details in `docs/methods/transit.md`.
-
-**FHFA county HPI** is developmental, all-transactions, not seasonally
-adjusted, and blank for small counties in early years.
 
 **NZLUD** is a natural-language extraction from zoning codes, thin outside the
 2006 Wharton survey metros, keyed by 2010 CBSA codes, and has no multifamily

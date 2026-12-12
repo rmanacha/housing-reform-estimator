@@ -39,7 +39,6 @@ Each dataset keeps its own terms; the code licence doesn't change them. The ones
 | NH Parcel Mosaic (NH DRA via GRANIT) | No licence stated; "estimation/planning purposes only" | Not used: the adapter stays disabled and New Hampshire uses the Census count of detached homes. A request to publish county counts was drafted (`docs/evidence/nh_granit_terms.md`) and not sent |
 | Amtrak GTFS (Shore Line East stations) | No licence published | Station coordinates only; the feed file isn't committed or redistributed |
 | CTtransit GTFS | Revocable right to use and redistribute; no trademarks | Station coordinates only |
-| FHFA House Price Index | Free; cite FHFA | "This product uses FHFA data but is neither endorsed nor certified by FHFA." |
 | Census Bureau files | U.S. government works | "This product uses Census Bureau data but is neither endorsed nor certified by the Census Bureau." |
 
 # Dependency Licenses

@@ -1,6 +1,6 @@
-"""ACS bulk, centers of population and FHFA parsers on the ZZ fixtures."""
+"""ACS bulk and centers of population parsers on the ZZ fixtures."""
 
-from hre.data import fetch_acs, fetch_cenpop, fetch_fhfa
+from hre.data import fetch_acs, fetch_cenpop
 
 
 def test_acs_county_fields(sample_dir):
@@ -37,11 +37,3 @@ def test_cenpop(sample_dir):
     assert len(rows) == 10 and rows[0]["geoid"] == "990010001001" and rows[0]["county_fips"] == "99001"
     assert rows[0]["lat"] == 44.0 and rows[0]["population"] == 1200
     assert all(len(r["geoid"]) == 12 for r in rows)
-
-
-def test_fhfa(sample_dir):
-    hpi = fetch_fhfa.load_fhfa("99", sample_dir)
-    assert sorted(hpi["99001"]) == [str(y) for y in range(2015, 2026)]  # 2014 is outside the window
-    assert "2016" not in hpi["99003"] and "2017" in hpi["99003"]       # "." cell dropped
-    assert hpi["99001"]["2015"] == round(100 * 1.05**2, 2)
-    assert "33001" not in hpi

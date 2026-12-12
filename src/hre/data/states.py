@@ -84,7 +84,7 @@ STATES["ZZ"] = StateRef("ZZ", "99", "Zetaland", synthetic=True)
 BY_FIPS: dict[str, StateRef] = {s.fips: s for s in STATES.values()}
 
 # The 50 states plus DC: what "--all" means. Puerto Rico is excluded from
-# "--all" because several sources (PEP county housing units, FHFA, NZLUD)
+# "--all" because several sources (PEP county housing units, NZLUD)
 # do not cover it; it can still be requested by code.
 ALL_STATES: tuple[str, ...] = tuple(u for u, _, _ in _TABLE if u != "PR")
 

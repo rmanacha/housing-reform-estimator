@@ -46,7 +46,6 @@ SOURCE_TITLES = {
     "cenpop": ("2020 Census centers of population by block group", "cenpop"),
     "gazetteer": ("Census Gazetteer, counties and places", "gazetteer"),
     "cbsa": ("OMB metropolitan and micropolitan area delineation", "cbsa"),
-    "fhfa": ("FHFA House Price Index, county, annual", "fhfa"),
     "transit": ("National Transit Map stops and National Transit Database modes", "transit"),
     "nzlud": ("National Zoning and Land Use Database (NZLUD)", "nzlud"),
     "hcd": ("California HCD Annual Progress Report, Table A2 (ADU rates)", "hcd_adu_tiers"),

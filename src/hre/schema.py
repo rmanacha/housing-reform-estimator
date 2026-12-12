@@ -57,7 +57,6 @@ class CountyInputs:
     vacant: int | None = None
     median_value: int | None = None
     median_rent: int | None = None
-    hpi: dict[str, float] = field(default_factory=dict)
     land_sqmi: float | None = None
     supply_elasticity: float | None = None
     parcel_sf_count: int | None = None
@@ -239,7 +238,7 @@ def validate(d: dict[str, Any]) -> list[str]:
                 for k, v in cell.items():
                     if not (_is_int(v) and v >= 0):
                         p.append(f"{where}: permits[{year}][{k}] must be a non-negative int")
-        for dict_field, want_int in (("housing_units_pep", True), ("address_units", True), ("hpi", False)):
+        for dict_field, want_int in (("housing_units_pep", True), ("address_units", True)):
             val = c.get(dict_field, {})
             if not isinstance(val, dict):
                 p.append(f"{where}: {dict_field} must be an object")

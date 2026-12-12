@@ -50,7 +50,6 @@ Conventions:
 | `vacant` | vacant units (B25002 column 3) | ACS |
 | `median_value` | median value of owner-occupied units, dollars (B25077) | ACS |
 | `median_rent` | median gross rent, dollars (B25064) | ACS |
-| `hpi` | `{"2015": x, ..., "2025": x}`: FHFA all-transactions house price index, county, base 100 at the county's first year; years with a missing value are absent | FHFA `hpi_at_county.xlsx` |
 | `land_sqmi` | land area in square miles | Gazetteer |
 | `supply_elasticity` | always `null`: unused. The engine takes each county's elasticity from the register instead (`county_supply_elasticity` in `src/hre/model/response.py`) | |
 | `parcel_sf_count` | `null` unless the state's parcel adapter fills it (counts only, no parcel rows) | |
