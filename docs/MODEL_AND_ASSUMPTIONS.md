@@ -242,7 +242,7 @@ One formula per reform, as the website shows it:
 |---|---|---|
 | Baseline | permits | Mean of 2023-2025 Census BPS units authorised (estimates with imputation), by county and structure type, x 5. Range: that total x 0.5357 (low) to x 1.5924 (high). |
 | Accessory dwelling units by right | completed homes | ADUs completed = detached homes x tier rate x 5 years; increment = that x newly affected share x ramp; permits = increment x HCD permits per completion |
-| Missing middle: two to four homes on single-family lots | net permits (after demolitions) | net permits = detached homes in central metro counties x single-family-only share x rate per lot x code penalty x 5 years; increment = that x market adjustment x newly affected share x ramp |
+| Missing middle: two to six homes on single-family lots | net permits (after demolitions) | net permits = detached homes in central metro counties x single-family-only share x rate per lot x code penalty x 5 years; increment = that x market adjustment x newly affected share x ramp |
 | Transit-oriented density near rail and ferry stops | homes added to the stock | stock change = homes within half a mile of a rail or ferry stop x rate per home x 5 years; increment = that x market adjustment x newly affected share x ramp; permits = homes / 0.79 |
 | No minimum parking requirements | cost-response permits | permits = baseline 5+ permits x builder response x (required spaces x (1 - share still built) x cost per space / new-home price) x density factor |
 | Development and impact fees cut in half | cost-response permits | permits = baseline permits x builder response x (fee cut / new-home price); fee cut = $50,000 x 50% |
