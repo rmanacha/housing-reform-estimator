@@ -1177,11 +1177,11 @@
    ],
    "citation": "92 cities, 1,424 ADU completions 2023-2025 over 767,389 detached homes: 1,424 / (3 x 767,389) = 0.000619 per year (mid). City rates: first quartile 0.000054, median 0.000319, third quartile 0.000683; low = 0.000619 x 0.000054 / 0.000319 = 0.000105; high = 0.000619 x 0.000683 / 0.000319 = 0.001324. Los Angeles (0.914% a year) is left out because it alone would set its tier's rate. The value in the team's earlier prototype for this tier: 0.000828 (raw completions, 403 cities).",
    "rationale": "Under the same state law, California cities where homes are worth more completed more ADUs per detached home.",
-   "transferability": "California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it.",
+   "transferability": "California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it where they apply.",
    "levels": {
     "low": "0.011% (Maine's rate where lower)",
     "mid": "0.062%",
-    "high": "0.132% (Seattle's in central metro counties)"
+    "high": "0.132%"
    }
   },
   {
@@ -1221,11 +1221,11 @@
    ],
    "citation": "91 cities, 6,126 ADU completions 2023-2025 over 1,283,516 detached homes: 6,126 / (3 x 1,283,516) = 0.001591 per year (mid). City rates: first quartile 0.000310, median 0.000882, third quartile 0.002525; low = 0.001591 x 0.000310 / 0.000882 = 0.000560; high = 0.001591 x 0.002525 / 0.000882 = 0.004554. Los Angeles (0.914% a year) is left out because it alone would set its tier's rate. The value in the team's earlier prototype for this tier: 0.001601 (raw completions, 403 cities).",
    "rationale": "Under the same state law, California cities where homes are worth more completed more ADUs per detached home.",
-   "transferability": "California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it.",
+   "transferability": "California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it where they apply.",
    "levels": {
     "low": "0.056% (Maine's rate where lower)",
     "mid": "0.159%",
-    "high": "0.455% (Seattle's in central metro counties)"
+    "high": "0.455%"
    }
   },
   {
@@ -1265,11 +1265,11 @@
    ],
    "citation": "91 cities, 10,548 ADU completions 2023-2025 over 1,439,836 detached homes: 10,548 / (3 x 1,439,836) = 0.002442 per year (mid). City rates: first quartile 0.000879, median 0.001798, third quartile 0.003100; low = 0.002442 x 0.000879 / 0.001798 = 0.001193; high = 0.002442 x 0.003100 / 0.001798 = 0.004211. Los Angeles (0.914% a year) is left out because it alone would set its tier's rate. The value in the team's earlier prototype for this tier: 0.002773 (raw completions, 403 cities).",
    "rationale": "Under the same state law, California cities where homes are worth more completed more ADUs per detached home.",
-   "transferability": "California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it.",
+   "transferability": "California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it where they apply.",
    "levels": {
     "low": "0.119% (Maine's rate where lower)",
     "mid": "0.244%",
-    "high": "0.421% (Seattle's in central metro counties)"
+    "high": "0.421%"
    }
   },
   {
@@ -1309,7 +1309,7 @@
    ],
    "citation": "91 cities, 10,739 ADU completions 2023-2025 over 1,399,267 detached homes: 10,739 / (3 x 1,399,267) = 0.002558 per year (mid). City rates: first quartile 0.001096, median 0.001792, third quartile 0.003379; low = 0.002558 x 0.001096 / 0.001792 = 0.001565; high = 0.002558 x 0.003379 / 0.001792 = 0.004825. Los Angeles (0.914% a year) is left out because it alone would set its tier's rate. The value in the team's earlier prototype for this tier: 0.002492 (raw completions, 403 cities).",
    "rationale": "Under the same state law, California cities where homes are worth more completed more ADUs per detached home.",
-   "transferability": "California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it.",
+   "transferability": "California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it where they apply.",
    "levels": {
     "low": "0.157% (Maine's rate where lower)",
     "mid": "0.256%",
@@ -1353,11 +1353,11 @@
    ],
    "citation": "92 cities, 8,437 ADU completions 2023-2025 over 1,036,236 detached homes: 8,437 / (3 x 1,036,236) = 0.002714 per year (mid). City rates: first quartile 0.001530, median 0.003156, third quartile 0.004403; low = 0.002714 x 0.001530 / 0.003156 = 0.001316; high = 0.002714 x 0.004403 / 0.003156 = 0.003786. Los Angeles (0.914% a year) is left out because it alone would set its tier's rate. The value in the team's earlier prototype for this tier: 0.002905 (raw completions, 403 cities).",
    "rationale": "Under the same state law, California cities where homes are worth more completed more ADUs per detached home.",
-   "transferability": "California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it.",
+   "transferability": "California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it where they apply.",
    "levels": {
     "low": "0.132% (Maine's rate where lower)",
     "mid": "0.271%",
-    "high": "0.379% (Seattle's in central metro counties)"
+    "high": "0.379%"
    }
   },
   {
@@ -1401,7 +1401,7 @@
   {
    "id": "adu_overlay_seattle",
    "label": "Seattle ADU plateau (high overlay, central metropolitan counties)",
-   "description": "Seattle's ADU permits per single-family home per year once the 2019 reform plateaued. In the high assumption set a central metropolitan county takes the larger of its tier's high rate and this rate, converted to completions with the mid HCD permits per completion.",
+   "description": "Seattle's ADU permits per single-family home per year once the 2019 reform plateaued. In the high assumption set a central metropolitan county in Seattle's home-value tier takes the larger of its tier's high rate and this rate, converted to completions with the mid HCD permits per completion.",
    "unit": "ADU permits per single-family home per year",
    "low": 0.0058,
    "mid": 0.0058,
@@ -1421,13 +1421,45 @@
      "accessed": "2026-11-02"
     }
    ],
-   "citation": "988 / 169,497 = 0.00583 and 987 / 169,497 = 0.00582 permits per single-family home in 2022 and 2023, years 3 and 4 after the reform: 5.8 per 1,000. As completions: 0.0058 / 1.18 = 0.0049 per home per year. The earlier prototype's frozen Seattle holdout under-predicted Seattle by 59%, which is why this sets the high in places like Seattle.",
+   "citation": "988 / 169,497 = 0.00583 and 987 / 169,497 = 0.00582 permits per single-family home in 2022 and 2023, years 3 and 4 after the reform: 5.8 per 1,000. As completions: 0.0058 / 1.18 = 0.0049 per home per year. The earlier prototype's frozen Seattle holdout under-predicted Seattle by 59%, which is why this sets the high in places like Seattle: central metropolitan counties in Seattle's home-value tier (adu_overlay_seattle_value).",
    "rationale": "A dense central city with pre-approved plans and an active program; the upper end of measured uptake.",
-   "transferability": "Applied only to central counties of metropolitan areas; rural counties keep their tier high.",
+   "transferability": "Applied only to central counties of metropolitan areas whose median home value is in Seattle's tier; other counties keep their tier high.",
    "levels": {
     "low": "5.8 per 1,000",
     "mid": "5.8 per 1,000",
     "high": "5.8 per 1,000"
+   }
+  },
+  {
+   "id": "adu_overlay_seattle_value",
+   "label": "Median home value in Seattle (which tier gets Seattle's ADU plateau)",
+   "description": "Seattle's plateau applies in the high set only to central metropolitan counties in the same home-value tier as Seattle.",
+   "unit": "dollars (ACS median value of owner-occupied homes)",
+   "low": 938600,
+   "mid": 938600,
+   "high": 938600,
+   "scope": "global",
+   "scenarios": [
+    "adu"
+   ],
+   "grade": "A",
+   "confidence": "high",
+   "direction": 0,
+   "sources": [
+    {
+     "title": "ACS 5-year 2020-2024, table B25077, Seattle city, Washington (place 5363000)",
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25077.dat",
+     "locator": "row 1600000US5363000, B25077_E001 = 938,600 (margin 8,494)",
+     "accessed": "2026-12-12"
+    }
+   ],
+   "citation": "ACS 2020-2024 B25077, Seattle city, WA: median value $938,600 (+/- 8,494), in tier 4 ($825,060 to $1,160,300), as is King County ($859,900). A county in another tier keeps its own tier's high.",
+   "rationale": "Seattle's rate was measured where homes are worth about $940,000; places worth far less build fewer ADUs under the same rules.",
+   "transferability": "Not applicable (a measured value).",
+   "levels": {
+    "low": "$938,600",
+    "mid": "$938,600",
+    "high": "$938,600"
    }
   },
   {
