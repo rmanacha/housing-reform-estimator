@@ -15,7 +15,7 @@ Apartment permits use the same single-family price: the Census publishes no sale
 |---|---|---|
 | Low | 0 | No response: some fees buy the approvals that let building happen (Burge and Ihlanfeldt 2006) |
 | Mid | 0.75 | Mayer and Somerville (2000): a 1% price rise brings "a temporary 15 percent increase in new construction" over six quarters (p. 14). The team's step: 0.15 ÷ 20 quarters = 0.75% of five years' building |
-| High | 2.84 | Baum-Snow and Han (2024), abstract: unit supply elasticities average 0.3 across urban neighborhoods. The team assumes half arrives within five years: 0.3 × 0.5 ÷ 0.0529 (U.S. housing growth, July 2020 to July 2025) = 2.84 |
+| High | 2.84 for the U.S. | Baum-Snow and Han (2024), abstract: unit supply elasticities average 0.3 across urban neighborhoods. The team assumes half arrives within five years and divides by the state's own housing growth, July 2020 to July 2025: 0.3 × 0.5 ÷ 0.0529 = 2.84 for the nation, ÷ 0.0396 = 3.79 for Wisconsin |
 
 Mayer and Somerville is read in its open working paper (https://realestate.wharton.upenn.edu/wp-content/uploads/2017/03/331.pdf, March 2000; its own page numbers); Baum-Snow and Han in the journal's abstract, since NBER's open draft did not answer on 2026-12-12.
 
@@ -35,7 +35,7 @@ Mayer and Somerville is read in its open working paper (https://realestate.whart
 
 ## Route 3, diagnostic: the stock route
 
-Route 1's high scales the stock elasticity by national growth. The fee diagnostic applies 0.3 × 0.5 to each state's own housing stock, so it exceeds the high where a state builds more slowly than the nation (Wisconsin: 33,534 against 24,185). It never widens the band.
+Route 1's high scales the stock elasticity by the state's own growth since 2020. The fee diagnostic applies 0.3 × 0.5 to the state's housing stock instead, so the two differ only where the state's permits run ahead of or behind its growth in housing units (Wisconsin: 33,534 against a high of 32,253). It never widens the band.
 
 ## Cross-check
 

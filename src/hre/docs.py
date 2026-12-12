@@ -342,6 +342,7 @@ def flips() -> str:
         lines.append(f"| {label} | " + " | ".join(cells({st: {sc: incs[st][sc]["estimate"][lv] for sc in REFORMS}
                                                           for st in SHOWCASE})) + " |")
     rows = []
+    entries = load_entries()     # the register's text for each end: the builder response's high is each state's own
     for pid, by_st in bars.items():
         first = next(iter(next(iter(by_st.values())).values()))
         swing = max(b["swing"] for per in by_st.values() for b in per.values())
@@ -350,7 +351,7 @@ def flips() -> str:
                       for st in SHOWCASE}
             row = cells(values)
             if any(c != "same" for c in row):
-                rows.append((-swing, pid, end, f"| {_cell(first['label'])}: {_cell(first[f'{end}_text'])} | "
+                rows.append((-swing, pid, end, f"| {_cell(first['label'])}: {_cell(entries[pid]['levels'][end])} | "
                                                + " | ".join(row) + " |"))
     lines += [r for *_, r in sorted(rows)]
     return "\n".join(lines)
