@@ -1,4 +1,4 @@
-"""Completions per permit by structure type, from the Census NRC annual tables (decision 68).
+"""Completions per permit by structure type, from the Census NRC annual tables.
 
     ratio(series, type, a..b) = sum of completions a..b / sum of permits a..b
 
@@ -7,7 +7,7 @@ permit-issuing areas (like for like with our BPS baseline) and in all areas (wha
 research session used). Cumulative sums over 30 and 15 years absorb the one-to-two-year
 lag from permit to completion except at the ends of the window.
 
-Register rule (decision 70): mid and high = the permit-area ratio for 1995-2024; low =
+Register rule: mid and high = the permit-area ratio for 1995-2024; low =
 the permit-area ratio for 2010-2024. The 2-4 entry uses the all-structures ratio, because
 the published 2-4 completion series is not a completion rate: the Survey of
 Construction reclassifies townhouses that permit offices filed as multifamily into

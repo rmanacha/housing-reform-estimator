@@ -7,7 +7,7 @@ space, typographic quotes and dashes. The result is ``docs/evidence/current_law_
 
 Pages are untrusted text: they are only searched, never executed or followed beyond one known
 indirection (le.utah.gov section pages load the text from a versioned file named in the page).
-A PDF is read with pypdf when the optional ``law`` extra is installed (decision 94; ``uv sync
+A PDF is read with pypdf when the optional ``law`` extra is installed (``uv sync
 --all-extras``): its pages are joined and printed line numbers at the start of a line are dropped
 (session laws print them in the margin). Without the extra, a PDF's quotes are listed as "PDF, not
 read" and the reviewer checklist covers them (docs/methods/current_law.md).

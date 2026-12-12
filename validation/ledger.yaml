@@ -1,4 +1,4 @@
-# The validation ledger (decision 37): every check of the model, hits and misses.
+# The validation ledger: every check of the model, hits and misses.
 # Field rules: src/hre/validation/ledger.py. Shown on the website's Validation page through
 # `hre export` (registers.json validation_ledger). Text here is shown verbatim: plain sentences.
 # Frozen checks: validation/<check>/protocol.json and protocol.sha256, committed before the

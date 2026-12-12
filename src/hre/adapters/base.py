@@ -1,4 +1,4 @@
-"""The adapter contract (decision 39): counts only, a tolerance test, provenance for every county.
+"""The adapter contract: counts only, a tolerance test, provenance for every county.
 
 An adapter declares ``state`` and ``sources`` (dataset, area, rule, license_text,
 documentation_url, accessed), fetches one small summary of counts per county, and
@@ -27,7 +27,7 @@ from hre.data.fetch_gazetteer import normalize_name
 from hre.schema import StateInputs
 
 RULES_DIR = Path(__file__).resolve().parent / "rules"
-TOLERANCE = 0.30      # decision 39's starting rule; the distribution on UT, NH, AZ is in docs/methods/adapters.md
+TOLERANCE = 0.30      # the starting rule the team set; the distribution on UT, NH, AZ is in docs/methods/adapters.md
 
 
 @dataclass

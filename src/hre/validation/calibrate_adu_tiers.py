@@ -2,11 +2,11 @@
 
 Ports the logic of the earlier build's ``download_data.py --california-adu`` (Housing
 Reform Estimator v2.0) as its register describes it; that source archive has not
-arrived (decision 43), so the steps below are re-derived and every difference
+arrived, so the steps below are re-derived and every difference
 from its published numbers is reported in docs/evidence/adu_tiers.md.
 
 1. Cities: every incorporated California city that appears in the de-duplicated
-   HCD ADU table (``data/processed/CA_hcd_adu.json``, decision 50) and has an ACS
+   HCD ADU table (``data/processed/CA_hcd_adu.json``) and has an ACS
    2020-2024 median home value (B25077) and a detached-home count (B25024).
    County (unincorporated) jurisdictions are left out. HCD names are matched to
    Census place names; seven need an alias (``ALIASES``).

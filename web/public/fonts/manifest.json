@@ -1,5 +1,5 @@
 {
- "what": "Web fonts for the Community Solutions design system (decision 76), self-hosted so the page makes no third-party request.",
+ "what": "Web fonts for the Community Solutions design system, self-hosted so the page makes no third-party request.",
  "source": "https://github.com/google/fonts at commit 2fe1e8c6b137fb13041a7cfca6fdcd8a910ea4dc (the official Google Fonts repository)",
  "license": "SIL Open Font License 1.1 (Raleway: The Raleway Project Authors; Asap Condensed: The Asap Project Authors / Omnibus-Type). The licence text travels beside the fonts.",
  "fetched": "2026-11-03",

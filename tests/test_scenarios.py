@@ -60,7 +60,7 @@ def test_missing_middle_by_hand(zz_results):
     assert s["increment"]["estimate"]["mid"] == pytest.approx(bench * market)
     assert s["benchmark"]["by_county"][1]["mid"] == 0.0     # Birch is not in a metro
     # high set moves only the band (rate and ramp): the gross ceiling x the mid net-new factor 0.76,
-    # with the single-family-only share (0.8) and code penalty (0.9) at mid (decision 72)
+    # with the single-family-only share (0.8) and code penalty (0.9) at mid
     assert s["benchmark"]["high"] == pytest.approx(12000 * 0.8 * 0.004 * 0.76 * 0.9 * 5)
     # the joint favorable case moves everything: share 0.9, net 0.83, penalty 1.0, gamma 0 (Alder is below Portland)
     assert s["joint"]["favorable"]["value"] == pytest.approx(12000 * 0.9 * 0.004 * 0.83 * 1.0 * 5)

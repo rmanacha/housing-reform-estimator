@@ -1,6 +1,6 @@
 """The validation ledger: every check of the model, with its evidence class, hit or miss.
 
-``validation/ledger.yaml`` holds one entry per check (decision 37); ``hre export`` copies the
+``validation/ledger.yaml`` holds one entry per check; ``hre export`` copies the
 entries into ``registers.json`` ``validation_ledger.entries[]``, which the Validation page shows as
 a table. Entry fields (the page reads them by these names):
 

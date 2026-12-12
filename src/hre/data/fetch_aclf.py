@@ -7,13 +7,13 @@ STATE|COUNTY|TRACT|BLOCK|BLOCK_GEOID|TOTAL HOUSING UNITS|TOTAL GROUP QUARTERS
 (the June 2022 file adds group-quarters detail columns; the 2026 file uses
 underscores in the header). Summed to county here.
 
-The trap (decision 28, verified 2026-11-03): from the July 2023 release on, the
+The trap (verified 2026-11-03): from the July 2023 release on, the
 published housing-unit column sums to about twice the state's housing stock
 (NH 639,087 in June 2022, then 1,295,974 in July 2023 and 1,334,294 in July
 2026, against a 2020 Census count of 638,795). This module computes, for every
 vintage, the ratio of the published total to the Census Population Estimates
 housing-unit figure for the matching date. The build no longer stores the series
-(``SERIES_APPROVED`` is False, decision 46); the halving path is kept so it can be
+(``SERIES_APPROVED`` is False); the halving path is kept so it can be
 re-approved after every state passes the check. Never used in the headline metric.
 """
 
@@ -41,7 +41,7 @@ VINTAGES: tuple[tuple[str, str], ...] = (
 DOUBLED_FROM = "2023-07"      # first vintage whose published column reads double
 RATIO_LOW, RATIO_HIGH = 1.95, 2.05
 
-# The decision (2026-11-03, decision 46): the halved series is stored only when the
+# The decision (2026-11-03): the halved series is stored only when the
 # doubling check passed for EVERY state. It did not: 37 of 51 states passed, the July
 # 2023 ratio ranged from 1.894 (UT) to 2.013 (WV) and the July 2026 ratio from 1.979
 # (SD) to 2.110 (DC), rising over time in fast-growing states and drifting above 2 in
@@ -50,7 +50,7 @@ RATIO_LOW, RATIO_HIGH = 1.95, 2.05
 # `hre validate --aclf --all --fetch` and finding every state within the band.
 SERIES_APPROVED = False
 EXCLUDED_NOTE = (
-    "address_units: Address Count Listing Files excluded (decision 46). The published "
+    "address_units: Address Count Listing Files excluded. The published "
     "TOTAL HOUSING UNITS column reads about double from July 2023 on, but the ratio to "
     "Census Population Estimates was not a constant 2.0 across states (1.894 to 2.110; 37 of "
     "51 states within 2.0 +/- 0.05), so halving it is not a safe correction. See "

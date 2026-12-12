@@ -1,4 +1,4 @@
-"""PEP cross-check panel (decision 56): net change since April 2020, county and state."""
+"""PEP cross-check panel: net change since April 2020, county and state."""
 
 import copy
 

@@ -2,7 +2,7 @@
 
 URL: https://www2.census.gov/geo/docs/reference/cenpop2020/blkgrp/CenPop2020_Mean_BG{SS}.txt
 CSV with a byte-order mark: STATEFP,COUNTYFP,TRACTCE,BLKGRPCE,POPULATION,LATITUDE,LONGITUDE
-New Hampshire has 997 rows. Chosen over TIGER internal points (decision 36):
+New Hampshire has 997 rows. Chosen over TIGER internal points:
 plain text, no shapefile library, and "where the people are" is the right
 point for a half-mile transit test.
 """

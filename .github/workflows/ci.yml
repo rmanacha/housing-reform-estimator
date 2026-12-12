@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Full history: tests/test_bundle.py diffs the engine files between the commit the web
-      # bundle was built from (web/public/results/meta.json) and HEAD (decision 75).
+      # bundle was built from (web/public/results/meta.json) and HEAD.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -60,7 +60,7 @@ jobs:
         run: uv run python scripts/check_submission.py --skip-tests --offline
 
       # Web front-end (Phase 4): the locked npm packages, a type-checked build of web/dist, and
-      # the web tests. The results bundle in web/public/results/ is committed (decision 74) and
+      # the web tests. The results bundle in web/public/results/ is committed and
       # only copied into the build; nothing here regenerates it.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:

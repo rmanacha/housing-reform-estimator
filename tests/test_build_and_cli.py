@@ -42,7 +42,7 @@ def test_aclf_excluded_by_decision_46(sample_dir):
     rows = summary["aclf_ratios"]
     assert rows[0]["vintage"] == "2022-06" and rows[-1]["vintage"] == "2026-07"  # still computed and reported
     assert si.county("99001").address_units == {} and summary["aclf"] == "excluded"
-    assert any("decision 46" in n for n in si.notes)
+    assert any("Address Count Listing Files excluded" in n for n in si.notes)
 
 
 def test_aclf_halved_when_approved(sample_dir, monkeypatch):

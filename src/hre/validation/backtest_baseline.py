@@ -3,18 +3,18 @@
 Ported from ``planning/research/scratch/backtest.py`` (the research script behind
 ``evidence_base.md`` section 7), typed and tested, plus the two band rules:
 
-Rule A, ours (decision 29)
+Rule A, ours
     point = mean of the last 3 years x 5 (the engine's baseline rule);
     ratio = actual five-year total / point for every state and forecast origin;
     band  = point x [P10, P90] of the ratios, estimated on origins 1990-2015 and
     tested on origins 2016-2020 (out of sample).
 
-Rule B, the earlier build's (Housing Reform Estimator v2.0, decision 29's alternative)
+Rule B, the earlier build's (Housing Reform Estimator v2.0, the alternative to rule A)
     point = the last five years' total; band = point x (slowest, fastest) / average,
     where slowest, fastest and average are taken over the rolling five-year totals of
     the prior 20 years. The earlier build's run: 181 of 255 inside, 37 above, 37 below, worst origin
-    2005 with 20 of 51 inside. The earlier build's ``src/estimator/backtest.py`` has not arrived
-    (decision 43's archive), so the rule was re-derived from its payload text and the
+    2005 with 20 of 51 inside. The earlier build's ``src/estimator/backtest.py`` has not arrived,
+    so the rule was re-derived from its payload text and the
     variant that reproduces its counts exactly was kept (docs/evidence/baseline_backtest.md);
     the reproduction notes the design.
 
@@ -50,7 +50,7 @@ SWING_ORIGINS = (2000, 2005, 2010, 2015, 2020)
 SWING_HISTORY = 20
 METHOD_HISTORY = 10
 PERCENTILES = (10.0, 90.0)
-# Origin groups for coverage by period (decision 66): calm 1990s, early 2000s, the bust,
+# Origin groups for coverage by period: calm 1990s, early 2000s, the bust,
 # the recovery, the out-of-sample test window.
 PERIODS = ((1990, 1999), (2000, 2004), (2005, 2010), (2011, 2015), (2016, 2020))
 PERIOD_LABELS = {(1990, 1999): "1990s", (2000, 2004): "early 2000s", (2005, 2010): "the bust",

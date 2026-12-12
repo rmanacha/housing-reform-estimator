@@ -1,7 +1,7 @@
 # Housing Reform Estimator in a container: the website built with Node, served by Python on port 8080,
 # with the Python engine installed too (so `docker compose run --rm app hre run --state ZZ
 # --data-dir data/sample --out /tmp/ZZ.json` works). The results bundle is the committed
-# web/public/results/ (decision 74); nothing here regenerates it.
+# web/public/results/; nothing here regenerates it.
 #
 #   docker compose up        # then open http://localhost:8080
 #

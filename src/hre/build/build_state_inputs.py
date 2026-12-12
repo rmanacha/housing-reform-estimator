@@ -206,7 +206,7 @@ def build_state(code: str, data_dir: Path | None = None, *, lenient: bool = Fals
 
 
 def _apply_adapter(si: StateInputs, out_dir: Path) -> str:
-    """Parcel counts where the state has an enabled adapter and its summary is on disk (decision 39)."""
+    """Parcel counts where the state has an enabled adapter and its summary is on disk."""
     from hre.adapters import registry
 
     a = registry.get(si.state)

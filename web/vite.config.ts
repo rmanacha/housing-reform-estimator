@@ -1,6 +1,6 @@
 // Vite builds the static site into web/dist. No React plugin: esbuild compiles TSX on its own
-// (tsconfig "jsx": "react-jsx"), which keeps Babel and its data packages out of the tree
-// (decision 79). base "./" makes every URL relative, so the same build works on GitHub Pages
+// (tsconfig "jsx": "react-jsx"), which keeps Babel and its data packages out of the tree.
+// base "./" makes every URL relative, so the same build works on GitHub Pages
 // (/housing-reform-estimator/), under Docker and with `make run` (/).
 import { defineConfig } from 'vite';
 

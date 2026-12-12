@@ -1,5 +1,5 @@
 // Number formatting and outcome labels. On the reform page every result carries its outcome
-// label (decision 30): use outcomeLabel() beside every number from the bundle there; the state
+// label: use outcomeLabel() beside every number from the bundle there; the state
 // page shows permits only, so its numbers carry no label.
 import type { Outcome } from '../types/results.ts';
 

@@ -1,4 +1,4 @@
-// A number from the bundle with its outcome label (decision 30; the detail tier).
+// A number from the bundle with its outcome label (the detail tier).
 import { fmtCount, horizonText, OUTCOME_LABELS, outcomeLabel } from '../lib/format.ts';
 import type { LMH, Outcome } from '../types/results.ts';
 import { Term } from './Term.tsx';

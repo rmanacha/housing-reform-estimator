@@ -3,7 +3,7 @@
  * Every other stylesheet uses var(--...) from this file, and components carry class names only
  * (no inline styles); scripts/style_rules.test.mjs fails if either rule is broken.
  *
- * Source: the Community Solutions design system, 2026 brand refresh (decision 76), copied from
+ * Source: the Community Solutions design system, 2026 brand refresh, copied from
  * planning/research/design_system/tokens.css and components/bundle.css. Sections 1 and 2 are the
  * system's tokens unchanged (Biro Script left out: commercial font). Section 3 is the
  * self-hosted fonts (web/public/fonts/, SIL Open Font License). Section 4 maps the names this

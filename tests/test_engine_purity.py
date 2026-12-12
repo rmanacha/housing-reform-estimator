@@ -1,4 +1,4 @@
-"""Decision 42: the engine imports only numpy, math, json, dataclasses, typing; no file I/O."""
+"""The engine imports only numpy, math, json, dataclasses, typing; no file I/O."""
 
 import ast
 from pathlib import Path

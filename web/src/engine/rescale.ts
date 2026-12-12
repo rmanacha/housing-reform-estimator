@@ -1,4 +1,4 @@
-// Assumption changes without Python (decision 25): the page never reruns the model. When a user
+// Assumption changes without Python: the page never reruns the model. When a user
 // moves an assumption it recomputes a scenario's middle increment from what the engine exported:
 //
 //   1. multiplicative ids (components.linear_in): exact. Each county's increment is proportional
@@ -270,7 +270,7 @@ export function adjust(
   return { value: null, exactness: 'not_available', route: 'none', changes, reason: REASONS.na };
 }
 
-/** The command that computes any setting exactly with the engine (decision 25). */
+/** The command that computes any setting exactly with the engine. */
 export function cliCommand(state: string, settings: Record<string, Choice>): string {
   const parts = Object.entries(settings)
     .sort(([a], [b]) => a.localeCompare(b))
