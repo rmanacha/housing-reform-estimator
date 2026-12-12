@@ -429,6 +429,9 @@ def run(
     set_levels: Annotated[list[str] | None, typer.Option(
         "--level", help="one register id at its low, mid or high value in every set: --level ramp_adu=high "
                         "(repeatable)")] = None,
+    law_dir: Annotated[Path | None, typer.Option(
+        "--law-dir", help="a folder of current-law files to read instead of the register (copy "
+                          "src/hre/current_law, change a reading, rerun)")] = None,
 ) -> None:
     """Run the engine for one state (or all) and write the results JSON (docs/methods/results_schema.md)."""
     from hre.model.run import KNOWN_SCENARIOS
@@ -446,7 +449,7 @@ def run(
         for code in codes:
             try:
                 _run_one(code, wanted, out_dir / f"{code}.json", processed_dir, None, quiet=True,
-                         overrides=overrides)
+                         overrides=overrides, law_dir=law_dir)
             except typer.Exit:
                 failed.append(code)
         typer.echo(f"ran {len(codes) - len(failed)} of {len(codes)} jurisdictions in {time.time() - t0:.1f}s "
@@ -458,7 +461,7 @@ def run(
         raise typer.BadParameter("pass --state XX or --all")
     code = state.strip().upper()
     _run_one(code, wanted, out or out_dir / f"{code}.json", processed_dir, data_dir, quiet=quiet,
-             overrides=overrides)
+             overrides=overrides, law_dir=law_dir)
 
 
 def _parse_overrides(values: list[str], levels: list[str]) -> dict[str, dict[str, Any]]:
@@ -491,7 +494,8 @@ def _parse_overrides(values: list[str], levels: list[str]) -> dict[str, dict[str
 
 
 def _run_one(code: str, wanted: list[str], dest: Path, processed_dir: Path, data_dir: Path | None,
-             quiet: bool = False, overrides: dict[str, dict[str, Any]] | None = None) -> None:
+             quiet: bool = False, overrides: dict[str, dict[str, Any]] | None = None,
+             law_dir: Path | None = None) -> None:
     import hashlib
 
     from hre.assumptions.loader import (
@@ -500,7 +504,8 @@ def _run_one(code: str, wanted: list[str], dest: Path, processed_dir: Path, data
         load_elasticities,
         load_params,
     )
-    from hre.current_law.loader import current_strength, register_digest
+    from hre.current_law.loader import HERE as LAW_DIR
+    from hre.current_law.loader import current_strength, register_digest, state_path
     from hre.current_law.schema import SCENARIOS as LAW_SCENARIOS
     from hre.data.fetch_bps import VINTAGE as BPS_VINTAGE
     from hre.data.fetch_hcd import VINTAGE as HCD_VINTAGE
@@ -555,9 +560,10 @@ def _run_one(code: str, wanted: list[str], dest: Path, processed_dir: Path, data
                        "levels": ("all mid unless a case says otherwise" if not user else
                                   "all mid unless a case says otherwise, except the user values in meta.overrides")},
         "elasticities": {"path": "src/hre/assumptions/elasticities.yaml", "sha256": sha256_of(ELASTICITIES_PATH)},
-        "current_law": {"path": f"src/hre/current_law/{code}.yaml", "sha256": register_digest(code)},
+        "current_law": {"path": f"src/hre/current_law/{code}.yaml" if law_dir is None else str(state_path(code, law_dir)),
+                        "sha256": register_digest(code, law_dir or LAW_DIR)},
     }
-    law = {s: current_strength(code, s) for s in LAW_SCENARIOS}
+    law = {s: current_strength(code, s, law_dir or LAW_DIR) for s in LAW_SCENARIOS}
     results = run_state(inputs, params, wanted, meta, registers, state_name=st.name, law=law,
                         elasticities=load_elasticities())
     problems = validate_results(results)

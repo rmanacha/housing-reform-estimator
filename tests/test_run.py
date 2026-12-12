@@ -4,9 +4,12 @@ import json
 import time
 
 import pytest
+import yaml
 from typer.testing import CliRunner
 
 from hre.cli import app
+from hre.current_law.loader import HERE as LAW_DIR
+from hre.data.cache import sha256_of
 from hre.model.drivers import NO_LLM_STATEMENT, baseline_decomposition, round_display
 from hre.model.run import run_state, validate_results
 
@@ -72,6 +75,28 @@ def test_cli_run_zz_offline(sample_dir, tmp_path):
     res = CliRunner().invoke(app, ["run", "--state", "ZZ", "--data-dir", str(sample_dir),
                                    "--scenarios", "baseline,vouchers", "--out", str(out)])
     assert res.exit_code != 0
+
+
+def test_cli_run_reads_an_edited_copy_of_the_law_folder(sample_dir, tmp_path):
+    # An analyst copies a law file into a folder of their own, changes the reading and reruns.
+    # ZZ has no file in the register, so its ADU strength is 0 until the copy is read.
+    law = tmp_path / "law"
+    law.mkdir()
+    doc = yaml.safe_load((LAW_DIR / "NH.yaml").read_text())
+    doc["state"] = "ZZ"
+    (law / "ZZ.yaml").write_text(yaml.safe_dump(doc))
+    runs = {}
+    for key, extra in (("register", []), ("copy", ["--law-dir", str(law)])):
+        out = tmp_path / f"{key}.json"
+        res = CliRunner().invoke(app, ["run", "--state", "ZZ", "--data-dir", str(sample_dir), "--scenarios", "adu",
+                                       "--out", str(out), *extra])
+        assert res.exit_code == 0, res.output
+        runs[key] = json.loads(out.read_text())
+    strength = {k: r["scenarios"]["adu"]["increment"]["current_law"]["current_strength"] for k, r in runs.items()}
+    assert strength == {"register": 0.0, "copy": 0.75}
+    mids = {k: r["scenarios"]["adu"]["increment"]["estimate"]["mid"] for k, r in runs.items()}
+    assert mids["copy"] == pytest.approx(0.25 * mids["register"], rel=1e-3)
+    assert runs["copy"]["registers_used"]["current_law"]["sha256"] == sha256_of(law / "ZZ.yaml")
 
 
 def test_band_history_is_in_every_results_file(zz_state, params):

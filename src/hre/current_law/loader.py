@@ -65,7 +65,7 @@ def current_strength(state: str, scenario: str, folder: Path = HERE) -> dict[str
     }
 
 
-def register_digest(state: str) -> str | None:
+def register_digest(state: str, folder: Path = HERE) -> str | None:
     """sha256 of the state file (recorded in results meta), or None when there is no file."""
-    p = state_path(state)
+    p = state_path(state, folder)
     return sha256_of(p) if p.exists() else None
