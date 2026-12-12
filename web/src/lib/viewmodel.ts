@@ -100,14 +100,15 @@ export function lawClause(law: LawScenario | undefined, stateName: string): stri
 /**
  * The reform page's one sentence a reader can repeat in a hearing: the middle the page shows and its range.
  * With the reader's own assumptions the middle is theirs and can fall outside the range, so the range is
- * named as the published one.
+ * named as the published one. Where part of the reform is already law (`partly`), the number is what the rest adds.
  */
-export function safeToSay(stateName: string, years: number[], mid: number, range: LMH, yours: boolean): string {
+export function safeToSay(stateName: string, years: number[], mid: number, range: LMH, yours: boolean, partly = false): string {
   const n = midText(mid).replace(/^\+/, '');
   const span = `${fmtCount(range.low)} to ${fmtCount(range.high)}`;
+  const passed = `If ${stateName} passed ${partly ? 'the rest of ' : ''}this reform`;
   return yours
-    ? `If ${stateName} passed this reform, the middle estimate with your assumptions is ${n} more homes permitted ${horizonText(years)}; the published range is ${span}.`
-    : `If ${stateName} passed this reform, the middle estimate is ${n} more homes permitted ${horizonText(years)}, in a range of ${span}.`;
+    ? `${passed}, the middle estimate with your assumptions is ${n} more homes permitted ${horizonText(years)}; the published range is ${span}.`
+    : `${passed}, the middle estimate is ${n} more homes permitted ${horizonText(years)}, in a range of ${span}.`;
 }
 
 /**

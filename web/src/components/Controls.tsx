@@ -21,7 +21,7 @@ export function LevelControl({ entry, accepts }: { entry: RegisterEntry; accepts
   const current: Level | null = choice === undefined ? 'mid' : 'level' in choice ? choice.level : null;
   const chosen = choice && 'value' in choice ? String(choice.value) : '';
   const [draft, setDraft] = useState(chosen);
-  // a reset elsewhere (Reset all, Reset to the register) clears a value that was applied
+  // a reset elsewhere (Reset all, Reset to default assumptions) clears a value that was applied
   const [shown, setShown] = useState(chosen);
   if (shown !== chosen) {
     setShown(chosen);

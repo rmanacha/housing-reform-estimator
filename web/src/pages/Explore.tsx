@@ -225,7 +225,7 @@ function Chart({ r, views, name, order, flips }: { r: Results; views: ScenarioVi
           {nChanged > 0 && `You changed ${nChanged} assumption${nChanged > 1 ? 's' : ''}; the bars show the result where this page can compute it. `}
           {caseOn && `You chose the case "${views[0].caseLabel}" on a reform page; the bars show it. `}
           <Button variant="ghost" size="sm" onClick={() => update({ settings: {}, caseSel: { kind: 'register_default' } })}>
-            Reset to the register
+            Reset to default assumptions
           </Button>
         </p>
       )}

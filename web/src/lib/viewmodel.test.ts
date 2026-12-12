@@ -188,4 +188,9 @@ test('what you can safely say: the number shown and its range, naming the reader
     safeToSay('Wisconsin', YEARS, 1.61, { low: 0, mid: 1.61, high: 18.29 }, false),
     'If Wisconsin passed this reform, the middle estimate is about 0 more homes permitted over 2026-2030, in a range of 0 to 18.',
   );
+  // where part of the reform is already law, the number is what the rest would add
+  assert.equal(
+    safeToSay('Washington', YEARS, 7096.6, { low: 0, mid: 7096.6, high: 12655.4 }, false, true),
+    'If Washington passed the rest of this reform, the middle estimate is 7,097 more homes permitted over 2026-2030, in a range of 0 to 12,655.',
+  );
 });

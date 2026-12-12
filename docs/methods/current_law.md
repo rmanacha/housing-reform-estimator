@@ -151,15 +151,16 @@ are fetched with curl into the same cache and searched by the script.
 
 ## What the website shows
 
-The Explore card shows a lead sentence built from the entry (features in law, the coverage
-share, the strength: "3 of 4 benchmark features are in Washington law; the law reaches 72% of
-the state's detached homes over 2026-2030; 54% of the reform is already in law and 46% is new"),
-one line per feature with its status in words (in law, not in law, not yet in force, unknown;
-labels in `web/src/content/features.md`), the limitation lines of the features not in law, and
-the review status. The reform page prints the record (law, summary, quote with a link, in
-effect), the same lead sentence with the equal-weights assumption, the feature table with limits
-and sources, and "Current strength X, so Y is newly affected" followed by `strength_rationale`
-verbatim. That text, the feature rows and the record are written for
+The state page puts one sentence from the entry under each reform's bar ("Washington already has 3 of
+the 4 parts of this reform; weighted by where its homes would be built, 35% of it is in place, so only
+the rest counts"), and the reform page repeats it in its plain top under "Current law". Inside the
+reform page's "For analysts" fold, "What's already law" gives a headline ("3 of 4 parts are Washington
+law"), a lead sentence (the features in law, the reach and the share already in law), one line per
+feature with its status in words (in law, not in law, not yet in force, unknown; labels in
+`web/src/content/features.md`), the limitation lines of the features not in law, the review status,
+the record (law, summary, quote with a link, in effect), the equal-weights assumption, the feature
+table with limits and sources, and "Current strength X, so Y is newly affected" followed by
+`strength_rationale` verbatim. That text, the feature rows and the record are written for
 legislators: plain sentences, no decision numbers, no ids (a test rejects them). Internal notes
 go in `notes` or in YAML comments, which the page never shows. For a quantified strength the lead
 says the share is weighted by where the reform's homes would be built, in place of the

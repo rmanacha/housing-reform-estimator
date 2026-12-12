@@ -42,7 +42,7 @@ export function PlainTop({ r, v, stateLabel }: { r: Results; v: ScenarioView; st
         <p className="ds-eyebrow">Current law</p>
         <p>{lawClause(law, stateLabel)}</p>
         <p className="ds-eyebrow">What you can safely say</p>
-        <p>{safeToSay(stateLabel, v.years, mid, v.increment, yours)}</p>
+        <p>{safeToSay(stateLabel, v.years, mid, v.increment, yours, (law?.current_strength ?? 0) > 0)}</p>
         {a.exactness !== 'unchanged' && !computed && (
           <p className="small muted">This page can't compute your change, so the number leaves it out; For analysts gives the command that runs it.</p>
         )}
