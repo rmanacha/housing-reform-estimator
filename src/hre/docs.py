@@ -46,7 +46,7 @@ DOCUMENTS = ("docs/MODEL_AND_ASSUMPTIONS.md", "docs/POLICY_SCENARIO_COMPARISON.m
 # Licences the project accepts for any dependency: permissive only, no copyleft (MPL, LGPL, GPL,
 # AGPL, EUPL, EPL, CDDL). Python-2.0 is the PSF-style licence; CC0-1.0 a public-domain dedication.
 PERMISSIVE = frozenset({"MIT", "ISC", "BSD-2-Clause", "BSD-3-Clause", "0BSD", "Apache-2.0", "Zlib",
-                        "CC0-1.0", "Python-2.0", "PSF-2.0", "Unlicense", "BlueOak-1.0.0"})
+                        "CC0-1.0", "Python-2.0", "Python-2.0.1", "PSF-2.0", "Unlicense", "BlueOak-1.0.0"})
 # The SBOM asserts no licence for GitHub Actions; each one's repository states MIT (GitHub API,
 # /repos/{owner}/{repo}/license, read 2026-11-04). They run only on GitHub's CI machines.
 ACTION_LICENCES = {"actions/checkout": "MIT", "actions/setup-python": "MIT", "actions/setup-node": "MIT",

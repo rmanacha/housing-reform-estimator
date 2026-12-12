@@ -51,7 +51,7 @@ Each dataset keeps its own terms; the code licence doesn't change them. The ones
 - **certifi (MPL-2.0)**, the certificate bundle the `requests` library depends on, was found in this review. `requests` was removed: downloads now use Python's standard library (`src/hre/data/net.py`) with the operating system's certificate store. The Census 2025 permit file and the Utah parcel count query were fetched again and match their recorded hashes and counts.
 - **Vite 8** requires lightningcss (MPL-2.0), so the website stays on Vite 7, and Dependabot is told to skip Vite's major versions.
 
-**Notes on the table.** GitHub's SBOM reads et-xmlfile's licence as "0BSD AND BSD-3-Clause AND MIT AND Python-2.0" (the package itself declares MIT; Python-2.0 is the permissive PSF-style licence). numpy bundles code under 0BSD, MIT, Zlib and CC0-1.0, all permissive. GitHub Actions have no licence in the SBOM; each action's repository states MIT, and they run only on GitHub's CI machines. The SBOM also gives this project's own Python entry no licence, although `pyproject.toml` and `web/package.json` both declare Apache-2.0. `pypdf` (BSD-3-Clause) is the optional extra `law`, used only by the quote check (`hre validate --law-quotes`), with a floor of 6.21.4, the first release with no published advisory when it was added.
+**Notes on the table.** GitHub's SBOM reads et-xmlfile's licence as "0BSD AND BSD-3-Clause AND MIT AND Python-2.0" (the package itself declares MIT; Python-2.0, like typing-extensions' Python-2.0.1, is the permissive PSF-style licence). numpy bundles code under 0BSD, MIT, Zlib and CC0-1.0, all permissive. GitHub Actions have no licence in the SBOM; each action's repository states MIT, and they run only on GitHub's CI machines. The SBOM also gives this project's own Python entry no licence, although `pyproject.toml` and `web/package.json` both declare Apache-2.0. `pypdf` (BSD-3-Clause) is the optional extra `law`, used only by the quote check (`hre validate --law-quotes`), with a floor of 6.21.4, the first release with no published advisory when it was added.
 
 **Cross-checks.** `uv run --with pip-licenses==5.5.5 pip-licenses` over the locked Python environment reports the same 23 packages with the same licences, except certifi, which it reported as MPL-2.0 before the fix. Every installed website package's own `package.json` licence field reads MIT (20), Apache-2.0 (2), ISC (1) or BSD-3-Clause (1), and `web/scripts/licenses.test.mjs` checks all 94 lock-file entries for every platform on every push.
 
@@ -65,21 +65,24 @@ Each dataset keeps its own terms; the code licence doesn't change them. The ones
 | iniconfig | 2.3.1 | MIT | development only (tests, lint) |
 | markdown-it-py | 4.2.0 | MIT | runtime (engine and command line) |
 | mdurl | 0.1.2 | MIT | runtime (engine and command line) |
+| mypy | 1.15.0 | MIT | development only (tests, lint) |
+| mypy-extensions | 1.2.0 | MIT | development only (tests, lint) |
 | numpy | 2.5.4 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 | runtime (engine and command line) |
 | openpyxl | 3.1.5 | MIT | runtime (engine and command line) |
 | packaging | 26.3 | Apache-2.0 OR BSD-2-Clause | development only (tests, lint) |
-| pandas | 3.1.0 | BSD-3-Clause | optional extra `pipeline` |
+| pandas | 3.1.1 | BSD-3-Clause | optional extra `pipeline` |
 | pluggy | 1.7.0 | MIT | development only (tests, lint) |
 | pygments | 2.21.0 | BSD-2-Clause | runtime (engine and command line) |
-| pypdf | 6.21.4 | BSD-3-Clause | optional extra `law` |
-| pyshp | 3.1.6 | MIT | runtime (engine and command line) |
+| pypdf | 7.3.0 | BSD-3-Clause | optional extra `law` |
+| pyshp | 3.1.11 | MIT | runtime (engine and command line) |
 | pytest | 9.2.0 | MIT | development only (tests, lint) |
 | python-dateutil | 4.0.0 | BSD-3-Clause | optional extra `pipeline` |
 | pyyaml | 6.0.3 | MIT | runtime (engine and command line) |
 | rich | 15.0.0 | MIT | runtime (engine and command line) |
-| ruff | 0.17.3 | MIT | development only (tests, lint) |
+| ruff | 0.17.6 | MIT | development only (tests, lint) |
 | shellingham | 1.5.4 | ISC | runtime (engine and command line) |
 | typer | 0.27.3 | MIT | runtime (engine and command line) |
+| typing-extensions | 4.16.0 | Python-2.0.1 | development only (tests, lint) |
 | tzdata | 2026.6 | Apache-2.0 | optional extra `pipeline` |
 | react | 19.3.1 | MIT | website, served to the browser |
 | react-dom | 19.3.1 | MIT | website, served to the browser |
@@ -88,8 +91,8 @@ Each dataset keeps its own terms; the code licence doesn't change them. The ones
 | @napi-rs/* (1 platform build) | 1.5.1 | MIT | website build only |
 | @rollup/* (26 platform builds; one is installed per machine) | 4.67.4 | MIT | website build only |
 | @types/estree | 1.0.10 | MIT | website build only |
-| @types/node | 24.19.2 | MIT | website build only |
-| @types/react | 19.3.0 | MIT | website build only |
+| @types/node | 24.19.4 | MIT | website build only |
+| @types/react | 19.3.3 | MIT | website build only |
 | @types/react-dom | 19.3.0 | MIT | website build only |
 | @typescript/* (20 platform builds; one is installed per machine) | 7.0.2 | Apache-2.0 | website build only |
 | csstype | 3.2.3 | MIT | website build only |
@@ -105,16 +108,16 @@ Each dataset keeps its own terms; the code licence doesn't change them. The ones
 | tinyglobby | 0.2.17 | MIT | website build only |
 | typescript | 7.0.2 | Apache-2.0 | website build only |
 | undici-types | 7.24.6 | MIT | website build only |
-| vite | 7.3.7 | MIT | website build only |
-| actions/checkout | 7.*.* | MIT (licence from the action's repository) | CI only (GitHub's machines); not shipped |
-| actions/deploy-pages | 5.*.* | MIT (licence from the action's repository) | CI only (GitHub's machines); not shipped |
-| actions/setup-node | 7.*.* | MIT (licence from the action's repository) | CI only (GitHub's machines); not shipped |
-| actions/setup-python | 7.*.* | MIT (licence from the action's repository) | CI only (GitHub's machines); not shipped |
-| actions/upload-pages-artifact | 5.*.* | MIT (licence from the action's repository) | CI only (GitHub's machines); not shipped |
-| astral-sh/setup-uv | 10.3.3 | MIT (licence from the action's repository) | CI only (GitHub's machines); not shipped |
+| vite | 7.3.8 | MIT | website build only |
+| actions/checkout | 3d3c42e5aac5ba805825da76410c181273ba90b1 | MIT (licence from the action's repository) | CI only (GitHub's machines); not shipped |
+| actions/deploy-pages | 368f82528645a54fb793d4d04e342629a3f51346 | MIT (licence from the action's repository) | CI only (GitHub's machines); not shipped |
+| actions/setup-node | 8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce | MIT (licence from the action's repository) | CI only (GitHub's machines); not shipped |
+| actions/setup-python | 6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 | MIT (licence from the action's repository) | CI only (GitHub's machines); not shipped |
+| actions/upload-pages-artifact | fc324d3547104276b827a68afc52ff2a11cc49c9 | MIT (licence from the action's repository) | CI only (GitHub's machines); not shipped |
+| astral-sh/setup-uv | 36300bab3f61b84e19f32b6bd26b7897f3c7e951 | MIT (licence from the action's repository) | CI only (GitHub's machines); not shipped |
 | com.github.rmanacha/housing-reform-estimator | main | Apache-2.0 | this repository |
 
-124 packages in docs/sbom/sbom.spdx.json (1 github, 6 githubactions, 94 npm, 23 pypi). Licences: MIT 89; Apache-2.0 24; BSD-3-Clause 4; ISC 2; 0BSD AND BSD-3-Clause AND MIT AND Python-2.0 1; Apache-2.0 OR BSD-2-Clause 1; BSD-2-Clause 1; BSD-2-Clause AND BSD-3-Clause 1; BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 1. Every licence is permissive.
+127 packages in docs/sbom/sbom.spdx.json (1 github, 6 githubactions, 94 npm, 26 pypi). Licences: MIT 91; Apache-2.0 24; BSD-3-Clause 4; ISC 2; 0BSD AND BSD-3-Clause AND MIT AND Python-2.0 1; Apache-2.0 OR BSD-2-Clause 1; BSD-2-Clause 1; BSD-2-Clause AND BSD-3-Clause 1; BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 1; Python-2.0.1 1. Every licence is permissive.
 <!-- END generated:dependencies -->
 
 **Fonts** (served with the website from `web/public/fonts/`, licence texts beside the files, SHA-256 in `manifest.json`):
