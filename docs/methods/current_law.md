@@ -140,11 +140,14 @@ statute are not counted anywhere: the register measures state law only, and ever
 
 `uv run hre validate --law-quotes --fetch` fetches every cited page once and searches for each
 quote word for word (`docs/evidence/current_law_quotes.md`); statutes published as PDFs are read
-with the optional `law` extra (pypdf). Three official sites cannot be read by a
-script: California's leginfo refuses scripted requests, Indiana's code site draws its text with
-JavaScript, and Connecticut's certificate chain fails Python's TLS check. Their quotes were read
-by hand and are recorded with date and method in `docs/evidence/current_law_hand_checks.yaml`;
-the check reports them as "checked by hand", never as found.
+with the optional `law` extra (pypdf). Five official sites cannot be read by a script:
+California's leginfo and New York's nysenate.gov refuse scripted requests, and the Alabama,
+Indiana and South Dakota code sites draw their text with JavaScript. Their quotes were read by
+hand and are recorded with date and method in `docs/evidence/current_law_hand_checks.yaml`; the
+check reports them as "checked by hand", never as found. Pages Python cannot fetch (in December
+2026: Connecticut, Illinois, Tennessee's public chapters and one Colorado page, whose certificate
+chains fail its TLS check, and Indiana's enrolled bill, which the site serves only to a browser)
+are fetched with curl into the same cache and searched by the script.
 
 ## What the website shows
 

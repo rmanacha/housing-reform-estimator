@@ -119,7 +119,7 @@ A reform's increment depends on how much of it a state already has. We filed eac
 
 The core feature is the one that makes the reform real (for ADUs, towns must allow one per lot). A law that only lets towns act scores 0. A feature that takes effect inside 2026-2030 counts for the share of the five years it is in force. The reach is the share of the state's detached homes for ADUs; for transit, parking and some middle-housing laws it is weighted county by county by where that reform's homes would be built, and a parking law counts the required spaces it removes. Arizona's ADU law has all four features but exempts towns of 75,000 people or fewer, so it reaches 80% of the state's detached homes and its strength is 0.80.
 
-All 399 quotes were checked against their pages: 354 by a script anyone can rerun (`make law-check`) and 45 by hand on sites that refuse scripts, each with the date and method recorded. Every record states its review status: "Team reading" means the quotes were checked against the statute's page and the feature reading is the team's own, which no lawyer has checked; no policy specialist signed any record.
+All 865 quotes were checked against their pages on December 12, 2026: 809 by a script anyone can rerun (`make law-check`) and 56 by hand on sites that refuse scripts, each with the date and method recorded. Every record states its review status: "Team reading" means the quotes were checked against the statute's page and the feature reading is the team's own, which no lawyer has checked; no policy specialist signed any record.
 
 ADUs, every state and DC:
 
