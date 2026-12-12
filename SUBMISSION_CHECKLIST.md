@@ -1,6 +1,6 @@
 # Submission Checklist
 
-This checklist is advisory and is not a guarantee that a submission will be deemed complete. Refer to the [Official Rules](https://housingchallenge.turnout.rocks/rules) for all submission requirements.
+This checklist is advisory and is not a guarantee that a submission will be deemed complete. Refer to the [Official Rules](https://housingchallenge.turnout.rocks/rules.html) for all submission requirements.
 
 Status on 2026-12-11. Each ticked box says where it is shown; the [Judge Guide](docs/JUDGE_GUIDE.md) has the same items in more detail, and `make check` re-verifies the automated ones.
 

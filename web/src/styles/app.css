@@ -291,7 +291,7 @@ section[id] { scroll-margin-top: var(--space-4); }
 .narrative { list-style: none; padding: var(--space-0); margin: var(--space-0); max-width: var(--measure); }
 .narrative li { margin: var(--space-2) var(--space-0); }
 .chain { list-style: none; padding: var(--space-0); margin: var(--space-0); display: grid; gap: var(--space-4); }
-.chain-item { border: var(--border-thin) solid var(--border-subtle); padding: var(--space-4) var(--space-5); }
+.chain-item { border: var(--border-thin) solid var(--border-subtle); padding: var(--space-4) var(--space-5); overflow-wrap: anywhere; }
 .chain-title { margin: var(--space-0) var(--space-0) var(--space-1); font-family: var(--font-body); font-weight: var(--fw-bold); font-size: var(--fs-small); }
 .source-list { font-size: var(--fs-small); padding-left: var(--space-5); margin: var(--space-2) var(--space-0); }
 .quote { display: block; color: var(--color-text-muted); }
