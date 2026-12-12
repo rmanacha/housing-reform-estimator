@@ -1,6 +1,7 @@
-// The site tour: five stops on New Hampshire, each one element outlined and two or three sentences
-// beside it. Its place is `tour=N` in the address bar (the share link #/explore?st=NH&tour=1 opens
-// it); nothing is stored in the browser. The text comes from content/tour.md through tour.json.
+// The site tour: five stops on the chosen state (New Hampshire from the landing), each one element
+// outlined and two or three sentences beside it. Its place is `tour=N` in the address bar (the share
+// link #/explore?st=NH&tour=1 opens it); nothing is stored in the browser. The text comes from
+// content/tour.md through tour.json.
 import { useEffect, useRef, type ReactNode } from 'react';
 import { useView } from '../app/context.tsx';
 import tour from '../content/tour.json';
@@ -8,8 +9,8 @@ import { buildHash, DEFAULT_VIEW, type Page } from '../lib/route.ts';
 import { Button } from './ds/Button.tsx';
 
 const STOPS = tour.stops;
-/** The link that opens the tour at its first stop (the landing's button and the state page's "Show me around"). */
-export const TOUR_START = buildHash({ ...DEFAULT_VIEW, state: 'NH', tour: 1 });
+/** The link that opens the tour at its first stop on a state: the state page's own, or New Hampshire from the landing. */
+export const tourStart = (state: string | null) => buildHash({ ...DEFAULT_VIEW, state: state ?? 'NH', tour: 1 });
 
 /** A Markdown link in a stop's text becomes a link; it carries no tour=, so following it closes the tour. */
 function withLinks(text: string): ReactNode[] {

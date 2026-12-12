@@ -110,13 +110,21 @@ export function parseHash(hash: string): View {
   const sc = q.get('sc');
   return {
     page,
-    state: st && /^[A-Z]{2}$/.test(st) ? st : null,
+    state: st && /^[A-Za-z]{2}$/.test(st) ? st.toUpperCase() : null,
     scenario: sc && (SCENARIOS as readonly string[]).includes(sc) ? (sc as ScenarioName) : 'adu',
     caseSel: decodeCase(q.get('case')),
     settings: decodeSettings(q.get('set')),
     tour: /^[1-9]$/.test(q.get('tour') ?? '') ? Number(q.get('tour')) : 0,
     at: /^[a-z-]+$/.test(q.get('at') ?? '') ? q.get('at') : null,
   };
+}
+
+/** The page or reform a link names that the site does not have (parseHash falls back to Explore or ADUs), so the page can say so. */
+export function unknownPart(hash: string): { kind: 'page' | 'reform'; name: string } | null {
+  const [path, query = ''] = hash.replace(/^#\/?/, '').split('?');
+  if (path && !(PAGES as readonly string[]).includes(path)) return { kind: 'page', name: path };
+  const sc = new URLSearchParams(query).get('sc');
+  return sc && !(SCENARIOS as readonly string[]).includes(sc) ? { kind: 'reform', name: sc } : null;
 }
 
 export function buildHash(v: View): string {

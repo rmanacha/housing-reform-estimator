@@ -127,7 +127,7 @@ export function YearChart({ years, low, mid, high, unit, ariaLabel }: {
   const base = h - bottom;
   const y = (v: number) => top + (1 - Math.max(0, v) / max) * (base - top);
   return (
-    <svg className="chart-svg" viewBox={`0 0 ${W} ${h}`} role="img" aria-label={ariaLabel} onMouseLeave={() => setHover(null)}>
+    <svg className="chart-svg year-chart" viewBox={`0 0 ${W} ${h}`} role="img" aria-label={ariaLabel} onMouseLeave={() => setHover(null)}>
       {years.map((yr, i) => {
         const cx = left + colW * i + colW / 2;
         return (

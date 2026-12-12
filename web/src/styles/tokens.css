@@ -183,6 +183,9 @@
   --color-chart-tooltip-fg: var(--cs-white);
   --chart-line: 2px;
   --chart-hairline: 1px;
+  /* the year chart's value and year labels on phones, in units of its 760-wide drawing: 10 to 12 px at 375 px
+     (larger runs the years into the axis) */
+  --year-chart-phone-label: 26px;
 
   /* page headings: a tool page carries more sections than a marketing page, so section
      headings use the system's h3 size and card titles its h4 */
@@ -243,6 +246,7 @@
   --nav-font: var(--fs-eyebrow);
   --nav-gap: 22px;
   --nav-icon: 18px;
+  --target-min: 24px; /* the smallest link a pointer has to hit (WCAG 2.5.8): the Home icon's */
   --picker-min: 240px;
 
   /* the brand motif (web/public/brand/quarter-block.svg): a CSS mask, so it takes a token color */

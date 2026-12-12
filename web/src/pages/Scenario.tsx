@@ -533,6 +533,7 @@ function Diagnostics({ r, s, name }: { r: Results; s: Scenario; name: ScenarioNa
         </p>
         <div className="table-wrap">
           <table className="data-table">
+            <caption>Builder response by county: the composite check beside the measured value the headline uses</caption>
             <thead>
               <tr>
                 <th scope="col">County</th>

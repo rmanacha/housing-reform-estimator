@@ -9,7 +9,7 @@ import { useShared, useView } from '../app/context.tsx';
 import { StateResults } from '../components/StateResults.tsx';
 import { Button } from '../components/ds/Button.tsx';
 import { Select } from '../components/ds/Select.tsx';
-import { TOUR_START } from '../components/Tour.tsx';
+import { tourStart } from '../components/Tour.tsx';
 import { moverPhrase } from '../content/movers.ts';
 import { readingText } from '../content/readings.ts';
 import { THREE_LIMITS } from '../content/site.ts';
@@ -42,7 +42,7 @@ function Landing() {
               options={index.states.map((s) => ({ value: s.state, label: s.name }))}
               onChange={(e) => e.target.value && update({ state: e.target.value }, { push: true })}
             />
-            <Button variant="outline" href={TOUR_START}>
+            <Button variant="outline" href={tourStart(null)}>
               Show me around
             </Button>
           </div>
@@ -299,7 +299,7 @@ function Actions({ r, views }: { r: Results; views: ScenarioView[] }) {
           </Button>
         </li>
         <li>
-          <Button variant="outline" href={TOUR_START}>
+          <Button variant="outline" href={tourStart(st)}>
             Show me around
           </Button>
         </li>

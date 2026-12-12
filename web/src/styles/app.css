@@ -48,7 +48,7 @@ pre { background: var(--color-surface); border-left: var(--border-heavy) solid v
 .site-nav a { display: block; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--nav-font); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; text-decoration: none; color: var(--cs-navy); padding: var(--space-2) var(--space-0); border-bottom: var(--border-heavy) solid transparent; }
 .site-nav a:hover { color: var(--cs-sky-700); }
 .site-nav a[aria-current="page"] { border-bottom-color: var(--cs-sky); }
-.site-nav .nav-home { display: inline-flex; align-items: center; }
+.site-nav .nav-home { display: inline-flex; align-items: center; justify-content: center; min-width: var(--target-min); }
 .nav-home-icon { display: block; width: var(--nav-icon); height: var(--nav-icon); }
 
 main { padding: var(--space-0); }
@@ -177,6 +177,8 @@ main { padding: var(--space-0); }
 
 /* --- Shared blocks -------------------------------------------------------------------- */
 .note { background: var(--color-note-bg); border-left: var(--border-heavy) solid var(--color-note-border); padding: var(--space-3) var(--space-4); }
+/* a link to a page or reform the site does not have: the message above the page, in line with its text */
+.page-note { width: calc(100% - 2 * var(--container-pad)); max-width: calc(var(--content-max) - 2 * var(--container-pad)); margin: var(--space-4) auto var(--space-0); }
 .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--card-min), 1fr)); gap: var(--grid-gutter); align-items: stretch; }
 .headline-number { font-size: var(--fs-h4); margin: var(--space-1) var(--space-0); }
 .headline-number .num-value { font-family: var(--font-headline); font-weight: var(--fw-black); color: var(--cs-navy); }
@@ -282,6 +284,10 @@ main { padding: var(--space-0); }
 .chart-base { stroke: var(--color-chart-base); stroke-width: var(--chart-hairline); }
 .chart-tooltip rect { fill: var(--color-chart-tooltip-bg); }
 .chart-svg .chart-tooltip text { fill: var(--color-chart-tooltip-fg); font-size: var(--fs-caption); }
+/* the year chart is drawn 760 units wide, so on a phone its labels shrink to a few pixels: larger there */
+@media (max-width: 640px) {
+  .year-chart .chart-value, .year-chart .chart-tick { font-size: var(--year-chart-phone-label); }
+}
 
 /* --- Scenario detail, data, methods ---------------------------------------------------- */
 .crumbs { font-size: var(--fs-small); margin: var(--space-4) var(--space-0) var(--space-0); }

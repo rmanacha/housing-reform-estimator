@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildHash, caseKey, parseHash, DEFAULT_VIEW } from './route.ts';
+import { buildHash, caseKey, parseHash, unknownPart, DEFAULT_VIEW } from './route.ts';
 
 test('a share link restores the view', () => {
   const v = {
@@ -35,4 +35,16 @@ test('an on-this-page link names its section with at=, which the page drops once
   assert.deepEqual(v, { ...DEFAULT_VIEW, page: 'scenario', state: 'NH', at: 'law' });
   assert.equal(buildHash(v), '#/scenario?st=NH&sc=adu&at=law');
   assert.equal(buildHash({ ...v, at: null }), '#/scenario?st=NH&sc=adu');
+});
+
+test('state codes work in lower case', () => {
+  const v = parseHash('#/explore?st=wi');
+  assert.deepEqual(v, { ...DEFAULT_VIEW, state: 'WI' });
+  assert.equal(buildHash(v), '#/explore?st=WI');
+});
+
+test('a link to a page or reform the site does not have is named, so the page can say so', () => {
+  assert.deepEqual(unknownPart('#/nowhere?st=WI'), { kind: 'page', name: 'nowhere' });
+  assert.deepEqual(unknownPart('#/scenario?st=WI&sc=bogus'), { kind: 'reform', name: 'bogus' });
+  for (const ok of ['', '#/', '#/explore', '#/scenario?st=WI&sc=fees', '#/brief?st=wi']) assert.equal(unknownPart(ok), null);
 });

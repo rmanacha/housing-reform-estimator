@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { ViewProvider, SharedProvider, useShared, useView } from './context.tsx';
-import type { Page } from '../lib/route.ts';
+import { unknownPart, type Page } from '../lib/route.ts';
 import { ExplorePage } from '../pages/Explore.tsx';
 import { ScenarioPage } from '../pages/Scenario.tsx';
 import { DataPage } from '../pages/Data.tsx';
@@ -52,6 +52,8 @@ function Shell() {
   // the landing, with no state: the house icon's and the lockup name's target; current only when no state is chosen
   const home = href({ page: 'explore', state: null });
   const onLanding = view.page === 'explore' && !view.state;
+  // read from the address bar on each render: the message goes once a choice on the page rewrites the link
+  const unknown = unknownPart(window.location.hash);
   useEffect(() => {
     document.title = `${TITLES[view.page]}${stateName ? `: ${stateName}` : ''} · Housing Reform Estimator`;
   }, [view.page, stateName]);
@@ -130,6 +132,13 @@ function Shell() {
         </div>
       </header>
       <main id="main" tabIndex={-1}>
+        {unknown && (
+          <p className="note page-note" role="status">
+            {unknown.kind === 'page'
+              ? `There is no page called “${unknown.name}”, so this is the Explore page.`
+              : `There is no reform called “${unknown.name}”, so this page shows ADUs by right.`}
+          </p>
+        )}
         {page}
       </main>
       <Tour />
