@@ -333,12 +333,13 @@ export interface LawScenario {
   record: {
     law: string;
     summary: string;
-    quote: string;
+    /** Absent, with in_effect and features, in a "none found" entry (strength 0). */
+    quote?: string;
     url: string;
     accessed: string;
-    in_effect: string;
+    in_effect?: string;
   };
-  features: LawFeature[];
+  features?: LawFeature[];
   /** The share of the state's detached homes the law binds; 1 when absent. */
   coverage?: { share: number; basis: string } | null;
   current_strength: number;

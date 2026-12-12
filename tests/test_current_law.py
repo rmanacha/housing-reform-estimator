@@ -18,6 +18,7 @@ from hre.current_law.schema import (
     rule_problems,
     shown_text,
     strength_by_rule,
+    validate_scenario,
     validate_state,
 )
 
@@ -56,6 +57,22 @@ def test_incomplete_entry_falls_back_loudly(tmp_path):
     assert "incomplete" in r["note"]
 
 
+def test_none_found_entry_is_short_and_loads_from_the_register(tmp_path):
+    short = {"record": {"law": "No statewide parking law found.",
+                        "summary": "Searched the state code and the 2019 to 2026 session laws on 2026-12-13.",
+                        "url": "https://example.gov/code", "accessed": "2026-12-13"},
+             "current_strength": 0.0,
+             "strength_rationale": "No statewide law was found, so all of the reform would be new.",
+             "human_review": {"status": "team_only", "by": None, "date": None}}
+    assert validate_scenario("parking", short) == []
+    (tmp_path / "WY.yaml").write_text(yaml.safe_dump({"state": "WY", "scenarios": {"parking": short}}))
+    r = current_strength("WY", "parking", tmp_path)
+    assert (r["source"], r["current_strength"], r["features"]) == ("register", 0.0, [])
+    # only a zero strength may leave out the features and the quote
+    problems = validate_scenario("parking", {**short, "current_strength": 0.5})
+    assert any("features" in p for p in problems) and any("quote" in p for p in problems)
+
+
 # --- Phase 5: the strength rule, coverage, plain text (docs/methods/current_law.md) ---------
 
 STATE_FILES = sorted(p for p in HERE.glob("[A-Z][A-Z].yaml"))
@@ -74,7 +91,7 @@ def test_every_state_file_follows_the_schema_and_the_rule(path):
         assert rule_problems(name, s) == []
         if s.get("strength_method") == "quantified":
             assert s["strength_arithmetic"]
-        for f in s["features"]:
+        for f in s.get("features", []):
             assert f["sources"], f"{path.stem} {name} {f['id']}: every feature cites a source"
         if s.get("ported_from"):
             assert s["ported_from"] == "v2.0" and s.get("rechecked"), "ported entries carry a re-check date"

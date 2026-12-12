@@ -82,7 +82,7 @@ test('every feature id in the register has a label, the core marks match the eng
   const registers = JSON.parse(readFileSync(join(REPO, 'web', 'public', 'results', 'registers.json'), 'utf8'));
   const missing = new Set();
   for (const law of Object.values(registers.current_law)) {
-    for (const sc of Object.values(law.scenarios)) for (const f of sc.features) if (!labels.has(f.id)) missing.add(f.id);
+    for (const sc of Object.values(law.scenarios)) for (const f of sc.features ?? []) if (!labels.has(f.id)) missing.add(f.id);
   }
   assert.deepEqual([...missing], [], 'feature ids with no line in web/src/content/features.md');
   // the engine's gate features and status values, read from src/hre/current_law/schema.py so they are written once

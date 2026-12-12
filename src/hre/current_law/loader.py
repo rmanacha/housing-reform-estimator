@@ -59,7 +59,7 @@ def current_strength(state: str, scenario: str, folder: Path = HERE) -> dict[str
         "note": " ".join(str(entry["strength_rationale"]).split()),
         "human_review": entry["human_review"],
         "record": entry["record"],
-        "features": entry["features"],
+        "features": entry.get("features", []),
         "file": path.name,
         "problems": [],
     }

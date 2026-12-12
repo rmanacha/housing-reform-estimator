@@ -50,7 +50,8 @@ function scale(x: LMH, f: number): LMH {
 
 /** How many benchmark features the record lists, and how many of them are in law. */
 function lawCounts(law: LawScenario): { total: number; inLaw: number } {
-  return { total: law.features.length, inLaw: law.features.filter((f) => f.status === 'supported_with_limits').length };
+  const features = law.features ?? [];
+  return { total: features.length, inLaw: features.filter((f) => f.status === 'supported_with_limits').length };
 }
 
 /**

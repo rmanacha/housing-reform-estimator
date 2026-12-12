@@ -424,7 +424,8 @@ function CurrentLaw({ state, name, s, stateLabel }: { state: string; name: Scena
   const { registers } = useShared();
   const law = s.increment.current_law.source === 'register' ? registers.current_law[state]?.scenarios?.[name] : undefined;
   const review = humanReviewText(s.increment.current_law.human_review);
-  const limitations = law ? cardLimitations(law.features) : [];
+  const features = law?.features;   // absent when the search found no statewide law
+  const limitations = features ? cardLimitations(features) : [];
   return (
     <section id="law" aria-labelledby="law-h" data-tour="law" className="sec">
       <p className="ds-eyebrow">What's already law</p>
@@ -432,6 +433,13 @@ function CurrentLaw({ state, name, s, stateLabel }: { state: string; name: Scena
       {!law ? (
         <p>
           <PlainTag tone="sunshine">No law check on file</PlainTag> {registers.current_law_default}
+        </p>
+      ) : !features ? (
+        <p>
+          <strong>
+            <Term term="current-law">Current law</Term>:
+          </strong>{' '}
+          {law.record.law} {law.record.summary} (<a href={law.record.url} target="_blank" rel="noreferrer">official code</a>)
         </p>
       ) : (
         <>
@@ -443,7 +451,7 @@ function CurrentLaw({ state, name, s, stateLabel }: { state: string; name: Scena
           </p>
           <div className="law-grid">
           <div className="law-check">
-          <FeatureList features={law.features} />
+          <FeatureList features={features} />
           {limitations.length > 0 && <p className="small muted">{limitations.join(' ')}</p>}
           {review && (
             <p className="small">
@@ -459,7 +467,7 @@ function CurrentLaw({ state, name, s, stateLabel }: { state: string; name: Scena
             <p className="small">In effect: {law.record.in_effect}</p>
           </Card>
           </div>
-            <p>{equalWeightsText(law.features.length)}</p>
+            <p>{equalWeightsText(features.length)}</p>
             <div className="table-wrap">
               <table className="data-table">
                 <caption>Benchmark features compared with this state's law</caption>
@@ -472,7 +480,7 @@ function CurrentLaw({ state, name, s, stateLabel }: { state: string; name: Scena
                   </tr>
                 </thead>
                 <tbody>
-                  {law.features.map((f) => (
+                  {features.map((f) => (
                     <tr key={f.id}>
                       <td>{f.challenge_requirement}</td>
                       <td>
@@ -490,11 +498,13 @@ function CurrentLaw({ state, name, s, stateLabel }: { state: string; name: Scena
                 </tbody>
               </table>
             </div>
-            <p>
-              <Term term="current-strength">Current strength</Term> {fmtNumber(law.current_strength)}, so{' '}
-              {fmtShare(1 - law.current_strength)} is newly affected. {law.strength_rationale}
-            </p>
         </>
+      )}
+      {law && (
+        <p>
+          <Term term="current-strength">Current strength</Term> {fmtNumber(law.current_strength)}, so{' '}
+          {fmtShare(1 - law.current_strength)} is newly affected. {law.strength_rationale}
+        </p>
       )}
     </section>
   );

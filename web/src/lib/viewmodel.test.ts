@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { cardLimitations, equalWeightsText, FEATURE_STATUS, featureStatusText, flipsText, humanReviewText, lawCheckLead, lawClause, lawHeadline, feeNote, rankIncrements, readingNote, registerLookup, scenarioView, yearsNote } from './viewmodel.ts';
-import type { Registers, Results } from '../types/results.ts';
+import type { LawScenario, Registers, Results } from '../types/results.ts';
 
 const DIR = fileURLToPath(new URL('../../public/results/', import.meta.url));
 const NH = JSON.parse(readFileSync(`${DIR}NH.json`, 'utf8')) as Results;
@@ -63,6 +63,16 @@ test('the reform page law headline takes the same branches on the same five case
   for (const h of [lawHeadline(cl.WA.scenarios.adu!, 'Washington'), lawHeadline(cl.UT.scenarios.tod!, 'Utah'), lawHeadline(cl.IN.scenarios.adu!, 'Indiana'), lawHeadline(undefined, 'Washington')]) assert.doesNotMatch(h, /\.$/);
 });
 
+test('a "none found" entry has no features: the clause and headline say none of it is law', () => {
+  const short = {
+    record: { law: 'No statewide parking law found.', summary: 'Searched the state code on 2026-12-13.', url: 'https://example.gov/code', accessed: '2026-12-13' },
+    current_strength: 0,
+    strength_rationale: 'No statewide law was found, so all of the reform would be new.',
+  } as LawScenario;
+  assert.equal(lawClause(short, 'Alabama'), 'None of this is Alabama law today.');
+  assert.equal(lawHeadline(short, 'Alabama'), 'None of this is Alabama law today');
+});
+
 test('the reading notes fire only where a bundle field supports them', () => {
   // the fee line always carries the engine's one fee sentence (the bundle's limit that names $50,000)
   assert.ok(feeNote(NH).includes('$50,000') && NH.scenarios.fees.limits.includes(feeNote(NH)));
@@ -120,13 +130,13 @@ test('the law-check lead sentence counts the features in law, the coverage and t
 test('feature statuses have words, a date when in force later, and a card shows limits on the features not in law, once', () => {
   assert.deepEqual(Object.keys(FEATURE_STATUS).sort(), ['differs', 'not_yet_effective', 'supported_with_limits', 'unknown']);
   const az = REGISTERS.current_law.AZ.scenarios.missing_middle!;
-  assert.equal(featureStatusText(az.features[0]), 'in law from 2026-01-01');
-  assert.equal(featureStatusText(az.features[2]), 'not in law');
+  assert.equal(featureStatusText(az.features![0]), 'in law from 2026-01-01');
+  assert.equal(featureStatusText(az.features![2]), 'not in law');
   const wa = REGISTERS.current_law.WA.scenarios.adu!;
-  const lim = cardLimitations(wa.features);
+  const lim = cardLimitations(wa.features!);
   assert.equal(lim.length, 1);
   assert.match(lim[0], /^A 2025 law \(chapter 204\)/);
-  assert.deepEqual(cardLimitations(REGISTERS.current_law.AK.scenarios.adu!.features), ['Local ordinances that allow ADUs are not counted.']);
+  assert.deepEqual(cardLimitations(REGISTERS.current_law.AK.scenarios.adu!.features!), ['Local ordinances that allow ADUs are not counted.']);
   assert.equal(equalWeightsText(4), 'Each of the 4 features counts a quarter of the reform; the model has no evidence on how much of the source policy\'s effect came from any one feature.');
 });
 

@@ -110,17 +110,19 @@ def validate_scenario(name: str, s: Any) -> list[str]:
     p: list[str] = []
     if not isinstance(s, dict):
         return [f"{name}: not a mapping"]
+    # A "none found" reading (strength 0) may leave out the quote, the in-effect line and the features.
+    short = s.get("current_strength") == 0 and "features" not in s
     rec = s.get("record")
     if not isinstance(rec, dict):
         p.append(f"{name}: missing record")
     else:
         for k in ("law", "summary", "quote", "url", "accessed", "in_effect"):
-            if not rec.get(k):
+            if not rec.get(k) and not (short and k in ("quote", "in_effect")):
                 p.append(f"{name}.record: missing {k}")
         if rec.get("url") and not str(rec["url"]).startswith("https://"):
             p.append(f"{name}.record.url must be https")
-    feats = s.get("features")
-    if not isinstance(feats, list) or not feats:
+    feats = [] if short else s.get("features")
+    if not short and (not isinstance(feats, list) or not feats):
         p.append(f"{name}: features must be a non-empty list")
         feats = []
     for i, f in enumerate(feats):

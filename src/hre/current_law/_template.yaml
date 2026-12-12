@@ -1,7 +1,9 @@
 # Current-law register: template (copy to {ST}.yaml, e.g. NH.yaml).
 # Schema and rules: src/hre/current_law/schema.py; method: docs/methods/current_law.md.
-# A scenario left out of the file means "no statewide law found": the engine uses
-# current_strength 0 (the whole benchmark is newly affected) with that note.
+# A scenario left out of the file reads "Not checked": the engine uses current_strength 0 (the
+# whole benchmark is newly affected). A search that found no statewide law is a short entry:
+# record {law, summary, url, accessed}, current_strength 0.0, strength_rationale, human_review,
+# and the search terms in notes; no quote, no features.
 # Scenarios: adu, missing_middle, tod, parking, fees.
 # Feature status: supported_with_limits | differs | not_yet_effective | unknown.
 # Strength rule: gate x feature share x coverage share. The gate is the
