@@ -13,7 +13,8 @@ import pytest
 from hre.model.baseline import baseline
 from hre.model.run import DEFAULT_LAW, run_state, scenario_context, validate_results
 from hre.model.scenarios import SPECS, fees
-from hre.model.scenarios.common import evaluate, level_set, run_scenario
+from hre.model.scenarios.common import evaluate, level_set, market_adjustment, run_scenario
+from hre.model.scenarios.tod import near_homes
 
 META = {"build_id": "x", "vintages": {}, "git_sha": "x", "run_date": "2026-11-03"}
 ALL = ["baseline", "adu", "missing_middle", "tod", "parking", "fees"]
@@ -169,3 +170,66 @@ def test_combined_is_at_most_the_sum_and_rules_bite(zz_results):
     # rule 3: parking and fees are linear in the cut, so the package keeps them whole
     assert c["parts_in_package"]["mid"]["fees"] == c["parts_alone"]["mid"]["fees"]
     assert "cannot be added across reforms" in " ".join(c["limits"])
+
+
+# Cases ZZ does not cover, each varied from ZZ inside the test (a planted bug in each rule fails one).
+
+def test_parking_density_factor_outside_metro_cores(zz_state, params, ctx):
+    """ZZ's Birch County has no 5+ permits, so give both counties 100: Birch, outside any metro, gets half."""
+    c = dict(ctx)
+    c["baseline_by_type"] = ctx["baseline_by_type"].copy()
+    c["baseline_by_type"][:, 3] = 100.0
+    alder = 100 * 0.75 * (1.5 * 0.21 * 52000) / (350000 * 1.2546)
+    birch = 100 * 0.75 * (1.0 * 0.21 * 52000) / (250000 * 1.2546) * 0.5
+    assert evaluate(SPECS["parking"], zz_state, params, c, 1.0)["permits"] == pytest.approx(alder + birch)
+
+
+def test_missing_middle_leaves_out_outlying_metro_counties(zz_state, params, ctx):
+    s = copy.deepcopy(zz_state)
+    s.counties[1].cbsa, s.counties[1].cbsa_type, s.counties[1].metro_role = "99900", "metropolitan", "outlying"
+    assert SPECS["missing_middle"].core(s, params, ctx).benchmark_by_year[:, 1].sum() == 0.0
+
+
+def test_market_adjustment_is_clipped_to_its_bounds(params):
+    """(value / source value) ** 0.5 at mid, held between 0.5 and 1.5; 1.0 where a county has no value."""
+    got = market_adjustment([100000, 350000, 2000000, None], 581500, params)
+    assert got.tolist() == pytest.approx([0.5, (350000 / 581500) ** 0.5, 1.5, 1.0])
+
+
+def test_adu_low_set_takes_maine_where_it_is_lower(zz_state, params):
+    """Tier 3's low rate is above Maine's first year (0.00095 permits / 1.18), so the low set takes Maine;
+    tier 1's low rate is already below it."""
+    s = copy.deepcopy(zz_state)
+    s.counties[0].median_value = int(params["adu_value_bound_3"])
+    f = SPECS["adu"].core(s, level_set(params, SPECS["adu"].band, "low"), {}).factors
+    assert f["tier"] == [3, 1] and f["overlay"] == ["Maine first year", ""]
+    assert f["rate"] == pytest.approx([0.00095 / 1.18, params.level_value("adu_rate_tier_1", "low")])
+
+
+def test_tod_counts_a_block_group_exactly_at_the_distance(zz_state):
+    s = copy.deepcopy(zz_state)
+    for b in s.block_groups:
+        b.dist_major_stop_miles = 99.0
+    s.block_groups[0].dist_major_stop_miles = 0.5
+    assert near_homes(s, 0.5).tolist() == [600.0, 0.0]
+
+
+def test_homes_per_permit_weights_every_structure_type(params):
+    by_type = np.array([[10.0, 20.0, 30.0, 40.0]])          # 1 unit, 2 units, 3-4 units, 5+ units
+    want = (10 * 1.0 + (20 + 30) * 0.92 + 40 * 0.79) / 100
+    assert fees.homes_per_permit(params, by_type) == pytest.approx(want)
+
+
+def test_package_overlap_by_hand(zz_results, params):
+    """Rules 1 and 2 at mid: Alder's 630 detached homes near a stop leave missing middle, then the lots
+    missing middle redevelops (its permits / 3.35 units per lot) leave the ADU exposure."""
+    c = zz_results["combined"]
+    alone = c["parts_alone"]["mid"]
+    mm = alone["missing_middle"] * (12000 - 630) / 12000      # only Alder is eligible; linear in its lots
+    lots = mm / params["mm_units_per_lot"]
+    adu = alone["adu"] * (20000 - lots) / 20000               # both counties take the tier 1 rate at mid
+    assert c["parts_in_package"]["mid"]["missing_middle"] == pytest.approx(mm)
+    assert c["adjustments"]["mid"]["lots_removed_from_adu_exposure"] == pytest.approx(lots)
+    assert c["parts_in_package"]["mid"]["adu"] == pytest.approx(adu)
+    rest = alone["tod"] + alone["parking"] + alone["fees"]
+    assert c["increment"]["estimate"]["mid"] == pytest.approx(adu + mm + rest)
