@@ -98,7 +98,10 @@ of the same definition agree.
   frequent, permanent service.
 - **Some streetcars read as bus.** The Memphis, El Paso and Milwaukee
   streetcars are in the National Transit Map with the bus route type, and DC's
-  H Street streetcar is absent, so homes near them are not counted. Amtrak is
+  H Street streetcar is absent, so homes near them are not counted. The
+  operators' own feeds code Memphis's and El Paso's streetcars as bus too, and
+  Milwaukee publishes none for its line, so the rail supplement can't add them
+  (checked 2026-12-12). Amtrak is
   not in the map either; an Amtrak-only station (for example Mystic,
   Connecticut) does not count, which fits the rail-as-frequent-service proxy.
 - **Planned lines are not included.** Only stops in agencies' current GTFS

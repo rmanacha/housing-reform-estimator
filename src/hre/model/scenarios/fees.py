@@ -4,11 +4,11 @@
     fee cut = $50,000 x 50% (the challenge's premise)
 
 Price: county median value x the new-home price ratio. Response: the measured override,
-0 / 0.75 / 2.84% more homes over five years per 1% fall in cost relative to the new-home
-price builders get, so the cut is first turned into that price change: builders keep
-|e_d| / (0.3 + |e_d|) of it once the price falls (``response.kept_share``; 0.684 at mid). Fee
-pass-through, a component of the composite route, is not applied on top. The composite per county is kept as the
-geography check. Low is zero: Mayer and Somerville found no significant impact-fee effect,
+0 / 0.75% more homes over five years per 1% of the new-home price builders get, and at the high
+end 0.3 x 0.5 / the state's own growth (2.84% for the nation). The cut is first turned into that
+price change: builders keep |e_d| / (0.3 + |e_d|) of it once the price falls
+(``response.kept_share``; 0.684 at mid). Fee pass-through, a component of the composite route, is
+not applied on top. The composite per county is kept as the geography check. Low is zero: Mayer and Somerville found no significant impact-fee effect,
 and Burge and Ihlanfeldt note that some fees buy approvals that let building happen.
 
 Diagnostics outside the band: the same formula with a typical actual fee (half of NAHB's

@@ -28,19 +28,19 @@ file quotes that in `combined.limits`.
 The code asserts that the package is never larger than the sum of the parts, and the results
 validator checks it again.
 
-## Worked example: New Hampshire (results run 2026-11-03)
+## Worked example: New Hampshire (results run 2026-12-12)
 
 | Set | ADU | Missing middle | TOD | Parking | Fees | Sum of parts | Package |
 |---|---|---|---|---|---|---|---|
-| Low | 41.1 | 0 | 0 | 0 | 0 | 41.1 | 41.1 |
-| Mid, alone | 276.9 | 1,034.9 | 3.0 | 157.3 | 933.5 | 2,405.6 | |
-| Mid, in the package | 276.6 | 1,033.1 | 3.0 | 157.3 | 933.5 | | **2,403.6** |
-| High, alone | 1,556.3 | 1,845.1 | 34.7 | 595.6 | 3,535.0 | 7,566.8 | |
-| High, in the package | 1,552.9 | 1,842.1 | 34.7 | 595.6 | 3,535.0 | | **7,560.3** |
+| Low | 34.4 | 0 | 0 | 0 | 0 | 34.4 | 34.4 |
+| Mid, alone | 219.1 | 764.5 | 3.0 | 61.3 | 638.7 | 1,686.7 | |
+| Mid, in the package | 218.9 | 762.9 | 3.0 | 61.3 | 638.7 | | **1,684.9** |
+| High, alone | 1,057.2 | 1,845.1 | 34.7 | 352.7 | 3,672.6 | 6,962.4 | |
+| High, in the package | 1,055.1 | 1,842.1 | 34.7 | 352.7 | 3,672.6 | | **6,957.3** |
 
 At mid, rule 1 moves 302 detached homes near New Hampshire's few rail and ferry stops out of the
-missing-middle exposure (1,034.9 to 1,033.1 permits), and rule 2 removes about 308 redeveloped
-lots from the 410,440 detached homes that could add an ADU (276.9 to 276.6). The overlap is small
+missing-middle exposure (764.5 to 762.9 permits), and rule 2 removes about 228 redeveloped
+lots from the 410,440 detached homes that could add an ADU (219.1 to 218.9). The overlap is small
 in New Hampshire because little housing sits near rail; in a state with large transit-served
 central counties rule 1 moves far more. Rules 3 and 4 change nothing numerically and exist so the
 sum is done in one unit and the cost cut is counted once.

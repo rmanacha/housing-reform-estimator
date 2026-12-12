@@ -78,7 +78,7 @@ So treat two reforms that sit close together as a tie.
 
 # What Drives the Differences
 
-**Fees come out on top in Utah and Arizona because they touch every home.** A fee cut lowers the cost of every permit in the baseline, houses and apartments alike, and $25,000 is a bigger share of a new home where homes cost less. But the estimate rests on how strongly builders respond to cost, and the low end of that evidence is no response at all. The challenge assumes $50,000 a home; impact fees averaged $13,627 where they're charged (NAHB, 2019).
+**Fees come second in all three because they touch every home.** A fee cut lowers the cost of every permit in the baseline, houses and apartments alike, and $25,000 is a bigger share of a new home where homes cost less. Builders keep about two-thirds of it once prices fall, and the estimate rests on how strongly they respond, whose low end is no response at all. The challenge assumes $50,000 a home; impact fees averaged $13,627 where they're charged (NAHB, 2019).
 
 **Missing middle is large wherever many single-family homes sit in the central county of a metro.** The estimate counts detached homes in central metropolitan counties and applies Portland's first-year rate. New Hampshire's two central counties hold almost half its detached homes, which is why missing middle ranks first there. Arizona already has a middle-housing law, but it reaches only land near the downtowns of its largest cities (about 5% of homes), so 96% of the reform would still be new.
 
@@ -90,7 +90,7 @@ So treat two reforms that sit close together as a tie.
 
 # Which Assumptions Matter Most
 
-**One number flips the top of every ranking: the builder response.** It is the share by which five years of building rises when the cost of a new home falls 1%. At zero, the parking and fee estimates vanish and missing middle comes first in all three states. At its high end (2.84%), fees lead everywhere. The middle (0.75%) comes from one study of construction and prices; the evidence doesn't settle it, and say so when quoting a fee or parking number.
+**One number flips the top of every ranking: the builder response.** It is the share by which five years of building rises when the cost of a new home falls 1%. At zero, the parking and fee estimates vanish and ADUs move up to second. At its high end (0.15 divided by the state's own housing growth: 1.17% in Utah, 4.31% in New Hampshire, 1.65% in Arizona), fees lead everywhere. The middle (0.75%) comes from one study of construction and prices; the evidence doesn't settle it, and say so when quoting a fee or parking number.
 
 **Missing middle rests on one city's first year.** Set the rate to zero (the low set's stress case) and missing middle drops to last; at Portland's gross ceiling it leads in all three states.
 
