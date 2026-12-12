@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { cardLimitations, equalWeightsText, FEATURE_STATUS, featureStatusText, flipsText, humanReviewText, lawCheckLead, lawClause, lawHeadline, feeNote, rankIncrements, readingNote, registerLookup, scenarioView, yearsNote } from './viewmodel.ts';
+import { cardLimitations, equalWeightsText, FEATURE_STATUS, featureStatusText, flipsText, humanReviewText, lawCheckLead, lawClause, lawHeadline, feeNote, rankIncrements, readingNote, registerLookup, safeToSay, scenarioView, yearsNote } from './viewmodel.ts';
 import type { LawScenario, Registers, Results } from '../types/results.ts';
 
 const DIR = fileURLToPath(new URL('../../public/results/', import.meta.url));
@@ -153,4 +153,22 @@ test('the year chart says the years are unequal only when the years shown differ
   assert.equal(yearsNote([1277.2, 1277.2, 1277.2, 1277.2, 1277.2]), undefined); // fees: no phase-in
   assert.equal(yearsNote([1.5, 1.6, 1.7, 2.2, 2.4]), undefined); // all show as 2
   assert.match(yearsNote([336, 537, 739, 941, 1142]) ?? '', /^The years are unequal because activity builds up/);
+});
+
+test('what you can safely say: the number shown and its range, naming the reader\'s own assumptions when they changed any', () => {
+  const range = { low: 0, mid: 6386.96, high: 24185.28 };
+  assert.equal(
+    safeToSay('Wisconsin', YEARS, 6386.96, range, false),
+    'If Wisconsin passed this reform, the middle estimate is 6,387 more homes permitted over 2026-2030, in a range of 0 to 24,185.',
+  );
+  // the reader's result can fall outside the published range, so the range is named as the published one
+  assert.equal(
+    safeToSay('Wisconsin', YEARS, 9674.2, range, true),
+    'If Wisconsin passed this reform, the middle estimate with your assumptions is 9,674 more homes permitted over 2026-2030; the published range is 0 to 24,185.',
+  );
+  // below 50 permits the page says "about 0", and so does the sentence
+  assert.equal(
+    safeToSay('Wisconsin', YEARS, 1.61, { low: 0, mid: 1.61, high: 18.29 }, false),
+    'If Wisconsin passed this reform, the middle estimate is about 0 more homes permitted over 2026-2030, in a range of 0 to 18.',
+  );
 });

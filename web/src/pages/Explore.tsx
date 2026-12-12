@@ -236,7 +236,7 @@ function Chart({ r, views, name, order, flips }: { r: Results; views: ScenarioVi
         <div className="package-line">
           <span className="package-n">All five together: about {fmtCount(combined.increment.estimate.mid)}.</span>
           <span className="small muted">
-            Less than the sum, because the reforms overlap.{caseOn && ' Shown at the register default.'}{' '}
+            Less than the sum, because the reforms overlap.{(nChanged > 0 || caseOn) && ' Shown at default assumptions.'}{' '}
             <a href={href({ page: 'methods', at: 'package' })}>Why</a>
           </span>
         </div>

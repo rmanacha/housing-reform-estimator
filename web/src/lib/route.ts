@@ -119,6 +119,13 @@ export function parseHash(hash: string): View {
   };
 }
 
+/** Scroll to a section, opening the fold it sits in first (the reform page's "For analysts"): the at= links and the tour. */
+export function reveal(el: Element): void {
+  const fold = el.closest('details');
+  if (fold) fold.open = true;
+  el.scrollIntoView({ block: 'start' });
+}
+
 /** The page or reform a link names that the site does not have (parseHash falls back to Explore or ADUs), so the page can say so. */
 export function unknownPart(hash: string): { kind: 'page' | 'reform'; name: string } | null {
   const [path, query = ''] = hash.replace(/^#\/?/, '').split('?');

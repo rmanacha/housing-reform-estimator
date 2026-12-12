@@ -1,8 +1,8 @@
 // One reform for one state, the detail tier: a breadcrumb back to the state page, an "On this page"
-// list, then the number and its years, the engine's sentences, how it's built (formula and the three
-// layers), what's already law (the checklist, the statute and every quote), what matters most (the
-// tornado), the reader's own assumptions (editors, cases, joint cases, the adjusted result), the
-// reform's limits and any diagnostics. Everything a reader needs to defend a state-page number.
+// list, the plain top (PlainTop.tsx), then one "For analysts" fold, closed until opened or linked into:
+// the years, the engine's sentences, how it's built (formula and the three layers), what's already law
+// (the checklist, the statute and every quote), what matters most (the tornado), the reader's own
+// assumptions (editors, cases, joint cases, the adjusted result), the reform's limits and any diagnostics.
 import { useMemo, type ReactElement } from 'react';
 import { useShared, useView } from '../app/context.tsx';
 import { NeedState, StateResults } from '../components/StateResults.tsx';
@@ -13,13 +13,14 @@ import { Button } from '../components/ds/Button.tsx';
 import { Card } from '../components/ds/Card.tsx';
 import { Tabs, tabId } from '../components/ds/Tabs.tsx';
 import { AdjustedResult } from '../components/AdjustedResult.tsx';
+import { PlainTop } from '../components/PlainTop.tsx';
 import { FeatureList, FeatureStatusTag } from '../components/LawCheck.tsx';
 import { LevelControl } from '../components/Controls.tsx';
 import { ChartTable } from '../components/Figure.tsx';
 import { TornadoChart, YearChart } from '../components/charts.tsx';
 import { GradeLine, SourceList } from '../components/Sources.tsx';
 import { acceptsValue, isMultiplicative, relevantIds } from '../engine/rescale.ts';
-import { fmtCount, fmtNumber, fmtShare, horizonText, midText, outcomeLabel } from '../lib/format.ts';
+import { fmtCount, fmtNumber, fmtShare, horizonText, outcomeLabel } from '../lib/format.ts';
 import { SCENARIO_TERM, SHORT, stateName } from '../lib/names.ts';
 import { DELAYS, SHARES, caseKey, type CaseSel } from '../lib/route.ts';
 import { cardLimitations, equalWeightsText, humanReviewText, lawCheckLead, lawHeadline, registerLookup, scenarioView, yearsNote, type ScenarioView } from '../lib/viewmodel.ts';
@@ -64,7 +65,7 @@ function OnThisPage() {
   );
 }
 
-function Headline({ r, s, v }: { r: Results; s: Scenario; v: ScenarioView }) {
+function Years({ r, s, v }: { r: Results; s: Scenario; v: ScenarioView }) {
   const cs = s.cases[v.caseKey] ?? s.cases.register_default;
   const byYear = v.caseKey === 'register_default' ? s.increment.by_year : cs.by_year;
   const conv = s.increment.conversion.factor;
@@ -74,21 +75,8 @@ function Headline({ r, s, v }: { r: Results; s: Scenario; v: ScenarioView }) {
       ? byYear
       : { low: byYear.low.map((x) => x * conv.low), mid: byYear.mid.map((x) => x * conv.mid), high: byYear.high.map((x) => x * conv.high) };
   return (
-    <section id="number" aria-labelledby="number-h" className="sec number">
-      <div className="number-block">
-        <div className="number-head">
-          <h2 id="number-h" className="ds-eyebrow">
-            The number
-          </h2>
-          <div className="motif motif--sm" aria-hidden="true" />
-        </div>
-        <p className="headline-number">
-          <span className="num-value">{midText(v.increment.mid)}</span>
-          <span className="number-words">more homes permitted {horizonText(years)}</span>
-        </p>
-        <p className="small">
-          Range {fmtCount(v.increment.low)} to {fmtCount(v.increment.high)}. A permit is a town's approval to build one home.
-        </p>
+    <section className="sec number">
+      <div>
         <p className="small">
           {cs.label}. The <Term term="increment">increment over current law</Term> in{' '}
           <Term term="outcome-permits">permits</Term>. Low and high are <Term term="assumption-set">assumption sets</Term>; they are not
@@ -632,7 +620,11 @@ function ScenarioBody({ r, name }: { r: Results; name: ScenarioName }) {
         </h1>
         <OnThisPage />
       </div>
-      <Headline r={r} s={s} v={v} />
+      <PlainTop r={r} v={v} stateLabel={stateLabel} />
+      <details className="analysts">
+      <summary>For analysts: the years, the arithmetic, the law in detail, what moves it most and your own assumptions</summary>
+      <div className="sections">
+      <Years r={r} s={s} v={v} />
       <section id="words" aria-labelledby="words-h" className="sec">
         <p className="ds-eyebrow">The engine's sentences</p>
         <h2 id="words-h">The result, in words</h2>
@@ -674,6 +666,8 @@ function ScenarioBody({ r, name }: { r: Results; name: ScenarioName }) {
         </p>
       </section>
       <Diagnostics r={r} s={s} name={name} />
+      </div>
+      </details>
     </div>
   );
 }

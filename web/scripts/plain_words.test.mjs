@@ -7,6 +7,10 @@
 //      crucial, pivotal, holistic, landscape, harness, elevate, streamline.
 //   3. None of these phrases: "one click down", "said out loud", "at a glance", "in plain words",
 //      "with every assumption showing".
+//   4. The reform page's plain top (components/PlainTop.tsx, and the viewmodel functions that write its
+//      sentences) uses none of the model's words, which stay in the "For analysts" fold below it:
+//      register default, benchmark, increment, newly affected share, current strength, cost-response
+//      proxy, tornado, Grade A/B/R, band. Only what a reader sees is scanned (JSX text and strings).
 // The rest of the rule cannot be checked by a machine and is in the writing: no heading that counts what
 // sits under it ("Three limits"), no fragments run together as a paragraph, no "X, not Y" for effect
 // (keep the contrast only where it is the fact, as two clauses or two sentences), no rule-of-three rhythm.
@@ -95,4 +99,38 @@ test('the scan covers the pages, the components, the content files, the glossary
   assert.deepEqual(headings('x.tsx', '<h2 id="a">Where the numbers come from</h2>\n<p className="ds-eyebrow">Its limits</p>\n<h1>\n  <Term term="adu">{s.label}</Term>\n</h1>'), ['Where the numbers come from', 'Its limits']);
   assert.deepEqual(headings('x.tsx', '<h2 className="ds-eyebrow">Three sentences.</h2>'), ['Three sentences.', 'Three sentences.']);
   assert.deepEqual(headings('x.md', '# The site tour\n\n## If nothing changes (`baseline`, explore)\n\n- **Which places will build**: text\n- **Baseline** (`baseline`): text'), ['The site tour', 'If nothing changes', 'Which places will build', 'Baseline']);
+});
+
+const PLAIN_TOP = join(REPO, 'web/src/components/PlainTop.tsx');
+const PLAIN_TOP_FUNCTIONS = ['lawClause', 'safeToSay'];
+const MODEL_WORDS = /\b(register default|benchmark|increment|newly affected share|current strength|cost-response proxy|tornado|grade [abr]|band)\b/gi;
+
+/** What a reader can see in source code: JSX text and string literals (comments, identifiers and ${...} left out). */
+function visible(src) {
+  const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/ \/\/ .*$/gm, '');
+  const out = [];
+  for (const m of code.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)) out.push((m[1] ?? m[2] ?? m[3]).replace(/\$\{[^}]*\}/g, ' '));
+  for (const m of code.matchAll(/(?<![=-])>([^<>{}]+)(?=<[/A-Za-z]|\{)/g)) out.push(m[1]);
+  return out.join('\n');
+}
+
+/** One exported function's source, from its declaration to the closing brace at the start of a line. */
+function fnSource(text, fn) {
+  const start = text.indexOf(`export function ${fn}(`);
+  return start < 0 ? '' : text.slice(start, text.indexOf('\n}\n', start) + 2);
+}
+
+test("the reform page's plain top uses none of the model's words", () => {
+  const vm = readFileSync(join(REPO, 'web/src/lib/viewmodel.ts'), 'utf8');
+  const sources = [[name(PLAIN_TOP), readFileSync(PLAIN_TOP, 'utf8')], ...PLAIN_TOP_FUNCTIONS.map((f) => [`web/src/lib/viewmodel.ts ${f}`, fnSource(vm, f)])];
+  const bad = [];
+  for (const [where, src] of sources) {
+    assert.ok(src, `${where} not found`);
+    for (const m of visible(src).matchAll(MODEL_WORDS)) bad.push(`${where}: "${m[0]}"`);
+  }
+  assert.deepEqual(bad, []);
+  // the scan catches a word a reader would see, in JSX text or a string, and skips code and comments
+  assert.equal(visible('<p className="small">The increment {fmtCount(v.increment.mid)}</p>').match(MODEL_WORDS)?.[0], 'increment');
+  assert.equal(visible('const x = `${v.increment.mid} in a band`;').match(MODEL_WORDS)?.[0], 'band');
+  assert.equal(visible('const mid = (v) => v.increment.mid < 50; // the increment').match(MODEL_WORDS), null);
 });

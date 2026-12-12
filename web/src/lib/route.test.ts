@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildHash, caseKey, parseHash, unknownPart, DEFAULT_VIEW } from './route.ts';
+import { buildHash, caseKey, parseHash, reveal, unknownPart, DEFAULT_VIEW } from './route.ts';
 
 test('a share link restores the view', () => {
   const v = {
@@ -35,6 +35,18 @@ test('an on-this-page link names its section with at=, which the page drops once
   assert.deepEqual(v, { ...DEFAULT_VIEW, page: 'scenario', state: 'NH', at: 'law' });
   assert.equal(buildHash(v), '#/scenario?st=NH&sc=adu&at=law');
   assert.equal(buildHash({ ...v, at: null }), '#/scenario?st=NH&sc=adu');
+});
+
+test('a section inside a closed fold is opened before the page scrolls to it (the at= links and the tour)', () => {
+  const fold = { open: false };
+  const seen: boolean[] = [];
+  const el = { closest: (sel: string) => (sel === 'details' ? fold : null), scrollIntoView: () => seen.push(fold.open) };
+  reveal(el as unknown as Element);
+  assert.deepEqual(seen, [true]);
+  // a section outside any fold just scrolls
+  const plain = { closest: () => null, scrollIntoView: () => seen.push(true) };
+  reveal(plain as unknown as Element);
+  assert.equal(seen.length, 2);
 });
 
 test('state codes work in lower case', () => {

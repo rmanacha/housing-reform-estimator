@@ -61,8 +61,8 @@ test('every tour stop targets an element on a real page, with no internal wordin
 });
 
 test('a permit count that stands alone names its years: the reform page headline and the state page chart', () => {
-  const scenario = readFileSync(join(SRC, 'pages', 'Scenario.tsx'), 'utf8');
-  assert.ok(/className="headline-number">[\s\S]{0,300}horizonText\(years\)/.test(scenario), 'the reform page headline names its years');
+  const top = readFileSync(join(SRC, 'components', 'PlainTop.tsx'), 'utf8');
+  assert.ok(/className="headline-number">[\s\S]{0,300}horizonText\(v\.years\)/.test(top), 'the reform page headline names its years');
   const explore = readFileSync(join(SRC, 'pages', 'Explore.tsx'), 'utf8');
   assert.ok(explore.includes('More homes permitted over {y[0]} to {y[y.length - 1]}'), 'the state page chart names its years');
   const num = readFileSync(join(SRC, 'components', 'Num.tsx'), 'utf8');

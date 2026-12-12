@@ -205,6 +205,13 @@ main { padding: var(--space-0); }
 .number-block .term-def { color: var(--color-text); }
 .number-chart { border: var(--border-thin) solid var(--border-subtle); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
 .number-chart .chart-figure { margin: var(--space-0); }
+/* the plain top's right column, and the "For analysts" fold under it (closed until opened or linked into) */
+.plain-top { display: flex; flex-direction: column; gap: var(--space-1); }
+.plain-top p { margin: var(--space-0); }
+.plain-top .ds-eyebrow:not(:first-child) { margin-top: var(--space-3); }
+.analysts { border-top: var(--border-heavy) solid var(--cs-navy); padding-top: var(--stack-gap); }
+.analysts > summary { cursor: pointer; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-lead); color: var(--color-link); }
+.analysts > .sections { margin-top: var(--space-7); }
 .layers { margin: var(--space-0); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
 .layer { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-1); }
 .layer-bench { background: var(--cs-sand); }

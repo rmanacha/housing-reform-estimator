@@ -5,7 +5,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { useView } from '../app/context.tsx';
 import tour from '../content/tour.json';
-import { buildHash, DEFAULT_VIEW, type Page } from '../lib/route.ts';
+import { buildHash, DEFAULT_VIEW, reveal, type Page } from '../lib/route.ts';
 import { Button } from './ds/Button.tsx';
 
 const STOPS = tour.stops;
@@ -43,9 +43,7 @@ export function Tour() {
       if (!found || found === el) return;
       el = found;
       el.classList.add('tour-target');
-      const fold = el.closest('details');
-      if (fold) fold.open = true;
-      el.scrollIntoView({ block: 'start' });
+      reveal(el);
       watcher.disconnect();
     };
     const watcher = new MutationObserver(find);

@@ -3,7 +3,7 @@
 // its law clause and reading notes. Pure functions (no React), so the rules are tested in
 // viewmodel.test.ts.
 import { adjust, type Adjusted, type RegisterValues } from '../engine/rescale.ts';
-import { fmtCount, fmtShare, horizonText, joinWords } from './format.ts';
+import { fmtCount, fmtShare, horizonText, joinWords, midText } from './format.ts';
 import { SHORT } from './names.ts';
 import { caseKey, type CaseSel, type Settings } from './route.ts';
 import {
@@ -86,6 +86,19 @@ export function lawClause(law: LawScenario | undefined, stateName: string): stri
   const cov = law.coverage?.share ?? 1;
   const where = cov < 1 ? ` in the ${fmtShare(cov)} of the state its law reaches` : '';
   return `${stateName} already has ${inLaw} of the ${total} parts of this reform${where}, so only the rest counts.`;
+}
+
+/**
+ * The reform page's one sentence a reader can repeat in a hearing: the middle the page shows and its range.
+ * With the reader's own assumptions the middle is theirs and can fall outside the range, so the range is
+ * named as the published one.
+ */
+export function safeToSay(stateName: string, years: number[], mid: number, range: LMH, yours: boolean): string {
+  const n = midText(mid).replace(/^\+/, '');
+  const span = `${fmtCount(range.low)} to ${fmtCount(range.high)}`;
+  return yours
+    ? `If ${stateName} passed this reform, the middle estimate with your assumptions is ${n} more homes permitted ${horizonText(years)}; the published range is ${span}.`
+    : `If ${stateName} passed this reform, the middle estimate is ${n} more homes permitted ${horizonText(years)}, in a range of ${span}.`;
 }
 
 /**

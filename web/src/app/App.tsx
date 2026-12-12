@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { ViewProvider, SharedProvider, useShared, useView } from './context.tsx';
-import { unknownPart, type Page } from '../lib/route.ts';
+import { reveal, unknownPart, type Page } from '../lib/route.ts';
 import { ExplorePage } from '../pages/Explore.tsx';
 import { ScenarioPage } from '../pages/Scenario.tsx';
 import { DataPage } from '../pages/Data.tsx';
@@ -67,7 +67,7 @@ function Shell() {
       const el = document.getElementById(id);
       if (!el) return;
       watcher.disconnect();
-      el.scrollIntoView({ block: 'start' });
+      reveal(el);
       update({ at: null });
     };
     const watcher = new MutationObserver(find);
