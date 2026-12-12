@@ -2,16 +2,16 @@
  "method": "Python-Markdown 3.8 (tables, fenced code) to HTML; headless Google Chrome print to PDF, US Letter, 1 inch margins, 11 pt Georgia at line height 1.2 (single-spaced), tables 8.5 pt; pages counted with pypdf (scripts/count_pages.py)",
  "documents": {
   "docs/MODEL_AND_ASSUMPTIONS.md": {
-   "pages": 22,
+   "pages": 23,
    "limit": 25,
    "counted_on": "2026-12-12",
-   "sha256": "d10f1ccd11934a6f7329a501696af2017c034ec16f08c20ebc2f751d923e7c0c"
+   "sha256": "848665d10a8eef754a3215403f90ed48c7ff9fa54bfa80cb460ac4d2acf49d8e"
   },
   "docs/POLICY_SCENARIO_COMPARISON.md": {
    "pages": 4,
    "limit": 4,
    "counted_on": "2026-12-12",
-   "sha256": "254cb73324ade7aebae4a87ab441324e67d741f1f85fef8a2f32d1a5d2b0ea69"
+   "sha256": "38e71dea7676fec0e70af184c7d4bdcecbf175edd4eca86d0e37ab5e08da84b3"
   }
  }
 }

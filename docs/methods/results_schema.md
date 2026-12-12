@@ -466,7 +466,7 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
      "homes": 5228.4605,
      "flow_route_mid": 933.53,
      "ratio_to_flow": 5.6007,
-     "reading": "Stock route: housing stock x 0.3 x 0.5 x cut / price. It applies a long-run stock elasticity to the whole stock rather than to five years of building, so it ..."
+     "reading": "Stock route: housing stock x 0.3 x 0.5 x cut / price, the high end's long-run response applied to this state's own housing stock instead of scaled by ..."
     }
    },
    "limits": [

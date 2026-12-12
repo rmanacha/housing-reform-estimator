@@ -72,7 +72,7 @@ Environment: macOS or Linux (Windows through WSL), `make`, [uv](https://docs.ast
 
 The submission documents:
 
-- [Model & Assumptions Overview](docs/MODEL_AND_ASSUMPTIONS.md): what the tool does, every assumption, the method, limitations, sensitivity, users and non-uses (21 pages printed)
+- [Model & Assumptions Overview](docs/MODEL_AND_ASSUMPTIONS.md): what the tool does, every assumption, the method, limitations, sensitivity, users and non-uses (23 pages printed)
 - [Policy Scenario Comparison](docs/POLICY_SCENARIO_COMPARISON.md): the five reforms ranked for Utah, New Hampshire and Arizona, what drives them and what flips the ranking (4 pages)
 - [Data Provenance](docs/DATA_PROVENANCE.md): every dataset with its source, release, licence, cleaning and limits, and the sources excluded
 - [Disclosures](docs/DISCLOSURES.md): AI tools, services, data terms and every dependency's licence from the SBOM

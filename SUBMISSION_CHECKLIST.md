@@ -19,7 +19,7 @@ See docs/REPO_SETUP_GUIDE.md for turning on the repository security settings.
 - [x] Interactive tool (functional) (https://rmanacha.github.io/housing-reform-estimator/; `make run` or `docker compose up` locally)
 - [ ] Slide deck (≤ 30 slides, PDF) (not yet made)
 - [ ] Demo video (5 minutes, viewable without an account) (not yet made)
-- [x] Model & Assumptions Overview (≤ 25 pages) (`docs/MODEL_AND_ASSUMPTIONS.md`, 21 pages; `docs/evidence/page_counts.json`)
+- [x] Model & Assumptions Overview (≤ 25 pages) (`docs/MODEL_AND_ASSUMPTIONS.md`, 23 pages; `docs/evidence/page_counts.json`)
 - [x] Source code (public GitHub repo) (https://github.com/rmanacha/housing-reform-estimator)
 - [x] Software Bill of Materials (SBOM) (`docs/sbom/sbom.spdx.json`, GitHub's export, checked against both lock files)
 - [ ] The SBOM attached to the release `v1.0.0-submission` (the owner creates the release)

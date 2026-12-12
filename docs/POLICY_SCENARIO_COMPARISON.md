@@ -62,7 +62,7 @@ Baseline, no change: 282,635 (151,408 to 450,068) permits over 2026-2030.
 If all five passed together (an illustration with overlaps removed, not ranked): 24,826 (311 to 79,123) permits. Register confidence in the evidence behind these ranges: low.
 <!-- END generated:ranking-AZ -->
 
-The register rates the evidence behind every one of these ranges as low confidence, so treat two reforms that sit close together as a tie.
+So treat two reforms that sit close together as a tie.
 
 **The benchmarks, unranked.** Before current law and the phase-in are applied, each reform's evidence comes in its own unit, and units can't be compared across rows:
 
@@ -78,7 +78,7 @@ The register rates the evidence behind every one of these ranges as low confiden
 
 # What Drives the Differences
 
-**Fees come out on top in Utah and Arizona because they touch every home.** A fee cut lowers the cost of every permit in the baseline, houses and apartments alike, and $25,000 is a bigger share of a new home where homes cost less. But the whole estimate rests on one number, how strongly builders respond to cost, and the low end of that evidence is no response at all. The challenge assumes $50,000 a home in fees; impact fees alone averaged $13,627 in 2019 where they're charged (NAHB; about $16,394 projected for 2024).
+**Fees come out on top in Utah and Arizona because they touch every home.** A fee cut lowers the cost of every permit in the baseline, houses and apartments alike, and $25,000 is a bigger share of a new home where homes cost less. But the estimate rests on how strongly builders respond to cost, and the low end of that evidence is no response at all. The challenge assumes $50,000 a home in fees; impact fees alone averaged $13,627 in 2019 where they're charged (NAHB; about $16,394 projected for 2024).
 
 **Missing middle is large wherever many single-family homes sit in the central county of a metro.** The estimate counts detached homes in central metropolitan counties and applies Portland's first-year rate. New Hampshire's two central counties hold almost half its detached homes, which is why missing middle ranks first there. Arizona already has a middle-housing law, but it reaches only land near the downtowns of its largest cities (about 5% of homes), so 96% of the reform would still be new.
 
@@ -111,7 +111,7 @@ Every change that reorders the top two reforms in at least one state. Each cell 
 | New home price compared with the median home value: 1.57 | missing middle, then fees | same | missing middle, then fees |
 | New home price compared with the median home value: 1.00 | same | fees, then missing middle | same |
 | Missing-middle ramp, share of the source rate in years 1 to 5: 13/37/50/67/100% (Auckland) | same | fees, then missing middle | same |
-| ADU completions per detached home per year, tier 2 (median value $430,100 to $618,840): 0.455% | ADUs, then fees | same | same |
+| ADU completions per detached home per year, tier 2 (median value $430,100 to $618,840): 0.455% (Seattle's in central metro counties) | ADUs, then fees | same | same |
 | Price adjustment exponent (gamma): 1.0 | same | fees, then missing middle | same |
 | Price adjustment exponent (gamma): 0 (no adjustment) | missing middle, then fees | same | missing middle, then fees |
 | Share of single-family lots zoned for single-family homes only: 90% | missing middle, then fees | same | same |
@@ -126,6 +126,6 @@ Every change that reorders the top two reforms in at least one state. Each cell 
 - **Whether homes get cheaper, or who lives in them.** The tool counts permits. It doesn't estimate prices, rents, affordability, displacement or homelessness.
 - **How likely any number is.** Low, middle and high are named assumption sets. Nobody can say the middle is twice as likely as the low.
 - **What happens in a downturn.** The baseline comes from history; in the 2005-2010 bust only 56% of real five-year totals landed inside its range.
-- **How towns will implement a state law.** Local fees, permitting speed, discretionary review and opposition can slow a reform that looks strong on paper. The tool reads state law only.
+- **How towns will implement a state law.** Local fees, permitting speed, review and opposition can slow a reform that looks strong on paper. The tool reads state law only.
 - **What happens after 2030**, or when several reforms pass together. The combined figure removes the overlaps we can name and is an illustration.
 - **A difference of a few dozen permits.** That is inside the noise of the inputs.
