@@ -49,3 +49,7 @@ updates:
       # minor updates still come through.
       - dependency-name: "node"
         update-types: ["version-update:semver-major"]
+      # Python stays on the 3.12 line that CI, uv.lock and requires-python use; digest updates
+      # still come through.
+      - dependency-name: "python"
+        update-types: ["version-update:semver-minor"]
