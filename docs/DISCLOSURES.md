@@ -66,14 +66,14 @@ Each dataset keeps its own terms; the code licence doesn't change them. The ones
 | mdurl | 0.1.2 | MIT | runtime (engine and command line) |
 | mypy | 1.15.0 | MIT | development only (tests, lint) |
 | mypy-extensions | 1.2.0 | MIT | development only (tests, lint) |
-| numpy | 2.5.4 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 | runtime (engine and command line) |
+| numpy | 2.5.5 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 | runtime (engine and command line) |
 | openpyxl | 3.1.5 | MIT | runtime (engine and command line) |
 | packaging | 26.3 | Apache-2.0 OR BSD-2-Clause | development only (tests, lint) |
-| pandas | 3.1.1 | BSD-3-Clause | optional extra `pipeline` |
+| pandas | 3.1.2 | BSD-3-Clause | optional extra `pipeline` |
 | pluggy | 1.7.0 | MIT | development only (tests, lint) |
 | pygments | 2.21.0 | BSD-2-Clause | runtime (engine and command line) |
-| pypdf | 7.3.0 | BSD-3-Clause | optional extra `law` |
-| pyshp | 3.1.11 | MIT | runtime (engine and command line) |
+| pypdf | 7.3.1 | BSD-3-Clause | optional extra `law` |
+| pyshp | 3.1.14 | MIT | runtime (engine and command line) |
 | pytest | 9.2.0 | MIT | development only (tests, lint) |
 | python-dateutil | 4.0.0 | BSD-3-Clause | optional extra `pipeline` |
 | pyyaml | 6.0.3 | MIT | runtime (engine and command line) |
