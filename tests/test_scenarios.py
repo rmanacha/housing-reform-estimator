@@ -90,8 +90,9 @@ def test_tod_by_hand(zz_results):
 def test_parking_by_hand(zz_results, ctx):
     s = zz_results["scenarios"]["parking"]
     u5 = ctx["baseline_by_type"][:, 3]
-    alder = u5[0] * 0.75 * (1.5 * 0.21 * 52000) / (350000 * 1.2546)          # NZLUD 1.5 spaces
-    birch = u5[1] * 0.75 * (1.0 * 0.21 * 52000) / (250000 * 1.2546) * 0.5    # fallback 1 space, density 0.5
+    kept = 0.65 / 0.95                                                         # share of the saving builders keep
+    alder = u5[0] * 0.75 * (1.5 * 0.21 * 52000 * kept) / (350000 * 1.2546)          # NZLUD 1.5 spaces
+    birch = u5[1] * 0.75 * (1.0 * 0.21 * 52000 * kept) / (250000 * 1.2546) * 0.5    # fallback 1 space, density 0.5
     assert s["increment"]["estimate"]["mid"] == pytest.approx(alder + birch)
     # the high end divides 0.3 x 0.5 by ZZ's own growth, 0.05 (3.00% per 1%), not the nation's 0.0529
     assert s["increment"]["estimate"]["high"] == pytest.approx((alder + birch) * 3.0 / 0.75)
@@ -101,7 +102,8 @@ def test_parking_by_hand(zz_results, ctx):
 def test_fees_by_hand(zz_results, ctx):
     s = zz_results["scenarios"]["fees"]
     base = ctx["baseline_by_type"].sum(axis=1)
-    want = base[0] * 0.75 * 25000 / (350000 * 1.2546) + base[1] * 0.75 * 25000 / (250000 * 1.2546)
+    cut = 25000 * 0.65 / (0.3 + 0.65)              # the price change builders respond to: they keep 68% of the cut
+    want = base[0] * 0.75 * cut / (350000 * 1.2546) + base[1] * 0.75 * cut / (250000 * 1.2546)
     assert s["increment"]["estimate"]["mid"] == pytest.approx(want)
     assert s["increment"]["estimate"]["low"] == 0.0          # Mayer and Somerville: no significant effect
     assert s["increment"]["estimate"]["high"] == pytest.approx(want * 3.0 / 0.75)   # 0.3 x 0.5 / ZZ's growth 0.05
@@ -111,13 +113,14 @@ def test_fees_by_hand(zz_results, ctx):
 
 
 def test_fees_reproduce_v2_nh_number(zz_state, params):
-    """The earlier build's NH fee mid with its inputs: 22,690 x 0.75 x 25,000 / (402,500 x 1.2546) = 842."""
+    """The earlier build's NH fee mid with its inputs, 22,690 x 0.75 x 25,000 / (402,500 x 1.2546) = 842, times the
+    share of the cut builders keep once prices fall, 0.65 / 0.95, which the earlier build did not apply: 576."""
     s = copy.deepcopy(zz_state)
     s.counties = s.counties[:1]
     s.counties[0].median_value = 402500
     ctx = {"baseline_by_type": np.array([[22690.0, 0, 0, 0]]), "eps_s": None}
     c = fees.core(s, params.all_at("mid"), ctx)
-    assert c.benchmark_by_year.sum() == pytest.approx(842, abs=0.5)
+    assert c.benchmark_by_year.sum() == pytest.approx(842.48 * 0.65 / 0.95, abs=0.5)
 
 
 def test_increment_zero_when_current_law_is_full(zz_state, params, ctx, zz_results):
@@ -195,8 +198,9 @@ def test_parking_density_factor_outside_metro_cores(zz_state, params, ctx):
     c = dict(ctx)
     c["baseline_by_type"] = ctx["baseline_by_type"].copy()
     c["baseline_by_type"][:, 3] = 100.0
-    alder = 100 * 0.75 * (1.5 * 0.21 * 52000) / (350000 * 1.2546)
-    birch = 100 * 0.75 * (1.0 * 0.21 * 52000) / (250000 * 1.2546) * 0.5
+    kept = 0.65 / 0.95
+    alder = 100 * 0.75 * (1.5 * 0.21 * 52000 * kept) / (350000 * 1.2546)
+    birch = 100 * 0.75 * (1.0 * 0.21 * 52000 * kept) / (250000 * 1.2546) * 0.5
     assert evaluate(SPECS["parking"], zz_state, params, c, 1.0)["permits"] == pytest.approx(alder + birch)
 
 

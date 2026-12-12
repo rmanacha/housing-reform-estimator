@@ -1,11 +1,13 @@
 """Parking scenario: no minimum parking requirements for new homes.
 
-    permits = baseline 5+ permits x builder response x (saving per home / new-home price) x density factor
+    permits = baseline 5+ permits x builder response x (saving per home x share builders keep / new-home price)
+              x density factor
     saving per home = required spaces x (1 - share still built) x cost per structured space
 
 Required spaces: the metro's NZLUD ``parking_median`` (mean of its municipalities' median
 requirement per home) where the county's CBSA is covered, else the register fallback of 1.
-Price: county median value x the new-home price ratio. Response: the measured override;
+Price: county median value x the new-home price ratio. Share builders keep once the price falls:
+``response.kept_share`` (0.684 at mid). Response: the measured override;
 the composite of elasticities per county is kept in ``factors`` as the geography check.
 Counties that are not central to a metropolitan area get ``parking_low_density_factor`` of
 the response (car-oriented places change little).
@@ -19,12 +21,12 @@ from typing import Any
 import numpy as np
 
 from hre.model.params import Params
-from hre.model.response import geography_check, quantity_change, resolve_response
+from hre.model.response import geography_check, kept_share, quantity_change, resolve_response
 from hre.model.scenarios.common import Core, Spec, flat_years, new_home_price, no_price_notes
 from hre.schema import StateInputs
 
 IDS = ("builder_response_override", "parking_built_share", "parking_cost_per_space", "new_home_price_ratio",
-       "parking_low_density_factor", "ramp_immediate")
+       "parking_low_density_factor", "ramp_immediate", "demand_elasticity")
 
 
 def required_spaces(state: StateInputs, params: Params) -> tuple[np.ndarray, list[str]]:
@@ -48,7 +50,8 @@ def core(state: StateInputs, params: Params, ctx: dict[str, Any]) -> Core:
     density = np.array([1.0 if c.metro_role == "central" else float(params["parking_low_density_factor"])
                         for c in state.counties])
     base = ctx["baseline_by_type"][:, 3]                       # 5+ unit permits over five years
-    homes = quantity_change(base, saving, price, resp["value"]) * density
+    kept = kept_share(params)
+    homes = quantity_change(base, saving * kept, price, resp["value"]) * density
     horizon = int(params["horizon_years"])
     notes = no_price_notes(state)
     if not base.any():
@@ -62,6 +65,7 @@ def core(state: StateInputs, params: Params, ctx: dict[str, Any]) -> Core:
                  "spaces_source": origin, "saving_per_home": saving.tolist(), "new_home_price": price.tolist(),
                  "saving_share_of_price": np.divide(saving, price, out=np.zeros_like(price), where=price > 0).tolist(),
                  "density_factor": density.tolist(), "response": resp["value"], "response_route": resp["route"],
+                 "kept_share": kept,
                  "geography_check": geography_check(resp), "notes": notes},
         linear_counties={"parking_low_density_factor": [c.metro_role != "central" for c in state.counties]},
     )
@@ -76,7 +80,7 @@ SPEC = Spec(
     ramp_id="ramp_immediate",
     core=core,
     formula=("permits = baseline 5+ permits x builder response x (required spaces x (1 - share still built) x "
-             "cost per space / new-home price) x density factor"),
+             "cost per space x share builders keep / new-home price) x density factor"),
     interpretation=("A cost-response proxy: the extra apartment permits if builders respond to the parking "
                     "they no longer must build as they respond to any cost cut."),
     conversion_text="Computed on permits, so the conversion is 1 (the response is a share of baseline permits).",

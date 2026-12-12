@@ -508,14 +508,16 @@ function Diagnostics({ r, s, name }: { r: Results; s: Scenario; name: ScenarioNa
   const names = new Map(s.increment.by_county.map((c) => [c.fips, c.name]));
   const items: ReactElement[] = [];
   if ((name === 'parking' || name === 'fees') && geo) {
+    const perCut = (num(s.factors.response) ?? 0) * (num(s.factors.kept_share) ?? 1);
     items.push(
       <div key="geo">
         <h3>
           <Term term="geography-check">Geography check</Term>: builder response by county
         </h3>
         <p>
-          The headline uses the measured builder response, {fmtNumber(num(s.factors.response) ?? 0)}% more homes per 1% cost cut,
-          everywhere. Beside it is a composite built from how easily each metro's housing supply grows. The composite is a check
+          The headline uses the measured builder response, {fmtNumber(num(s.factors.response) ?? 0)}% more homes per 1% of
+          price, on the {fmtShare(num(s.factors.kept_share))} of a cost cut builders keep once prices fall: {fmtNumber(perCut, 2)}% per
+          1% cost cut, everywhere. Beside it is a composite built from how easily each metro's housing supply grows. The composite is a check
           and does not enter the headline: it applies elasticities measured on the whole housing stock over decades to five years
           of new building (stock versus flow), and it cannot reach the measured low end of zero.
         </p>
@@ -534,7 +536,7 @@ function Diagnostics({ r, s, name }: { r: Results; s: Scenario; name: ScenarioNa
                 <tr key={s.components.by_county[i]?.fips ?? i}>
                   <th scope="row">{names.get(s.components.by_county[i]?.fips) ?? s.components.by_county[i]?.fips}</th>
                   <td className="num-col">{fmtNumber(v, 2)}</td>
-                  <td className="num-col">{fmtNumber(num(s.factors.response) ?? 0, 2)}</td>
+                  <td className="num-col">{fmtNumber(perCut, 2)}</td>
                 </tr>
               ))}
             </tbody>

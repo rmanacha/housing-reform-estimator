@@ -17,8 +17,8 @@ assumed to arrive within five years, over the state's own housing growth since 2
 nation's 5.29%). `builder_response.md` quotes both
 with their pages.
 
-**No pass-through on top.** The response is defined per 1% fall in cost relative to the new-home
-price, so the fee pass-through (NAHB $1.20 per $1) belongs to the composite route only.
+**No pass-through on top.** The response applies to the share of the cut builders keep once prices
+fall (68% at the middle), so the fee pass-through (NAHB $1.20 per $1) belongs to the composite route only.
 
 ## New Hampshire, worked
 

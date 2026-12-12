@@ -19,20 +19,20 @@
   "mid": 1670.0
  },
  "combined": {
-  "high": 585.9758,
+  "high": 475.5088,
   "low": 4.1135,
-  "mid": 182.2165
+  "mid": 154.5997
  },
  "fees": {
   "benchmark": {
-   "high": 305.0488,
+   "high": 208.7176,
    "low": 0.0,
-   "mid": 76.2622
+   "mid": 52.1794
   },
   "increment": {
-   "high": 305.0488,
+   "high": 208.7176,
    "low": 0.0,
-   "mid": 76.2622
+   "mid": 52.1794
   },
   "outcome": "cost_response_proxy",
   "top_tornado": "builder_response_override"
@@ -53,14 +53,14 @@
  },
  "parking": {
   "benchmark": {
-   "high": 44.7633,
+   "high": 30.6275,
    "low": 0.0,
-   "mid": 11.1908
+   "mid": 7.6569
   },
   "increment": {
-   "high": 44.7633,
+   "high": 30.6275,
    "low": 0.0,
-   "mid": 11.1908
+   "mid": 7.6569
   },
   "outcome": "cost_response_proxy",
   "top_tornado": "builder_response_override"

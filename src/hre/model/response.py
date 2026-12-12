@@ -30,6 +30,11 @@ Three routes, documented in docs/methods/builder_response.md:
 ``quantity_change`` turns a response into homes:
        base_units x response x (cost_cut / price)
 NH check (the earlier build's mid): 22,690 x 0.75 x 25,000 / (402,500 x 1.2546) = 842.
+
+The price step: a measured response to a price change is applied to the part of a cost cut builders
+keep once the price falls, ``kept_share`` = |e_d| / (e_s + |e_d|), with Baum-Snow and Han's stock
+elasticity (0.3, the high end's own source) and the demand elasticity: 0.65 / 0.95 = 0.684 at mid.
+The parking and fee scenarios multiply their cost cut by it before ``quantity_change``.
 """
 
 from __future__ import annotations
@@ -73,6 +78,12 @@ def with_state_growth(params: Params, state: StateInputs) -> Params:
     entries = {**params.entries, "builder_response_override": {**e, "high": high,
                                                                "levels": {**e["levels"], "high": f"{high:.2f}% per 1%"}}}
     return Params(entries, params.levels, params.values)
+
+
+def kept_share(params: Params) -> float:
+    """Share of a cost cut builders keep once the price falls: |e_d| / (e_s + |e_d|)."""
+    d = abs(float(params["demand_elasticity"]))
+    return d / (float(params["stock_supply_elasticity"]) + d)
 
 
 def quantity_change(base_units: Any, cost_cut: Any, price: Any, response: Any) -> Any:

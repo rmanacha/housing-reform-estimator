@@ -4,7 +4,8 @@ Code: `src/hre/model/response.py`. Parameters: `builder_response_override`, `sup
 
 **What it answers:** how many more homes get built over five years when a reform cuts a builder's cost, in *percent more homes over five years per 1% fall in cost relative to the price of a new home*.
 
-    additional homes = baseline permits × response × (cost cut ÷ new-home price)
+    additional homes = baseline permits × response × (cost cut × share kept ÷ new-home price)
+    share kept       = |ε_d| ÷ (0.3 + |ε_d|) = 0.684 (the share of a cut builders keep once prices fall)
     new-home price   = county median value × new_home_price_ratio (1.25)
 
 Apartment permits use the same single-family price: the Census publishes no sale price for new apartments, only the construction cost permits declare ($166,325 per apartment, $320,814 per single-family home, 2025).
@@ -21,7 +22,9 @@ Mayer and Somerville is read in its open working paper (https://realestate.whart
 
 **What each measured.** Mayer and Somerville: quarterly new single-family permits in 44 metro areas, 1985-96 (abstract; p. 12); the tool applies it to every structure type. Baum-Snow and Han: the long-run response of neighborhood housing stocks to labour-demand shocks.
 
-**A price response stands in for a cost cut.** Mayer and Somerville's cost measures were never significant (p. 12, note 14), which they call typical of supply papers (p. 14), so their price response is used. At a fixed price, a cost cut of 1% of the price raises the builder's margin as a 1% price rise does. Where demand slopes down, part of the cut reaches buyers, so it overstates the response: with the register's demand elasticity (0.65) the high would be 1.94, and Saiz's metro default would give 4.48.
+**From a cost cut to the price builders respond to.** Mayer and Somerville's cost measures were never significant (p. 12, note 14), which they call typical of supply papers (p. 14), so their price response is used, on the part of a cut builders keep. As building grows the price falls, so a cut of c leaves builders c × |ε_d| ÷ (ε_s + |ε_d|) and gives buyers the rest as a lower price. With Baum-Snow and Han's 0.3 (the high end's own source) and Albouy, Ehrlich and Liu's |ε_d| = 0.65, builders keep 0.65 ÷ 0.95 = 68.4%: a $25,000 fee cut acts like a $17,105 price rise, and about a third reaches buyers. The demand elasticity's low and high give 50% and 77%. For the nation the high end becomes 2.84 × 0.684 = 1.94.
+
+Two other supply elasticities were possible. Saiz's long-run metro values (route 2) would leave builders 18 to 52% and make tight metros respond more than open ones. The response's own five-year elasticity (0.04 at the middle) would leave them 94%, but the response would no longer be a simple multiple, which the page's exact rescale needs.
 
 **The mid is small:** 0.75% of five years' building, about 5.29% of the stock, is a stock elasticity of about 0.04, against Baum-Snow and Han's 0.3.
 

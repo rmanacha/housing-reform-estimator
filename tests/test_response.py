@@ -7,6 +7,7 @@ from hre.assumptions.loader import load_elasticities
 from hre.model.response import (
     builder_response,
     county_supply_elasticity,
+    kept_share,
     quantity_change,
     resolve_response,
     state_growth_5yr,
@@ -36,6 +37,13 @@ def test_the_high_end_uses_the_states_own_growth(zz_state, params):
     assert p.display("builder_response_override", "high") == "3.00% per 1%"
     assert [p.level_value("builder_response_override", lv) for lv in ("low", "mid")] == [0.0, 0.75]
     assert params.level_value("builder_response_override", "high") == 2.84          # the register is untouched
+
+
+def test_kept_share_by_hand(params):
+    # builders keep |e_d| / (e_s + |e_d|) of a cost cut once the price falls; e_s = 0.3 (Baum-Snow and Han)
+    assert kept_share(params) == pytest.approx(0.65 / 0.95)                                   # 0.684
+    assert kept_share(params.at({"demand_elasticity": "low"})) == pytest.approx(0.3 / 0.6)     # 0.5
+    assert kept_share(params.at({"demand_elasticity": "high"})) == pytest.approx(1.0 / 1.3)    # 0.769
 
 
 def test_quantity_change_nh_fee_example():
