@@ -47,30 +47,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 22.9921,
-      "high": 324.2878
+      "mid": 15.7314,
+      "high": 221.8811
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 22.9921,
+     "benchmark_mid": 15.7314,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 208.6845,
-      "high": 2943.3577
+      "mid": 142.7842,
+      "high": 2013.8763
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 208.6845,
+     "benchmark_mid": 142.7842,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 51.2709,
-    "mid": 1080.9866,
-    "high": 5544.6081
+    "mid": 1007.8255,
+    "high": 4512.72
    }
   },
   {
@@ -120,30 +120,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 690.3294,
-      "high": 2789.0855
+      "mid": 472.3306,
+      "high": 1908.3217
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 690.3294,
+     "benchmark_mid": 472.3306,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 6107.1129,
-      "high": 24674.105
+      "mid": 4178.5509,
+      "high": 16882.2824
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 6107.1129,
+     "benchmark_mid": 4178.5509,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 332.267,
-    "mid": 14519.7199,
-    "high": 46287.8396
+    "mid": 12373.1591,
+    "high": 37615.2531
    }
   },
   {
@@ -193,30 +193,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 603.9942,
-      "high": 2453.7127
+      "mid": 413.2592,
+      "high": 1678.8561
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 603.9942,
+     "benchmark_mid": 413.2592,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 4306.6734,
-      "high": 17495.763
+      "mid": 2946.6712,
+      "high": 11970.7852
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 4306.6734,
+     "benchmark_mid": 2946.6712,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 70.2576,
-    "mid": 7539.3913,
-    "high": 25716.3831
+    "mid": 5988.6542,
+    "high": 19416.5487
    }
   },
   {
@@ -266,30 +266,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 2696.4793,
-      "high": 5938.3255
+      "mid": 1844.9595,
+      "high": 4063.0648
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 2696.4793,
+     "benchmark_mid": 1844.9595,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 10949.7255,
-      "high": 24114.0492
+      "mid": 7491.9175,
+      "high": 16499.0863
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 10949.7255,
+     "benchmark_mid": 7491.9175,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 310.626,
-    "mid": 24826.1669,
-    "high": 54491.4665
+    "mid": 20516.839,
+    "high": 45001.2429
    }
   },
   {
@@ -339,30 +339,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 2427.0444,
-      "high": 12110.1191
+      "mid": 1660.6093,
+      "high": 8285.871
      },
      "status": "register_default",
      "newly_affected_share": 0.85,
-     "benchmark_mid": 2855.3464,
+     "benchmark_mid": 1953.6581,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 12065.5144,
-      "high": 60202.7781
+      "mid": 8255.352,
+      "high": 41191.3745
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 12065.5144,
+     "benchmark_mid": 8255.352,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 0.0,
-    "mid": 29815.632,
-    "high": 101636.283
+    "mid": 25239.0345,
+    "high": 78800.6313
    }
   },
   {
@@ -412,30 +412,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 1416.9534,
-      "high": 3442.3793
+      "mid": 969.4944,
+      "high": 2355.3121
      },
      "status": "register_default",
      "newly_affected_share": 0.97,
-     "benchmark_mid": 1460.7767,
+     "benchmark_mid": 999.4788,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 4900.2722,
-      "high": 11904.8342
+      "mid": 3352.8178,
+      "high": 8145.4129
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 4900.2722,
+     "benchmark_mid": 3352.8178,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 645.0657,
-    "mid": 17093.1917,
-    "high": 40799.815
+    "mid": 15098.2783,
+    "high": 35953.3265
    }
   },
   {
@@ -485,30 +485,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 301.655,
-      "high": 3454.5166
+      "mid": 206.3955,
+      "high": 2363.6167
      },
      "status": "register_default",
      "newly_affected_share": 0.53,
-     "benchmark_mid": 569.1603,
+     "benchmark_mid": 389.4255,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 1235.426,
-      "high": 14147.9507
+      "mid": 845.2915,
+      "high": 9680.1768
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 1235.426,
+     "benchmark_mid": 845.2915,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 302.7753,
-    "mid": 7733.7544,
-    "high": 31743.7342
+    "mid": 7248.3605,
+    "high": 26185.0603
    }
   },
   {
@@ -558,30 +558,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 27.4092,
-      "high": 96.4386
+      "mid": 18.7537,
+      "high": 65.9843
      },
      "status": "register_default",
      "newly_affected_share": 0.14,
-     "benchmark_mid": 195.78,
+     "benchmark_mid": 133.9547,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 214.5138,
-      "high": 754.7619
+      "mid": 146.7726,
+      "high": 516.416
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 214.5138,
+     "benchmark_mid": 146.7726,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 0.0,
-    "mid": 567.5647,
-    "high": 2695.7774
+    "mid": 491.168,
+    "high": 2426.9773
    }
   },
   {
@@ -631,30 +631,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 86.9443,
-      "high": 235.2966
+      "mid": 59.4882,
+      "high": 160.9924
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 86.9443,
+     "benchmark_mid": 59.4882,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 1329.0088,
-      "high": 3596.6847
+      "mid": 909.3218,
+      "high": 2460.8896
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 1329.0088,
+     "benchmark_mid": 909.3218,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 56.4627,
-    "mid": 2790.1836,
-    "high": 7161.5974
+    "mid": 2343.0405,
+    "high": 5951.498
    }
   },
   {
@@ -704,30 +704,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 8841.3742,
-      "high": 19697.081
+      "mid": 6049.3613,
+      "high": 13476.9501
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 8841.3742,
+     "benchmark_mid": 6049.3613,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 39573.1652,
-      "high": 88162.2947
+      "mid": 27076.3762,
+      "high": 60321.5701
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 39573.1652,
+     "benchmark_mid": 27076.3762,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 2084.9271,
-    "mid": 87480.5548,
-    "high": 206678.671
+    "mid": 72191.7528,
+    "high": 172617.8155
    }
   },
   {
@@ -777,30 +777,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 2544.1888,
-      "high": 7230.5664
+      "mid": 1740.7608,
+      "high": 4947.2296
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 2544.1888,
+     "benchmark_mid": 1740.7608,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 16142.0909,
-      "high": 45875.7069
+      "mid": 11044.5885,
+      "high": 31388.6416
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 16142.0909,
+     "benchmark_mid": 11044.5885,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 1018.8707,
-    "mid": 36132.2077,
-    "high": 98853.9423
+    "mid": 30231.2772,
+    "high": 82083.5402
    }
   },
   {
@@ -850,30 +850,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 42.768,
-      "high": 383.6111
+      "mid": 29.2623,
+      "high": 262.4708
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 42.768,
+     "benchmark_mid": 29.2623,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 384.1013,
-      "high": 3445.2273
+      "mid": 262.8062,
+      "high": 2357.2608
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 384.1013,
+     "benchmark_mid": 262.8062,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 356.6307,
-    "mid": 3873.5346,
-    "high": 12707.0302
+    "mid": 3738.7337,
+    "high": 11497.9233
    }
   },
   {
@@ -923,30 +923,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 828.7762,
-      "high": 4370.3241
+      "mid": 567.0574,
+      "high": 2990.2218
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 828.7762,
+     "benchmark_mid": 567.0574,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 4026.441,
-      "high": 21232.3341
+      "mid": 2754.9333,
+      "high": 14527.3865
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 4026.441,
+     "benchmark_mid": 2754.9333,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 0.0,
-    "mid": 6728.3327,
-    "high": 28942.4067
+    "mid": 5195.1062,
+    "high": 20857.3567
    }
   },
   {
@@ -996,30 +996,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 379.62,
-      "high": 617.2182
+      "mid": 259.74,
+      "high": 422.3072
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 379.62,
+     "benchmark_mid": 259.74,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 3178.7459,
-      "high": 5168.2739
+      "mid": 2174.9314,
+      "high": 3536.1874
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 3178.7459,
+     "benchmark_mid": 2174.9314,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 255.2864,
-    "mid": 6699.9335,
-    "high": 14506.0561
+    "mid": 5576.239,
+    "high": 12679.0585
    }
   },
   {
@@ -1069,30 +1069,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 987.1231,
-      "high": 14585.1711
+      "mid": 675.4,
+      "high": 9979.3276
      },
      "status": "register_default",
      "newly_affected_share": 0.7,
-     "benchmark_mid": 1410.1759,
+     "benchmark_mid": 964.8572,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 5226.5914,
-      "high": 77225.147
+      "mid": 3576.0888,
+      "high": 52838.2585
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 5226.5914,
+     "benchmark_mid": 3576.0888,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 653.7083,
-    "mid": 22349.3267,
-    "high": 134741.3718
+    "mid": 20387.101,
+    "high": 105748.6398
    }
   },
   {
@@ -1142,30 +1142,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 1743.8366,
-      "high": 8200.0803
+      "mid": 1193.1514,
+      "high": 5610.5813
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 1743.8366,
+     "benchmark_mid": 1193.1514,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 8454.9528,
-      "high": 39757.9053
+      "mid": 5784.9677,
+      "high": 27202.7773
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 8454.9528,
+     "benchmark_mid": 5784.9677,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 444.7649,
-    "mid": 20122.6295,
-    "high": 72455.0611
+    "mid": 16901.9592,
+    "high": 57310.434
    }
   },
   {
@@ -1215,30 +1215,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 497.4185,
-      "high": 3048.7586
+      "mid": 340.3389,
+      "high": 2085.9927
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 497.4185,
+     "benchmark_mid": 340.3389,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 3143.1444,
-      "high": 19264.8429
+      "mid": 2150.5725,
+      "high": 13181.2083
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 3143.1444,
+     "benchmark_mid": 2150.5725,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 191.1331,
-    "mid": 7568.0863,
-    "high": 32225.9826
+    "mid": 6418.4348,
+    "high": 25179.5821
    }
   },
   {
@@ -1288,30 +1288,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 1168.672,
-      "high": 6367.1782
+      "mid": 799.6177,
+      "high": 4356.4904
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 1168.672,
+     "benchmark_mid": 799.6177,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 4955.3828,
-      "high": 26997.9987
+      "mid": 3390.5251,
+      "high": 18472.3149
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 4955.3828,
+     "benchmark_mid": 3390.5251,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 280.8415,
-    "mid": 11400.9018,
-    "high": 47050.2712
+    "mid": 9466.9898,
+    "high": 36513.8995
    }
   },
   {
@@ -1361,30 +1361,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 515.7315,
-      "high": 2681.1766
+      "mid": 352.8689,
+      "high": 1834.4892
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 515.7315,
+     "benchmark_mid": 352.8689,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 4849.6706,
-      "high": 25212.3866
+      "mid": 3318.1956,
+      "high": 17250.5803
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 4849.6706,
+     "benchmark_mid": 3318.1956,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 283.4169,
-    "mid": 12100.044,
-    "high": 44480.7635
+    "mid": 10405.7065,
+    "high": 35672.2698
    }
   },
   {
@@ -1434,30 +1434,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 800.3224,
-      "high": 6862.4314
+      "mid": 547.589,
+      "high": 4695.3478
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 800.3224,
+     "benchmark_mid": 547.589,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 1729.7219,
-      "high": 14831.6462
+      "mid": 1183.494,
+      "high": 10147.9684
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 1729.7219,
+     "benchmark_mid": 1183.494,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 467.6381,
-    "mid": 13634.7902,
-    "high": 47759.8809
+    "mid": 12835.8289,
+    "high": 40909.1196
    }
   },
   {
@@ -1507,30 +1507,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 852.5411,
-      "high": 5473.7273
+      "mid": 583.3176,
+      "high": 3745.1818
      },
      "status": "register_default",
      "newly_affected_share": 0.9,
-     "benchmark_mid": 947.2679,
+     "benchmark_mid": 648.1307,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 2989.0332,
-      "high": 19191.0432
+      "mid": 2045.128,
+      "high": 13130.7138
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 2989.0332,
+     "benchmark_mid": 2045.128,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 859.3488,
-    "mid": 13643.8808,
-    "high": 51038.9953
+    "mid": 12430.752,
+    "high": 43250.1204
    }
   },
   {
@@ -1580,30 +1580,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 162.2068,
-      "high": 765.9588
+      "mid": 110.9836,
+      "high": 524.0771
      },
      "status": "register_default",
      "newly_affected_share": 0.88,
-     "benchmark_mid": 184.3259,
+     "benchmark_mid": 126.1177,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 1583.3045,
-      "high": 7476.5427
+      "mid": 1083.3136,
+      "high": 5115.5292
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 1583.3045,
+     "benchmark_mid": 1083.3136,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 48.6855,
-    "mid": 2577.7003,
-    "high": 10456.641
+    "mid": 2026.4862,
+    "high": 7853.7458
    }
   },
   {
@@ -1653,30 +1653,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 1246.6978,
-      "high": 9602.973
+      "mid": 853.0037,
+      "high": 6570.4552
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 1246.6978,
+     "benchmark_mid": 853.0037,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 6953.4596,
-      "high": 53560.6033
+      "mid": 4757.6303,
+      "high": 36646.7285
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 6953.4596,
+     "benchmark_mid": 4757.6303,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 696.4964,
-    "mid": 23729.2039,
-    "high": 101493.8048
+    "mid": 21139.6805,
+    "high": 81547.4123
    }
   },
   {
@@ -1726,30 +1726,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 1415.4415,
-      "high": 5647.753
+      "mid": 968.4599,
+      "high": 3864.252
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 1415.4415,
+     "benchmark_mid": 968.4599,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 5134.0286,
-      "high": 20485.2874
+      "mid": 3512.7564,
+      "high": 14016.2492
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 5134.0286,
+     "benchmark_mid": 3512.7564,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 372.6469,
-    "mid": 15124.8928,
-    "high": 47304.7282
+    "mid": 13056.6391,
+    "high": 39052.1892
    }
   },
   {
@@ -1799,30 +1799,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 1006.304,
-      "high": 6544.0337
+      "mid": 688.5238,
+      "high": 4477.4968
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 1006.304,
+     "benchmark_mid": 688.5238,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 5630.9804,
-      "high": 36618.4841
+      "mid": 3852.776,
+      "high": 25054.7523
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 5630.9804,
+     "benchmark_mid": 3852.776,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 409.383,
-    "mid": 15694.1497,
-    "high": 65774.2368
+    "mid": 13598.1652,
+    "high": 52143.968
    }
   },
   {
@@ -1872,30 +1872,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 80.2799,
-      "high": 446.0196
+      "mid": 54.9284,
+      "high": 305.1713
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 80.2799,
+     "benchmark_mid": 54.9284,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 2901.411,
-      "high": 16119.671
+      "mid": 1985.176,
+      "high": 11029.2486
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 2901.411,
+     "benchmark_mid": 1985.176,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 191.1512,
-    "mid": 6134.4333,
-    "high": 25098.8635
+    "mid": 5192.8467,
+    "high": 19867.5928
    }
   },
   {
@@ -1945,30 +1945,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 100.2209,
-      "high": 364.5044
+      "mid": 68.5722,
+      "high": 249.3978
      },
      "status": "register_default",
      "newly_affected_share": 0.97,
-     "benchmark_mid": 103.3205,
+     "benchmark_mid": 70.693,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 823.9053,
-      "high": 2996.5527
+      "mid": 563.7247,
+      "high": 2050.2729
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 823.9053,
+     "benchmark_mid": 563.7247,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 108.661,
-    "mid": 2051.357,
-    "high": 6591.4644
+    "mid": 1759.5277,
+    "high": 5530.0779
    }
   },
   {
@@ -2018,30 +2018,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 1155.9183,
-      "high": 2495.0935
+      "mid": 790.8915,
+      "high": 1707.1692
      },
      "status": "register_default",
      "newly_affected_share": 0.27,
-     "benchmark_mid": 4281.1788,
+     "benchmark_mid": 2929.2276,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 22857.5064,
-      "high": 49338.7956
+      "mid": 15639.3465,
+      "high": 33758.1233
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 22857.5064,
+     "benchmark_mid": 15639.3465,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 778.5332,
-    "mid": 38987.9049,
-    "high": 89769.7598
+    "mid": 31404.7182,
+    "high": 73401.1632
    }
   },
   {
@@ -2091,30 +2091,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 111.9124,
-      "high": 570.0549
+      "mid": 76.5716,
+      "high": 390.0375
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 111.9124,
+     "benchmark_mid": 76.5716,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 676.4684,
-      "high": 3445.769
+      "mid": 462.8468,
+      "high": 2357.6315
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 676.4684,
+     "benchmark_mid": 462.8468,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 44.0233,
-    "mid": 1670.8635,
-    "high": 6259.5101
+    "mid": 1421.9012,
+    "high": 4991.3552
    }
   },
   {
@@ -2164,30 +2164,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 887.0523,
-      "high": 3314.9598
+      "mid": 606.9305,
+      "high": 2268.1304
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 887.0523,
+     "benchmark_mid": 606.9305,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 2984.9988,
-      "high": 11155.0929
+      "mid": 2042.3676,
+      "high": 7632.432
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 2984.9988,
+     "benchmark_mid": 2042.3676,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 126.6312,
-    "mid": 6478.0076,
-    "high": 21044.1628
+    "mid": 5255.2546,
+    "high": 16474.6725
    }
   },
   {
@@ -2237,30 +2237,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 89.6578,
-      "high": 515.52
+      "mid": 61.3448,
+      "high": 352.7242
      },
      "status": "register_default",
      "newly_affected_share": 0.57,
-     "benchmark_mid": 157.2944,
+     "benchmark_mid": 107.6225,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 933.53,
-      "high": 5367.6675
+      "mid": 638.731,
+      "high": 3672.6146
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 933.53,
+     "benchmark_mid": 638.731,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 41.1071,
-    "mid": 2336.0036,
-    "high": 8815.1346
+    "mid": 2012.8917,
+    "high": 6957.2859
    }
   },
   {
@@ -2310,30 +2310,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 1815.7689,
-      "high": 21765.8126
+      "mid": 1242.3682,
+      "high": 14892.3981
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 1815.7689,
+     "benchmark_mid": 1242.3682,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 5150.2762,
-      "high": 61736.9022
+      "mid": 3523.8732,
+      "high": 42241.0384
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 5150.2762,
+     "benchmark_mid": 3523.8732,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 1540.4187,
-    "mid": 25024.2517,
-    "high": 135916.2366
+    "mid": 22824.448,
+    "high": 109546.9583
    }
   },
   {
@@ -2383,30 +2383,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 187.225,
-      "high": 893.3957
+      "mid": 128.1013,
+      "high": 611.2707
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 187.225,
+     "benchmark_mid": 128.1013,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 1475.5858,
-      "high": 7041.1628
+      "mid": 1009.6114,
+      "high": 4817.6377
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 1475.5858,
+     "benchmark_mid": 1009.6114,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 175.8121,
-    "mid": 4713.2143,
-    "high": 15928.8862
+    "mid": 4188.1161,
+    "high": 13423.2361
    }
   },
   {
@@ -2456,30 +2456,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 438.203,
-      "high": 1137.2901
+      "mid": 299.8231,
+      "high": 778.1459
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 438.203,
+     "benchmark_mid": 299.8231,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 3178.6973,
-      "high": 8249.8311
+      "mid": 2174.8982,
+      "high": 5644.6213
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 3178.6973,
+     "benchmark_mid": 2174.8982,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 507.3905,
-    "mid": 9902.4159,
-    "high": 27023.6867
+    "mid": 8760.2368,
+    "high": 24059.3327
    }
   },
   {
@@ -2529,30 +2529,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 3034.0734,
-      "high": 21181.9656
+      "mid": 2075.945,
+      "high": 14492.9238
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 3034.0734,
+     "benchmark_mid": 2075.945,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 7813.2761,
-      "high": 54547.3105
+      "mid": 5345.9258,
+      "high": 37321.844
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 7813.2761,
+     "benchmark_mid": 5345.9258,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 2397.8346,
-    "mid": 39843.239,
-    "high": 169991.151
+    "mid": 36417.7601,
+    "high": 146076.6427
    }
   },
   {
@@ -2602,30 +2602,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 2484.1485,
-      "high": 21597.1201
+      "mid": 1699.6806,
+      "high": 14776.9769
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 2484.1485,
+     "benchmark_mid": 1699.6806,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 9272.6071,
-      "high": 80615.7962
+      "mid": 6344.4154,
+      "high": 55158.1764
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 9272.6071,
+     "benchmark_mid": 6344.4154,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 805.739,
-    "mid": 28977.6196,
-    "high": 145259.9343
+    "mid": 25264.9599,
+    "high": 112982.1712
    }
   },
   {
@@ -2675,30 +2675,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 568.3458,
-      "high": 2981.3618
+      "mid": 388.8682,
+      "high": 2039.8791
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 568.3458,
+     "benchmark_mid": 388.8682,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 4932.9652,
-      "high": 25876.7689
+      "mid": 3375.1867,
+      "high": 17705.1577
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 4932.9652,
+     "benchmark_mid": 3375.1867,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 265.4961,
-    "mid": 10871.9254,
-    "high": 42496.2393
+    "mid": 9134.6693,
+    "high": 33383.1454
    }
   },
   {
@@ -2748,30 +2748,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 387.1181,
-      "high": 1563.1075
+      "mid": 264.8703,
+      "high": 1069.4946
      },
      "status": "register_default",
      "newly_affected_share": 0.63,
-     "benchmark_mid": 614.4732,
+     "benchmark_mid": 420.429,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 2395.6564,
-      "high": 9673.194
+      "mid": 1639.1333,
+      "high": 6618.5011
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 2395.6564,
+     "benchmark_mid": 1639.1333,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 443.9998,
-    "mid": 7037.6428,
-    "high": 24911.9631
+    "mid": 6158.8719,
+    "high": 21363.6574
    }
   },
   {
@@ -2821,30 +2821,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 1699.2655,
-      "high": 14518.196
+      "mid": 1162.6554,
+      "high": 9933.5025
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 1699.2655,
+     "benchmark_mid": 1162.6554,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 7356.4716,
-      "high": 62852.2704
+      "mid": 5033.3753,
+      "high": 43004.185
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 7356.4716,
+     "benchmark_mid": 5033.3753,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 1100.7604,
-    "mid": 27349.8465,
-    "high": 128081.5511
+    "mid": 24490.1401,
+    "high": 103648.7722
    }
   },
   {
@@ -2894,30 +2894,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 84.2444,
-      "high": 1526.0088
+      "mid": 57.6409,
+      "high": 1044.1113
      },
      "status": "register_default",
      "newly_affected_share": 0.99,
-     "benchmark_mid": 85.0954,
+     "benchmark_mid": 58.2232,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 283.1091,
-      "high": 5128.2553
+      "mid": 193.7062,
+      "high": 3508.8062
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 283.1091,
+     "benchmark_mid": 193.7062,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 69.3532,
-    "mid": 2198.2974,
-    "high": 10916.6094
+    "mid": 2082.291,
+    "high": 8815.2629
    }
   },
   {
@@ -2967,30 +2967,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 839.7414,
-      "high": 1748.0197
+      "mid": 574.5599,
+      "high": 1196.0135
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 839.7414,
+     "benchmark_mid": 574.5599,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 12614.2452,
-      "high": 26258.0218
+      "mid": 8630.7993,
+      "high": 17966.0149
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 12614.2452,
+     "benchmark_mid": 8630.7993,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 492.0513,
-    "mid": 21798.691,
-    "high": 49837.6369
+    "mid": 17550.0636,
+    "high": 40993.6238
    }
   },
   {
@@ -3040,30 +3040,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 457.7688,
-      "high": 1022.3706
+      "mid": 313.2102,
+      "high": 699.5167
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 457.7688,
+     "benchmark_mid": 313.2102,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 1681.0944,
-      "high": 3754.5188
+      "mid": 1150.2225,
+      "high": 2568.8813
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 1681.0944,
+     "benchmark_mid": 1150.2225,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 56.1899,
-    "mid": 3162.942,
-    "high": 7458.5264
+    "mid": 2487.5115,
+    "high": 5950.035
    }
   },
   {
@@ -3113,30 +3113,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 2054.7297,
-      "high": 5001.3598
+      "mid": 1405.8677,
+      "high": 3421.983
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 2054.7297,
+     "benchmark_mid": 1405.8677,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 10863.6698,
-      "high": 26442.9535
+      "mid": 7433.0372,
+      "high": 18092.5471
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 10863.6698,
+     "benchmark_mid": 7433.0372,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 544.4523,
-    "mid": 23485.3357,
-    "high": 57334.2888
+    "mid": 19405.8411,
+    "high": 47404.5056
    }
   },
   {
@@ -3186,30 +3186,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 9576.1749,
-      "high": 18462.0353
+      "mid": 6552.1197,
+      "high": 12631.9189
      },
      "status": "register_default",
      "newly_affected_share": 0.78,
-     "benchmark_mid": 12277.1473,
+     "benchmark_mid": 8400.1534,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 55389.5963,
-      "high": 106786.3417
+      "mid": 37898.1449,
+      "high": 73064.3391
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 55389.5963,
+     "benchmark_mid": 37898.1449,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 2585.2571,
-    "mid": 109048.9975,
-    "high": 241004.2881
+    "mid": 88533.4908,
+    "high": 201452.169
    }
   },
   {
@@ -3259,30 +3259,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 936.2086,
-      "high": 1456.7192
+      "mid": 640.5638,
+      "high": 996.7026
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 936.2086,
+     "benchmark_mid": 640.5638,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 3802.1074,
-      "high": 5915.9926
+      "mid": 2601.4419,
+      "high": 4047.7844
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 3802.1074,
+     "benchmark_mid": 2601.4419,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 363.9027,
-    "mid": 10060.6841,
-    "high": 21759.4359
+    "mid": 8564.3738,
+    "high": 19431.2111
    }
   },
   {
@@ -3332,30 +3332,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 1634.3007,
-      "high": 7661.2826
+      "mid": 1118.2057,
+      "high": 5241.9302
      },
      "status": "register_default",
      "newly_affected_share": 0.95,
-     "benchmark_mid": 1720.3165,
+     "benchmark_mid": 1177.0587,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 7129.0498,
-      "high": 33419.5946
+      "mid": 4877.7709,
+      "high": 22866.0384
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 7129.0498,
+     "benchmark_mid": 4877.7709,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 741.5603,
-    "mid": 21323.9708,
-    "high": 71663.8449
+    "mid": 18556.597,
+    "high": 58690.9364
    }
   },
   {
@@ -3405,30 +3405,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 84.7974,
-      "high": 491.282
+      "mid": 58.0193,
+      "high": 336.1403
      },
      "status": "register_default",
      "newly_affected_share": 0.86,
-     "benchmark_mid": 98.6016,
+     "benchmark_mid": 67.4643,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 564.3686,
-      "high": 3269.7241
+      "mid": 386.147,
+      "high": 2237.1796
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 564.3686,
+     "benchmark_mid": 386.147,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 20.3455,
-    "mid": 849.8832,
-    "high": 4401.7093
+    "mid": 644.8834,
+    "high": 3214.0232
    }
   },
   {
@@ -3478,30 +3478,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 661.6239,
-      "high": 1905.6614
+      "mid": 452.69,
+      "high": 1303.8736
      },
      "status": "register_default",
      "newly_affected_share": 0.5,
-     "benchmark_mid": 1323.2478,
+     "benchmark_mid": 905.3801,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 5056.14,
-      "high": 14563.0934
+      "mid": 3459.4642,
+      "high": 9964.2218
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 5056.14,
+     "benchmark_mid": 3459.4642,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 963.602,
-    "mid": 17768.1912,
-    "high": 47265.2938
+    "mid": 15962.5816,
+    "high": 42064.6344
    }
   },
   {
@@ -3551,30 +3551,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 1422.6836,
-      "high": 7184.2105
+      "mid": 973.4151,
+      "high": 4915.5125
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 1422.6836,
+     "benchmark_mid": 973.4151,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 6386.9572,
-      "high": 32252.5996
+      "mid": 4370.0234,
+      "high": 22067.5682
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 6386.9572,
+     "benchmark_mid": 4370.0234,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 378.3515,
-    "mid": 15821.4435,
-    "high": 59496.3143
+    "mid": 13355.2411,
+    "high": 47042.5847
    }
   },
   {
@@ -3624,30 +3624,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 68.6857,
-      "high": 752.064
+      "mid": 46.9955,
+      "high": 514.5701
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 68.6857,
+     "benchmark_mid": 46.9955,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 1355.6586,
-      "high": 14843.5779
+      "mid": 927.5559,
+      "high": 10156.1323
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 1355.6586,
+     "benchmark_mid": 927.5559,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 90.4492,
-    "mid": 3288.8535,
-    "high": 20322.1455
+    "mid": 2839.0605,
+    "high": 15397.206
    }
   },
   {
@@ -3697,30 +3697,30 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 18.6161,
-      "high": 87.965
+      "mid": 12.7374,
+      "high": 60.1866
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 18.6161,
+     "benchmark_mid": 12.7374,
      "benchmark_outcome": "cost_response_proxy"
     },
     "fees": {
      "increment": {
       "low": 0.0,
-      "mid": 427.5692,
-      "high": 2020.3496
+      "mid": 292.5473,
+      "high": 1382.3445
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 427.5692,
+     "benchmark_mid": 292.5473,
      "benchmark_outcome": "cost_response_proxy"
     }
    },
    "combined": {
     "low": 50.457,
-    "mid": 1137.8737,
-    "high": 3933.7643
+    "mid": 996.973,
+    "high": 3267.9807
    }
   }
  ]

@@ -406,8 +406,8 @@
   {
    "id": "builder_response_override",
    "label": "Builder response to lower costs",
-   "description": "Percent more homes over five years per 1% fall in cost relative to the price of a new home. The primary route: a measured flow response, used directly instead of the composite of elasticities.",
-   "unit": "percent more homes over 5 years per 1% fall in cost relative to the new-home price",
+   "description": "Percent more homes over five years per 1% rise in the price builders get, relative to the price of a new home; a cost cut counts for the share builders keep once prices fall. The primary route: a measured flow response, used instead of the composite of elasticities.",
+   "unit": "percent more homes over 5 years per 1% of the new-home price that builders keep",
    "low": 0.0,
    "mid": 0.75,
    "high": 2.84,
@@ -440,7 +440,7 @@
      "accessed": "2026-10-15"
     }
    ],
-   "citation": "Middle: Mayer and Somerville (2000), open working paper p. 14: a 1% rise in house prices brings a temporary 15% rise in new single-family permits over six quarters (44 metros, 1985-96; p. 12). The team's step: 15% of one quarter's building spread over 20 quarters, 0.15 / 20 = 0.75% of 5 years' building, applied to every structure type and to a cost cut as if it were a price rise (docs/methods/builder_response.md). Low: no response; the paper's impact-fee dummy is not significant (p. 16), and some fees buy approvals (Burge and Ihlanfeldt). High: Baum-Snow and Han (2024), abstract: unit supply elasticities average 0.3 across urban neighborhoods; the team assumes half arrives within 5 years and divides by the state's own housing-unit growth from July 2020 to July 2025 (its counties summed in the same Census file): 0.3 x 0.5 / 0.0396 = 3.79 for Wisconsin; for the United States 0.3 x 0.5 / 0.0529 = 2.84, the value shown here. The 5.29%: 148,260,882 / 140,817,690 - 1 = 0.0529 (United States row of the Census county housing-unit file CO-EST2025-HU.xlsx, July 1 2020 and 2025, re-read 2026-11-03).",
+   "citation": "Middle: Mayer and Somerville (2000), open working paper p. 14: a 1% rise in house prices brings a temporary 15% rise in new single-family permits over six quarters (44 metros, 1985-96; p. 12). The team's step: 15% of one quarter's building spread over 20 quarters, 0.15 / 20 = 0.75% of 5 years' building, applied to every structure type and to the part of a cost cut builders keep once the price falls, 0.65 / (0.3 + 0.65) = 0.684 at mid (docs/methods/builder_response.md). Low: no response; the paper's impact-fee dummy is not significant (p. 16), and some fees buy approvals (Burge and Ihlanfeldt). High: Baum-Snow and Han (2024), abstract: unit supply elasticities average 0.3 across urban neighborhoods; the team assumes half arrives within 5 years and divides by the state's own housing-unit growth from July 2020 to July 2025 (its counties summed in the same Census file): 0.3 x 0.5 / 0.0396 = 3.79 for Wisconsin; for the United States 0.3 x 0.5 / 0.0529 = 2.84, the value shown here. The 5.29%: 148,260,882 / 140,817,690 - 1 = 0.0529 (United States row of the Census county housing-unit file CO-EST2025-HU.xlsx, July 1 2020 and 2025, re-read 2026-11-03).",
    "rationale": "No study measures a cut near $25,000 per unit; the range runs from no response to a long-run supply response.",
    "transferability": "The elasticities are national; only the high end's growth is the state's own.",
    "levels": {
@@ -519,7 +519,7 @@
   {
    "id": "demand_elasticity",
    "label": "Price elasticity of housing demand",
-   "description": "Percent change in housing demanded per 1% change in price (negative).",
+   "description": "Percent change in housing demanded per 1% change in price (negative). Sets the share of a cost cut builders keep once prices fall, |e_d| / (0.3 + |e_d|): 0.50 / 0.68 / 0.77.",
    "unit": "percent per percent",
    "low": -0.3,
    "mid": -0.65,
@@ -657,14 +657,15 @@
   },
   {
    "id": "stock_supply_elasticity",
-   "label": "Published stock supply elasticity (diagnostic only)",
-   "description": "Stock-elasticity diagnostic for the builder response; never in the band.",
+   "label": "Published stock supply elasticity",
+   "description": "The builder response's high end, and with the demand elasticity the share of a cost cut builders keep once prices fall, |e_d| / (0.3 + |e_d|); fixed, never in the band.",
    "unit": "percent change in housing stock per percent change in price",
    "low": 0.3,
    "mid": 0.3,
    "high": 0.3,
    "scope": "global",
    "scenarios": [
+    "parking",
     "fees"
    ],
    "grade": "B",
@@ -679,7 +680,7 @@
     }
    ],
    "citation": "The Microgeography of Housing Supply reports average predicted housing-unit supply elasticity 0.3 across urban neighborhoods (abstract, read 2026-12-12 on EconPapers; the open 2020 draft on NBER's conference site did not answer, so the full text was not read).",
-   "rationale": "Use a stock elasticity with a stock denominator in the diagnostic.",
+   "rationale": "Use a stock elasticity with a stock denominator; the high end's own source also sets how much of a cut reaches buyers.",
    "transferability": "Urban neighborhoods; national.",
    "levels": {
     "low": "0.3",
