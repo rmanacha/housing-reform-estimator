@@ -103,8 +103,7 @@ SPEC = Spec(
     limits=(
         ("The low end is zero: Mayer and Somerville found no significant impact-fee effect, and some fees buy "
         "the approvals that let building happen (Burge and Ihlanfeldt)."),
-        ("The challenge assumes $50,000 a home in fees; impact fees alone averaged $13,627 in 2019 where they're "
-        "charged (NAHB; about $16,394 projected for 2024)."),
+        "The challenge assumes $50,000 a home; impact fees averaged $13,627 where they're charged (NAHB, 2019).",
         ("The model does not say who gains from a fee cut: builders and landowners, or buyers and renters "
         "through lower prices."),
         "Results are statewide; the model does not say which places will build.",
