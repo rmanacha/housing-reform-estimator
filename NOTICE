@@ -11,10 +11,15 @@ Solutions. They are included so the published site carries the organization's
 mark. They are not licensed under the Apache License, Version 2.0 (see its
 section 6), and nothing in this repository grants a right to use them in other
 work or to suggest Community Solutions' endorsement. Everything else in this
-repository is under the Apache License, Version 2.0.
+repository is under the Apache License, Version 2.0, except the two fonts below.
 
 --------------------------------------------------------------------------------
 Third-party attributions
 --------------------------------------------------------------------------------
 
-None.
+Fonts served with the website from web/public/fonts/, each under the SIL Open
+Font License, Version 1.1, with its licence text beside it:
+
+- Raleway, Copyright 2010 The Raleway Project Authors, with Reserved Font Name
+  "Raleway" (Raleway-OFL.txt)
+- Asap Condensed, Copyright 2018 The Asap Project Authors (AsapCondensed-OFL.txt)
