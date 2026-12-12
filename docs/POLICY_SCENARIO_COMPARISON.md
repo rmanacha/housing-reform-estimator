@@ -6,7 +6,7 @@ If your state passed one of five housing reforms, how many more homes would get 
 
 # Scenarios Addressed
 
-All five benchmark reforms, each against a no-change baseline: **ADUs** (one accessory dwelling unit by right on every single-family lot), **missing middle** (two to six homes on lots now limited to one house), **transit-oriented density** (more homes allowed near rail, streetcar, subway and ferry stops), **no parking minimums** for new homes, and **fees cut in half** (development and impact fees from $50,000 a home to $25,000).
+All five benchmark reforms, each against a no-change baseline: **ADUs** (one accessory dwelling unit by right on every single-family lot), **missing middle** (two to six homes on lots now limited to one house; the estimate counts two to four), **transit-oriented density** (more homes near rail, streetcar, subway and ferry stops), **no parking minimums** for new homes, and **fees cut in half** (development and impact fees from $50,000 a home to $25,000).
 
 We picked three states that differ in the ways that matter. Utah is growing fast, has a partial statewide ADU law, and publishes parcel data. New Hampshire is small and slow-growing, has little rail and thin local data, and already has a strong ADU law and a 2025 cap on parking. Arizona is a fast-growing Sun Belt state with a new ADU law that reaches 80% of its homes and a middle-housing law limited to areas near downtowns. The website has the same comparison for every state and DC.
 

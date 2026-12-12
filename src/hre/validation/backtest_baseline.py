@@ -477,9 +477,9 @@ def render_markdown(r: dict, run_date: str) -> str:
         (f"- In {o['estimation']['share_inside']:.0%} of past five-year periods from origins 1990-2015, "
         f"the actual statewide permit total fell between {o['p10']:.2f} and {o['p90']:.2f} times the "
         "3-year-mean baseline (80% by construction: that is how the band was fitted)."),
-        (f"- On origins 2016-2020, which the fit never saw, {o['test']['share_inside']:.0%} of actual "
-        f"totals fell inside ({o['test']['inside']} of {o['test']['n']}); {o['test']['above']} were "
-        f"above the band and {o['test']['below']} below."),
+        (f"- On origins 2016-2020, left out of the fit (their years overlap its last ones), "
+        f"{o['test']['share_inside']:.0%} of actual totals fell inside ({o['test']['inside']} of {o['test']['n']}); "
+        f"{o['test']['above']} were above the band and {o['test']['below']} below."),
         (f"- The earlier prototype's rule put {ac['share_inside']:.0%} of its {ac['n']} runs inside; its band is set by each "
         "state's own swings, so it is narrow in steady states and wide in boom-and-bust states."),
         ("- Neither band is a probability. Both are summaries of how far five-year building has strayed "

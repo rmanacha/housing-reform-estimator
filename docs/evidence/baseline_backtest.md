@@ -144,7 +144,7 @@ The tool's headline band is rule A. Rule B is shown beside it in every results f
 ## 6. Plain-language reading
 
 - In 80% of past five-year periods from origins 1990-2015, the actual statewide permit total fell between 0.54 and 1.59 times the 3-year-mean baseline (80% by construction: that is how the band was fitted).
-- On origins 2016-2020, which the fit never saw, 98% of actual totals fell inside (251 of 255); 3 were above the band and 1 below.
+- On origins 2016-2020, left out of the fit (their years overlap its last ones), 98% of actual totals fell inside (251 of 255); 3 were above the band and 1 below.
 - The earlier prototype's rule put 71% of its 255 runs inside; its band is set by each state's own swings, so it is narrow in steady states and wide in boom-and-bust states.
 - Neither band is a probability. Both are summaries of how far five-year building has strayed from a simple continuation in the past; a recession or a boom outside that history would fall outside.
 - The band is fitted on state totals and applied to counties as well; a single county's error is larger, and the results file says so.

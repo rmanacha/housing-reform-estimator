@@ -169,7 +169,7 @@ the same way for that version of the model. Everything else in the ledger is eit
 on history whose outcome was already known (the baseline rows) or a calibration source, which is
 labeled as such because a number cannot test the place it came from.
 
-**The baseline range.** On forecasts the fit never saw (2016-2020), 251 of 255 five-year totals
+**The baseline range.** On forecasts left out of the fit (origins 2016-2020, whose years overlap its last ones), 251 of 255 five-year totals
 fell inside, against the 80% the range promises. But the same range held only 56% of the
 forecasts made in the 2005-2010 bust and 75% in the recovery, and a forecaster refitting it each
 year without hindsight would have held 61%. The range describes the size of past surprises; it
@@ -188,7 +188,7 @@ and the low case does not reach Austin's later years. Austin's 2024 and 2025 cou
 reflect a change in how Austin classifies these permits after its 2024 code changes; that was not
 checked, and the frozen score stands.
 
-**No parameter was changed after these checks.** The team's rule is to change a
+**No tier rate was changed after these checks.** The one change is the high case's Seattle overlay above. The team's rule is to change a
 register value only when a check shows it clearly off, then relabel that check as calibration and
 reserve another test, and never to tune to one city. Two frozen ADU checks that disagree in
 direction, one with an outcome definition in doubt, are not grounds to move the tier rates.

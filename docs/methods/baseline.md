@@ -15,7 +15,7 @@ The three years are the latest three in the processed file (`baseline_window_yea
 
 ## The band, in plain language
 
-0.5357 and 1.5924 are the 10th and 90th percentiles of *actual ÷ forecast* when this exact rule is rerun on every state and DC for every forecast origin 1990-2015. So: **in 80% of past five-year periods, the actual statewide total fell between 0.54 and 1.59 times what this rule would have said.** On 2016-2020 origins, which the fit never saw, 251 of 255 runs fell inside. The band summarizes history; it is not a probability that the future lands inside. It was fitted on state totals; it is applied to counties too, where real errors are larger, and the results file says so.
+0.5357 and 1.5924 are the 10th and 90th percentiles of *actual ÷ forecast* when this exact rule is rerun on every state and DC for every forecast origin 1990-2015. So: **in 80% of past five-year periods, the actual statewide total fell between 0.54 and 1.59 times what this rule would have said.** On 2016-2020 origins, left out of the fit (their years overlap its last ones), 251 of 255 runs fell inside. The band summarizes history; it is not a probability that the future lands inside. It was fitted on state totals; it is applied to counties too, where real errors are larger, and the results file says so.
 
 ## A second way to draw the range, shown on the Validation page
 
@@ -40,7 +40,7 @@ The 20 years are the state's own annual totals from the Census state files (`sta
 | Typical high ÷ low, 2016-2020 | 2.97 | 2.44 |
 | NH today | 12,991 to 38,616 | 16,174 to 31,632 |
 
-**Why ours is the headline.** It makes one checkable claim, and that claim held on years the fit never saw. It allows for a shock the size of 2008. The earlier prototype's band is narrower and fits each state's own history, which makes it a useful second view, but it missed most states in the bust. It was tested with its own starting point, so it is shown exactly as tested rather than grafted onto ours.
+**Why ours is the headline.** It makes one checkable claim, and that claim held on origins left out of the fit. It allows for a shock the size of 2008. The earlier prototype's band is narrower and fits each state's own history, which makes it a useful second view, but it missed most states in the bust. It was tested with its own starting point, so it is shown exactly as tested rather than grafted onto ours.
 
 ## Worked example: New Hampshire (`results/NH.json`)
 
