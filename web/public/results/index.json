@@ -317,33 +317,33 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 52876.9275,
-      "high": 94279.0965
+      "mid": 15863.0782,
+      "high": 28283.729
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.3,
      "benchmark_mid": 46895.744,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
      "increment": {
       "low": 0.0,
-      "mid": 1041.8551,
-      "high": 11870.0244
+      "mid": 208.371,
+      "high": 2374.0049
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.2,
      "benchmark_mid": 779.7705,
      "benchmark_outcome": "stock_change"
     },
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 2855.3464,
-      "high": 10812.245
+      "mid": 2427.0444,
+      "high": 9190.4082
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.85,
      "benchmark_mid": 2855.3464,
      "benchmark_outcome": "cost_response_proxy"
     },
@@ -361,8 +361,8 @@
    },
    "combined": {
     "low": 0.0,
-    "mid": 66345.0564,
-    "high": 158201.6204
+    "mid": 29815.632,
+    "high": 84201.8753
    }
   },
   {
@@ -401,22 +401,22 @@
     "tod": {
      "increment": {
       "low": 0.0,
-      "mid": 67.0499,
-      "high": 763.9101
+      "mid": 8.7165,
+      "high": 99.3083
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.13,
      "benchmark_mid": 65.9248,
      "benchmark_outcome": "stock_change"
     },
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 1460.7767,
-      "high": 5531.4745
+      "mid": 1416.9534,
+      "high": 5365.5303
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.97,
      "benchmark_mid": 1460.7767,
      "benchmark_outcome": "cost_response_proxy"
     },
@@ -434,8 +434,8 @@
    },
    "combined": {
     "low": 645.0657,
-    "mid": 17195.3484,
-    "high": 51960.895
+    "mid": 17093.1917,
+    "high": 51130.3489
    }
   },
   {
@@ -485,11 +485,11 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 569.1603,
-      "high": 2155.2204
+      "mid": 301.655,
+      "high": 1142.2668
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.53,
      "benchmark_mid": 569.1603,
      "benchmark_outcome": "cost_response_proxy"
     },
@@ -507,8 +507,8 @@
    },
    "combined": {
     "low": 302.7753,
-    "mid": 8001.2598,
-    "high": 31226.2607
+    "mid": 7733.7544,
+    "high": 30213.3071
    }
   },
   {
@@ -558,11 +558,11 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 195.78,
-      "high": 741.3535
+      "mid": 27.4092,
+      "high": 103.7895
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.14,
      "benchmark_mid": 195.78,
      "benchmark_outcome": "cost_response_proxy"
     },
@@ -580,8 +580,8 @@
    },
    "combined": {
     "low": 0.0,
-    "mid": 735.9355,
-    "high": 3398.2227
+    "mid": 567.5647,
+    "high": 2760.6587
    }
   },
   {
@@ -1069,11 +1069,11 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 1410.1759,
-      "high": 5339.8661
+      "mid": 987.1231,
+      "high": 3737.9063
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.7,
      "benchmark_mid": 1410.1759,
      "benchmark_outcome": "cost_response_proxy"
     },
@@ -1091,8 +1091,8 @@
    },
    "combined": {
     "low": 653.7083,
-    "mid": 22772.3794,
-    "high": 112462.1444
+    "mid": 22349.3267,
+    "high": 110860.1845
    }
   },
   {
@@ -1423,11 +1423,11 @@
     "tod": {
      "increment": {
       "low": 0.0,
-      "mid": 358.6546,
-      "high": 4086.2098
+      "mid": 337.1353,
+      "high": 3841.0372
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.94,
      "benchmark_mid": 327.9475,
      "benchmark_outcome": "stock_change"
     },
@@ -1456,8 +1456,8 @@
    },
    "combined": {
     "low": 467.6381,
-    "mid": 13656.3095,
-    "high": 38774.2319
+    "mid": 13634.7902,
+    "high": 38529.0593
    }
   },
   {
@@ -1496,22 +1496,22 @@
     "tod": {
      "increment": {
       "low": 0.0,
-      "mid": 100.3485,
-      "high": 1143.2867
+      "mid": 5.0174,
+      "high": 57.1643
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.05,
      "benchmark_mid": 121.1781,
      "benchmark_outcome": "stock_change"
     },
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 947.2679,
-      "high": 3586.9877
+      "mid": 852.5411,
+      "high": 3228.2889
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.9,
      "benchmark_mid": 947.2679,
      "benchmark_outcome": "cost_response_proxy"
     },
@@ -1529,8 +1529,8 @@
    },
    "combined": {
     "low": 859.3488,
-    "mid": 13833.9386,
-    "high": 53020.7839
+    "mid": 13643.8808,
+    "high": 51575.9628
    }
   },
   {
@@ -1558,11 +1558,11 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 1229.8454,
-      "high": 2192.8035
+      "mid": 491.9381,
+      "high": 877.1214
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.4,
      "benchmark_mid": 1565.2514,
      "benchmark_outcome": "net_permits"
     },
@@ -1580,11 +1580,11 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 184.3259,
-      "high": 697.9807
+      "mid": 162.2068,
+      "high": 614.2231
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.88,
      "benchmark_mid": 184.3259,
      "benchmark_outcome": "cost_response_proxy"
     },
@@ -1602,8 +1602,8 @@
    },
    "combined": {
     "low": 48.6855,
-    "mid": 3328.0288,
-    "high": 10967.0626
+    "mid": 2577.7003,
+    "high": 9587.0057
    }
   },
   {
@@ -1923,11 +1923,11 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 854.9573,
-      "high": 1524.3814
+      "mid": 487.3257,
+      "high": 868.8974
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.57,
      "benchmark_mid": 1004.4776,
      "benchmark_outcome": "net_permits"
     },
@@ -1945,11 +1945,11 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 103.3205,
-      "high": 391.2403
+      "mid": 100.2209,
+      "high": 379.5031
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.97,
      "benchmark_mid": 103.3205,
      "benchmark_outcome": "cost_response_proxy"
     },
@@ -1967,8 +1967,8 @@
    },
    "combined": {
     "low": 108.661,
-    "mid": 2421.8535,
-    "high": 8390.4535
+    "mid": 2051.357,
+    "high": 7725.721
    }
   },
   {
@@ -2018,11 +2018,11 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 4281.1788,
-      "high": 16211.3971
+      "mid": 1155.9183,
+      "high": 4377.0772
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.27,
      "benchmark_mid": 4281.1788,
      "benchmark_outcome": "cost_response_proxy"
     },
@@ -2040,8 +2040,8 @@
    },
    "combined": {
     "low": 778.5332,
-    "mid": 42113.1654,
-    "high": 164094.748
+    "mid": 38987.9049,
+    "high": 152260.4281
    }
   },
   {
@@ -2726,11 +2726,11 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 5156.5871,
-      "high": 9194.1494
+      "mid": 2011.069,
+      "high": 3585.7183
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.39,
      "benchmark_mid": 5453.3429,
      "benchmark_outcome": "net_permits"
     },
@@ -2748,11 +2748,11 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 614.4732,
-      "high": 2326.8051
+      "mid": 387.1181,
+      "high": 1465.8872
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.63,
      "benchmark_mid": 614.4732,
      "benchmark_outcome": "cost_response_proxy"
     },
@@ -2770,8 +2770,8 @@
    },
    "combined": {
     "low": 443.9998,
-    "mid": 10236.4761,
-    "high": 32173.8298
+    "mid": 7037.6428,
+    "high": 26028.7044
    }
   },
   {
@@ -2894,11 +2894,11 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 85.0954,
-      "high": 322.2279
+      "mid": 84.2444,
+      "high": 319.0056
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.99,
      "benchmark_mid": 85.0954,
      "benchmark_outcome": "cost_response_proxy"
     },
@@ -2916,8 +2916,8 @@
    },
    "combined": {
     "low": 69.3532,
-    "mid": 2199.1484,
-    "high": 7356.3685
+    "mid": 2198.2974,
+    "high": 7353.1462
    }
   },
   {
@@ -3186,11 +3186,11 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 12277.1473,
-      "high": 46489.4645
+      "mid": 9576.1749,
+      "high": 36261.7823
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.78,
      "benchmark_mid": 12277.1473,
      "benchmark_outcome": "cost_response_proxy"
     },
@@ -3208,8 +3208,8 @@
    },
    "combined": {
     "low": 2585.2571,
-    "mid": 111749.9699,
-    "high": 463832.7108
+    "mid": 109048.9975,
+    "high": 453605.0286
    }
   },
   {
@@ -3332,11 +3332,11 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 1720.3165,
-      "high": 6514.2651
+      "mid": 1634.3007,
+      "high": 6188.5519
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.95,
      "benchmark_mid": 1720.3165,
      "benchmark_outcome": "cost_response_proxy"
     },
@@ -3354,8 +3354,8 @@
    },
    "combined": {
     "low": 741.5603,
-    "mid": 21409.9867,
-    "high": 76742.5397
+    "mid": 21323.9708,
+    "high": 76416.8265
    }
   },
   {
@@ -3383,11 +3383,11 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 206.1894,
-      "high": 367.6339
+      "mid": 55.6711,
+      "high": 99.2612
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.27,
      "benchmark_mid": 237.2521,
      "benchmark_outcome": "net_permits"
     },
@@ -3405,11 +3405,11 @@
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 98.6016,
-      "high": 373.3716
+      "mid": 84.7974,
+      "high": 321.0995
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.86,
      "benchmark_mid": 98.6016,
      "benchmark_outcome": "cost_response_proxy"
     },
@@ -3427,8 +3427,8 @@
    },
    "combined": {
     "low": 20.3455,
-    "mid": 1014.1478,
-    "high": 3436.7232
+    "mid": 849.8832,
+    "high": 3116.5779
    }
   },
   {
@@ -3456,33 +3456,33 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 10919.1676,
-      "high": 19468.7798
+      "mid": 7097.459,
+      "high": 12654.7069
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.65,
      "benchmark_mid": 10726.2041,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
      "increment": {
       "low": 0.0,
-      "mid": 145.7145,
-      "high": 1660.1488
+      "mid": 59.7429,
+      "high": 680.661
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.41,
      "benchmark_mid": 122.203,
      "benchmark_outcome": "stock_change"
     },
     "parking": {
      "increment": {
       "low": 0.0,
-      "mid": 1323.2478,
-      "high": 5010.6983
+      "mid": 661.6239,
+      "high": 2505.3492
      },
      "status": "register_default",
-     "newly_affected_share": 1.0,
+     "newly_affected_share": 0.5,
      "benchmark_mid": 1323.2478,
      "benchmark_outcome": "cost_response_proxy"
     },
@@ -3500,8 +3500,8 @@
    },
    "combined": {
     "low": 963.602,
-    "mid": 22248.7291,
-    "high": 66377.5657
+    "mid": 17768.1912,
+    "high": 56254.1934
    }
   },
   {
