@@ -147,10 +147,9 @@ function Banner({ r, name }: { r: Results; name: string }) {
         </p>
         <h1 id="banner-h">If nothing changes, {fmtCount(b.state.mid)} new homes get permitted in the next five years</h1>
         <p>
-          Range {fmtCount(b.state.low)} to {fmtCount(b.state.high)}, as wide as{' '}
-          <a href={href({ page: 'validation' })}>35 years of history</a> say it should be, though a range redrawn each year with only
-          the data known then held {fmtShare(b.band_rule.coverage_realtime.share_inside)} of the time. A permit is a town's approval to build one
-          home. Each bar below shows how many more a reform would add.
+          Range {fmtCount(b.state.low)} to {fmtCount(b.state.high)}, from <a href={href({ page: 'validation' })}>35 years of history</a>;
+          drawn without hindsight, it held {fmtShare(b.band_rule.coverage_realtime.share_inside)} of the time. A permit is a town's approval
+          to build one home. Each bar below shows how many more a reform would add.
         </p>
       </div>
     </section>
