@@ -38,7 +38,7 @@ Two other supply elasticities were possible. Saiz's long-run metro values (route
 
 ## Route 3, diagnostic: the stock route
 
-Route 1's high scales the stock elasticity by the state's own growth since 2020. The fee diagnostic applies 0.3 × 0.5 to the state's housing stock instead, so the two differ only where the state's permits run ahead of or behind its growth in housing units (Wisconsin: 33,534 against a high of 32,253). It never widens the band.
+Route 1's high scales the stock elasticity by the state's own growth since 2020. The fee diagnostic applies 0.3 × 0.5 to the state's housing stock instead, so the two differ only where the state's permits run ahead of or behind its growth in housing units (Wisconsin, both after the price step: 22,944 against a high of 22,068). It never widens the band.
 
 ## Cross-check
 
