@@ -422,16 +422,16 @@
    "direction": 1,
    "sources": [
     {
-     "title": "Mayer and Somerville, Land use regulation and new construction, Regional Science and Urban Economics 30 (2000)",
-     "url": "https://doi.org/10.1016/S0166-0462(00)00055-7",
-     "locator": "p. 651 (price response), p. 653 (impact fee coefficient)",
-     "accessed": "2026-10-15"
+     "title": "Mayer and Somerville, Land use regulation and new construction, Regional Science and Urban Economics 30 (2000); open working paper (Wharton, March 2000)",
+     "url": "https://realestate.wharton.upenn.edu/wp-content/uploads/2017/03/331.pdf",
+     "locator": "working paper p. 12 (single-family permits, 44 metros, 1985-96), p. 14 (price response), p. 16 (impact fee dummy)",
+     "accessed": "2026-12-12"
     },
     {
      "title": "Baum-Snow and Han, The Microgeography of Housing Supply, Journal of Political Economy 132(6), 2024",
      "url": "https://doi.org/10.1086/728110",
-     "locator": "abstract: average housing-unit supply elasticity 0.3",
-     "accessed": "2026-10-15"
+     "locator": "abstract: unit supply elasticities average 0.3 across urban neighborhoods",
+     "accessed": "2026-12-12"
     },
     {
      "title": "Census Bureau, Annual Estimates of Housing Units for the United States (NST-EST2025-HU)",
@@ -440,7 +440,7 @@
      "accessed": "2026-10-15"
     }
    ],
-   "citation": "Middle: Mayer and Somerville (2000), p. 651: a 1 percent increase in house prices results in a temporary 15 percent increase in new construction over six quarters; read as 15% of one quarter's construction spread over 20 quarters, 0.15 / 20 = 0.75% of 5 years' construction. Low: the same paper, p. 653, finds the impact fee coefficient not statistically different from zero. High: Baum-Snow and Han (2024) housing unit supply elasticity 0.3, half assumed to arrive within 5 years, divided by U.S. housing unit growth of 5.29% from July 2020 to July 2025: 0.3 x 0.5 / 0.0529 = 2.84. What the team re-read: the 5.29% growth, 148,260,882 / 140,817,690 - 1 = 0.0529 (United States row of the Census county housing-unit file CO-EST2025-HU.xlsx, July 1 2020 and 2025, re-read 2026-11-03); Albouy et al.'s demand elasticity and the Census new-home prices used beside this entry. Carried from the earlier prototype's record and not yet re-read: the Mayer and Somerville quotes on pp. 651 and 653 (paywalled) and Baum-Snow and Han's 0.3 (the publisher returned HTTP 403 and no open abstract was found on 2026-11-03).",
+   "citation": "Middle: Mayer and Somerville (2000), open working paper p. 14: a 1% rise in house prices brings a temporary 15% rise in new single-family permits over six quarters (44 metros, 1985-96; p. 12). The team's step: 15% of one quarter's building spread over 20 quarters, 0.15 / 20 = 0.75% of 5 years' building, applied to every structure type and to a cost cut as if it were a price rise (docs/methods/builder_response.md). Low: no response; the paper's impact-fee dummy is not significant (p. 16), and some fees buy approvals (Burge and Ihlanfeldt). High: Baum-Snow and Han (2024), abstract: unit supply elasticities average 0.3 across urban neighborhoods; the team assumes half arrives within 5 years and divides by U.S. housing unit growth of 5.29% from July 2020 to July 2025: 0.3 x 0.5 / 0.0529 = 2.84. The 5.29%: 148,260,882 / 140,817,690 - 1 = 0.0529 (United States row of the Census county housing-unit file CO-EST2025-HU.xlsx, July 1 2020 and 2025, re-read 2026-11-03).",
    "rationale": "No study measures a cut near $25,000 per unit; the range runs from no response to a long-run supply response.",
    "transferability": "National; no state-specific estimate exists.",
    "levels": {
@@ -675,10 +675,10 @@
      "title": "Baum-Snow and Han, The Microgeography of Housing Supply, Journal of Political Economy 132(6), 2024",
      "url": "https://doi.org/10.1086/728110",
      "locator": "abstract: average predicted housing-unit supply elasticity 0.3",
-     "accessed": "2026-10-15"
+     "accessed": "2026-12-12"
     }
    ],
-   "citation": "The Microgeography of Housing Supply reports average predicted housing-unit supply elasticity 0.3 across urban neighborhoods. Carried from the earlier prototype's record and not yet re-read by the team: the publisher returned HTTP 403 and no open abstract or working paper was found on 2026-11-03.",
+   "citation": "The Microgeography of Housing Supply reports average predicted housing-unit supply elasticity 0.3 across urban neighborhoods (abstract, read 2026-12-12 on EconPapers; the open 2020 draft on NBER's conference site did not answer, so the full text was not read).",
    "rationale": "Use a stock elasticity with a stock denominator in the diagnostic.",
    "transferability": "Urban neighborhoods; national.",
    "levels": {
@@ -981,7 +981,7 @@
    "direction": 0,
    "sources": [
     {
-     "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated",
+     "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only",
      "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
      "locator": "report years 2023-2025, UNIT_CAT == ADU, certificates of occupancy; data/processed/CA_hcd_adu.json",
      "accessed": "2026-11-03"
@@ -1025,7 +1025,7 @@
    "direction": 0,
    "sources": [
     {
-     "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated",
+     "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only",
      "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
      "locator": "report years 2023-2025, UNIT_CAT == ADU, certificates of occupancy; data/processed/CA_hcd_adu.json",
      "accessed": "2026-11-03"
@@ -1069,7 +1069,7 @@
    "direction": 0,
    "sources": [
     {
-     "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated",
+     "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only",
      "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
      "locator": "report years 2023-2025, UNIT_CAT == ADU, certificates of occupancy; data/processed/CA_hcd_adu.json",
      "accessed": "2026-11-03"
@@ -1113,7 +1113,7 @@
    "direction": 0,
    "sources": [
     {
-     "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated",
+     "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only",
      "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
      "locator": "report years 2023-2025, UNIT_CAT == ADU, certificates of occupancy; data/processed/CA_hcd_adu.json",
      "accessed": "2026-11-03"
@@ -1157,7 +1157,7 @@
    "direction": 1,
    "sources": [
     {
-     "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated",
+     "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only",
      "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
      "locator": "report years 2023-2025, UNIT_CAT == ADU, certificates of occupancy; data/processed/CA_hcd_adu.json",
      "accessed": "2026-11-03"
@@ -1179,9 +1179,9 @@
    "rationale": "Under the same state law, California cities where homes are worth more completed more ADUs per detached home.",
    "transferability": "California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it.",
    "levels": {
-    "low": "0.011%",
+    "low": "0.011% (Maine's rate where lower)",
     "mid": "0.062%",
-    "high": "0.132%"
+    "high": "0.132% (Seattle's in central metro counties)"
    }
   },
   {
@@ -1201,7 +1201,7 @@
    "direction": 1,
    "sources": [
     {
-     "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated",
+     "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only",
      "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
      "locator": "report years 2023-2025, UNIT_CAT == ADU, certificates of occupancy; data/processed/CA_hcd_adu.json",
      "accessed": "2026-11-03"
@@ -1223,9 +1223,9 @@
    "rationale": "Under the same state law, California cities where homes are worth more completed more ADUs per detached home.",
    "transferability": "California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it.",
    "levels": {
-    "low": "0.056%",
+    "low": "0.056% (Maine's rate where lower)",
     "mid": "0.159%",
-    "high": "0.455%"
+    "high": "0.455% (Seattle's in central metro counties)"
    }
   },
   {
@@ -1245,7 +1245,7 @@
    "direction": 1,
    "sources": [
     {
-     "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated",
+     "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only",
      "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
      "locator": "report years 2023-2025, UNIT_CAT == ADU, certificates of occupancy; data/processed/CA_hcd_adu.json",
      "accessed": "2026-11-03"
@@ -1267,9 +1267,9 @@
    "rationale": "Under the same state law, California cities where homes are worth more completed more ADUs per detached home.",
    "transferability": "California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it.",
    "levels": {
-    "low": "0.119%",
+    "low": "0.119% (Maine's rate where lower)",
     "mid": "0.244%",
-    "high": "0.421%"
+    "high": "0.421% (Seattle's in central metro counties)"
    }
   },
   {
@@ -1289,7 +1289,7 @@
    "direction": 1,
    "sources": [
     {
-     "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated",
+     "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only",
      "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
      "locator": "report years 2023-2025, UNIT_CAT == ADU, certificates of occupancy; data/processed/CA_hcd_adu.json",
      "accessed": "2026-11-03"
@@ -1311,9 +1311,9 @@
    "rationale": "Under the same state law, California cities where homes are worth more completed more ADUs per detached home.",
    "transferability": "California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it.",
    "levels": {
-    "low": "0.157%",
+    "low": "0.157% (Maine's rate where lower)",
     "mid": "0.256%",
-    "high": "0.483%"
+    "high": "0.483% (Seattle's in central metro counties)"
    }
   },
   {
@@ -1333,7 +1333,7 @@
    "direction": 1,
    "sources": [
     {
-     "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated",
+     "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only",
      "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
      "locator": "report years 2023-2025, UNIT_CAT == ADU, certificates of occupancy; data/processed/CA_hcd_adu.json",
      "accessed": "2026-11-03"
@@ -1355,9 +1355,9 @@
    "rationale": "Under the same state law, California cities where homes are worth more completed more ADUs per detached home.",
    "transferability": "California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it.",
    "levels": {
-    "low": "0.132%",
+    "low": "0.132% (Maine's rate where lower)",
     "mid": "0.271%",
-    "high": "0.379%"
+    "high": "0.379% (Seattle's in central metro counties)"
    }
   },
   {
@@ -1454,7 +1454,7 @@
     }
    ],
    "citation": "ADUs were 7% of Maine's 2025 permits, about 525 ADUs; 525 / 550,321 single-family homes = 0.00095 per home per year (evidence_base.md section 1, computed). As completions: 0.00095 / 1.18 = 0.00081.",
-   "rationale": "A statewide law in a low-price, rural state in its first year; the low end of measured uptake.",
+   "rationale": "A statewide law in a low-price, rural state in its first year. It is above tier 1's and tier 2's own low rates, so it lowers only tiers 3 to 5.",
    "transferability": "Statewide; rural and small-town housing like much of New England.",
    "levels": {
     "low": "0.95 per 1,000",
@@ -1482,7 +1482,7 @@
    "direction": 1,
    "sources": [
     {
-     "title": "City of Portland, Residential Infill Project Year-One Report (June 2023)",
+     "title": "City of Portland, Residential Infill Project Year-One Report (June 2023), one city's first year",
      "url": "https://www.portland.gov/bps/planning/rip/news/2023/7/5/new-study-shows-promising-housing-production-results-residential",
      "locator": "PDF p. 28: 81 lots, 46 houses demolished, 271 units permitted, August 2021 to July 2022",
      "accessed": "2026-10-15"
@@ -1559,7 +1559,7 @@
      "accessed": "2026-11-02"
     },
     {
-     "title": "City of Portland, Residential Infill Project Year-One Report (June 2023)",
+     "title": "City of Portland, Residential Infill Project Year-One Report (June 2023), one city's first year",
      "url": "https://www.portland.gov/bps/planning/rip/news/2023/7/5/new-study-shows-promising-housing-production-results-residential",
      "locator": "PDF p. 28: 271 units permitted, 46 houses demolished",
      "accessed": "2026-10-15"
@@ -2074,7 +2074,7 @@
    "direction": 0,
    "sources": [
     {
-     "title": "City of Portland, Residential Infill Project Year-One Report (June 2023)",
+     "title": "City of Portland, Residential Infill Project Year-One Report (June 2023), one city's first year",
      "url": "https://www.portland.gov/bps/planning/rip/news/2023/7/5/new-study-shows-promising-housing-production-results-residential",
      "locator": "PDF p. 28: 271 units permitted on 81 lots",
      "accessed": "2026-10-15"
@@ -9115,7 +9115,7 @@
    }
   }
  },
- "current_law_default": "States and scenarios with no file default to current strength 0: \"No statewide law found; local permissions unverified.\"",
+ "current_law_default": "States and scenarios with no file default to current strength 0: \"Not checked: the estimate assumes none of this is law yet.\"",
  "validation_ledger": {
   "status": "Checks to date; misses are kept and never tuned away.",
   "classes": {
@@ -9497,7 +9497,7 @@
    "title": "American Community Survey 5-year summary files",
    "license": "U.S. Census Bureau, public domain; catalog entry tagged CC0 1.0",
    "notes": "Table-based 5-year summary files; block-group margins of error are large and are not stored; tracts and block groups are 2020 vintage; Connecticut in planning regions.",
-   "files": 10,
+   "files": 8,
    "where": [
     "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/",
     "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/"
@@ -9629,28 +9629,6 @@
    "in_model": true,
    "why_not": null,
    "manifest": "data/manifests/ct_crosswalk.json"
-  },
-  {
-   "id": "fhfa",
-   "title": "FHFA House Price Index, county, annual",
-   "license": "Freely available from FHFA; cite 'Source: FHFA HPI'. This product uses FHFA data but is neither endorsed nor certified by FHFA.",
-   "notes": "County all-transactions index, developmental, not seasonally adjusted; base 100 at the county's first recorded year; missing cells dropped.",
-   "files": 1,
-   "where": [
-    "https://www.fhfa.gov/hpi/download/annual/"
-   ],
-   "accessed": [
-    "2026-11-03",
-    "2026-11-03"
-   ],
-   "vintages": [
-    "annual through 2025 (file updated 2026-03-31)"
-   ],
-   "vintage_key": "fhfa",
-   "only_for": null,
-   "in_model": true,
-   "why_not": null,
-   "manifest": "data/manifests/fhfa.json"
   },
   {
    "id": "gazetteer",

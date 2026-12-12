@@ -1,24 +1,23 @@
 {
  "results_schema_version": "1",
  "jurisdictions": 51,
- "export_date": "2026-12-11",
+ "export_date": "2026-12-12",
  "run_dates": [
-  "2026-12-11"
+  "2026-12-12"
  ],
  "git_shas": [
-  "4bcf20940842bd2f97bcc74e68289b89e235ca1b"
+  "00d685a7c9bfb03cb8e29940ba89f1071c5373a4"
  ],
  "input_schema_versions": [
   "3"
  ],
- "parameters_sha256": "9b4d49a897739cb6426cec48c4c42d15335db229af182d6fd4dc6a83338d6a59",
+ "parameters_sha256": "a193775cde64c04e20ab9ac0f6f0c9893188b4a204e1bed529dbe80ca16ffa04",
  "vintages": {
   "aclf": "excluded",
   "acs": "ACS 5-year 2020-2024 (2024 release)",
   "bps": "annual files as posted 2026 (2025 posted 2026-05-14)",
   "cbsa": "2023-07",
   "cenpop": "2020 Census",
-  "fhfa": "annual through 2025 (file updated 2026-03-31)",
   "gazetteer": "2025",
   "nzlud": "2019-2022 survey, repository main branch",
   "pep": "2025 (Vintage 2025 estimates, July 1 2020 to July 1 2025)",
