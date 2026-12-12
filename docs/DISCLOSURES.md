@@ -76,7 +76,7 @@ Each dataset keeps its own terms; the code licence doesn't change them. The ones
 | pyshp | 3.1.14 | MIT | runtime (engine and command line) |
 | pytest | 9.2.0 | MIT | development only (tests, lint) |
 | python-dateutil | 4.0.0 | BSD-3-Clause | optional extra `pipeline` |
-| pyyaml | 6.0.3 | MIT | runtime (engine and command line) |
+| pyyaml | 6.0.4 | MIT | runtime (engine and command line) |
 | rich | 15.0.0 | MIT | runtime (engine and command line) |
 | ruff | 0.17.6 | MIT | development only (tests, lint) |
 | shellingham | 1.5.4 | ISC | runtime (engine and command line) |
