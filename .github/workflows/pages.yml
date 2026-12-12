@@ -26,8 +26,13 @@ concurrency:
 
 jobs:
   build:
-    # On demand, or after a CI run on main that passed; a failed or cancelled run deploys nothing.
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    # On demand, or after a CI run that passed on a push to main in this repository; a failed run, or a
+    # pull request (even one from a fork's branch named main), deploys nothing.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     permissions:
       contents: read
