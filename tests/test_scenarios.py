@@ -47,9 +47,18 @@ def test_adu_by_hand(zz_results, params):
     native = 20000 * rate * ramp_sum
     assert s["increment"]["native"]["mid"] == pytest.approx(native)
     assert s["increment"]["estimate"]["mid"] == pytest.approx(native * params["adu_permits_per_completion"])
-    # high set: Alder is central, so it takes Seattle's plateau as completions: 0.0058 / 1.18
+    # high set: Alder is central but in tier 1, below Seattle's tier 4 ($938,600), so it keeps its tier high
     alder_high = s["benchmark"]["by_county"][0]["high"]
-    assert alder_high == pytest.approx(12000 * 0.0058 / params["adu_permits_per_completion"] * 5)
+    assert alder_high == pytest.approx(12000 * params.level_value("adu_rate_tier_1", "high") * 5)
+
+
+def test_seattle_plateau_only_in_seattles_tier(zz_state, params, ctx):
+    """Alder at $900,000 is in Seattle's tier 4, so its high takes Seattle's plateau as completions, 0.0058 / 1.18."""
+    s = copy.deepcopy(zz_state)
+    s.counties[0].median_value = 900000
+    c = SPECS["adu"].core(s, level_set(params, SPECS["adu"].band, "high"), ctx)
+    assert c.factors["overlay"] == ["Seattle plateau", ""]          # Birch is not central
+    assert c.benchmark_by_year[:, 0].sum() == pytest.approx(12000 * 0.0058 / params["adu_permits_per_completion"] * 5)
 
 
 def test_missing_middle_by_hand(zz_results):

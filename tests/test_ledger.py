@@ -61,7 +61,7 @@ def test_evidence_page_lists_every_check(tmp_path):
 
 
 def test_hindcasts_smoke(zz_state, params):
-    """The frozen Austin protocol cites adu_place_prediction; Alder as a place is central and tier 1."""
+    """The frozen Austin protocol cites adu_place_prediction; Alder as a place is central and tier 1, below Seattle's tier."""
     from pathlib import Path
 
     from hre.validation.hindcasts import adu_place_prediction, baseline_year_prediction
@@ -69,6 +69,6 @@ def test_hindcasts_smoke(zz_state, params):
     out = adu_place_prediction(zz_state, zz_state.counties[0])
     assert out["mid"]["completions_per_year"] == pytest.approx(12000 * params["adu_rate_tier_1"])
     assert out["mid"]["permits_per_year"] == pytest.approx(12000 * params["adu_rate_tier_1"] * 1.18)
-    assert out["high"]["overlay"] == "Seattle plateau"
+    assert out["high"]["overlay"] == ""
     years = baseline_year_prediction(Path(__file__).resolve().parents[1] / "web" / "public" / "results", 2026)
     assert len(years) == 51 and all(v["low"] <= v["mid"] <= v["high"] for v in years.values())

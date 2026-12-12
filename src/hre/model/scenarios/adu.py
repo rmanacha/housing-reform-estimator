@@ -6,7 +6,7 @@
 Exposure: ACS single-family detached homes by county (a parcel count replaces it in Phase 5
 where an adapter supplies one within tolerance). Rate: the HCD Table A2 completion rate of
 California cities in the county's home-value tier (``tiers.county_adu_rates``). Overlays:
-in the high set a central metropolitan county takes the
+in the high set a central metropolitan county in Seattle's home-value tier takes the
 larger of its tier high and Seattle's plateau; in the low set every county takes the smaller
 of its tier low and Maine's first year; both overlays are permit rates and are converted to
 completions with the mid HCD permits per completion. Market adjustment 1.0: the tiers are
@@ -23,7 +23,7 @@ import numpy as np
 
 from hre.model.params import Params
 from hre.model.scenarios.common import Core, Spec, flat_years
-from hre.model.tiers import TIER_IDS, county_adu_rates
+from hre.model.tiers import TIER_IDS, county_adu_rates, tier_bounds, tier_for
 from hre.schema import StateInputs
 
 
@@ -36,10 +36,11 @@ def core(state: StateInputs, params: Params, ctx: dict[str, Any]) -> Core:
     ppc_mid = float(params.level_value("adu_permits_per_completion", "mid"))
     seattle = float(params["adu_overlay_seattle"]) / ppc_mid
     maine = float(params["adu_overlay_maine"]) / ppc_mid
+    seattle_tier = tier_for(float(params["adu_overlay_seattle_value"]), tier_bounds(params))
     overlay = []
     for j, c in enumerate(state.counties):
         lv = params.level_of(TIER_IDS[int(t["tier"][j]) - 1])
-        if lv == "high" and c.metro_role == "central" and seattle > rate[j]:
+        if lv == "high" and c.metro_role == "central" and t["tier"][j] == seattle_tier and seattle > rate[j]:
             rate[j], tag = seattle, "Seattle plateau"
         elif lv == "low" and maine < rate[j]:
             rate[j], tag = maine, "Maine first year"

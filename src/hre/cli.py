@@ -281,7 +281,7 @@ def validate(
             typer.echo(f"wrote 3 completions-per-permit entries into {PARAMETERS_PATH}")
         return
     if adu_tiers:
-        from hre.assumptions.loader import PARAMETERS_PATH
+        from hre.assumptions.loader import PARAMETERS_PATH, load_params
         from hre.validation import calibrate_adu_tiers as cal
 
         today = dt.date.today().isoformat()
@@ -304,7 +304,8 @@ def validate(
             names = cities.name
             la = names.index(cal.LA)
             la_rate = cities.completed[la] / (3 * cities.detached[la])
-            block = cal.register_block(fit, len(names) - 1, la_rate, today)
+            seattle_value = float(load_params().level_value("adu_overlay_seattle_value", "mid"))
+            block = cal.register_block(fit, len(names) - 1, la_rate, today, seattle_value)
             cal.write_register_tiers(block, PARAMETERS_PATH)
             typer.echo(f"wrote 4 bounds and 15 rates into {PARAMETERS_PATH}")
         return

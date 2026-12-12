@@ -111,7 +111,7 @@ Every change that reorders the top two reforms in at least one state. Each cell 
 | New home price compared with the median home value: 1.57 | missing middle, then fees | same | missing middle, then fees |
 | New home price compared with the median home value: 1.00 | same | fees, then missing middle | same |
 | Missing-middle ramp, share of the source rate in years 1 to 5: 13/37/50/67/100% (Auckland) | same | fees, then missing middle | same |
-| ADU completions per detached home per year, tier 2 (median value $430,100 to $618,840): 0.455% (Seattle's in central metro counties) | ADUs, then fees | same | same |
+| ADU completions per detached home per year, tier 2 (median value $430,100 to $618,840): 0.455% | ADUs, then fees | same | same |
 | Price adjustment exponent (gamma): 1.0 | same | fees, then missing middle | same |
 | Price adjustment exponent (gamma): 0 (no adjustment) | missing middle, then fees | same | missing middle, then fees |
 | Share of single-family lots zoned for single-family homes only: 90% | missing middle, then fees | same | same |

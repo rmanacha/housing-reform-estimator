@@ -189,7 +189,7 @@ def _money(x: float) -> str:
     return f"${x:,.0f}"
 
 
-def register_block(fit: TierFit, n_cities: int, la_rate: float, run_date: str) -> str:
+def register_block(fit: TierFit, n_cities: int, la_rate: float, run_date: str, seattle_value: float) -> str:
     """YAML for the 9 tier entries (replaces the generated block in parameters.yaml)."""
     src = ("      - title: California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only\n"
            "        url: https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year\n"
@@ -221,8 +221,10 @@ def register_block(fit: TierFit, n_cities: int, la_rate: float, run_date: str) -
             f"    rationale: Five groups of about {n_cities // 5} cities by home value.\n"
             f"    transferability: A county's median value places it beside California cities of similar value.\n"
             f"    levels: {{low: \"{_money(b)}\", mid: \"{_money(b)}\", high: \"{_money(b)}\"}}\n")
+    seattle_tier = int(np.searchsorted(fit.bounds, seattle_value, side="left")) + 1   # as tiers.tier_for
     for k in range(5):
         lo_b = "0" if k == 0 else _money(fit.bounds[k - 1])
+        seattle = " (Seattle's in central metro counties)" if k + 1 == seattle_tier else ""
         hi_b = "and above" if k == 4 else f"to {_money(fit.bounds[k])}"
         out.append(
             f"  - id: adu_rate_tier_{k + 1}\n"
@@ -241,9 +243,9 @@ def register_block(fit: TierFit, n_cities: int, la_rate: float, run_date: str) -
             f"      out because it alone would set its tier's rate. The value in the team's earlier prototype for this tier:\n"
             f"      {V2['mid'][k]:.6f} (raw completions, 403 cities).\n"
             f"    rationale: Under the same state law, California cities where homes are worth more completed more ADUs per detached home.\n"
-            f"    transferability: California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it.\n"
+            f"    transferability: California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it where they apply.\n"
             f"    levels: {{low: \"{100 * fit.low[k]:.3f}% (Maine's rate where lower)\", mid: \"{100 * fit.mid[k]:.3f}%\", "
-            f"high: \"{100 * fit.high[k]:.3f}% (Seattle's in central metro counties)\"}}\n")
+            f"high: \"{100 * fit.high[k]:.3f}%{seattle}\"}}\n")
     out.append("  # ---- end ADU value tiers\n")
     return "".join(out)
 
