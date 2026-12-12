@@ -69,3 +69,18 @@ def test_stops_page_retries_a_transient_error(monkeypatch):
     monkeypatch.setattr(fetch_transit, "get_json", lambda url, params=None, **kw: {"error": {"code": 400}})
     with pytest.raises(RuntimeError, match="after 4 tries"):
         fetch_transit._stops_page({}, 0, pause=0)
+
+
+def test_ntd_fetch_warns_and_continues(monkeypatch, tmp_path):
+    """The rail agency list only cross-checks the stop filter, so an unreachable host must not stop make data."""
+    import ssl
+
+    from hre.data.states import lookup
+
+    def fail(url, params=None, **kw):
+        raise ssl.SSLError("CERTIFICATE_VERIFY_FAILED")
+
+    monkeypatch.setattr(fetch_transit, "get_json", fail)
+    with pytest.warns(UserWarning, match="National Transit Database"):
+        dest = fetch_transit.fetch_ntd_modes(lookup("VT"), tmp_path)
+    assert not dest.exists() and fetch_transit.load_ntd_rail_agencies(lookup("VT").fips, tmp_path) == []

@@ -1,0 +1,29 @@
+# Fetches and builds one small state (Vermont) from the public sources, and fails if any downloaded
+# file's hash differs from its committed manifest. A manifest is rewritten only when a file's hash
+# changes, so `git diff` names exactly those files. On demand only (Actions > Data rebuild > Run
+# workflow), never on push: it downloads about 430 MB from the sources' own sites.
+
+name: Data rebuild
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  vermont:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.3.3
+
+      - name: Set up
+        run: make setup
+
+      - name: Fetch and build Vermont
+        run: make data STATE=VT
+
+      - name: Every downloaded file matches its manifest
+        run: git diff --exit-code -- data/manifests

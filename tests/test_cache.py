@@ -96,3 +96,20 @@ def test_dotenv_and_user_agent(tmp_path, monkeypatch):
     cache.load_dotenv(env)
     assert "team@example.org" in cache.user_agent()
     assert cache.raw_dir() == tmp_path / "raw"   # DATA_DIR was already set (conftest): .env never overrides
+
+
+def test_record_keeps_the_manifest_when_the_hash_is_unchanged(dirs, monkeypatch):
+    """A fresh clone that downloads the same files leaves the committed manifests as they are."""
+    raw, man = dirs
+    p = raw / "demo" / "f.txt"
+    p.parent.mkdir(parents=True)
+    p.write_text("v1")
+    monkeypatch.setattr(cache, "_utc_now", lambda: "2026-11-03T00:00:00Z")
+    cache.record("demo", "demo/f.txt", p, url="https://example/f", license="x", vintage="1")
+    before = (man / "demo.json").read_bytes()
+    monkeypatch.setattr(cache, "_utc_now", lambda: "2026-12-12T00:00:00Z")
+    cache.record("demo", "demo/f.txt", p, url="https://example/f", license="x", vintage="1")
+    assert (man / "demo.json").read_bytes() == before
+    p.write_text("v2")
+    cache.record("demo", "demo/f.txt", p, url="https://example/f", license="x", vintage="1")
+    assert json.loads((man / "demo.json").read_text())["files"]["demo/f.txt"]["fetched_at"] == "2026-12-12T00:00:00Z"

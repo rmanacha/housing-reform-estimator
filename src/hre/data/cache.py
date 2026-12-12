@@ -118,7 +118,11 @@ def record(
     vintage: str,
     notes: str | None = None,
 ) -> dict[str, Any]:
-    """Add or replace the manifest entry for ``path`` (keyed by ``rel_path``)."""
+    """Add or replace the manifest entry for ``path`` (keyed by ``rel_path``).
+
+    A file whose hash is unchanged keeps its ``fetched_at``, so a rebuild that downloads the same
+    bytes leaves the committed manifest as it is.
+    """
     manifest = read_manifest(source)
     entry = {
         "bytes": path.stat().st_size,
@@ -127,6 +131,9 @@ def record(
         "url": url,
         "vintage": vintage,
     }
+    prev = manifest["files"].get(rel_path, {})
+    if prev.get("sha256") == entry["sha256"]:
+        entry["fetched_at"] = prev["fetched_at"]
     manifest["files"][rel_path] = entry
     manifest["license"] = license
     if notes is not None:

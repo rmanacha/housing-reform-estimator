@@ -26,9 +26,11 @@ from __future__ import annotations
 
 import json
 import time
+import warnings
 from pathlib import Path
 
 from hre.data.cache import get_json, raw_dir, record
+from hre.data.net import ERRORS
 from hre.data.states import StateRef
 
 STOPS_URL = ("https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/"
@@ -138,7 +140,12 @@ def fetch_ntd_modes(state: StateRef, data_dir: Path | None = None, force: bool =
         return dest
     params = {"state": state.usps, "report_year": NTD_YEAR,
               "$select": "agency,_5_digit_ntd_id,mode,mode_name", "$limit": "5000"}
-    rows = get_json(NTD_URL, params=params)
+    try:
+        rows = get_json(NTD_URL, params=params)
+    except ERRORS as e:
+        warnings.warn(f"{state.usps}: the National Transit Database was not reached ({e}); its rail agency "
+                      "list only cross-checks the stop filter, so the build goes on without it", stacklevel=2)
+        return dest
     agencies: dict[str, dict] = {}
     for r in rows:
         key = r.get("_5_digit_ntd_id") or r.get("agency")

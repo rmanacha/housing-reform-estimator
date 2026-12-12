@@ -7,7 +7,9 @@ licensed MPL-2.0, a copyleft licence the project does not accept for any depende
 certificates come from the operating system's trust store through Python's default SSL context
 (macOS ``/etc/ssl/cert.pem``, the ``ca-certificates`` bundle on Linux). An interpreter whose own
 default holds no certificates (a python.org build before its "Install Certificates" step) falls
-back to the first system bundle that exists; set ``SSL_CERT_FILE`` to use another bundle.
+back to the first system bundle that exists; set ``SSL_CERT_FILE`` to use another bundle. On macOS
+the keychain's system roots are added too, read with the built-in ``security`` tool, because
+``/etc/ssl/cert.pem`` can lack a root the keychain trusts.
 
     with_retries(lambda: get_bytes(url), retries=4)        # bytes, retried on 429/5xx and network errors
     download(url, dest)                                     # streamed to a file
@@ -21,6 +23,8 @@ import http.client
 import http.cookiejar
 import json
 import ssl
+import subprocess
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -33,6 +37,7 @@ RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
 # Certificate bundles the operating system keeps: macOS and Alpine, Debian and Ubuntu, RHEL, SUSE.
 SYSTEM_BUNDLES = ("/etc/ssl/cert.pem", "/etc/ssl/certs/ca-certificates.crt",
                   "/etc/pki/tls/certs/ca-bundle.crt", "/etc/ssl/ca-bundle.pem")
+MACOS_ROOTS = "/System/Library/Keychains/SystemRootCertificates.keychain"
 CHUNK = 1 << 20
 
 
@@ -54,13 +59,21 @@ ERRORS: tuple[type[BaseException], ...] = (HTTPError, *TRANSIENT)
 
 @functools.cache
 def ssl_context() -> ssl.SSLContext:
-    """Python's default context, plus the system bundle when the default loaded no certificates."""
+    """Python's default context, plus the system bundle when the default loaded no certificates,
+    plus the keychain's system roots on macOS."""
     ctx = ssl.create_default_context()
     if not ctx.cert_store_stats().get("x509_ca"):
         for path in SYSTEM_BUNDLES:
             if Path(path).is_file():
                 ctx.load_verify_locations(cafile=path)
                 break
+    if sys.platform == "darwin":
+        try:
+            pem = subprocess.run(["/usr/bin/security", "find-certificate", "-a", "-p", MACOS_ROOTS],
+                                 capture_output=True, text=True, check=True).stdout
+            ctx.load_verify_locations(cadata=pem)
+        except (OSError, subprocess.SubprocessError):
+            pass
     return ctx
 
 

@@ -105,3 +105,26 @@ def test_ssl_context_falls_back_to_a_system_bundle(monkeypatch, tmp_path):
         assert net.ssl_context().cert_store_stats()["x509_ca"] > 0
     finally:
         net.ssl_context.cache_clear()
+
+
+def test_ssl_context_adds_the_macos_system_roots(monkeypatch):
+    """Python's bundle on macOS can lack a root the keychain trusts (the transit host's GlobalSign Root R46)."""
+    import ssl
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    system = next((b for b in net.SYSTEM_BUNDLES if Path(b).is_file()), None)
+    if system is None:
+        pytest.skip("no system certificate bundle on this machine")
+    text = Path(system).read_text()
+    one = text[text.index("-----BEGIN CERTIFICATE-----"):text.index("-----END CERTIFICATE-----") + 25]
+    monkeypatch.setattr(sys, "platform", "darwin")
+    monkeypatch.setattr(subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0, stdout=one))
+    monkeypatch.setattr(net, "SYSTEM_BUNDLES", ())
+    monkeypatch.setattr(ssl, "create_default_context", lambda: ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT))
+    net.ssl_context.cache_clear()
+    try:
+        assert net.ssl_context().cert_store_stats()["x509_ca"] == 1
+    finally:
+        net.ssl_context.cache_clear()
