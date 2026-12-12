@@ -1,4 +1,4 @@
-"""Missing-middle scenario: duplexes to fourplexes allowed on single-family lots.
+"""Missing-middle scenario: two to six homes allowed on single-family lots, as Portland built them.
 
     net permits = detached homes in central metro counties x single-family-only share x rate per lot
                   (x net-new factor when the rate is the gross ceiling) x code penalty x 5 years;
@@ -9,7 +9,8 @@ Exposure: single-family detached homes in counties with ``metro_role ==
 land area is null, so there is no density threshold. Rate: Portland's Residential Infill
 Project, net of demolitions (mid), a zero stress case (low) and the R2.5 gross ceiling
 (high). Market adjustment: clip((county value / Portland value) ** gamma, bounds).
-Outcome ``net_permits``; it is already in permits, so the conversion is 1.
+Outcome ``net_permits``; it is already in permits, so the conversion is 1. Completed homes per permit
+follow Portland's mix: the share of its homes in a sixplex at the 5+ rate, the rest at the 2-4 rate.
 """
 
 from __future__ import annotations
@@ -54,7 +55,8 @@ def core(state: StateInputs, params: Params, ctx: dict[str, Any], rule: str = "c
         benchmark_by_year=flat_years(exp * per_lot, horizon),
         market=mkt,
         conversion=1.0,
-        homes_per_permit=float(params["completions_per_permit_2to4"]),
+        homes_per_permit=((1 - float(params["mm_share_5_6_units"])) * float(params["completions_per_permit_2to4"])
+                          + float(params["mm_share_5_6_units"]) * float(params["completions_per_permit_5plus"])),
         factors={"exposure": exp.tolist(), "exposure_label": "detached homes in central metropolitan counties",
                  "eligible": eligible(state, rule).tolist(), "rate_per_lot": rate, "rate_from_gross": from_gross,
                  "sf_only_share": float(params["mm_sf_only_share"]),
@@ -80,7 +82,7 @@ def diagnostics(state: StateInputs, params: Params, ctx: dict[str, Any]) -> dict
 
 SPEC = Spec(
     name="missing_middle",
-    label="Missing middle: two to four homes on single-family lots",
+    label="Missing middle: two to six homes on single-family lots",
     outcome="net_permits",
     ids=IDS,
     band=("mm_rate_per_lot", "ramp_missing_middle"),

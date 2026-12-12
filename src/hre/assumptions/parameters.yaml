@@ -1194,6 +1194,33 @@ parameters:
     transferability: National municipal survey 2019-2022; state averages vary.
     levels: {low: "70%", mid: "80%", high: "90%"}
 
+  - id: mm_share_5_6_units
+    label: Share of the source city's middle-housing homes in buildings of five or six
+    description: >-
+      Portland's first-year middle housing by building type; completed homes per permit use the 5+
+      rate for this share and the 2 to 4 rate for the rest.
+    unit: share of permitted middle-housing homes
+    low: 0.00738
+    mid: 0.00738
+    high: 0.00738
+    scope: global
+    scenarios: [missing_middle]
+    grade: B
+    confidence: low
+    direction: 0
+    sources:
+      - title: City of Portland, Residential Infill Project Year-One Report (June 2023), one city's first year
+        url: https://efiles.portlandoregon.gov/record/17159746
+        locator: "PDF p. 29: constructed units, corner duplex 4, duplex 34, triplex 27, fourplex 204, sixplex 2 (a 2-unit conversion of a fourplex into a sixplex)"
+        accessed: "2026-12-12"
+    citation: >-
+      Of the 271 middle-housing homes permitted in Portland's first year, 4 + 34 = 38 were in duplexes,
+      27 + 204 = 231 in triplexes and fourplexes, and 2 in a sixplex (PDF p. 29): 2 / 271 = 0.00738.
+      Homes per permit: 0.99262 x 0.92 + 0.00738 x 0.79 = 0.919 at the middle set.
+    rationale: The rate counts what Portland built, so the homes it stands for follow the same building types.
+    transferability: One city's first year; places that build more six-home buildings would complete slightly fewer homes per permit.
+    levels: {low: "2 of 271", mid: "2 of 271", high: "2 of 271"}
+
   - id: mm_net_new_factor
     label: Net new homes per gross permitted unit (applied to the gross high rate)
     description: Converts the gross-permit ceiling to net units, leaving out homes demolished or replaced.

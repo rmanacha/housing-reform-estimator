@@ -108,7 +108,7 @@ function Landing() {
             <p className="ds-eyebrow">How it's built</p>
             <h2>Where the numbers come from</h2>
             <p>
-              Each estimate starts from a real place that passed the reform: California for backyard homes, Portland for two to four
+              Each estimate starts from a real place that passed the reform: California for backyard homes, Portland for two to six
               homes on a lot. That activity is moved onto your state's homes and lots. The part your state already has in law is
               taken out, and what's left is phased in over five years.
             </p>

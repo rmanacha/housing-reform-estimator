@@ -9,7 +9,7 @@ this file into `web/src/content/readings.json`, which the state page reads; a te
 JSON is out of date, when a reform has no line, or when a line uses internal wording.
 
 - **ADUs by right** (`adu`): A small second home on any house lot.
-- **Missing middle** (`missing_middle`): Two to four homes on lots zoned for one.
+- **Missing middle** (`missing_middle`): Two to six homes on lots zoned for one.
 - **Transit-oriented density** (`tod`): Taller buildings near train and ferry stops.
 - **No parking minimums** (`parking`): No required parking spaces for new homes.
 - **Fees cut in half** (`fees`): Builder fees cut from $50,000 to $25,000 per home.

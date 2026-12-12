@@ -7,7 +7,7 @@ If your state passed one of five housing reforms, how many more homes would get 
 The five reforms, as the challenge defines them:
 
 - **ADUs by right**: any homeowner can add a small second home on their lot (a backyard cottage, a garage apartment).
-- **Missing middle**: two to six homes on lots where only one house is allowed today (the estimate counts two to four).
+- **Missing middle**: two to six homes on lots where only one house is allowed today (counted in the mix Portland built, nearly all two to four).
 - **Transit-oriented density**: taller, denser buildings near train stations.
 - **No parking minimums**: new homes no longer have to come with a set number of parking spaces.
 - **Fees cut in half**: the fees a locality charges per new home ($50,000 in the challenge's setup) are halved.
