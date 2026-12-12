@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: new entries checked 2026-12-12.
 
 state: CO
 scenarios:
@@ -175,3 +176,329 @@ scenarios:
         towns in those counties that lie outside the planning boundary (for example Estes Park). The law uses the
         State Demography Office''s population estimates; the ACS is used here. Highlands Ranch is the only census-designated
         place of 40,000 or more.'
+
+  missing_middle:
+    record:
+      law: "No statewide middle-housing requirement found. Nearest: C.R.S. 29-35-501 to 29-35-506 (homes on land owned by schools, colleges, housing authorities, transit agencies and affordable-housing nonprofits), added by H.B. 26-1001 (2026, Session Laws chapter 8)"
+      summary: "Colorado does not require cities to allow more than one home on lots zoned for one house. A 2026 law requires cities, towns and counties of more than 2,000 people to approve homes of up to three stories, by staff review, on sites of five acres or less owned by schools, colleges, housing authorities, transit agencies and affordable-housing nonprofits, from December 31, 2027."
+      quote: "A SUBJECT JURISDICTION SHALL ALLOW A RESIDENTIAL DEVELOPMENT TO BE CONSTRUCTED ON A QUALIFYING PROPERTY IF THE QUALIFYING PROPERTY DOES NOT CONTAIN AN EXEMPT PARCEL"
+      url: https://leg.colorado.gov/bill_files/113728/download
+      accessed: "2026-12-12"
+      in_effect: "No middle-housing law. The 2026 law on qualifying property applies from December 31, 2027, or by mid-2028 for places then updating their codes."
+    features:
+      - id: mm_parcels
+        challenge_requirement: "Apply the reform to parcels currently limited to single-family use."
+        observed_position: "No statute gives lots zoned for one house the right to more homes. The 2026 law applies by owner, to sites of five acres or less owned by schools, colleges, housing authorities, transit agencies and affordable-housing nonprofits, not to privately owned single-family lots."
+        status: differs
+        sources:
+          - {title: "Colorado H.B. 26-1001, signed act", url: "https://leg.colorado.gov/bill_files/113728/download", locator: "section 29-35-503 (1) of the act, page 11", quote: "A SUBJECT JURISDICTION SHALL ALLOW A RESIDENTIAL DEVELOPMENT TO BE CONSTRUCTED ON A QUALIFYING PROPERTY IF THE QUALIFYING PROPERTY DOES NOT CONTAIN AN EXEMPT PARCEL", accessed: "2026-12-12"}
+          - {title: "Colorado H.B. 26-1001, signed act", url: "https://leg.colorado.gov/bill_files/113728/download", locator: "section 29-35-502 (8) of the act, page 10", quote: "CONTAINS NO MORE THAN FIVE ACRES OF LAND AND IS: (a) OWNED BY A QUALIFYING ENTITY", accessed: "2026-12-12"}
+        limitations:
+          - "Local rezonings that allow middle housing are not counted."
+      - id: mm_units
+        challenge_requirement: "Allow two to six homes on each affected parcel."
+        observed_position: "Not required on single-family lots. On qualifying property a city may not reject homes for their number of units."
+        status: differs
+        sources:
+          - {title: "Colorado H.B. 26-1001, signed act", url: "https://leg.colorado.gov/bill_files/113728/download", locator: "section 29-35-504 (1)(c) of the act, page 14", quote: "A QUALIFYING PROPERTY BASED ON THE NUMBER OF DWELLING UNITS THE RESIDENTIAL DEVELOPMENT WILL CONTAIN", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_height
+        challenge_requirement: "Allow buildings of up to three stories."
+        observed_position: "Not addressed for single-family lots. On qualifying property a city may not reject homes of up to three stories or 38 feet."
+        status: differs
+        sources:
+          - {title: "Colorado H.B. 26-1001, signed act", url: "https://leg.colorado.gov/bill_files/113728/download", locator: "section 29-35-504 (1)(a) of the act, page 14", quote: "NO MORE THAN THREE STORIES OR THIRTY-EIGHT FEET TALL", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_envelope
+        challenge_requirement: "The model may assume setbacks and lot coverage do not prevent two to six homes."
+        observed_position: "Not addressed for single-family lots. On qualifying property a city may not apply site standards stricter than for similar housing."
+        status: unknown
+        sources:
+          - {title: "Colorado H.B. 26-1001, signed act", url: "https://leg.colorado.gov/bill_files/113728/download", locator: "section 29-35-504 (1)(d) of the act, page 15", quote: "APPLY SITE DESIGN STANDARDS TO A RESIDENTIAL DEVELOPMENT ON A QUALIFYING PROPERTY THAT ARE MORE RESTRICTIVE THAN THE SITE DESIGN", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Colorado does not give lots zoned for one house the right to more homes, so none of the
+      benchmark is in law and all of it would be newly affected. A 2026 law that lets schools,
+      housing authorities, transit agencies and affordable-housing nonprofits build homes on their own
+      land from the end of 2027 is not counted, because it reaches property by owner rather than
+      single-family lots.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m, G2); zero by the gate rule. Current codified text confirmed in the Office of Legislative Legal Services' 2026 C.R.S. title 29 (olls.info/crs/crs2026-title-29.htm, current through the 2026 session): part 5 of article 35 added by HB 26-1001, ch. 8, effective March 25, 2026; subject jurisdiction = local government over 2,000 people (last census); qualifying property must lie in a municipality or a CDP of 5,000+ within three miles of one. The act says 'by June 31, 2028' (sic) for places updating codes. Reviewer call: reading the gate as supported with limits (lots on qualifying property zoned single-family) would still give about 0.00 because qualifying property holds almost no detached homes. How searched: the 2025 and 2026 source notes in the OLLS 2026 C.R.S. titles 24, 29, 30 and 31 (zoning, land use, housing, parking, fees, transit); the only 2025-2026 changes to article 35 of title 29 are HB 26-1001 and technical amendments by SB 25-300 and SB 25-317; other hits (HB 25-1093 growth caps, HB 26-1065 transit investment areas, HB 26-1239 zoning penalties, HB 25-1184 group homes) are not middle housing. Also 2026 session coverage (Colorado Sun, CPR, Colorado Politics, DRCOG wrap-up) found by web search. Not counted: HB 24-1007 (occupancy limits), SB 23-213 (died), HB 24-1152 (ADUs, in the ADU entry)."
+
+  tod:
+    record:
+      law: C.R.S. 29-35-201 to 29-35-210 (transit-oriented communities), added by H.B. 24-1313 (2024, Session Laws
+        chapter 168); no parking minimums near transit under C.R.S. 29-35-301 to 29-35-306, added by H.B. 24-1304
+        (2024, chapter 159)
+      summary: Cities and counties of 4,000 or more people in the state's metropolitan planning areas that have at
+        least 75 acres near frequent transit must zone for at least 40 homes per acre of land near rail stations and
+        frequent bus lines, in districts that allow at least 15 homes per acre with staff approval of apartments,
+        by December 31, 2027.
+      quote: ON OR BEFORE DECEMBER 31, 2027, A TRANSIT-ORIENTED COMMUNITY SHALL SATISFY THE FOLLOWING CRITERIA
+      url: https://leg.colorado.gov/sites/default/files/2024a_1313_signed.pdf
+      accessed: '2026-12-12'
+      in_effect: Act effective May 13, 2024; the zoning goal is due December 31, 2027. The parking rule near transit
+        has applied since June 30, 2025.
+    features:
+    - id: tod_density
+      challenge_requirement: Increase permitted building height, floor area ratio, or both near major transit stops.
+      observed_position: Each covered community must designate transit centers near rail stations and frequent bus
+        lines that allow at least 15 homes per acre throughout, with staff approval of apartment projects on sites
+        of five acres or less, and whose zoned capacity adds up to at least 40 homes for every acre of land in its
+        transit areas, by December 31, 2027.
+      status: supported_with_limits
+      in_effect_from: '2027-12-31'
+      sources:
+      - title: Colorado H.B. 24-1313, signed act
+        url: https://leg.colorado.gov/sites/default/files/2024a_1313_signed.pdf
+        locator: section 29-37-204 (2) of the act (codified 29-35-204), page 22
+        quote: EXCLUSIVE OF THE EXEMPT PARCELS IN THOSE TRANSIT AREAS, BY FORTY DWELLING UNITS PER ACRE
+        accessed: '2026-12-12'
+      - title: Colorado H.B. 24-1313, signed act
+        url: https://leg.colorado.gov/sites/default/files/2024a_1313_signed.pdf
+        locator: section 29-37-205 (1)(a) of the act (codified 29-35-205), page 29
+        quote: UNIFORMLY ALLOW A NET HOUSING DENSITY OF AT LEAST FIFTEEN UNITS PER ACRE
+        accessed: '2026-12-12'
+      - title: Colorado H.B. 24-1313, signed act
+        url: https://leg.colorado.gov/sites/default/files/2024a_1313_signed.pdf
+        locator: section 29-37-205 (1)(d) of the act (codified 29-35-205), page 30
+        quote: ESTABLISH AN ADMINISTRATIVE APPROVAL PROCESS FOR MULTIFAMILY RESIDENTIAL DEVELOPMENT ON PARCELS IN
+          THE AREA THAT ARE NO MORE THAN FIVE ACRES IN SIZE
+        accessed: '2026-12-12'
+      - title: Colorado H.B. 24-1313, signed act
+        url: https://leg.colorado.gov/sites/default/files/2024a_1313_signed.pdf
+        locator: section 29-37-204 (8)(c) of the act (codified 29-35-204), page 27
+        quote: IS IN NON-COMPLIANCE WITH THIS PART 2 AND IS NOT A CERTIFIED TRANSIT-ORIENTED COMMUNITY
+        accessed: '2026-12-12'
+      limitations:
+      - The goal is total zoned capacity, not a height or density on every lot near transit; a community may allow
+        much in one transit area and little in another.
+      - The stated consequence of missing the goal is losing certification, which state transit-oriented community
+        grants and tax credits require.
+      - A community short of water may ask for a lower goal for three years.
+      - Applies only to the 32 communities the state lists, in the Denver, Boulder, Colorado Springs and Fort Collins
+        areas.
+    - id: tod_geography
+      challenge_requirement: Define major transit stops and justify the distance threshold.
+      observed_position: Transit station areas are the land within half a mile of commuter rail, light rail and commuter
+        bus rapid transit stations; transit corridor areas are the land within a quarter mile of bus routes running
+        every 15 minutes for at least eight hours on weekdays. The state publishes the map.
+      status: supported_with_limits
+      sources:
+      - title: Colorado H.B. 24-1313, signed act
+        url: https://leg.colorado.gov/sites/default/files/2024a_1313_signed.pdf
+        locator: section 29-37-202 (12) of the act (codified 29-35-202), page 19
+        quote: WITHIN ONE-HALF MILE OF A STATION
+        accessed: '2026-12-12'
+      - title: Colorado H.B. 24-1313, signed act
+        url: https://leg.colorado.gov/sites/default/files/2024a_1313_signed.pdf
+        locator: section 29-37-207 (3)(a)(II) of the act (codified 29-35-207), page 33
+        quote: FIFTEEN MINUTES OR MORE FREQUENT FOR EIGHT HOURS OR MORE ON WEEKDAYS
+        accessed: '2026-12-12'
+      - title: Colorado Department of Local Affairs, Transit-Oriented Communities
+        url: https://dlg.colorado.gov/transit-oriented-communities
+        locator: Subject Jurisdictions, List of Transit-Oriented Communities
+        quote: the following 32 jurisdictions are Transit-Oriented Communities based on the criteria listed above
+        accessed: '2026-12-12'
+      limitations:
+      - The law does not state why it chose these distances.
+    - id: tod_parking
+      challenge_requirement: The model may assume parking requirements near transit are reduced or removed.
+      observed_position: Since June 30, 2025, cities and counties in metropolitan planning areas may not require parking
+        for apartment buildings and residential conversions within a quarter mile of transit stations and bus routes
+        running every 30 minutes or better. For projects of 20 or more homes, or with affordable homes, a city may
+        require up to one space per home after engineering findings.
+      status: supported_with_limits
+      sources:
+      - title: Colorado H.B. 24-1304, signed act
+        url: https://leg.colorado.gov/sites/default/files/2024a_1304_signed.pdf
+        locator: section 29-36-103 (1) of the act (codified 29-35-303), page 9
+        quote: ON OR AFTER JUNE 30, 2025, A MUNICIPALITY SHALL NEITHER ENACT NOR ENFORCE LOCAL LAWS THAT ESTABLISH
+          A MINIMUM PARKING REQUIREMENT THAT APPLIES TO A LAND USE APPROVAL FOR A MULTIFAMILY RESIDENTIAL DEVELOPMENT
+        accessed: '2026-12-12'
+      - title: Colorado H.B. 24-1304, signed act
+        url: https://leg.colorado.gov/sites/default/files/2024a_1304_signed.pdf
+        locator: section 29-36-104 (1) of the act (codified 29-35-304), page 11
+        quote: BY REQUIRING NO MORE THAN ONE PARKING SPACE PER DWELLING UNIT IN THE HOUSING DEVELOPMENT
+        accessed: '2026-12-12'
+      limitations:
+      - Projects of 20 or more homes, or with affordable homes, can still be required to have one space per home.
+    coverage:
+      share: 0.4959
+      rule:
+        counties:
+        - '001'
+        - '005'
+        - '013'
+        - '014'
+        - '031'
+        - '035'
+        - 059
+        places: all
+        unincorporated: all
+      basis: 'The counties of the 32 transit-oriented communities (Adams, Arapahoe, Boulder, Broomfield, Denver, Douglas,
+        Jefferson), every place and the unincorporated land; this over-counts the few towns there that are not on
+        the state''s list, none of which has a rail stop. ACS 2020-2024: 600,909 detached homes in 274 covered places
+        + 187,724 outside incorporated places = 49.6% of 1,590,419. The strength is measured on the reform''s own
+        benchmark county by county (strength_arithmetic).'
+    current_strength: 0.87
+    strength_method: quantified
+    strength_arithmetic: 'Quantified because the transit estimate counts homes near rail and ferry stops, which the
+      law''s places hold in a different share than they hold of the state''s detached homes. Weights: each county''s
+      tod benchmark before current law (middle, homes added; web/public/results/CO.json, components.by_county): Denver
+      County 31.6, Arapahoe County 13.6, Jefferson County 9.8, Adams County 8.1, of 65.9 in 64 counties. Feature share
+      0.8669 (equal features, density from its date). Share each county''s benchmark the law reaches: its detached
+      homes in the places of coverage.rule. Sum of weight x share / total weight = 0.8669, stored 0.87.'
+    strength_rationale: By December 31, 2027, Colorado's 32 transit-oriented communities must zone their transit areas
+      for at least 40 homes per acre on average, and since June 30, 2025 parking minimums are removed near frequent
+      transit in metropolitan areas. Every rail stop in the transit estimate's data is in these communities. With
+      the density rule in force for 60% of 2026 to 2030, the three features give 0.87 of the benchmark in law, and
+      0.13 would be newly affected.
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'New entry 2026-12-12 (6m, G2). FIRST CALL FOR A REVIEWER: tod_density. HB 24-1313 is a ''shall'' duty
+      with a stated consequence of losing certification (grant and tax credit eligibility, 29-35-204(8)(d)); the signed
+      act has no injunction or highway-fund penalty (those were in earlier versions). It sets a capacity goal (transit
+      area acres x 40 units per acre) met in transit centers that uniformly allow 15+ units per acre with administrative
+      approval of multifamily on parcels of 5 acres or less, which may lie up to a quarter mile beyond transit areas.
+      Read like Massachusetts 40A s.3A (a required district with multifamily by right), so supported with limits;
+      if read as an incentive (differs), the gate closes and the strength is 0. in_effect_from 2027-12-31 = compliance
+      date in 29-35-204(4) (unchanged in the 2026 C.R.S.; SB 25-317 only amended (8)(a)(I) and added (8)(a)(IV));
+      horizon share 1,097 / 1,826 = 0.60077; feature share (0.60077 + 1 + 1) / 3 = 0.86692. COVERAGE TO SETTLE: no
+      key lists named jurisdictions (DOLA list: Adams County, Arapahoe County, Arvada, Aurora, Boulder, Boulder County,
+      Broomfield, Centennial, Cherry Hills Village, Colorado Springs, Commerce City, Denver, Douglas County, Edgewater,
+      Englewood, Fort Collins, Glendale, Golden, Greenwood Village, Jefferson County, Lafayette, Lakewood, Littleton,
+      Lone Tree, Longmont, Louisville, Northglenn, Sheridan, Superior, Thornton, Westminster, Wheat Ridge). Exposure
+      share from data/processed/CO.json (near_transit_half_mile block groups: Denver 47.9%, Arapahoe 20.6%, Jefferson
+      14.8%, Adams 12.3%, Douglas 4.4%); detached-home share of the 27 municipalities 703,974 / 1,590,419 = 0.4426
+      (strength would be 0.38). Bus: transit corridor areas and the parking law''s service areas are bus-based; the
+      engine counts rail only. Codified numbering (29-35-2xx, 29-35-3xx) from the 2026 C.R.S. (OLLS); the signed acts
+      print 29-37 and 29-36. HB 26-1065 (2026, transit and housing investment zones, tax credits) is financing and
+      not counted. Settled 2026-12-13 by the 6m session: quantified on the reform''s own benchmark by county, with
+      the planning window''s agreement (strength_arithmetic); any ''to settle'' above is resolved there.'
+  parking:
+    record:
+      law: C.R.S. 29-35-301 to 29-35-306 (limits on minimum parking requirements), added by H.B. 24-1304 (2024, Session
+        Laws chapter 159)
+      summary: Cities and counties in the state's metropolitan planning areas may not require parking for apartment
+        buildings and residential conversions within a quarter mile of transit stations and of bus routes running
+        every 30 minutes or better; for projects of 20 or more homes, or with affordable homes, they may require up
+        to one space per home after engineering findings.
+      quote: ON OR AFTER JUNE 30, 2025, A MUNICIPALITY SHALL NEITHER ENACT NOR ENFORCE LOCAL LAWS THAT ESTABLISH A
+        MINIMUM PARKING REQUIREMENT THAT APPLIES TO A LAND USE APPROVAL FOR A MULTIFAMILY RESIDENTIAL DEVELOPMENT
+      url: https://leg.colorado.gov/sites/default/files/2024a_1304_signed.pdf
+      accessed: '2026-12-12'
+      in_effect: June 30, 2025.
+    features:
+    - id: parking_minimum
+      challenge_requirement: Reduce or remove parking minimums for new residential development.
+      observed_position: Minimums are removed for apartment buildings and residential conversions within a quarter
+        mile of frequent transit in the metropolitan planning areas. Elsewhere each city sets its own minimums.
+      status: supported_with_limits
+      sources:
+      - title: Colorado H.B. 24-1304, signed act
+        url: https://leg.colorado.gov/sites/default/files/2024a_1304_signed.pdf
+        locator: section 29-36-103 (1) of the act (codified 29-35-303), page 9
+        quote: ON OR AFTER JUNE 30, 2025, A MUNICIPALITY SHALL NEITHER ENACT NOR ENFORCE LOCAL LAWS THAT ESTABLISH
+          A MINIMUM PARKING REQUIREMENT THAT APPLIES TO A LAND USE APPROVAL FOR A MULTIFAMILY RESIDENTIAL DEVELOPMENT
+        accessed: '2026-12-12'
+      - title: Colorado H.B. 24-1304, signed act
+        url: https://leg.colorado.gov/sites/default/files/2024a_1304_signed.pdf
+        locator: section 29-36-106 (2)(a)(IV) of the act (codified 29-35-306), page 14
+        quote: A PUBLIC BUS ROUTE THAT HAS A PLANNED OR SCHEDULED FREQUENCY OF EVERY THIRTY MINUTES OR MORE FREQUENT
+          FOR FOUR HOURS OR MORE ON WEEKDAYS
+        accessed: '2026-12-12'
+      - title: Colorado H.B. 24-1304, signed act
+        url: https://leg.colorado.gov/sites/default/files/2024a_1304_signed.pdf
+        locator: section 29-36-104 (1) of the act (codified 29-35-304), page 11
+        quote: TWENTY UNITS OR MORE OR CONTAIN REGULATED AFFORDABLE HOUSING
+        accessed: '2026-12-12'
+      limitations:
+      - Applies only within a quarter mile of transit stations and frequent bus routes, and only in cities and counties
+        inside a metropolitan planning area.
+      - Projects of 20 or more homes, or with affordable homes, can still be required to have one space per home after
+        engineering findings.
+    - id: parking_provision
+      challenge_requirement: State how much parking developers provide without a mandate.
+      observed_position: Not addressed by state law; the estimate's assumption about the share of parking still built
+        covers this.
+      status: unknown
+      sources:
+      - title: Colorado H.B. 24-1304, signed act
+        url: https://leg.colorado.gov/sites/default/files/2024a_1304_signed.pdf
+        locator: section 29-36-103 (3)(b) of the act (codified 29-35-303), page 10
+        quote: PREVENTS A LOCAL GOVERNMENT FROM ENACTING OR ENFORCING LOCAL LAWS THAT ESTABLISH A MAXIMUM PARKING
+          REQUIREMENT
+        accessed: '2026-12-12'
+      limitations: []
+    current_strength: 0.03
+    strength_method: quantified
+    strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
+      and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
+      Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/CO.json, components.by_county):
+      Denver County 361.8, Arapahoe County 225.6, El Paso County 211.3, Boulder County 116.0, of 1,460.8 in 64 counties.
+      Share each county''s benchmark the law removes: no minimums for the county''s homes in buildings of 5 or more
+      units in block groups within 0.25 mile of a rail, streetcar or ferry stop. Sum of weight x share / total weight
+      = 0.0319, stored 0.03.'
+    strength_rationale: Since June 30, 2025, cities and counties in Colorado's metropolitan planning areas may not
+      require parking for apartment buildings within a quarter mile of frequent transit. Measured on the apartment
+      homes the parking estimate counts, weighted by county, 3% are within a quarter mile of a rail stop, so 0.03
+      of the benchmark is in law and 0.97 would be newly affected. The law also reaches frequent bus routes, which
+      the estimate's data does not map, so the share in law is higher than shown.
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'New entry 2026-12-12 (6m, G2). COVERAGE TO SETTLE: rule in words: municipalities within an MPO and unincorporated
+      county land within an MPO (Denver region, Colorado Springs, North Front Range, Pueblo, Grand Valley), multifamily
+      residential and residential or mostly-residential adaptive reuse, at least partially within an ''applicable
+      transit service area'' on DOLA''s map: within a quarter mile of stations on commuter BRT, or commuter or light
+      rail at 30-minute peak frequency, and of bus routes at 30-minute frequency for 4+ weekday hours (existing, or
+      planned before 2030 in a transit plan). Bus-based, so far wider than rail stops. Exception: projects of 20+
+      units or with regulated affordable housing may get a minimum of at most 1 space per unit if a PE-reviewed finding
+      is published within 90 days. ''Multifamily residential development'' is not defined in the act; read as reaching
+      buildings of five or more homes. Rule-based strength without coverage 0.5 (parking_provision unknown by rule).
+      No 2025-2026 amendment to 29-35-301 to 306 (2026 C.R.S. source notes). Settled 2026-12-13 by the 6m session:
+      quantified on the reform''s own benchmark by county, with the planning window''s agreement (strength_arithmetic);
+      any ''to settle'' above is resolved there.'
+  fees:
+    record:
+      law: "C.R.S. 29-20-104.5 (impact fees)"
+      summary: "Colorado lets local governments charge impact fees only under a schedule that is legislatively adopted, applies to a broad class of property and covers capital costs new development causes, set no higher than needed to cover them; it does not cut fees."
+      quote: "establish the impact fee or development charge at a level no greater than necessary to defray such impacts directly related to proposed development"
+      url: https://olls.info/crs/crs2026-title-29.htm
+      accessed: "2026-12-12"
+      in_effect: "In force; no fee reduction enacted."
+    features:
+      - id: fees_level
+        challenge_requirement: "Assume total fees of $50,000 per home for the challenge comparison."
+        observed_position: "State law does not set a fee level; fees are set by each local government and are not measured here."
+        status: unknown
+        sources:
+          - {title: "Colorado Revised Statutes 2026, 29-20-104.5", url: "https://olls.info/crs/crs2026-title-29.htm", locator: "section 29-20-104.5 (1)", quote: "may impose an impact fee or other similar development charge to fund expenditures by such local government on capital facilities needed to serve new development", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_cut
+        challenge_requirement: "Reduce total fees by 50%."
+        observed_position: "No statute cuts fees on new homes. Fees may cover only the capital costs new development causes, and a local government may waive them for low- and moderate-income housing."
+        status: differs
+        sources:
+          - {title: "Colorado Revised Statutes 2026, 29-20-104.5", url: "https://olls.info/crs/crs2026-title-29.htm", locator: "section 29-20-104.5 (2)(a)", quote: "No impact fee or other similar development charge shall be imposed to remedy any deficiency in capital facilities that exists without regard to the proposed development.", accessed: "2026-12-12"}
+          - {title: "Colorado Revised Statutes 2026, 29-20-104.5", url: "https://olls.info/crs/crs2026-title-29.htm", locator: "section 29-20-104.5 (5)", quote: "a local government may waive an impact fee or other similar development charge on the development of low- or moderate- income housing", accessed: "2026-12-12"}
+        limitations:
+          - "Waivers for affordable housing and the state grants that help towns reduce ADU fees are not counted."
+      - id: fees_categories
+        challenge_requirement: "Cover planning, environmental review, building, and impact fees."
+        observed_position: "The statute governs impact fees for capital facilities only; planning and building permit fees are set locally."
+        status: differs
+        sources:
+          - {title: "Colorado Revised Statutes 2026, 29-20-104.5", url: "https://olls.info/crs/crs2026-title-29.htm", locator: "section 29-20-104.5 (4)(a)", quote: "Is directly related to any service that a local government is authorized to provide", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Colorado limits impact fees to the capital costs new development causes but has not cut fees,
+      so none of the 50% fee cut is in law and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m, G2); zero by the gate rule. Source is the Office of Legislative Legal Services' 2026 C.R.S. title 29 (HTML, Windows-1252; linked from content.leg.colorado.gov '2026 crs titles download'), the codified text current through the 2026 session; the section's source note shows amendments in 2016 (HB 16-1088) and 2024 (SB 24-194, (2)(b) to (2)(d) repealed). The page is 3.6 MB. Considered, not counted: 29-35-405 ADU fee reduction and encouragement grant program (HB 24-1152, ADU only); 29-35-208 affordability strategies menu in the transit law (fee waivers as one option); 2025-2026 bills found in news roundups did not cut fees generally."

@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: new entries checked 2026-12-12 (statute text read on leginfo in a browser; its quotes are hand checks).
 
 state: CA
 scenarios:
@@ -148,3 +149,444 @@ scenarios:
       county and city and county, charter cities included (66313(g)). Statute text for 66322 and 66323 read on leginfo
       in a browser on 2026-11-03 (leginfo refuses scripted requests); the HCD handbook sources are the machine-checked
       ones.'
+
+  missing_middle:
+    record:
+      law: California Government Code 65852.21 (two homes on a single-family lot) and 66411.7 (urban lot splits),
+        enacted by S.B. 9 (2021, chapter 162) and amended by S.B. 450 (2024, chapter 286), A.B. 1061 (2025, chapter
+        505) and S.B. 1426 (2026, chapter 56)
+      summary: Every California city and county must approve, without a hearing, up to two homes on a lot in a single-family
+        zone, and must approve splitting such a lot in two, so up to four homes can stand where one was allowed.
+      quote: A proposed housing development containing no more than two residential units within a single-family residential
+        zone shall be considered ministerially, without discretionary review or a hearing
+      url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65852.21
+      accessed: '2026-12-12'
+      in_effect: January 1, 2022. Uniform zone standards and a 60-day decision since January 1, 2025; the 2026 changes
+        are editorial.
+    features:
+    - id: mm_parcels
+      challenge_requirement: Apply the reform to parcels currently limited to single-family use.
+      observed_position: Every city and county, charter cities included, must approve without a hearing up to two
+        homes on a lot in a single-family zone, and must approve a split of such a lot into two parcels of at least
+        1,200 square feet.
+      status: supported_with_limits
+      sources:
+      - title: California Government Code 65852.21
+        url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65852.21
+        locator: subdivision (a)
+        quote: A proposed housing development containing no more than two residential units within a single-family
+          residential zone shall be considered ministerially, without discretionary review or a hearing
+        accessed: '2026-12-12'
+      - title: California Government Code 65852.21
+        url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65852.21
+        locator: subdivision (a)(1)
+        quote: The parcel subject to the proposed housing development is located within a city, the boundaries of
+          which include some portion of either an urbanized area or urban cluster
+        accessed: '2026-12-12'
+      - title: California Government Code 66411.7
+        url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66411.7
+        locator: subdivision (a)(1)
+        quote: The parcel map subdivides an existing parcel to create no more than two new parcels of approximately
+          equal lot area
+        accessed: '2026-12-12'
+      limitations:
+      - In unincorporated areas only lots wholly inside a Census urbanized area or urban cluster are covered; a city
+        is covered when any part of it is urban.
+      - Lots in the hazard and resource areas listed in Government Code 65913.4, contributing buildings in historic
+        districts, and homes that were rented in the last three years or are under rent control are excluded.
+      - A city may deny a project that would have a specific, adverse impact on public health and safety that cannot
+        be mitigated.
+      - An owner who splits a lot must sign an affidavit to live in one of the homes for three years.
+      - Separate laws allow up to 10 homes on vacant single-family lots; they are not counted because they do not
+        reach lots that already have a house.
+    - id: mm_units
+      challenge_requirement: Allow two to six homes on each affected parcel.
+      observed_position: Two homes must be allowed on each lot, and a split creates two lots of two homes each, so
+        up to four homes stand where one was allowed. A city need not allow more than two units, ADUs included, on
+        a lot created by a split.
+      status: supported_with_limits
+      sources:
+      - title: California Government Code 65852.21
+        url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65852.21
+        locator: subdivision (a)
+        quote: A proposed housing development containing no more than two residential units within a single-family
+          residential zone
+        accessed: '2026-12-12'
+      - title: California Government Code 66411.7
+        url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66411.7
+        locator: subdivision (j)(1)
+        quote: a local agency shall not be required to permit more than two units on a parcel created through the
+          exercise of the authority contained within this section
+        accessed: '2026-12-12'
+      limitations:
+      - Up to two homes per lot, or four across a split lot, not six.
+    - id: mm_height
+      challenge_requirement: Allow buildings of up to three stories.
+      observed_position: The law sets no height. The two homes follow the height limit of the single-family zone,
+        which a city may not make stricter for these homes than for other buildings in the zone.
+      status: differs
+      sources:
+      - title: California Government Code 65852.21
+        url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65852.21
+        locator: subdivision (b)(3)
+        quote: A local agency shall not impose objective zoning standards, objective subdivision standards, and objective
+          design standards that do not apply uniformly to development within the underlying zone.
+        accessed: '2026-12-12'
+      limitations: []
+    - id: mm_envelope
+      challenge_requirement: The model may assume setbacks and lot coverage do not prevent two to six homes.
+      observed_position: A city may not apply zoning, subdivision or design standards that would physically prevent
+        two homes, or either home from having 800 square feet, and may require side and rear setbacks of no more than
+        four feet.
+      status: supported_with_limits
+      sources:
+      - title: California Government Code 65852.21
+        url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65852.21
+        locator: subdivision (b)(2)(A)
+        quote: The local agency shall not impose objective zoning standards, objective subdivision standards, and
+          objective design standards that would have the effect of physically precluding the construction of up to
+          two units or that would physically preclude either of the two units from being at least 800 square feet
+          in floor area.
+        accessed: '2026-12-12'
+      - title: California Government Code 65852.21
+        url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65852.21
+        locator: subdivision (b)(2)(B)(ii)
+        quote: a local agency may require a setback of up to four feet from the side and rear lot lines
+        accessed: '2026-12-12'
+      - title: California Government Code 66411.7
+        url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66411.7
+        locator: subdivision (c)(2)
+        quote: would have the effect of physically precluding the construction of two units on either of the resulting
+          parcels or that would result in a unit size of less than 800 square feet
+        accessed: '2026-12-12'
+      limitations:
+      - The protected size is 800 square feet per home; standards that allow that but not larger homes still apply.
+    coverage:
+      share: 0.9083
+      rule:
+        places: all
+        unincorporated: cdp
+        cdp_min_population: 2500
+      basis: 'ACS 2020-2024: 6,552,608 detached homes in every incorporated city plus 1,036,008 in census-designated
+        places of 2,500 people or more, a stand-in for the unincorporated land inside Census urbanized areas and urban
+        clusters, = 90.8% of 8,354,468. The figure leans both ways: urban areas reach beyond these places (an under-count),
+        some large places hold rural land and a few small cities with no urban area are counted (an over-count). Lots
+        excluded for hazards, historic buildings or recent tenants are not subtracted.'
+    current_strength: 0.7
+    strength_method: quantified
+    strength_arithmetic: 'Quantified because the middle-housing estimate counts detached homes in central metropolitan
+      counties, and measured there the law''s reach changes the rounded strength (current_law.md, coverage, the exposed-stock
+      clause). Weights: each county''s missing middle benchmark before current law (middle, net permits; web/public/results/CA.json,
+      components.by_county): Los Angeles County 10,598.5, San Diego County 3,841.4, Riverside County 3,658.0, Orange
+      County 3,472.8, of 46,895.7 in 58 counties. Feature share 0.7500. Share each county''s benchmark the law reaches:
+      its detached homes in the places of coverage.rule (with any county''s later date). Sum of weight x share / total
+      weight = 0.6955, stored 0.70.'
+    strength_rationale: California requires every city and county to approve two homes on each single-family lot,
+      and a split of the lot into two, under rules that may not prevent them; three-story height is not required.
+      Three of the four benchmark features are in law. The law covers cities and urban unincorporated land, which
+      hold 93% of the middle-housing benchmark county by county, so 0.75 × 0.93 = 0.70 of the benchmark is in law
+      and 0.30 newly affected.
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'New entry 2026-12-12 (6m, G2). Statute text read on leginfo in the built-in browser (Cloudflare blocks
+      curl); every quote is a hand check. Reviewer calls: mm_units counted with a maximum of two homes per lot (four
+      across a lot split); if a reviewer requires three or more per lot, mm_units becomes differs and the strength
+      0.25 x 0.9083 = 0.23. mm_height differs (silence; SB 450 ties height to the zone). Coverage rule: places all
+      + CDPs of 2,500+ (the urban cluster threshold) for ''wholly within an urbanized area or urban cluster'' (65852.21(a)(1),
+      66411.7(a)(3)(B)); plain CDPs give 0.9327, cities alone 0.7843. Considered, not counted: SB 684 (2023, ch. 783)
+      and SB 1123 (2024, ch. 294), Gov. Code 65852.28 and 66499.41, up to 10 homes on vacant single-family lots of
+      1.5 acres or less (amended by SB 1090, 2026, ch. 1006: Altadena ZIP 91001/91003 pause, version repealed January
+      1, 2030 with a successor section); AB 1751 (2026, ch. 781, effective January 1, 2027), Missing Middle Townhome
+      Ownership Act, townhomes up to three stories on vacant (''underutilized'') single-family lots, not San Francisco.
+      Both reach vacant lots only, so they add nothing to the share of detached homes. SB 1426 (2026, ch. 56) is a
+      nonsubstantive annual-report cleanup of both sections. Settled 2026-12-13 by the 6m session: quantified on the
+      reform''s own benchmark by county, with the planning window''s agreement (strength_arithmetic); any ''to settle''
+      above is resolved there.'
+  tod:
+    record:
+      law: California Government Code 65912.155 to 65912.162 (transit-oriented development), enacted by S.B. 79 (2025,
+        chapter 512) and amended by S.B. 722 (2026, chapter 100); no parking minimums near transit under Government
+        Code 65863.2, enacted by A.B. 2097 (2022, chapter 459)
+      summary: Within half a mile of rail and bus rapid transit stops in counties with more than 15 passenger rail
+        stations, cities must allow housing of five or more homes on sites zoned for homes, shops or offices, with
+        height limits no lower than 55 to 75 feet and density limits no lower than 80 to 120 homes per acre, depending
+        on the stop and the distance.
+      quote: A housing development project shall be an allowed use as a transit-oriented housing development on any
+        site zoned for residential, mixed, or commercial development within one-half or one-quarter mile of a transit-oriented
+        development stop
+      url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65912.157
+      accessed: '2026-12-12'
+      in_effect: July 1, 2026, in the cities of Alameda, Los Angeles, Sacramento, San Diego, San Francisco, San Mateo
+        and Santa Clara counties; in unincorporated areas from each region's seventh housing element cycle, a date
+        the law does not fix. The parking rule near transit has applied since January 1, 2023.
+    features:
+    - id: tod_density
+      challenge_requirement: Increase permitted building height, floor area ratio, or both near major transit stops.
+      observed_position: Within a quarter mile of a heavy rail or very frequent commuter rail stop, cities may not
+        set a height limit below 75 feet or a density limit below 120 homes per acre; near light rail, frequent commuter
+        rail and bus rapid transit the floors are 65 feet and 100 homes per acre. Between a quarter and half a mile
+        the floors are 10 feet and 20 homes per acre lower and apply only in cities of 35,000 or more. Sites next
+        to a stop gain 20 more feet.
+      status: supported_with_limits
+      in_effect_from: '2026-07-01'
+      sources:
+      - title: California Government Code 65912.157
+        url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65912.157
+        locator: subdivision (a)(3)(A)
+        quote: A local government shall not impose any height limit less than 75 feet.
+        accessed: '2026-12-12'
+      - title: California Government Code 65912.157
+        url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65912.157
+        locator: subdivision (a)(3)(B)
+        quote: A local government shall not impose any maximum density of less than 120 dwelling units per acre.
+        accessed: '2026-12-12'
+      - title: California Government Code 65912.157
+        url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65912.157
+        locator: subdivision (n)
+        quote: It shall not apply within an unincorporated area of a county until the 7th regional housing needs allocation
+          cycle.
+        accessed: '2026-12-12'
+      - title: 'California HCD, SB 79 Advisory: Clarifications on Definitions for Metropolitan Planning Organizations
+          (March 20, 2026)'
+        url: https://www.hcd.ca.gov/sites/default/files/docs/planning-and-community/sb-79-mpo-advisory.pdf
+        locator: applicable urban transit counties, last page
+        quote: will take effect on July 1, 2026, in Alameda, Los Angeles, Sacramento, San Francisco, San Mateo, Santa
+          Clara, and San Diego Counties
+        accessed: '2026-12-12'
+      limitations:
+      - 'Applies only in counties with more than 15 passenger rail stations: Alameda, Los Angeles, Sacramento, San
+        Diego, San Francisco, San Mateo and Santa Clara as of July 1, 2026. Other counties join when new rail stations
+        open.'
+      - Unincorporated areas are not covered until each region's next housing element cycle.
+      - Applies to sites zoned for residential, mixed or commercial use. Projects must have at least five homes and,
+        above 10 homes, set aside 7% to 13% for lower-income households.
+      - A city may substitute an alternative plan with the same total capacity, and until a year after its next housing
+        element may exclude sites already zoned for half the standards, sites in very high fire hazard zones, sites
+        exposed to sea level rise and locally listed historic sites.
+    - id: tod_geography
+      challenge_requirement: Define major transit stops and justify the distance threshold.
+      observed_position: A transit-oriented development stop is a major transit stop served by heavy rail, light rail,
+        commuter rail running at least 48 trains a day, or bus rapid transit with dedicated lanes. The zone is the
+        land within half a mile, measured in a straight line from the parcel to a station entrance, with tiers at
+        200 feet and a quarter mile.
+      status: supported_with_limits
+      sources:
+      - title: California Government Code 65912.156
+        url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65912.156
+        locator: subdivision (m)
+        quote: means the area within one-half mile of a transit-oriented development stop
+        accessed: '2026-12-12'
+      - title: California Government Code 65912.156
+        url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65912.156
+        locator: subdivision (q)
+        quote: means a county with more than 15 passenger rail stations
+        accessed: '2026-12-12'
+      - title: California Government Code 65912.157
+        url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65912.157
+        locator: subdivision (b)
+        quote: shall be measured in a straight line from the nearest edge of the parcel containing the proposed project
+          to a pedestrian access point for the transit-oriented development stop
+        accessed: '2026-12-12'
+      limitations:
+      - The law does not state why it chose half a mile.
+      - Stops on routes chosen for construction or listed in a regional transportation improvement program also count.
+    - id: tod_parking
+      challenge_requirement: The model may assume parking requirements near transit are reduced or removed.
+      observed_position: Cities and counties may not impose any parking minimum on housing within half a mile of a
+        major transit stop. A city may keep minimums for a project of 20 or more homes with no affordable set-aside
+        if it finds, within 30 days, a substantial negative effect on its housing goals or on nearby parking.
+      status: supported_with_limits
+      sources:
+      - title: California Government Code 65863.2
+        url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65863.2
+        locator: subdivision (a)
+        quote: A public agency shall not impose or enforce any minimum automobile parking requirement on a residential,
+          commercial, or other development project if the project is located within one-half mile of public transit.
+        accessed: '2026-12-12'
+      - title: California Government Code 65863.2
+        url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65863.2
+        locator: subdivision (c)(2)
+        quote: The development contains fewer than 20 housing units.
+        accessed: '2026-12-12'
+      limitations:
+      - The written-findings exception can keep minimums for some projects of 20 or more homes.
+    coverage:
+      share: 0.3721
+      rule:
+        counties:
+        - '001'
+        - '037'
+        - '067'
+        - '073'
+        - '075'
+        - 081
+        - 085
+        places: all
+        unincorporated: none
+      basis: 'The cities of the seven urban transit counties (Alameda, Los Angeles, Sacramento, San Diego, San Francisco,
+        San Mateo, Santa Clara); unincorporated land is excluded until the seventh housing element cycle. ACS 2020-2024:
+        3,108,893 detached homes in 514 covered places = 37.2% of 8,354,468. The strength is measured on the reform''s
+        own benchmark county by county (strength_arithmetic).'
+    current_strength: 0.8
+    strength_method: quantified
+    strength_arithmetic: 'Quantified because the transit estimate counts homes near rail and ferry stops, which the
+      law''s places hold in a different share than they hold of the state''s detached homes. Weights: each county''s
+      tod benchmark before current law (middle, homes added; web/public/results/CA.json, components.by_county): Los
+      Angeles County 278.0, San Francisco County 149.1, San Diego County 88.4, Santa Clara County 83.9, of 779.8 in
+      58 counties. Feature share 0.9670 (equal features, density from its date). Share each county''s benchmark the
+      law reaches: its detached homes in the places of coverage.rule. Sum of weight x share / total weight = 0.7997,
+      stored 0.80.'
+    strength_rationale: From July 1, 2026, cities in California's seven urban transit counties must allow apartment
+      buildings of 55 to 95 feet near rail and bus rapid transit stops, and since 2023 no parking minimum applies
+      within half a mile of a major transit stop. With the density rule in force for 90% of 2026 to 2030, the three
+      features give 0.97. Counting each county's homes inside its cities, weighted by where the transit estimate's
+      homes near stops are, the law reaches 83% of the benchmark, so 0.97 × 0.83 = 0.80 is in law and 0.20 newly affected.
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'New entry 2026-12-12 (6m, G2). Statute text read on leginfo in the built-in browser; leginfo quotes are
+      hand checks; the HCD advisory PDF quote is machine-checked. Feature share (0.90088 + 1 + 1) / 3 = 0.96696 (tod_density
+      from 2026-07-01: 1,645 of 1,826 days); x 0.928 = 0.8973. COVERAGE TO SETTLE: no coverage key expresses ''cities
+      in urban transit counties near Tier 1/2 stops, outer band only in cities >= 35,000, unincorporated excluded
+      until the 7th RHNA cycle''. Provisional share is the engine''s own exposure (data/processed/CA.json block groups
+      with near_transit_half_mile) in counties 001, 037, 067, 073, 075, 081, 085; the register''s detached-home measure
+      (rule counties [those 7], places all, unincorporated none) gives 0.3721, which would make the strength 0.36.
+      The 6m session should decide which denominator a transit law uses (methods doc: ''use the scenario''s exposed
+      stock'' when material). SB 79 counts bus rapid transit with dedicated lanes (Tier 2) and AB 2097''s major transit
+      stops include crossings of two bus routes at 20-minute peak service (PRC 21064.3(c), AB 2553, 2024, ch. 275);
+      the engine counts rail and ferry only. tod_geography has no in_effect_from: the definitions took effect January
+      1, 2026 (statute effective date), the start of the horizon. Later laws not changing the reading: SB 722 (2026,
+      ch. 100, urgency, July 16, 2026) excludes mobilehome parks; AB 2576 (2026, ch. 214) widens the historic-site
+      exclusion; AB 2074 (2026, ch. 797, Gov. Code 65913.13) requires cities of 400,000+ with two TOD stops to designate
+      regional transit hub districts by July 1, 2027 (heights of 150 feet or more, FAR 6, 200 homes per acre). Density
+      Bonus Law height bonuses near transit (65915) are for affordable projects and not counted. Reviewer call: none
+      on the gate; the coverage denominator is the open question. Settled 2026-12-13 by the 6m session: quantified
+      on the reform''s own benchmark by county, with the planning window''s agreement (strength_arithmetic); any ''to
+      settle'' above is resolved there.'
+  parking:
+    record:
+      law: California Government Code 65863.2, enacted by A.B. 2097 (2022, chapter 459); major transit stop defined
+        in Public Resources Code 21064.3, as amended by A.B. 2553 (2024, chapter 275)
+      summary: 'Cities and counties may not impose parking minimums on housing or other development within half a
+        mile of a major transit stop: a rail or bus rapid transit station, a ferry terminal served by bus or rail,
+        or the crossing of two bus routes running every 20 minutes or better at peak hours.'
+      quote: A public agency shall not impose or enforce any minimum automobile parking requirement on a residential,
+        commercial, or other development project if the project is located within one-half mile of public transit.
+      url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65863.2
+      accessed: '2026-12-12'
+      in_effect: January 1, 2023; the 20-minute bus standard since January 1, 2025.
+    features:
+    - id: parking_minimum
+      challenge_requirement: Reduce or remove parking minimums for new residential development.
+      observed_position: No parking minimum may be imposed on apartment buildings or other projects within half a
+        mile of a major transit stop. Elsewhere each city sets its own minimums.
+      status: supported_with_limits
+      sources:
+      - title: California Government Code 65863.2
+        url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65863.2
+        locator: subdivision (a)
+        quote: A public agency shall not impose or enforce any minimum automobile parking requirement on a residential,
+          commercial, or other development project if the project is located within one-half mile of public transit.
+        accessed: '2026-12-12'
+      - title: California Government Code 65863.2
+        url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65863.2
+        locator: subdivision (e)(5)
+        quote: means a major transit stop as defined in Section 21155 of the Public Resources Code
+        accessed: '2026-12-12'
+      - title: California Public Resources Code 21064.3
+        url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PRC&sectionNum=21064.3
+        locator: subdivisions (a) and (c)
+        quote: The intersection of two or more major bus routes with a frequency of service interval of 20 minutes
+          or less during the morning and afternoon peak commute periods.
+        accessed: '2026-12-12'
+      limitations:
+      - Applies only within half a mile of a major transit stop, including stops in a regional transportation plan.
+      - A city may keep minimums for a project of 20 or more homes with no affordable set-aside if it makes written
+        findings within 30 days.
+      - Away from transit, minimums for apartments are set by each city.
+    - id: parking_provision
+      challenge_requirement: State how much parking developers provide without a mandate.
+      observed_position: Not addressed by state law; the estimate's assumption about the share of parking still built
+        covers this.
+      status: unknown
+      sources:
+      - title: California Government Code 65863.2
+        url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65863.2
+        locator: subdivision (g)
+        quote: A public agency may not require that voluntarily provided parking is provided to residents free of
+          charge.
+        accessed: '2026-12-12'
+      limitations: []
+    current_strength: 0.15
+    strength_method: quantified
+    strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
+      and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
+      Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/CA.json, components.by_county):
+      Los Angeles County 715.2, San Diego County 455.9, San Bernardino County 303.6, Riverside County 289.6, of 2,855.3
+      in 58 counties. Share each county''s benchmark the law removes: no minimums for the county''s homes in buildings
+      of 5 or more units in block groups within 0.5 mile of a rail, streetcar or ferry stop. Sum of weight x share
+      / total weight = 0.1461, stored 0.15.'
+    strength_rationale: Since January 1, 2023, California cities and counties may not require parking for homes within
+      half a mile of a major transit stop. Measured on the apartment homes the parking estimate counts, weighted by
+      county, 15% are within half a mile of a rail, streetcar or ferry stop, so 0.15 of the benchmark is already in
+      law and 0.85 would be newly affected. The law also counts frequent bus stops, which the estimate's data does
+      not map, so the share in law is higher than shown.
+    human_review:
+      status: team_only
+      by: null
+      date: null
+    notes: 'New entry 2026-12-12 (6m, G2). Statute text read on leginfo in the built-in browser; all quotes are hand
+      checks. COVERAGE TO SETTLE: rule in words: within 0.5 mile (straight-line, project parcels) of a major transit
+      stop per PRC 21155(b) / 21064.3: existing rail or bus rapid transit station, ferry terminal served by bus or
+      rail, intersection of two or more major bus routes at 20-minute peak headways (15 minutes before 2025), plus
+      such stops in the regional transportation plan; all cities and counties including charter cities; exception
+      by findings for projects of 20+ homes without a 20% affordable/student/senior/disabled set-aside. No key exists;
+      the rule-based strength without coverage is 0.5 (gate 1 of 2 features; parking_provision unknown by rule). Bus
+      intersections make the reach much wider than rail stops. Also partial: ADU parking (66322), SB 9 homes near
+      transit (65852.21(c)), SB 79 projects use density bonus parking ratios. No 2025-2026 law extends the parking
+      rule beyond transit (CT Mirror/Stateline July 2026 lists California''s 2022 law only). Settled 2026-12-13 by
+      the 6m session: quantified on the reform''s own benchmark by county, with the planning window''s agreement (strength_arithmetic);
+      any ''to settle'' above is resolved there.'
+  fees:
+    record:
+      law: "California Government Code 66000 and following (Mitigation Fee Act), mainly 66001 (reasonable relationship), 66016.5 (impact fee nexus studies, added by A.B. 602, 2021, chapter 347) and 66007 (payment at final inspection, amended by S.B. 937, 2024, chapter 290)"
+      summary: "California requires fees on new development to bear a reasonable relationship to the cost of the facilities they fund, requires newer housing impact fees to scale with home size, and lets builders pay most fees at final inspection; it does not cut fees."
+      quote: "the local agency shall determine how there is a reasonable relationship between the amount of the fee and the cost of the public facility or portion of the public facility attributable to the development on which the fee is imposed"
+      url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66001
+      accessed: "2026-12-12"
+      in_effect: "In force; no general fee reduction enacted."
+    features:
+      - id: fees_level
+        challenge_requirement: "Assume total fees of $50,000 per home for the challenge comparison."
+        observed_position: "State law does not set a fee level; fees are set by each city, county and special district and are not measured here."
+        status: unknown
+        sources:
+          - {title: "California Government Code 66016.5", url: "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66016.5", locator: "subdivision (a)(5)(A)", quote: "A nexus study adopted after July 1, 2022, shall calculate a fee imposed on a housing development project proportionately to the square footage of proposed units of the development.", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_cut
+        challenge_requirement: "Reduce total fees by 50%."
+        observed_position: "No statute cuts fees on new homes generally. Fees must bear a reasonable relationship to the cost of the facilities, and builders may put off paying most of them until final inspection."
+        status: differs
+        sources:
+          - {title: "California Government Code 66001", url: "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66001", locator: "subdivision (b)", quote: "the local agency shall determine how there is a reasonable relationship between the amount of the fee and the cost of the public facility", accessed: "2026-12-12"}
+          - {title: "California Government Code 66007", url: "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66007", locator: "subdivision (a)", quote: "shall not require the payment of those fees or charges, notwithstanding any other provision of law, until the date of the final inspection, or the date the certificate of occupancy is issued, whichever occurs first", accessed: "2026-12-12"}
+        limitations:
+          - "Paying at final inspection changes when fees are paid, not how much."
+          - "Fee limits for ADUs and fee waivers for affordable housing are not counted."
+      - id: fees_categories
+        challenge_requirement: "Cover planning, environmental review, building, and impact fees."
+        observed_position: "The act governs fees that pay for public facilities; fees for processing applications and approvals are outside its definition of a fee."
+        status: differs
+        sources:
+          - {title: "California Government Code 66000", url: "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66000", locator: "subdivision (b)", quote: "fees for processing applications for governmental regulatory actions or approvals", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      California regulates how development fees are set and when they are paid but has not cut them,
+      so none of the 50% fee cut is in law and all of it would be newly affected. Fee limits for ADUs
+      and waivers for affordable housing are not counted.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m, G2); zero by the gate rule. Statute text read on leginfo in the built-in browser; all quotes are hand checks. Considered and not counted (deferral, ADU-only, affordable-only or nexus rules): SB 937 (2024, ch. 290) and SB 499 (2025, ch. 543) on 66007 payment timing; AB 602 (2021, ch. 347) nexus studies; SB 358 (2025, ch. 515, 66005) limits on traffic impact fees for some transit-area projects; AB 2553 (2024, ch. 275) traffic fees near transit; SB 1036 (2026, ch. 54, amends 66001 and 66013) fee offsets for prior site use; SB 1117 (2026, ch. 809) no impact fees on the first 750 square feet of an ADU; SB 543 (2025, ch. 520) school fees on small ADUs; AB 179 (2026, ch. 68, budget trailer) ties some state affordable housing funds to county fee waivers from July 1, 2027 (read only in secondary summaries: Holland & Knight, October 2026). SB 79 (65912.157(c)) bars fees charged only because a project uses SB 79. ADU fee waivers do not count for the fee reform (brief)."

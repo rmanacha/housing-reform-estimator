@@ -155,3 +155,149 @@ checks:
   checked: '2026-11-04'
   how: fetched with curl and searched with the same normalization; the site's certificate chain fails Python's TLS
     check
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65852.21
+  quote: A proposed housing development containing no more than two residential units within a single-family residential zone
+    shall be considered ministerially, without discretionary review or a hearing
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65852.21
+  quote: The parcel subject to the proposed housing development is located within a city, the boundaries of which include
+    some portion of either an urbanized area or urban cluster
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66411.7
+  quote: The parcel map subdivides an existing parcel to create no more than two new parcels of approximately equal lot area
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65852.21
+  quote: A proposed housing development containing no more than two residential units within a single-family residential zone
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66411.7
+  quote: a local agency shall not be required to permit more than two units on a parcel created through the exercise of the
+    authority contained within this section
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65852.21
+  quote: A local agency shall not impose objective zoning standards, objective subdivision standards, and objective design
+    standards that do not apply uniformly to development within the underlying zone.
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65852.21
+  quote: The local agency shall not impose objective zoning standards, objective subdivision standards, and objective design
+    standards that would have the effect of physically precluding the construction of up to two units or that would physically
+    preclude either of the two units from being at least 800 square feet in floor area.
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65852.21
+  quote: a local agency may require a setback of up to four feet from the side and rear lot lines
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66411.7
+  quote: would have the effect of physically precluding the construction of two units on either of the resulting parcels or
+    that would result in a unit size of less than 800 square feet
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65912.157
+  quote: A housing development project shall be an allowed use as a transit-oriented housing development on any site zoned
+    for residential, mixed, or commercial development within one-half or one-quarter mile of a transit-oriented development
+    stop
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65912.157
+  quote: A local government shall not impose any height limit less than 75 feet.
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65912.157
+  quote: A local government shall not impose any maximum density of less than 120 dwelling units per acre.
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65912.157
+  quote: It shall not apply within an unincorporated area of a county until the 7th regional housing needs allocation cycle.
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65912.156
+  quote: means the area within one-half mile of a transit-oriented development stop
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65912.156
+  quote: means a county with more than 15 passenger rail stations
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65912.157
+  quote: shall be measured in a straight line from the nearest edge of the parcel containing the proposed project to a pedestrian
+    access point for the transit-oriented development stop
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65863.2
+  quote: A public agency shall not impose or enforce any minimum automobile parking requirement on a residential, commercial,
+    or other development project if the project is located within one-half mile of public transit.
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65863.2
+  quote: The development contains fewer than 20 housing units.
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65863.2
+  quote: means a major transit stop as defined in Section 21155 of the Public Resources Code
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PRC&sectionNum=21064.3
+  quote: The intersection of two or more major bus routes with a frequency of service interval of 20 minutes or less during
+    the morning and afternoon peak commute periods.
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65863.2
+  quote: A public agency may not require that voluntarily provided parking is provided to residents free of charge.
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66001
+  quote: the local agency shall determine how there is a reasonable relationship between the amount of the fee and the cost
+    of the public facility or portion of the public facility attributable to the development on which the fee is imposed
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66016.5
+  quote: A nexus study adopted after July 1, 2022, shall calculate a fee imposed on a housing development project proportionately
+    to the square footage of proposed units of the development.
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66001
+  quote: the local agency shall determine how there is a reasonable relationship between the amount of the fee and the cost
+    of the public facility
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66007
+  quote: shall not require the payment of those fees or charges, notwithstanding any other provision of law, until the date
+    of the final inspection, or the date the certificate of occupancy is issued, whichever occurs first
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests
+- state: CA
+  url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66000
+  quote: fees for processing applications for governmental regulatory actions or approvals
+  checked: '2026-12-12'
+  how: read on leginfo in a browser and searched with the checker's normalization; the site refuses scripted requests

@@ -2,6 +2,7 @@
 # Checked through the 2026 session on 2026-11-03; what was searched and any bill that passed but only
 # enables or studies is in notes. Strength 0 by the rule (docs/methods/current_law.md); quotes checked by
 # hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: checked 2026-12-12 (middle housing, transit and parking: none found, short entries).
 
 state: NM
 scenarios:
@@ -95,3 +96,75 @@ scenarios:
       2026-02-02; HB 138 (2026, lot size) died; HB 554 (2025, residential home building authorization) passed House
       50-10 and died in Senate; HB 425 (2023, additional dwelling unit per lot) died in House committee. Laws 2026,
       ch. 62 amended 3-21-1 (child care homes), effective 2026-07-01; not ADU.'
+
+  missing_middle:
+    record:
+      law: "No statewide middle-housing law found."
+      summary: "The team searched the New Mexico Statutes Annotated 1978 (chapter 3, municipal zoning) and the 2025 and 2026 session laws on 2026-12-12 for a state rule that lets lots zoned for one house hold two or more homes, and found none."
+      url: https://nmonesource.com/nmos/nmsa/en/nav_date.do
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: duplex, triplex, fourplex, middle housing, multifamily, single-family, lot size, accessory dwelling. Code: NMSA chapter 3 PDF from NMOneSource (Compilation Commission; nmsa/en/4362/1/document.do): no 'duplex' or 'middle housing'; 3-21-1(F) (second kitchen for multigenerational households, see the ADU entry) is the nearest rule. Session laws: nmlegis.gov legislation list for the 2026 regular session filtered by title (housing, zoning, dwelling, density, land use, subdivision): HB 17 (ADUs and multifamily in certain areas) died, HB 138 (zoning lot size) died, SB 131 (apartments in commercial zones) died; nmlegis.gov bill status pages for 2025: SB 310 (building height, duplexes and townhouses) died, HB 554 (residential home building authorization: ADUs and multifamily) died in the Senate after passing the House 50-10, HB 571 (voluntary zoning strategies) pocket vetoed, HB 582 (statewide construction templates) died. 2019 to 2024 were not searched bill by bill; enacted laws from those years would appear in the current chapter 3. Trackers: no national tracker consulted lists New Mexico for middle housing."
+
+  tod:
+    record:
+      law: "No statewide transit-area density law found."
+      summary: "The team searched the New Mexico Statutes Annotated 1978 (chapter 3, municipal zoning) and the 2025 and 2026 session laws on 2026-12-12 for a state rule that raises allowed height or density near train or bus stations, and found none."
+      url: https://nmonesource.com/nmos/nmsa/en/nav_date.do
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: transit, transit-oriented, station, major public transit, density, height. Code: NMSA chapter 3 PDF (NMOneSource): transit appears only in municipal transit system powers (operation and finance), no zoning rule. Session laws: 2026 regular session list by title (nothing passed on transit zoning); 2025: HB 554 would have required multifamily as a permitted use within a quarter mile of a major public transit location; it died in the Senate. 2019 to 2024 covered only through the current chapter 3. New Mexico's Rail Runner stations are in the engine's stop data, so the full benchmark counts as new. Trackers: none lists New Mexico."
+
+  parking:
+    record:
+      law: "No statewide parking-reform law found."
+      summary: "The team searched the New Mexico Statutes Annotated 1978 (chapter 3, municipal zoning) and the 2025 and 2026 session laws on 2026-12-12 for a state rule that lowers or removes the parking cities and counties require for new homes, and found none."
+      url: https://nmonesource.com/nmos/nmsa/en/nav_date.do
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "Search terms: parking, off-street parking, parking minimum, parking requirement. Code: NMSA chapter 3 (NMOneSource): the only state limits on off-street parking are for child care homes and licensed child care centers (3-21-1(G)(3) and (H)(3), added by SB 96, 2026); not housing, not counted. Session laws: 2026 SB 131 (apartments in commercial zones, no parking minimums) died; 2025 HB 554 (would have set a one-space-per-unit parking floor near transit) died. Tracker: the Parking Reform Network state legislation story map (revised February 11, 2026) shows New Mexico among the 26 states that introduced parking bills since 2019; no New Mexico parking law was found in the official text."
+
+  fees:
+    record:
+      law: "NMSA 1978, sections 5-8-1 to 5-8-43 (Development Fees Act)"
+      summary: "New Mexico lets cities and counties charge impact fees only under the Development Fees Act, for capital improvements in an adopted plan and at no more than a proportionate share of their cost; it does not cut fees."
+      quote: "The fee shall not exceed the cost to pay for a proportionate share of the cost of system improvements, based upon service units, needed to serve new development."
+      url: https://nmonesource.com/nmos/nmsa/en/4376/1/document.do
+      accessed: "2026-12-12"
+      in_effect: "In force since 1993; no fee reduction enacted."
+    features:
+      - id: fees_level
+        challenge_requirement: "Assume total fees of $50,000 per home for the challenge comparison."
+        observed_position: "State law does not set a fee level; impact fees are set by each city and county under the act and are not measured here."
+        status: unknown
+        sources:
+          - {title: "NMSA 1978, section 5-8-3 (NMOneSource, Chapter 5)", url: "https://nmonesource.com/nmos/nmsa/en/4376/1/document.do", locator: "subsection B", quote: "If it complies with the Development Fees Act, a municipality or county may enact or impose impact fees on land within its respective corporate boundaries.", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_cut
+        challenge_requirement: "Reduce total fees by 50%."
+        observed_position: "No statute cuts fees on new homes. Each fee is capped at a proportionate share of the cost of the improvements new development needs, and a city or county may waive fees for affordable housing."
+        status: differs
+        sources:
+          - {title: "NMSA 1978, section 5-8-7 (NMOneSource, Chapter 5)", url: "https://nmonesource.com/nmos/nmsa/en/4376/1/document.do", locator: "section 5-8-7", quote: "The fee shall not exceed the cost to pay for a proportionate share of the cost of system improvements, based upon service units, needed to serve new development.", accessed: "2026-12-12"}
+          - {title: "NMSA 1978, section 5-8-3 (NMOneSource, Chapter 5)", url: "https://nmonesource.com/nmos/nmsa/en/4376/1/document.do", locator: "subsection D", quote: "A municipality or county may waive impact fee requirements for affordable housing projects.", accessed: "2026-12-12"}
+        limitations:
+          - "Waivers for affordable housing are optional and are not counted."
+      - id: fees_categories
+        challenge_requirement: "Cover planning, environmental review, building, and impact fees."
+        observed_position: "The act governs impact fees for capital improvements only; planning and building permit fees are set locally."
+        status: differs
+        sources:
+          - {title: "NMSA 1978, section 5-8-4 (NMOneSource, Chapter 5)", url: "https://nmonesource.com/nmos/nmsa/en/4376/1/document.do", locator: "subsection A", quote: "An impact fee may be imposed only to pay the following specified costs of constructing capital improvements or facility expansions", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      New Mexico regulates how impact fees are set but has not cut fees on new homes, so none of the
+      50% fee cut is in law and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (6m, G2); zero by the gate rule. The Development Fees Act (Laws 1993, ch. 122; 5-8-3(D) waiver for affordable housing added by Laws 2001, ch. 176) is New Mexico's main fee statute, so a full entry at 0 as for Arizona, Utah and New Hampshire. Source: NMSA chapter 5 PDF from NMOneSource (Compilation Commission), 291 pages, read by pypdf. Session laws: 2026 regular session list by title (impact fee, development fee) and 2025 bill status pages; no fee bill passed."
