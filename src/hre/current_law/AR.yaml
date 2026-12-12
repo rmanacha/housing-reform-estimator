@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle and transit: none found; parking and fees: full readings at 0 (ADU-only rules in Act 313). Checked 2026-12-12; searches in notes.
 
 state: AR
 scenarios:
@@ -132,3 +133,97 @@ scenarios:
         unincorporated: none
       basis: 'ACS 2020-2024: 635,853 detached homes in 500 covered places = 65.1% of 975,991. Cities and towns only;
         Arkansas has no tribal reservations.'
+
+  missing_middle:
+    record:
+      law: "No statewide middle-housing law found."
+      summary: "The team searched the text of every bill and act of the 2019 to 2026 sessions of the Arkansas General Assembly and national trackers of enacted state laws on 2026-12-12 for a state rule that lets lots zoned for one house hold two or more homes, and found none."
+      url: https://www.arkleg.state.ar.us/Bills/Search
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "How searched: the Arkansas Legislature's bill search (www.arkleg.state.ar.us/Bills/Search, exact phrase, every regular, fiscal and extraordinary session 2019 to 2026, run 2026-12-12); control: 'accessory dwelling' returned H.B. 1503 (Act 313) and 2025 H.B. 1775 (ADU tax valuation). The Arkansas Code is published only on LexisNexis's terms-gated site, so the Code itself was not keyword-searched. 'duplex' returned only 2025 S.B. 456 (Home Opportunities Made Easier Act), which died at sine die; 'multifamily' returned acts on community homes (Act 850 of 2025), the Fair Housing Commission (Act 562), third-party plan review (Act 591), energy financing (Act 579), fast-track permits (Act 497 of 2023) and others, none opening single-family lots. Act 313 (2025) allows one ADU per lot and is the ADU entry. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md. Furman lists only H.B. 1503 for Arkansas."
+
+  tod:
+    record:
+      law: "No statewide transit-area density law found."
+      summary: "The team searched the text of every bill and act of the 2019 to 2026 sessions of the Arkansas General Assembly and national trackers of enacted state laws on 2026-12-12 for a state rule that raises allowed height or density near train or bus stations, and found none."
+      url: https://www.arkleg.state.ar.us/Bills/Search
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "How searched: the Arkansas Legislature's bill search (www.arkleg.state.ar.us/Bills/Search, exact phrase, every regular, fiscal and extraordinary session 2019 to 2026, run 2026-12-12); control: 'accessory dwelling' returned H.B. 1503 (Act 313) and 2025 H.B. 1775 (ADU tax valuation). The Arkansas Code is published only on LexisNexis's terms-gated site, so the Code itself was not keyword-searched. 'transit-oriented' returned no bill. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."
+
+  parking:
+    record:
+      law: "No statewide cap or repeal of residential parking minimums. Partial rule: Arkansas Code 14-56-205(c)(1), added by H.B. 1503 (2025, Act 313), no added parking for accessory dwelling units"
+      summary: "Arkansas limits parking requirements only for accessory dwelling units, for which cities and towns may not require added parking; minimums for apartment buildings are set by each city."
+      quote: "Require that a lot or parcel have additional parking to"
+      url: https://arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2F&file=313.pdf&ddBienniumSession=2025%2F2025R
+      accessed: "2026-12-12"
+      in_effect: "Not applicable: no general law. The ADU rule has applied since August 5, 2025; conflicting local rules are invalid from January 1, 2026."
+    features:
+      - id: parking_minimum
+        challenge_requirement: "Reduce or remove parking minimums for new residential development."
+        observed_position: "No statute reduces minimums for apartment buildings of five or more homes, the buildings the parking estimate covers. Cities and towns may not require added parking, or fees in place of parking, for an ADU."
+        status: differs
+        sources:
+          - {title: "Arkansas Act 313 of 2025 (H.B. 1503)", url: "https://arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2F&file=313.pdf&ddBienniumSession=2025%2F2025R", locator: "14-56-205(c)(1), page 2 line 36", quote: "Require that a lot or parcel have additional parking to", accessed: "2026-12-12"}
+          - {title: "Arkansas Act 313 of 2025 (H.B. 1503)", url: "https://arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2F&file=313.pdf&ddBienniumSession=2025%2F2025R", locator: "14-56-205(c)(1), page 3 line 1", quote: "accommodate an accessory dwelling unit or require fees in lieu of additional", accessed: "2026-12-12"}
+        limitations:
+          - "Local parking reforms are not counted."
+      - id: parking_provision
+        challenge_requirement: "State how much parking developers provide without a mandate."
+        observed_position: "Not addressed by state law; the estimate's assumption about the share of parking still built covers this."
+        status: unknown
+        sources:
+          - {title: "Arkansas Act 313 of 2025 (H.B. 1503)", url: "https://arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2F&file=313.pdf&ddBienniumSession=2025%2F2025R", locator: "14-56-205(c)(1), page 2 line 36", quote: "Require that a lot or parcel have additional parking to", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Arkansas bars added parking only for accessory dwelling units. Minimums for apartment
+      buildings, which the parking estimate covers, are untouched, so none of the benchmark is in
+      law and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (G6). Zero by the gate rule (ADU-only, the Arizona pattern). Furman (T3) lists H.B. 1503 under parking; neither Parking Reform Network map lists Arkansas. Arkansas Legislature bill-text search (all bills and acts of the 2019 to 2026 sessions, exact phrases, run 2026-12-12): 'off-street parking' found only 2019 S.B. 362 (Act 383, technical corrections to Title 14); 'parking spaces' found no zoning bill; 'parking requirement' found none. The act PDF prints a line number at the end of each line, so every quote is kept within one printed line, as in the ADU entry. arkleg.state.ar.us (without www) refused TLS connections from scripts on 2026-12-12; the same PDF was fetched from www.arkleg.state.ar.us and cached under this URL's file name (see notes file)."
+
+  fees:
+    record:
+      law: "No general fee cut. Partial rule: Arkansas Code 14-56-205(c)(5) and (e), added by H.B. 1503 (2025, Act 313), which caps impact fees and application fees for accessory dwelling units at $250 each"
+      summary: "Arkansas caps the impact fee and the application fee a city or town may charge for an accessory dwelling unit at $250 each; it does not cut the fees charged on other new homes."
+      quote: "Assess development impact fees on the construction of an"
+      url: https://arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2F&file=313.pdf&ddBienniumSession=2025%2F2025R
+      accessed: "2026-12-12"
+      in_effect: "Not applicable: no general fee cut. The ADU fee caps have applied since August 5, 2025; conflicting local rules are invalid from January 1, 2026."
+    features:
+      - id: fees_level
+        challenge_requirement: "Assume total fees of $50,000 per home for the challenge comparison."
+        observed_position: "State law does not set a fee level; fees are set by each city and county and are not measured here."
+        status: unknown
+        sources:
+          - {title: "Arkansas Act 313 of 2025 (H.B. 1503)", url: "https://arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2F&file=313.pdf&ddBienniumSession=2025%2F2025R", locator: "14-56-205(e)(2), page 4 line 5", quote: "municipality from requiring its usual building fees in addition to the", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_cut
+        challenge_requirement: "Reduce total fees by 50%."
+        observed_position: "No statute cuts the fees charged on new homes generally. Cities and towns may charge no more than $250 in impact fees and $250 as an application fee for an ADU."
+        status: differs
+        sources:
+          - {title: "Arkansas Act 313 of 2025 (H.B. 1503)", url: "https://arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2F&file=313.pdf&ddBienniumSession=2025%2F2025R", locator: "14-56-205(c)(5), page 3 line 11", quote: "accessory dwelling unit in excess of two hundred fifty dollars ($250);", accessed: "2026-12-12"}
+          - {title: "Arkansas Act 313 of 2025 (H.B. 1503)", url: "https://arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2F&file=313.pdf&ddBienniumSession=2025%2F2025R", locator: "14-56-205(e)(1)(B), page 4 line 2", quote: "The application fee shall not exceed two hundred fifty", accessed: "2026-12-12"}
+        limitations:
+          - "The caps apply only to accessory dwelling units in cities and towns."
+      - id: fees_categories
+        challenge_requirement: "Cover planning, environmental review, building, and impact fees."
+        observed_position: "The ADU caps reach impact fees and the application fee; cities may still charge their usual building fees."
+        status: differs
+        sources:
+          - {title: "Arkansas Act 313 of 2025 (H.B. 1503)", url: "https://arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2F&file=313.pdf&ddBienniumSession=2025%2F2025R", locator: "14-56-205(e)(2), page 4 line 5", quote: "municipality from requiring its usual building fees in addition to the", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Arkansas caps fees only for accessory dwelling units. The fees charged on other new homes are
+      not cut, so none of the 50% fee cut is in law and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (G6). Zero by the gate rule: the caps reach only ADUs (the brief's rule for ADU-only waivers). Arkansas's general impact fee statute is Arkansas Code 14-56-103 (cities only, 2003, per Mullen, Duncan Associates, State Impact Fee Enabling Acts, 2025); it governs how city impact fees are set and cuts none. It is not quoted: the Arkansas Code is published only on LexisNexis's public access site, which requires accepting its terms, and no act amending 14-56-103 was found. Arkansas Legislature bill-text search (2019 to 2026 sessions, run 2026-12-12): 'impact fees' found only H.B. 1503 (Act 313); 'impact fee' found none (the search matches whole words). Furman (T3) lists H.B. 1503 under impact fees."

@@ -2,6 +2,7 @@
 # Checked through the 2026 session on 2026-11-03; what was searched and any bill that passed but only
 # enables or studies is in notes. Strength 0 by the rule (docs/methods/current_law.md); quotes checked by
 # hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle: full reading at 0 (2026 religious-land law); transit, parking and fees: none found. Checked 2026-12-12; searches in notes.
 
 state: KY
 scenarios:
@@ -84,3 +85,84 @@ scenarios:
       so it did not become law; it mentions ''accessory dwelling unit'' only in its short-term-rental provisions.
       No 2025-2026 bill passed that enables or studies ADUs. I did not run a keyword search of the Kentucky Revised
       Statutes.'
+
+  missing_middle:
+    record:
+      law: "No statewide middle-housing law found. Nearest statute: a new section of KRS Chapter 100 (affordable housing developed by religious institutions), created by H.B. 333 (2026 Acts chapter 37)"
+      summary: "Kentucky law does not let lots zoned for one house hold two or more homes. A 2026 law makes housing of up to 24 units, all affordable and built by a religious institution on land it owned before 2026, a permitted use in commercial zones, on residential parcels next to a state primary road and a commercial zone, and in former schools."
+      quote: "Affordable housing developed by a religious developer shall be considered a permitted use and shall not be subject to permitting, review, or other regulation under this chapter, except for ministerial review by a planning unit"
+      url: https://apps.legislature.ky.gov/law/acts/26RS/documents/0037.pdf
+      accessed: "2026-12-12"
+      in_effect: "Not applicable: no middle-housing law. The religious-land rule was signed April 7, 2026 and took effect with the 2026 general acts in July 2026."
+    features:
+      - id: mm_parcels
+        challenge_requirement: "Apply the reform to parcels currently limited to single-family use."
+        observed_position: "No statute opens lots zoned for single-family homes to more homes. The 2026 law reaches residential land only on parcels a religious institution owned before January 1, 2026 that lie next to a state primary road and a commercial, business or industrial zone, and only for buildings that are entirely affordable to households at or below 80% of area median income for 15 years."
+        status: differs
+        sources:
+          - {title: "Kentucky Acts 2026, chapter 37 (H.B. 333)", url: "https://apps.legislature.ky.gov/law/acts/26RS/documents/0037.pdf", locator: "section 1(2)(d)2", quote: "Is on a parcel in a residential zone that is adjacent to a road classified as part of the state primary road system", accessed: "2026-12-12"}
+          - {title: "Kentucky Acts 2026, chapter 37 (H.B. 333)", url: "https://apps.legislature.ky.gov/law/acts/26RS/documents/0037.pdf", locator: "section 1(2)(c)", quote: "The development exclusively contains affordable housing", accessed: "2026-12-12"}
+        limitations:
+          - "Local ordinances that allow duplexes or more on single-family lots are not counted."
+      - id: mm_units
+        challenge_requirement: "Allow two to six homes on each affected parcel."
+        observed_position: "Up to 24 affordable units are allowed on qualifying church-owned parcels; no statute requires two or more homes on single-family lots."
+        status: differs
+        sources:
+          - {title: "Kentucky Acts 2026, chapter 37 (H.B. 333)", url: "https://apps.legislature.ky.gov/law/acts/26RS/documents/0037.pdf", locator: "section 1(2)(e)", quote: "The development contains twenty-four (24) or fewer units", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_height
+        challenge_requirement: "Allow buildings of up to three stories."
+        observed_position: "No statute sets a height for homes on single-family lots."
+        status: differs
+        sources:
+          - {title: "Kentucky Acts 2026, chapter 37 (H.B. 333)", url: "https://apps.legislature.ky.gov/law/acts/26RS/documents/0037.pdf", locator: "section 1(2)", quote: "Affordable housing developed by a religious developer shall be considered a permitted use", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_envelope
+        challenge_requirement: "The model may assume setbacks and lot coverage do not prevent two to six homes."
+        observed_position: "No statute limits setbacks or lot coverage for homes on single-family lots. Qualifying religious-land housing is exempt from local zoning review other than a ministerial check."
+        status: differs
+        sources:
+          - {title: "Kentucky Acts 2026, chapter 37 (H.B. 333)", url: "https://apps.legislature.ky.gov/law/acts/26RS/documents/0037.pdf", locator: "section 1(2)", quote: "shall not be subject to permitting, review, or other regulation under this chapter", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Kentucky has no statewide law that lets lots zoned for one house hold two or more homes, so
+      none of the benchmark is in law and all of it would be newly affected. A 2026 law allows
+      affordable housing on some church-owned parcels; it does not open single-family lots generally
+      and is not counted.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (G6). Zero by the gate rule. Call to check: H.B. 333 does override residential zoning on church-owned parcels next to state primary roads and commercial zones, but only for 100% affordable buildings (80% of area median income, 15 years) on land owned before 2026; read as differs for the same reason as Florida's church-land rule (affordable set-aside, very few parcels). Read the other way, coverage would round to 0.00 and no key can express it. The codified section number was not read on the KRS site (a news report gives KRS 100.322); the effective date is the general date for 2026 acts without an emergency clause (90 days after the April 15, 2026 adjournment), per news reports, not printed in the act. Bills that died: 2025 H.B. 578 (duplexes) and H.B. 577 (multi-unit), 2026 H.B. 204 (duplexes by right), H.B. 205 (multi-unit in commercial zones), H.B. 617 (lot sizes), 2025 H.B. 18 (passed House, died in Senate committee), 2026 S.B. 9 (conference report not adopted). Search: the General Assembly's subject indexes (apps.legislature.ky.gov/record/{19RS..26RS}/4600, 5100, 6480.html: Housing, Land Use, Planning and Zoning) and bill status pages; AEI 2026 update; Governing (2026)."
+
+  tod:
+    record:
+      law: "No statewide transit-area density law found."
+      summary: "The team searched the General Assembly's subject indexes of bills for the 2019 to 2026 sessions and national trackers of enacted state laws on 2026-12-12 for a state rule that raises allowed height or density near train or bus stations, and found none."
+      url: https://apps.legislature.ky.gov/law/statutes/
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "How searched: the Kentucky General Assembly's subject indexes for the 2019 to 2026 regular sessions (apps.legislature.ky.gov/record/{19RS..26RS}/4600.html, 5100.html, 6480.html: Housing, Land Use, Planning and Zoning), entries matched against parking, impact fee, development fee, transit, duplex, middle housing, multi-unit, single-family, then each bill's status page. The Kentucky Revised Statutes were not keyword-searched. No index entry on transit-area density in any session. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md. No tracker lists Kentucky."
+
+  parking:
+    record:
+      law: "No statewide parking-reform law found."
+      summary: "The team searched the General Assembly's subject indexes of bills for the 2019 to 2026 sessions and national trackers of enacted state laws on 2026-12-12 for a state rule that lowers or removes the parking cities and counties require for new homes, and found none."
+      url: https://apps.legislature.ky.gov/law/statutes/
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "How searched: the Kentucky General Assembly's subject indexes for the 2019 to 2026 regular sessions (apps.legislature.ky.gov/record/{19RS..26RS}/4600.html, 5100.html, 6480.html: Housing, Land Use, Planning and Zoning), entries matched against parking, impact fee, development fee, transit, duplex, middle housing, multi-unit, single-family, then each bill's status page. The Kentucky Revised Statutes were not keyword-searched. Index entries: 2026 'Planning unit, parking, regulations, prohibition' is the House committee substitute to S.B. 9, which did not pass (conference report filed on the last day, 2026-04-15, not adopted); 2026 'Multi-family dwellings, commercial property and parking allowances' is a floor amendment to H.B. 603, which became an appropriations bill and did not pass. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."
+
+  fees:
+    record:
+      law: "No statewide fee-reduction law found."
+      summary: "The team searched the General Assembly's subject indexes of bills for the 2019 to 2026 sessions and national trackers of enacted state laws on 2026-12-12 for a state rule that cuts the fees charged on new homes, and found none."
+      url: https://apps.legislature.ky.gov/law/statutes/
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "How searched: the Kentucky General Assembly's subject indexes for the 2019 to 2026 regular sessions (apps.legislature.ky.gov/record/{19RS..26RS}/4600.html, 5100.html, 6480.html: Housing, Land Use, Planning and Zoning), entries matched against parking, impact fee, development fee, transit, duplex, middle housing, multi-unit, single-family, then each bill's status page. The Kentucky Revised Statutes were not keyword-searched. No index entry on impact or development fees 2019 to 2026. Kentucky has no impact fee enabling act (Mullen, Duncan Associates, 2025). Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."

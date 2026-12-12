@@ -2,6 +2,7 @@
 # Checked through the 2026 session on 2026-11-03; what was searched and any bill that passed but only
 # enables or studies is in notes. Strength 0 by the rule (docs/methods/current_law.md); quotes checked by
 # hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: no statewide law found, checked 2026-12-12; searches in notes.
 
 state: MO
 scenarios:
@@ -92,3 +93,47 @@ scenarios:
       script a search of Missouri Senate bills; web search found no Senate ADU bill (St. Louis city''s Board Bill
       60 of 2025 is a local ordinance). Enacted in 2022 and unrelated to ADUs: home-based work limits on zoning
       (RSMo 64.008, 65.710, 89.500). No 2025-2026 bill passed that enables or studies ADUs.'
+
+  missing_middle:
+    record:
+      law: "No statewide middle-housing law found."
+      summary: "The team searched the Revised Statutes of Missouri and the Missouri House's bill lists for the 2019 to 2026 sessions on 2026-12-12 for a state rule that lets lots zoned for one house hold two or more homes, and found none."
+      url: https://revisor.mo.gov/main/Home.aspx
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "How searched: the revisor's full-text search of the Revised Statutes of Missouri (revisor.mo.gov home page form, run 2026-12-12) and the House bill lists with summaries for the 2019 to 2026 regular sessions (house.mo.gov/BillList.aspx?year=YYYY&code=R), matched against parking, impact fee, development fee, transit, duplex, middle housing, zoning, multifamily, accessory; Senate bills were not scripted. AEI 2026 update and news for 2026. 'duplex' returned 89.090 (only a 1957 case note on a duplex variance), 99.132, 319.203, 407.020 and 436.350, none on zoning for more homes. House bills on zoning were procedural (2019 city zoning and planning, 2021 planning commission pay, 2022 county board appeals, 2025 and 2026 zoning changes in certain home rule cities); 2026 H.B. 2991 (housing by right in commercial zones in counties over 700,000) died. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md. No tracker lists Missouri."
+
+  tod:
+    record:
+      law: "No statewide transit-area density law found."
+      summary: "The team searched the Revised Statutes of Missouri and the Missouri House's bill lists for the 2019 to 2026 sessions on 2026-12-12 for a state rule that raises allowed height or density near train or bus stations, and found none."
+      url: https://revisor.mo.gov/main/Home.aspx
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "How searched: the revisor's full-text search of the Revised Statutes of Missouri (revisor.mo.gov home page form, run 2026-12-12) and the House bill lists with summaries for the 2019 to 2026 regular sessions (house.mo.gov/BillList.aspx?year=YYYY&code=R), matched against parking, impact fee, development fee, transit, duplex, middle housing, zoning, multifamily, accessory; Senate bills were not scripted. AEI 2026 update and news for 2026. 'transit-oriented' returned no matches. Considered and not counted: RSMo 89.010 and 89.400 settle conflicts between a city's transect-based zoning and another body's street rules; they raise no density near transit. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."
+
+  parking:
+    record:
+      law: "No statewide parking-reform law found."
+      summary: "The team searched the Revised Statutes of Missouri and the Missouri House's bill lists for the 2019 to 2026 sessions on 2026-12-12 for a state rule that lowers or removes the parking cities and counties require for new homes, and found none."
+      url: https://revisor.mo.gov/main/Home.aspx
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "How searched: the revisor's full-text search of the Revised Statutes of Missouri (revisor.mo.gov home page form, run 2026-12-12) and the House bill lists with summaries for the 2019 to 2026 regular sessions (house.mo.gov/BillList.aspx?year=YYYY&code=R), matched against parking, impact fee, development fee, transit, duplex, middle housing, zoning, multifamily, accessory; Senate bills were not scripted. AEI 2026 update and news for 2026. 'parking' with 'zoning' returned 67.788, 89.010, 89.060 (a 1962 case note), 89.400, 99.430, 100.400 and 226.540; 'parking' with 'dwelling' returned 71.990 and 99.430; none limits required parking for homes. House bills on parking were about capitol garages, disabled parking and fees for street parking. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md. Neither Parking Reform Network map lists Missouri."
+
+  fees:
+    record:
+      law: "No statewide fee-reduction law found."
+      summary: "The team searched the Revised Statutes of Missouri and the Missouri House's bill lists for the 2019 to 2026 sessions on 2026-12-12 for a state rule that cuts the fees charged on new homes, and found none."
+      url: https://revisor.mo.gov/main/Home.aspx
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "How searched: the revisor's full-text search of the Revised Statutes of Missouri (revisor.mo.gov home page form, run 2026-12-12) and the House bill lists with summaries for the 2019 to 2026 regular sessions (house.mo.gov/BillList.aspx?year=YYYY&code=R), matched against parking, impact fee, development fee, transit, duplex, middle housing, zoning, multifamily, accessory; Senate bills were not scripted. AEI 2026 update and news for 2026. 'impact fee' returned no matches. Missouri has no impact fee enabling act (Mullen, Duncan Associates, 2025). Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."

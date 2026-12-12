@@ -206,11 +206,11 @@ def test_stored_coverage_shares_reproduce_from_the_cache():
     assert rows and all(r["ok"] for r in rows), [(r["state"], r["scenario"], r["computed"]) for r in rows if not r["ok"]]
 
 
-def test_every_state_and_dc_has_an_adu_entry():
+def test_every_state_and_dc_files_all_five_reforms():
     from hre.data.states import STATES
 
     codes = {s.usps for s in STATES.values() if not s.synthetic and s.usps != "PR"}   # the 50 states and DC
     assert len(codes) == 51
-    for code in codes:
-        r = current_strength(code, "adu")
-        assert r["source"] == "register", f"{code}: no ADU entry"
+    missing = sorted(f"{code} {sc}" for code in codes for sc in SCENARIOS
+                     if current_strength(code, sc)["source"] != "register")
+    assert not missing, f"{len(missing)} pairs fall back to 'Not checked': {missing[:8]}"

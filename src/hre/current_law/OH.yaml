@@ -2,6 +2,7 @@
 # Checked through the 2026 session on 2026-11-03; what was searched and any bill that passed but only
 # enables or studies is in notes. Strength 0 by the rule (docs/methods/current_law.md); quotes checked by
 # hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: no statewide law found, checked 2026-12-12; searches in notes.
 
 state: OH
 scenarios:
@@ -95,3 +96,47 @@ scenarios:
       assistance may fund ADUs; passed House; funding rule only); 135th GA (2023-24) S.B. 246 (introduced) and H.B.
       499 (re-referred), neither enacted. The 136th General Assembly runs to the end of 2026, so lame-duck action
       is possible.'
+
+  missing_middle:
+    record:
+      law: "No statewide middle-housing law found."
+      summary: "The team searched the Ohio Revised Code and national trackers of enacted state laws for the 2019 to 2026 sessions on 2026-12-12 for a state rule that lets lots zoned for one house hold two or more homes, and found none."
+      url: https://codes.ohio.gov/ohio-revised-code
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "How searched: the Revised Code keyword search on codes.ohio.gov ('off-street parking', 'parking requirements', 'impact fee', 'transit-oriented', 'duplex'; best-match results read), the ADU entry's legislature.ohio.gov phrase searches for the 135th and 136th General Assemblies, the AEI 2026 update and news. The 136th General Assembly sits through December 2026, so lame-duck action after this check is possible. Considered and not counted: R.C. 122.636 (workforce housing project grants, effective 2025-11-25, latest amendment H.B. 434 of the 136th General Assembly) lets the Department of Development give grants to counties, townships and cities within 20 miles of a major economic development project that adopt optional 'pro-housing development policies', among them higher density and smaller lots, cutting impact, inspection and plan review fees, and no or minimal parking requirements; it requires nothing, so it is a grant menu (the Utah station-area pattern). The 6m session may prefer full entries at 0 for parking and fees citing it. Pending, not enacted: H.B. 313 (Housing Accelerator Fund menu incl. four-plus units, 2025), H.B. 361 (shot clocks, 4,800 square foot lot cap for plats), S.B. 428 (2026 hearings). The State Model Zoning Plan rule (Ohio Adm. Code 122:5-4-05, 2026) scores density for those grants and binds no local code. 'duplex' returned no Revised Code section on zoning. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md. No tracker lists Ohio."
+
+  tod:
+    record:
+      law: "No statewide transit-area density law found."
+      summary: "The team searched the Ohio Revised Code and national trackers of enacted state laws for the 2019 to 2026 sessions on 2026-12-12 for a state rule that raises allowed height or density near train or bus stations, and found none."
+      url: https://codes.ohio.gov/ohio-revised-code
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "How searched: the Revised Code keyword search on codes.ohio.gov ('off-street parking', 'parking requirements', 'impact fee', 'transit-oriented', 'duplex'; best-match results read), the ADU entry's legislature.ohio.gov phrase searches for the 135th and 136th General Assemblies, the AEI 2026 update and news. The 136th General Assembly sits through December 2026, so lame-duck action after this check is possible. 'transit-oriented' returned only R.C. 306.354 (regional transit authority activities) and unrelated sections. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."
+
+  parking:
+    record:
+      law: "No statewide parking-reform law found."
+      summary: "The team searched the Ohio Revised Code and national trackers of enacted state laws for the 2019 to 2026 sessions on 2026-12-12 for a state rule that lowers or removes the parking cities and counties require for new homes, and found none."
+      url: https://codes.ohio.gov/ohio-revised-code
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "How searched: the Revised Code keyword search on codes.ohio.gov ('off-street parking', 'parking requirements', 'impact fee', 'transit-oriented', 'duplex'; best-match results read), the ADU entry's legislature.ohio.gov phrase searches for the 135th and 136th General Assemblies, the AEI 2026 update and news. The 136th General Assembly sits through December 2026, so lame-duck action after this check is possible. Considered and not counted: R.C. 122.636 (workforce housing project grants, effective 2025-11-25, latest amendment H.B. 434 of the 136th General Assembly) lets the Department of Development give grants to counties, townships and cities within 20 miles of a major economic development project that adopt optional 'pro-housing development policies', among them higher density and smaller lots, cutting impact, inspection and plan review fees, and no or minimal parking requirements; it requires nothing, so it is a grant menu (the Utah station-area pattern). The 6m session may prefer full entries at 0 for parking and fees citing it. 'off-street parking' returned municipal and township parking-facility sections (R.C. 717.05, 504.24 and others); 'parking requirements' returned vehicle and zoning-limit sections, none limiting required parking for homes. H.B. 238 (2025, specified parking requirements) was introduced only. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."
+
+  fees:
+    record:
+      law: "No statewide fee-reduction law found."
+      summary: "The team searched the Ohio Revised Code and national trackers of enacted state laws for the 2019 to 2026 sessions on 2026-12-12 for a state rule that cuts the fees charged on new homes, and found none."
+      url: https://codes.ohio.gov/ohio-revised-code
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "How searched: the Revised Code keyword search on codes.ohio.gov ('off-street parking', 'parking requirements', 'impact fee', 'transit-oriented', 'duplex'; best-match results read), the ADU entry's legislature.ohio.gov phrase searches for the 135th and 136th General Assemblies, the AEI 2026 update and news. The 136th General Assembly sits through December 2026, so lame-duck action after this check is possible. Considered and not counted: R.C. 122.636 (workforce housing project grants, effective 2025-11-25, latest amendment H.B. 434 of the 136th General Assembly) lets the Department of Development give grants to counties, townships and cities within 20 miles of a major economic development project that adopt optional 'pro-housing development policies', among them higher density and smaller lots, cutting impact, inspection and plan review fees, and no or minimal parking requirements; it requires nothing, so it is a grant menu (the Utah station-area pattern). The 6m session may prefer full entries at 0 for parking and fees citing it. 'impact fee' returned no section on development impact fees; Ohio has no impact fee enabling act (Mullen, Duncan Associates, 2025). Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."

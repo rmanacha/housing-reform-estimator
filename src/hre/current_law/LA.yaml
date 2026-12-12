@@ -2,6 +2,7 @@
 # Checked through the 2026 session on 2026-11-03; what was searched and any bill that passed but only
 # enables or studies is in notes. Strength 0 by the rule (docs/methods/current_law.md); quotes checked by
 # hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: no statewide law found, checked 2026-12-12; searches in notes.
 
 state: LA
 scenarios:
@@ -92,3 +93,47 @@ scenarios:
       bills in each session (control). The only Louisiana ADU bill found by web search is 2022 HB 737 (contractor
       licensing definition), outside 2023-2026. No 2025-2026 bill passed that enables or studies ADUs. Parish zoning
       power (a parish's own authority) was not separately quoted; R.S. 33:4721 covers municipalities.
+
+  missing_middle:
+    record:
+      law: "No statewide middle-housing law found."
+      summary: "The team searched the Louisiana Revised Statutes and national trackers of enacted state laws for the 2019 to 2026 sessions on 2026-12-12 for a state rule that lets lots zoned for one house hold two or more homes, and found none."
+      url: https://www.legis.la.gov/legis/LawSearch.aspx
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "How searched: the Legislature's Louisiana Laws search of the Revised Statutes (legis.la.gov, used through its form in a browser; the statutes there are updated through the 2025 First Extraordinary Session, so 2026 acts come from the bill pages, the AEI 2026 update and news). 2026 acts checked: Act 359 (S.B. 172, plat approval by planning commissions), S.B. 334 (enforcement of local codes), S.B. 398 (manufactured housing code); none is one of these reforms. H.B. 1255 (2026, zoning statute of limitations) did not pass. The ADU entry's 2023 to 2026 bill-text searches found no ADU bill; no duplex or middle-housing act was found in news or trackers. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md. No tracker lists Louisiana."
+
+  tod:
+    record:
+      law: "No statewide transit-area density law found."
+      summary: "The team searched the Louisiana Revised Statutes and national trackers of enacted state laws for the 2019 to 2026 sessions on 2026-12-12 for a state rule that raises allowed height or density near train or bus stations, and found none."
+      url: https://www.legis.la.gov/legis/LawSearch.aspx
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "How searched: the Legislature's Louisiana Laws search of the Revised Statutes (legis.la.gov, used through its form in a browser; the statutes there are updated through the 2025 First Extraordinary Session, so 2026 acts come from the bill pages, the AEI 2026 update and news). 2026 acts checked: Act 359 (S.B. 172, plat approval by planning commissions), S.B. 334 (enforcement of local codes), S.B. 398 (manufactured housing code); none is one of these reforms. H.B. 1255 (2026, zoning statute of limitations) did not pass. Search terms: transit-oriented, transit station, density. None found. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."
+
+  parking:
+    record:
+      law: "No statewide parking-reform law found."
+      summary: "The team searched the Louisiana Revised Statutes and national trackers of enacted state laws for the 2019 to 2026 sessions on 2026-12-12 for a state rule that lowers or removes the parking cities and counties require for new homes, and found none."
+      url: https://www.legis.la.gov/legis/LawSearch.aspx
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "How searched: the Legislature's Louisiana Laws search of the Revised Statutes (legis.la.gov, used through its form in a browser; the statutes there are updated through the 2025 First Extraordinary Session, so 2026 acts come from the bill pages, the AEI 2026 update and news). 2026 acts checked: Act 359 (S.B. 172, plat approval by planning commissions), S.B. 334 (enforcement of local codes), S.B. 398 (manufactured housing code); none is one of these reforms. H.B. 1255 (2026, zoning statute of limitations) did not pass. 'off-street parking' returned 347 sections ranked by relevance (the search matches words separately); the top results were off-road vehicle, alcohol delivery and pay sections, none limiting local parking requirements. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."
+
+  fees:
+    record:
+      law: "No statewide fee-reduction law found."
+      summary: "The team searched the Louisiana Revised Statutes and national trackers of enacted state laws for the 2019 to 2026 sessions on 2026-12-12 for a state rule that cuts the fees charged on new homes, and found none."
+      url: https://www.legis.la.gov/legis/LawSearch.aspx
+      accessed: "2026-12-12"
+    current_strength: 0.0
+    strength_rationale: "No statewide law was found, so the whole reform counts as new."
+    human_review: {status: team_only, by: null, date: null}
+    notes: "How searched: the Legislature's Louisiana Laws search of the Revised Statutes (legis.la.gov, used through its form in a browser; the statutes there are updated through the 2025 First Extraordinary Session, so 2026 acts come from the bill pages, the AEI 2026 update and news). 2026 acts checked: Act 359 (S.B. 172, plat approval by planning commissions), S.B. 334 (enforcement of local codes), S.B. 398 (manufactured housing code); none is one of these reforms. H.B. 1255 (2026, zoning statute of limitations) did not pass. Considered and not counted: R.S. 33:3091, the only section returned for the phrase 'impact fee', authorizes the village of Folsom alone to impose impact fees after a local election; it is local and cuts no fees. Louisiana has no impact fee enabling act (Mullen, Duncan Associates, 2025). Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."

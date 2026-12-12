@@ -2,6 +2,7 @@
 # Entry seeded from the v2.0 record (ported_from: v2.0) and re-checked against the official text on 2026-11-03; changes from the
 # prior record and open doubts are in notes. Strength rule and coverage: docs/methods/current_law.md
 # quotes checked by hre validate --law-quotes (docs/evidence/current_law_quotes.md).
+# Missing middle, transit, parking and fees: full readings at 0 (Live Local Act, Impact Fee Act), checked 2026-12-12 against the official text.
 
 state: FL
 scenarios:
@@ -88,3 +89,174 @@ scenarios:
       statute page. Bill searches (flsenate.gov, phrase ''accessory dwelling'', current versions) for 2023 to 2026
       listed in the header comment; S.B. 48 (2026) page: https://www.flsenate.gov/Session/Bill/2026/48 ; H.B. 1389
       enrolled text checked for ''accessory dwelling'': none.'
+
+  missing_middle:
+    record:
+      law: "No statewide middle-housing law found. Nearest statute: Florida Statutes 166.04151(7) (cities) and 125.01055(7) (counties), the Live Local Act, enacted by S.B. 102 (2023, chapter 2023-17) and last amended by H.B. 1389 (2026, chapter 2026-179)"
+      summary: "Florida law does not let lots zoned for one house hold two or more homes. The Live Local Act requires cities and counties to allow apartment buildings with at least 40% affordable units on commercial, industrial and mixed-use land, on government land, and since July 1, 2026 on church-owned parcels of more than 3 acres whatever their zoning."
+      quote: "which has contained a house of public worship for at least 10 years before the proposed development, regardless of the underlying zoning"
+      url: https://www.flsenate.gov/Laws/Statutes/2026/166.04151
+      accessed: "2026-12-12"
+      in_effect: "Not applicable: no middle-housing law. The Live Local rules have applied since July 1, 2023, the church-land rule since July 1, 2026, and they expire October 1, 2033."
+    features:
+      - id: mm_parcels
+        challenge_requirement: "Apply the reform to parcels currently limited to single-family use."
+        observed_position: "No statute opens lots zoned for single-family homes to more homes. The Live Local Act reaches commercial, industrial and mixed-use land and government land, and reaches residential zones only on church-owned parcels of more than 3 acres, and only for rental buildings with at least 40% of their units affordable for 30 years."
+        status: differs
+        sources:
+          - {title: "Florida Statutes 166.04151 (2026)", url: "https://www.flsenate.gov/Laws/Statutes/2026/166.04151", locator: "subsection (7)(a)1", quote: "if at least 40 percent of the residential units in a proposed multifamily development are rental units that, for a period of at least 30 years, are affordable as defined in s. 420.0004", accessed: "2026-12-12"}
+          - {title: "Florida Statutes 125.01055 (2026)", url: "https://www.flsenate.gov/Laws/Statutes/2026/125.01055", locator: "subsection (7)(a)1", quote: "A county must authorize multifamily and mixed-use residential as allowable uses in any area zoned for commercial, industrial, or mixed use", accessed: "2026-12-12"}
+        limitations:
+          - "Local ordinances that allow duplexes or more on single-family lots are not counted."
+          - "The church-land rule reaches few lots and only buildings with a 40% affordable set-aside, so it is not counted as opening single-family lots."
+      - id: mm_units
+        challenge_requirement: "Allow two to six homes on each affected parcel."
+        observed_position: "No statute requires two or more homes on lots zoned for single-family homes."
+        status: differs
+        sources:
+          - {title: "Florida Statutes 166.04151 (2026)", url: "https://www.flsenate.gov/Laws/Statutes/2026/166.04151", locator: "subsection (7)(a)1", quote: "A municipality must authorize multifamily and mixed-use residential as allowable uses in any area zoned for commercial, industrial, or mixed use", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_height
+        challenge_requirement: "Allow buildings of up to three stories."
+        observed_position: "For qualifying Live Local developments, height may not be held below the tallest allowed within a mile or three stories, whichever is higher. No height rule applies to homes on single-family lots."
+        status: differs
+        sources:
+          - {title: "Florida Statutes 166.04151 (2026)", url: "https://www.flsenate.gov/Laws/Statutes/2026/166.04151", locator: "subsection (7)(d)1", quote: "height for a commercial or residential building located in its jurisdiction within 1 mile of the proposed development or three stories, whichever is higher", accessed: "2026-12-12"}
+        limitations: []
+      - id: mm_envelope
+        challenge_requirement: "The model may assume setbacks and lot coverage do not prevent two to six homes."
+        observed_position: "No statute limits setbacks or lot coverage for homes on single-family lots."
+        status: differs
+        sources:
+          - {title: "Florida Statutes 166.04151 (2026)", url: "https://www.flsenate.gov/Laws/Statutes/2026/166.04151", locator: "subsection (7)(a)1", quote: "regardless of the underlying zoning", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Florida has no statewide law that lets lots zoned for one house hold two or more homes, so
+      none of the benchmark is in law and all of it would be newly affected. The Live Local Act
+      allows apartment buildings with 40% affordable units on commercial and industrial land and
+      on large church-owned parcels; it does not open single-family lots generally and is not counted.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (G6). Zero by the gate rule. Call to check: the church-land clause (added by H.B. 1389, ch. 2026-179, effective 2026-07-01) does override single-family zoning on church parcels over 3 acres with a house of worship for 10 years, for 40% affordable rental buildings; read as differs because it is an affordable set-aside rule on a handful of parcels (the fee rule treats affordable-only relief as differs). Read the other way it would be mm_parcels and mm_height supported with limits and a coverage of church parcels over 3 acres, which no key can express and which would round to 0.00, so the strength stays 0. Furman lists 2019 H.B. 447 under middle housing: it is a building-permit law (expired permits, permit search fees) and does not touch zoning. 2026 bills that died: S.B. 948 / H.B. 1143 (starter homes, lot sizes), S.B. 354 / H.B. 299 (large-parcel conservation with missing middle). 2026 H.B. 399 (ch. 2026-7) makes off-site built single-family homes permitted wherever site-built ones are; one home per lot, not counted. Search: flsenate.gov statute pages 166.04151, 125.01055 (2026 editions), bill pages for 2023 S.B. 102, 2024 S.B. 328, 2025 S.B. 1730, 2026 H.B. 1389, S.B. 962, H.B. 399; trackers T1 to T3 and the AEI 2026 update."
+
+  tod:
+    record:
+      law: "No statewide transit-area density law found. Nearest statute: Florida Statutes 166.04151(7) and 125.01055(7) (Live Local Act), which raise density and height for qualifying affordable developments wherever they lie and cut their parking near transit"
+      summary: "Florida does not raise allowed housing density near transit stations. The Live Local Act raises density and height for apartment buildings with at least 40% affordable units on commercial, industrial and mixed-use land anywhere, and cuts their parking near transit stops."
+      quote: "A municipality may not restrict the density of a proposed development authorized under this subsection below the highest currently allowed, or allowed on July 1, 2023, density on any land in the municipality where residential development is allowed"
+      url: https://www.flsenate.gov/Laws/Statutes/2026/166.04151
+      accessed: "2026-12-12"
+      in_effect: "Not applicable: no transit-area density law. The Live Local density rules have applied since July 1, 2023, the transit parking rules since May 16, 2024 (revised July 1, 2025), and they expire October 1, 2033."
+    features:
+      - id: tod_density
+        challenge_requirement: "Increase permitted building height, floor area ratio, or both near major transit stops."
+        observed_position: "No statute raises allowed height or density near transit. For qualifying Live Local developments, density may not be held below the highest allowed anywhere in the city or county, floor area below 150% of the highest, and height below the tallest building within a mile or three stories, wherever the land lies."
+        status: differs
+        sources:
+          - {title: "Florida Statutes 166.04151 (2026)", url: "https://www.flsenate.gov/Laws/Statutes/2026/166.04151", locator: "subsection (7)(b)", quote: "A municipality may not restrict the density of a proposed development authorized under this subsection below the highest currently allowed, or allowed on July 1, 2023, density on any land in the municipality where residential development is allowed", accessed: "2026-12-12"}
+          - {title: "Florida Statutes 125.01055 (2026)", url: "https://www.flsenate.gov/Laws/Statutes/2026/125.01055", locator: "subsection (7)(d)1", quote: "A county may not restrict the height of a proposed development authorized under this subsection below the highest currently allowed, or allowed on July 1, 2023, height for a commercial or residential building located in its jurisdiction within 1 mile of the proposed development or three stories, whichever is higher.", accessed: "2026-12-12"}
+        limitations:
+          - "The Live Local density and height rules apply only to rental developments with at least 40% of units affordable for 30 years, and are not tied to transit."
+          - "Local transit-oriented zoning is not counted."
+      - id: tod_geography
+        challenge_requirement: "Define major transit stops and justify the distance threshold."
+        observed_position: "For the Live Local parking cut only, the law defines a major transportation hub as any bus, train or light-rail station served by public transit with other transportation options, and uses half a mile from a hub and a quarter mile from a transit stop as each local code defines it."
+        status: supported_with_limits
+        sources:
+          - {title: "Florida Statutes 166.04151 (2026)", url: "https://www.flsenate.gov/Laws/Statutes/2026/166.04151", locator: "subsection (7)(f)3", quote: "the term \"major transportation hub\" means any transit station, whether bus, train, or light rail, which is served by public transit with a mix of other transportation options", accessed: "2026-12-12"}
+        limitations:
+          - "The definitions serve only the parking cut for qualifying affordable developments; no density rule applies within these distances."
+          - "Bus stations count, and what counts as a transit stop is left to each city's or county's code."
+      - id: tod_parking
+        challenge_requirement: "The model may assume parking requirements near transit are reduced or removed."
+        observed_position: "For qualifying Live Local developments, cities and counties must cut parking requirements by 15% on request within a quarter mile of a transit stop or half a mile of a major transportation hub, and must drop them for mixed-use developments in areas they recognize as transit-oriented."
+        status: supported_with_limits
+        sources:
+          - {title: "Florida Statutes 166.04151 (2026)", url: "https://www.flsenate.gov/Laws/Statutes/2026/166.04151", locator: "subsection (7)(f)1 and 2", quote: "A municipality must eliminate parking requirements for a proposed mixed-use residential development authorized under this subsection within an area recognized by the municipality as a transit-oriented development or area", accessed: "2026-12-12"}
+        limitations:
+          - "Only developments with at least 40% of units affordable for 30 years qualify."
+          - "Near transit the cut is 15%; parking is removed only in areas a city or county itself recognizes as transit-oriented."
+    current_strength: 0.0
+    strength_rationale: >-
+      Florida has no statewide law that raises housing density near transit stations, so none of
+      the benchmark is in law and all of it would be newly affected. The Live Local Act raises
+      density for qualifying affordable developments wherever commercial or industrial land lies
+      and cuts their parking near transit, but its density rule is not tied to transit, so it is
+      not counted.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (G6). Zero by the gate rule: tod_density differs because the Live Local density, floor area and height rules are not tied to transit (they apply on commercial, industrial and mixed-use land anywhere, for 40% affordable rentals). tod_geography and tod_parking are read as supported with limits because the text defines hubs and distances and cuts parking near them for qualifying projects; a reviewer may prefer differs for both since they serve only an affordable set-aside program, which does not change the strength. The law counts bus stations; the engine counts rail and ferry only. History: 2023 S.B. 102 (ch. 2023-17, effective 2023-07-01) made counties and cities consider cutting parking within half a mile of a major transit stop; 2024 S.B. 328 (ch. 2024-188, effective 2024-05-16) added the 20% cut near hubs with parking nearby and the removal in recognized transit-oriented areas; 2025 S.B. 1730 (ch. 2025-172, effective 2025-07-01) made it a 15% cut on request near a stop, a hub, or available parking. 2026 H.B. 1183 / S.B. 1342 (Transit-Oriented Development Act, tiered zones around rail and bus rapid transit stops) died 2026-03-30 (AEI 2026 update; flsenate bill pages). Tracker claims: Furman T3 lists S.B. 102 and S.B. 328 under lands near transit."
+
+  parking:
+    record:
+      law: "No statewide cap or repeal of residential parking minimums. Partial rule: Florida Statutes 166.04151(7)(f) and 125.01055(7)(f) (Live Local Act developments only)"
+      summary: "Florida cuts parking requirements only for Live Local Act developments, rental buildings with at least 40% affordable units: by 15% on request near transit stops, transit hubs or available parking, and to zero for mixed-use ones in areas a city or county recognizes as transit-oriented."
+      quote: "A municipality must eliminate parking requirements for a proposed mixed-use residential development authorized under this subsection within an area recognized by the municipality as a transit-oriented development or area"
+      url: https://www.flsenate.gov/Laws/Statutes/2026/166.04151
+      accessed: "2026-12-12"
+      in_effect: "Not applicable: no general law. The Live Local parking rules have applied since May 16, 2024 (revised July 1, 2025) and expire October 1, 2033."
+    features:
+      - id: parking_minimum
+        challenge_requirement: "Reduce or remove parking minimums for new residential development."
+        observed_position: "No statute reduces minimums for apartment buildings generally. Only developments with at least 40% of units affordable for 30 years, on commercial, industrial, mixed-use, government or large church-owned land, get a 15% cut on request near transit or available parking, or no minimum if they are mixed-use and in a locally recognized transit-oriented area."
+        status: differs
+        sources:
+          - {title: "Florida Statutes 166.04151 (2026)", url: "https://www.flsenate.gov/Laws/Statutes/2026/166.04151", locator: "subsection (7)(f)1", quote: "A municipality must, upon request of an applicant, reduce parking requirements for a proposed development authorized under this subsection by 15 percent if the development", accessed: "2026-12-12"}
+          - {title: "Florida Statutes 125.01055 (2026)", url: "https://www.flsenate.gov/Laws/Statutes/2026/125.01055", locator: "subsection (7)(f)1", quote: "A county must, upon request of an applicant, reduce parking requirements by 15 percent for a proposed development authorized under this subsection if the development", accessed: "2026-12-12"}
+        limitations:
+          - "Apartment buildings without the 40% affordable set-aside get no parking relief from state law."
+          - "Local parking reforms are not counted."
+      - id: parking_provision
+        challenge_requirement: "State how much parking developers provide without a mandate."
+        observed_position: "Not addressed by state law; the estimate's assumption about the share of parking still built covers this."
+        status: unknown
+        sources:
+          - {title: "Florida Statutes 166.04151 (2026)", url: "https://www.flsenate.gov/Laws/Statutes/2026/166.04151", locator: "subsection (7)(e)1", quote: "Such land development regulations include, but are not limited to, regulations relating to setbacks and parking requirements.", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Florida cuts parking requirements only for Live Local Act developments that set aside 40% of
+      their units as affordable. Minimums for other apartment buildings, which the parking estimate
+      covers, are untouched, so none of the benchmark is in law and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (G6). Call to check first: parking_minimum is read as differs because the relief reaches only Live Local qualifying developments (40% of units affordable for 30 years), the same reasoning the fee rule uses for affordable-only waivers. Read the other way (supported with limits), the strength would be 0.5 x a coverage equal to the share of the parking benchmark built as Live Local projects near transit or in recognized transit-oriented areas, with only a 15% cut outside those areas (a quantified reading would be about 0.15 of that share); no coverage key expresses it and it would round to about 0.00 to 0.01. Trackers: PRN state legislation map (T1) lists 2023 S.B. 102 as successful (counties to consider reductions), S.B. 328 as pending and H.B. 943 / S.B. 1730 as unsuccessful; S.B. 328 was enacted 2024 (ch. 2024-188) and S.B. 1730 was enacted 2025 (ch. 2025-172) with the 15% rule. PRN reform map (T2) lists Florida as removing minimums for transit-oriented development and reducing them near transit (S.B. 328, May 2024). Furman (T3) lists S.B. 102, S.B. 328, S.B. 1730. All three are the Live Local rule read here. Search: flsenate.gov statute and bill pages named above; no other statute found that caps or removes residential parking minimums."
+
+  fees:
+    record:
+      law: "Florida Statutes 163.31801 (Florida Impact Fee Act), last amended by chapter 2026-161; application fees for development permits, Florida Statutes 166.033(6) and 125.022, as added by H.B. 399 (2026, chapter 2026-7), from January 1, 2027"
+      summary: "Florida limits how impact fees are set and how fast they may rise (at most 50% and no more than once every 4 years, unless a special study supports more), and from 2027 ties permit application fees to review costs; it does not cut fees."
+      quote: "An impact fee increase may not exceed 50 percent of the current impact fee rate."
+      url: https://www.flsenate.gov/Laws/Statutes/2026/163.31801
+      accessed: "2026-12-12"
+      in_effect: "In force; increase limits since 2021; application fee rule from January 1, 2027. No fee reduction enacted."
+    features:
+      - id: fees_level
+        challenge_requirement: "Assume total fees of $50,000 per home for the challenge comparison."
+        observed_position: "State law does not set a fee level; fees are set by each county, city and special district and are not measured here."
+        status: unknown
+        sources:
+          - {title: "Florida Statutes 163.31801 (2026)", url: "https://www.flsenate.gov/Laws/Statutes/2026/163.31801", locator: "subsection (4)(f)", quote: "Ensure that the impact fee is proportional and reasonably connected to, or has a rational nexus with, the need for additional capital facilities and the increased impact generated by the new residential or commercial construction.", accessed: "2026-12-12"}
+        limitations: []
+      - id: fees_cut
+        challenge_requirement: "Reduce total fees by 50%."
+        observed_position: "No statute cuts the fees charged on new homes. Impact fee increases are capped and phased in, fees may not be collected before the building permit is issued, and local governments may choose to waive impact fees for affordable housing."
+        status: differs
+        sources:
+          - {title: "Florida Statutes 163.31801 (2026)", url: "https://www.flsenate.gov/Laws/Statutes/2026/163.31801", locator: "subsection (6)(d) and (e)", quote: "An impact fee may not be increased more than once every 4 years.", accessed: "2026-12-12"}
+          - {title: "Florida Statutes 163.31801 (2026)", url: "https://www.flsenate.gov/Laws/Statutes/2026/163.31801", locator: "subsection (11)", quote: "A county, municipality, or special district may provide an exception or waiver for an impact fee for the development or construction of housing that is affordable", accessed: "2026-12-12"}
+        limitations:
+          - "Waivers are optional and only for affordable housing."
+          - "Fees in place before a capped increase are untouched."
+      - id: fees_categories
+        challenge_requirement: "Cover planning, environmental review, building, and impact fees."
+        observed_position: "The Impact Fee Act governs impact fees. From January 1, 2027, permit application fees must reasonably relate to the cost of reviewing the application. Neither rule cuts a fee."
+        status: differs
+        sources:
+          - {title: "Florida Statutes 166.033 (2026)", url: "https://www.flsenate.gov/Laws/Statutes/2026/166.033", locator: "subsection (6), added by chapter 2026-7", quote: "The amount of any application fee associated with a development permit or development order must reasonably relate to the direct and reasonable indirect costs associated with the review, processing, and final disposition of the application", accessed: "2026-12-12"}
+        limitations: []
+    current_strength: 0.0
+    strength_rationale: >-
+      Florida limits how impact fees are set and how fast they may rise, and from 2027 ties permit
+      application fees to review costs, but it has not cut fees, so none of the 50% fee cut is in
+      law and all of it would be newly affected.
+    human_review: {status: team_only, by: null, date: null}
+    notes: "New entry 2026-12-12 (G6). Zero by the gate rule; the Impact Fee Act is Florida's main fee statute (the Arizona, Utah and New Hampshire pattern). Increase limits: ch. 2021-63 (H.B. 337, effective 2021-06-04). Collection no earlier than the building permit: ch. 2019-106 (H.B. 207). Optional affordable-housing waivers: subsection (11). H.B. 399 (2026, ch. 2026-7) sections 1 and 2 add the cost-based rule for county (125.022) and city (166.033) application fees effective 2027-01-01; the 2026 statute page prints the city rule as 166.033(6) after renumbering by ch. 2026-64. Furman (T3) lists 2019 H.B. 207, 2020 S.B. 1066 and H.B. 1339, 2021 H.B. 337 and 2024 H.B. 479 (mobility fees); all govern how fees are set or when they are paid, none cuts them. Mullen (Duncan Associates, 2025) lists 163.31801 as Florida's enabling act."
