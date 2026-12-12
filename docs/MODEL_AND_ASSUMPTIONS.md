@@ -115,9 +115,9 @@ These eight assumptions carry the model. Each has a value, a range, a source and
 
 A reform's increment depends on how much of it a state already has. We filed each state's statutes in `src/hre/current_law/{ST}.yaml`: the citation, a quote checked against the official page, and a feature-by-feature comparison with the benchmark. The strength is three factors a reader can check against the statute and the Census:
 
-    strength = core feature in law (1 or 0) × share of benchmark features in law × share of the state's detached homes the law reaches
+    strength = core feature in law (1 or 0) × share of benchmark features in law × share of the reform's homes the law reaches
 
-The core feature is the one that makes the reform real (for ADUs, towns must allow one per lot). A law that only lets towns act scores 0. A feature that takes effect inside 2026-2030 counts for the share of the five years it is in force. Arizona's ADU law has all four features but exempts towns of 75,000 people or fewer, so it reaches 80% of the state's detached homes and its strength is 0.80.
+The core feature is the one that makes the reform real (for ADUs, towns must allow one per lot). A law that only lets towns act scores 0. A feature that takes effect inside 2026-2030 counts for the share of the five years it is in force. The reach is the share of the state's detached homes for ADUs; for transit, parking and some middle-housing laws it is weighted county by county by where that reform's homes would be built, and a parking law counts the required spaces it removes. Arizona's ADU law has all four features but exempts towns of 75,000 people or fewer, so it reaches 80% of the state's detached homes and its strength is 0.80.
 
 All 399 quotes were checked against their pages: 354 by a script anyone can rerun (`make law-check`) and 45 by hand on sites that refuse scripts, each with the date and method recorded. Every record states its review status: "Team reading" means the quotes were checked against the statute's page and the feature reading is the team's own, which no lawyer has checked; no policy specialist signed any record.
 

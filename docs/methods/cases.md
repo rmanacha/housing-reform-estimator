@@ -9,7 +9,7 @@ Every scenario has three layers: the **benchmark** (source rate × exposure × 5
     increment in year k = newly affected share × benchmark in year k × ramp[k − delay]   (zero before the delay ends)
     newly affected share (register default) = 1 − current_strength from current_law/{ST}.yaml
 
-A state with no statewide law on file has strength 0, so the whole benchmark counts, with the note "Not checked: the estimate assumes none of this is law yet."
+A reform where the search found no statewide law has strength 0, so the whole benchmark counts. A pair with no entry at all would read "Not checked: the estimate assumes none of this is law yet."; every state and reform has one.
 
 ## Named cases
 

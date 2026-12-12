@@ -78,11 +78,17 @@ strength = gate x feature share x coverage share
 Worked: Arizona ADUs, 4 of 4 features × 0.7989 = 0.80; Utah ADUs, 2 of 4 × 1 = 0.50; New
 Hampshire ADUs, 3 of 4 × 1 = 0.75; Arizona middle housing, 3 of 4 × 0.0523 = 0.04.
 
-**Quantified strengths.** When a reform is a quantity rather than a list of permissions, a file
-may store `strength_method: quantified` with the arithmetic in `strength_arithmetic`. The one
-case so far is a parking cap: the parking estimate removes each county's required spaces per
-home, so a statewide cap at one space has already removed the share 1 - 1/spaces of the
-benchmark. New Hampshire: 0.43. The feature rule would have said 0.50.
+**Quantified strengths.** A file may store `strength_method: quantified` with the arithmetic in
+`strength_arithmetic` when the detached-home measure would misstate the reform. Every parking law,
+every transit law that binds part of a state, and the middle-housing laws whose rounded strength
+changes when measured on that estimate's own homes use it: the strength is the share of the
+reform's benchmark before current law, weighted county by county (the bundle's
+`components.by_county`), that the law already delivers in the places it binds, with each part's
+share of 2026-2030 in force. A parking cap removes 1 - cap / the county's required spaces; a removal
+near stops takes the county's apartment homes within that distance of a rail, streetcar or ferry
+stop. The feature rule would halve every parking law, because parking provision is a modeling
+assumption, not law. New Hampshire's one-space cap: 0.43 (the rule would say 0.50). Oregon's
+transit rules leave out the Portland area, where its rail stops are: 0.
 
 **Rubric bands as a cross-check.** The brief's rubric (by-right statewide and equivalent 0.9 to
 1.0; statewide with material limits 0.4 to 0.8; enabling or partial 0.1 to 0.3; none 0) is used
@@ -98,13 +104,13 @@ the stored `coverage.share`. The keys (all in `src/hre/current_law/coverage.py`)
 
 | Key | Meaning | Used by |
 |---|---|---|
-| `above_population`, `min_population` | incorporated places over (or at least) a population | AZ, ID, NC, NV, OR, CO |
-| `places: all / none` | every incorporated place, or none | AR, MA, MT, WV |
-| `unincorporated: all / cdp / none` | land outside cities; `cdp` counts census-designated places only, a stand-in for unincorporated urban areas (growth boundaries) | AZ, NV, MA, CT; CO, OR, WA |
-| `cdp_min_population`, `county_min_population` | only CDPs, or only counties, of that size | CO; NV, OR |
-| `counties` | restrict everything to listed counties | CO (metropolitan planning areas), WA (Growth Management Act counties) |
+| `above_population`, `min_population` | incorporated places over (or at least) a population | AZ, CO, ID, MT, NC, NV, OR, TX, WA |
+| `places: all / none` | every incorporated place, or none | AR, CA, CO, CT, MA, ME, MT, NC, OR, VT, WA, WV |
+| `unincorporated: all / cdp / none` | land outside cities; `cdp` counts census-designated places only, a stand-in for unincorporated urban areas (growth boundaries) | AZ, CO, CT, MA, NC, NV, WA; CA, CO, ME, OR, VT, WA |
+| `cdp_min_population`, `county_min_population` | only CDPs, or only counties, of that size | CA, CO, OR; NV, OR, WA |
+| `counties` | restrict everything to listed counties | CA, CO, NC, OR, TX, WA (for example metropolitan planning areas, Growth Management Act counties) |
 | `county_in_effect_from` | counties the law reaches only later count their share of 2026-2030 | WA |
-| `exclude_places`, `exclude_subdivisions` | named cities, or towns that opted out | MA (Boston), NC (coastal cities); CT (115 towns) |
+| `exclude_places`, `exclude_subdivisions` | named cities, or towns that opted out | MA (Boston), NC (coastal cities), OR, TX; CT (115 towns), MA (towns without rail) |
 | `exclude_tribal` | homes on tribal land | AZ, NV, CT |
 | `near_downtown_miles` | upper bound for a rule that reaches only land near downtown | AZ middle housing |
 
@@ -123,8 +129,8 @@ agency collected one. The denominator is always the state's detached homes, alth
 missing-middle estimate is exposed only in central metropolitan counties; for a middle-housing law
 the share of *exposed* homes the law reaches is therefore a little higher. In Arizona it is 5.46%
 of the 1,963,420 exposed homes against 5.23% of all 2,048,854, and the strength is 0.04 either way;
-the gap errs toward a larger increment. If a later state makes it material, use the scenario's
-exposed stock as the denominator.
+the gap errs toward a larger increment. Where the exposed stock changes the rounded strength
+(California, Oregon, Washington and Montana middle housing), the entry is quantified on it.
 
 Limits: the share is statewide, so the engine applies one strength to every county; a county
 with mostly uncovered towns gets the state's average. Local ordinances that go further than the
@@ -152,12 +158,17 @@ effect), the same lead sentence with the equal-weights assumption, the feature t
 and sources, and "Current strength X, so Y is newly affected" followed by `strength_rationale`
 verbatim. That text, the feature rows and the record are written for
 legislators: plain sentences, no decision numbers, no ids (a test rejects them). Internal notes
-go in `notes` or in YAML comments, which the page never shows. A state or reform with no file
-reads "Not checked: the estimate assumes none of this is law yet." and strength 0.
+go in `notes` or in YAML comments, which the page never shows. For a quantified strength the lead
+says the share is weighted by where the reform's homes would be built, in place of the
+detached-home reach. Where the search found no statewide law, the entry is short (the law line,
+what was searched and when, the code's link) and the page shows those with strength 0 and no
+feature table. A pair with no entry would read "Not checked: the estimate assumes none of this is
+law yet." and strength 0; every state and DC files all five reforms (a test enforces it).
 
 ## Review status (`human_review`)
 
-Every entry states what was checked. `team_only`, shown as "Team reading" (every record today): the quotes were checked
+Every entry states what was checked. `team_only`, shown as "Team reading" (every record today; a
+short "none found" entry has no quotes, and its check is the search it records): the quotes were checked
 against the statute's page, by script or by hand (`docs/evidence/current_law_quotes.md`), the
 coverage share reproduces from the cache, and the feature reading is the team's own, which no lawyer has checked;
 no policy specialist signed it. The website shows this beside every feature table and once in
@@ -183,6 +194,8 @@ shows "Reviewed by <name> on <date>". Nothing is marked reviewed by the software
 
 ## Adding a state
 
+`ME.yaml` is a worked example of all four kinds of entry: middle housing with features that start
+inside 2026-2030, a quantified parking cap, fees read at 0 and a short "none found" for transit.
 Copy `_template.yaml` to `{ST}.yaml`, fill one reform from the official statute page, run
 `uv run pytest -q tests/test_current_law.py` (schema, rule, plain text), commit, then regenerate
 the bundle (`make results-all export` from a clean checkout) and commit it on its own. The

@@ -102,8 +102,6 @@ function Package({ r }: { r: Results }) {
 }
 
 function Limits() {
-  const { registers } = useShared();
-  const lawStates = Object.keys(registers.current_law).sort();
   return (
     <section id="limits" aria-labelledby="lim-h" className="sec">
       <p className="ds-eyebrow">Limits</p>
@@ -116,8 +114,8 @@ function Limits() {
         ))}
       </ul>
       <p className="small">
-        States with a <Term term="current-law">current-law</Term> file in this version: {lawStates.join(', ') || 'none'}. Every other
-        state and reform is treated as having no statewide law. Each reform's own limits are on its Reform detail page.
+        Every state and DC has a <Term term="current-law">current-law</Term> reading for all five reforms: the statute where one
+        exists, or the search that found none. Each reform's own limits are on its Reform detail page.
       </p>
     </section>
   );

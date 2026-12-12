@@ -112,7 +112,7 @@
   {
    "id": "current-law",
    "term": "Current-law register",
-   "definition": "The file for each state and reform that records the statute, a quote, the effective date and a feature-by-feature comparison with the benchmark reform. States without a file are treated as having no statewide law.",
+   "definition": "The file for each state and reform that records the statute, a quote, the effective date and a feature-by-feature comparison with the benchmark reform. Where the search found no statewide law, the entry records what was searched and when.",
    "section": "Assumptions and cases"
   },
   {
