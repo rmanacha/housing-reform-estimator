@@ -12,19 +12,21 @@ Start with every parameter at mid. Swing one parameter to its low end, then its 
 
 Set every parameter at once to the end that raised the result in its own swing (favorable), or the end that lowered it (unfavorable). With the engine's multiplicative formulas the favorable case is at least as large as any single swing. It is an illustration of the extreme. It is not a likely outcome.
 
-## Worked example (the fee formula, `tests/test_sensitivity.py`)
+## Worked example (the fee formula with round numbers, `tests/test_sensitivity.py`)
 
-    homes = 10,000 × response × 25,000 × pass-through ÷ (400,000 × price ratio)
+    homes = 10,000 × response × 25,000 × kept share ÷ (400,000 × price ratio)
 
-At mid: 10,000 × 0.75 × 25,000 × 1.2 ÷ (400,000 × 1.2546) = 448.
+10,000 permits, a $25,000 fee cut and a $400,000 home value are round numbers for the example. The kept share is the part of the cut builders keep once prices fall, |demand elasticity| ÷ (0.3 + |demand elasticity|): 0.684 at mid.
+
+At mid: 10,000 × 0.75 × 25,000 × 0.684 ÷ (400,000 × 1.2546) = 256.
 
 | Parameter | At low | At high | Swing |
 |---|---|---|---|
-| Builder response (0 / 0.75 / 2.84) | 0 | 1,698 | 1,698 |
-| Fee pass-through (1.0 / 1.2 / 1.66) | 374 | 620 | 246 |
-| New-home price ratio (1.00 / 1.25 / 1.57) | 563 | 357 | 205 |
+| Builder response (0 / 0.75 / 2.84) | 0 | 968 | 968 |
+| New-home price ratio (1.00 / 1.25 / 1.57) | 321 | 204 | 117 |
+| Demand elasticity (-0.3 / -0.65 / -1.0; kept share 0.50 / 0.684 / 0.77) | 187 | 287 | 101 |
 
-Joint favorable: response 2.84, pass-through 1.66, price ratio 1.00: 10,000 × 2.84 × 25,000 × 1.66 ÷ 400,000 = 2,947. Joint unfavorable: response 0, so 0.
+The builder response's high end is each state's own, 0.15 ÷ the state's housing growth from 2020 to 2025; 2.84 is the U.S. value. Joint favorable: response 2.84, price ratio 1.00, demand elasticity -1.0: 10,000 × 2.84 × 25,000 × 0.769 ÷ 400,000 = 1,365. Joint unfavorable: response 0, so 0.
 
 Every scenario runs the tornado and joint cases for each scenario's five-year increment and stores them in the results file (`tornado[]`, `joint{favorable, unfavorable}`).
 
