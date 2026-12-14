@@ -851,7 +851,7 @@
      "increment": {
       "low": 0.0,
       "mid": 29.2623,
-      "high": 262.4708
+      "high": 175.3279
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -862,7 +862,7 @@
      "increment": {
       "low": 0.0,
       "mid": 262.8062,
-      "high": 2357.2608
+      "high": 1574.627
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -873,7 +873,7 @@
    "combined": {
     "low": 221.8367,
     "mid": 2473.4116,
-    "high": 11474.749
+    "high": 10604.9723
    }
   },
   {
@@ -1070,7 +1070,7 @@
      "increment": {
       "low": 0.0,
       "mid": 675.4,
-      "high": 9979.3276
+      "high": 9965.1664
      },
      "status": "register_default",
      "newly_affected_share": 0.7,
@@ -1081,7 +1081,7 @@
      "increment": {
       "low": 0.0,
       "mid": 3576.0888,
-      "high": 52838.2585
+      "high": 52763.2784
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -1092,7 +1092,7 @@
    "combined": {
     "low": 225.6144,
     "mid": 13679.3059,
-    "high": 105946.9551
+    "high": 105857.8139
    }
   },
   {
@@ -2311,7 +2311,7 @@
      "increment": {
       "low": 0.0,
       "mid": 1242.3682,
-      "high": 14892.3981
+      "high": 7052.4436
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -2322,7 +2322,7 @@
      "increment": {
       "low": 0.0,
       "mid": 3523.8732,
-      "high": 42241.0384
+      "high": 20003.665
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -2333,7 +2333,7 @@
    "combined": {
     "low": 1197.8632,
     "mid": 19161.5046,
-    "high": 109844.8187
+    "high": 79767.4909
    }
   },
   {
@@ -2895,7 +2895,7 @@
      "increment": {
       "low": 0.0,
       "mid": 57.6409,
-      "high": 1044.1113
+      "high": 795.9485
      },
      "status": "register_default",
      "newly_affected_share": 0.99,
@@ -2906,7 +2906,7 @@
      "increment": {
       "low": 0.0,
       "mid": 193.7062,
-      "high": 3508.8062
+      "high": 2674.8386
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -2917,7 +2917,7 @@
    "combined": {
     "low": 24.4827,
     "mid": 1170.9137,
-    "high": 8830.7789
+    "high": 7748.6485
    }
   },
   {
