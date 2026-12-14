@@ -138,6 +138,7 @@ def build(
     """Assemble data/processed/{ST}.json (validated against src/hre/schema.py)."""
     from hre.build.build_state_inputs import MissingSource, write_state
     from hre.data import fetch_hcd
+    from hre.data.cache import ChangedFile
 
     dd = _data_dir(data_dir)
     codes = _states(state, all_states) if (state or all_states) else []
@@ -145,7 +146,7 @@ def build(
         t0 = time.time()
         try:
             dest, s = write_state(code, dd, out, lenient=lenient)
-        except MissingSource as e:
+        except (MissingSource, ChangedFile) as e:
             typer.echo(str(e), err=True)
             raise typer.Exit(code=2) from e
         if s["adapter"] != "none":

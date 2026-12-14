@@ -9,12 +9,14 @@ written into ``notes`` rather than silently handled.
 from __future__ import annotations
 
 import json
+from contextlib import nullcontext
 from pathlib import Path
 
 import numpy as np
 
 from hre.build.transit_proximity import nearest_stop_miles
 from hre.data import (
+    cache,
     fetch_aclf,
     fetch_acs,
     fetch_bps,
@@ -226,7 +228,9 @@ def _apply_adapter(si: StateInputs, out_dir: Path) -> str:
 
 def write_state(code: str, data_dir: Path | None = None, out_dir: Path = Path("data/processed"),
                 *, lenient: bool = False) -> tuple[Path, dict]:
-    si, summary = build_state(code, data_dir, lenient=lenient)
+    # every raw file the build opens must match its manifest; the demo state's committed fixtures were never fetched
+    with nullcontext() if lookup(code).synthetic else cache.checked_reads(code):
+        si, summary = build_state(code, data_dir, lenient=lenient)
     summary["adapter"] = _apply_adapter(si, out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     dest = out_dir / f"{si.state}.json"

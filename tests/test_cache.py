@@ -98,6 +98,19 @@ def test_dotenv_and_user_agent(tmp_path, monkeypatch):
     assert cache.raw_dir() == tmp_path / "raw"   # DATA_DIR was already set (conftest): .env never overrides
 
 
+def test_a_refetch_that_changes_a_hash_prints_one_line(dirs, capsys):
+    raw, _ = dirs
+    f = raw / "bps" / "co2025a.txt"
+    f.parent.mkdir(parents=True)
+    f.write_text("old bytes\n")
+    cache.record("bps", "bps/co2025a.txt", f, url="https://example.gov/co2025a.txt", license="x", vintage="2025")
+    assert capsys.readouterr().err == ""
+    f.write_text("new bytes\n")
+    cache.record("bps", "bps/co2025a.txt", f, url="https://example.gov/co2025a.txt", license="x", vintage="2025")
+    err = capsys.readouterr().err.strip().splitlines()
+    assert len(err) == 1 and "bps/co2025a.txt" in err[0]
+
+
 def test_record_keeps_the_manifest_when_the_hash_is_unchanged(dirs, monkeypatch):
     """A fresh clone that downloads the same files leaves the committed manifests as they are."""
     raw, man = dirs

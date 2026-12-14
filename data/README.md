@@ -36,7 +36,10 @@ scripted downloads can reach a person. No API key is needed anywhere.
 
 ## Checking that you have the same bytes we used
 
-Every manifest entry has the file's SHA-256. After `hre fetch`, compare:
+Every manifest entry has the file's SHA-256, and `hre build` checks each cached file it reads
+against it: a file that changed after it was fetched (an error page saved in its place, say) stops
+the build, which names the file and the `hre fetch` command that downloads it again. To compare by
+hand after `hre fetch`:
 
 ```
 shasum -a 256 data/raw/bps/co2025a.txt
@@ -44,7 +47,8 @@ grep -A4 '"bps/co2025a.txt"' data/manifests/bps.json
 ```
 
 If a source publishes a revision (BPS revises the latest year; HCD refreshes
-Table A2), the digests differ and `hre fetch --force` records the new ones.
+Table A2), `hre fetch --force` downloads it, prints one line for each file whose digest changed and
+records the new one, so `git diff data/manifests` shows what moved.
 
 ## Provenance
 

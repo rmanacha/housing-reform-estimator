@@ -29,6 +29,9 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import sys
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -134,12 +137,54 @@ def record(
     prev = manifest["files"].get(rel_path, {})
     if prev.get("sha256") == entry["sha256"]:
         entry["fetched_at"] = prev["fetched_at"]
+    elif prev:
+        print(f"{rel_path}: the download differs from the hash in data/manifests/{source}.json; "
+              "the manifest now records the new one", file=sys.stderr)
     manifest["files"][rel_path] = entry
     manifest["license"] = license
     if notes is not None:
         manifest["notes"] = notes
     write_manifest(source, manifest)
     return entry
+
+
+# -- checking the files a build reads ---------------------------------------------------
+
+
+class ChangedFile(RuntimeError):
+    """A cached raw file no longer matches the SHA-256 its manifest recorded when it was fetched."""
+
+
+_opened: list[str] | None = None      # paths opened inside checked_reads, from the audit hook below
+_hooked = False
+
+
+def _note_open(event: str, args: tuple[Any, ...]) -> None:
+    if event == "open" and _opened is not None and isinstance(args[0], (str, os.PathLike)):
+        _opened.append(os.fspath(args[0]))
+
+
+@contextmanager
+def checked_reads(state: str) -> Iterator[None]:
+    """Note every file opened inside the block; then stop if one in the raw cache differs from its manifest."""
+    global _opened, _hooked
+    if not _hooked:
+        sys.addaudithook(_note_open)     # Python reports every open() here; a hook can't be removed, so add it once
+        _hooked = True
+    _opened = []
+    try:
+        yield
+        opened = set(_opened)
+    finally:
+        _opened = None
+    recorded = {rel: e["sha256"] for m in sorted(manifest_dir().glob("*.json"))
+                for rel, e in json.loads(m.read_text(encoding="utf-8"))["files"].items()}
+    root = raw_dir().resolve()
+    for p in sorted(Path(x).resolve() for x in opened):
+        rel = p.relative_to(root).as_posix() if p.is_relative_to(root) else None
+        if rel in recorded and sha256_of(p) != recorded[rel]:
+            raise ChangedFile(f"{p} differs from the SHA-256 recorded for {rel} in data/manifests: the file "
+                              f"changed after it was fetched. Fetch it again: uv run hre fetch --state {state}")
 
 
 # -- download ------------------------------------------------------------------------

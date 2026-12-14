@@ -93,3 +93,28 @@ def test_cli_build_hcd_offline(sample_dir, tmp_path):
     assert r.exit_code == 0, r.output
     table = json.loads((tmp_path / "CA_hcd_adu.json").read_text())
     assert table["statewide"]["2023"]["permitted"] == 2 and table["statewide_raw"]["2023"]["permitted"] == 3
+
+
+def test_build_stops_when_a_cached_file_differs_from_its_manifest(sample_dir, tmp_path, monkeypatch):
+    """A changed or corrupted download stops `hre build`, naming the file and the command that refetches it."""
+    import dataclasses
+    import shutil
+
+    from hre.data import cache, states
+
+    raw = tmp_path / "raw"
+    shutil.copytree(sample_dir, raw)
+    for f in raw.rglob("*"):                          # record every fixture as if it had been fetched
+        if f.is_file():
+            rel = f.relative_to(raw).as_posix()
+            cache.record(rel.split("/")[0], rel, f, url=f"https://example.gov/{rel}", license="test", vintage="test")
+    monkeypatch.setitem(states.STATES, "ZZ", dataclasses.replace(states.STATES["ZZ"], synthetic=False))
+    runner = CliRunner()
+    args = ["build", "--state", "ZZ", "--data-dir", str(raw), "--out", str(tmp_path / "out")]
+    assert runner.invoke(app, args).exit_code == 0
+    (raw / "bps" / "co2025a.txt").write_text("<html><body>503 Service Unavailable</body></html>\n")
+    (tmp_path / "out" / "ZZ.json").unlink()
+    r = runner.invoke(app, args)
+    assert r.exit_code == 2, r.output
+    assert "bps/co2025a.txt" in r.output and "hre fetch --state ZZ" in r.output
+    assert not (tmp_path / "out" / "ZZ.json").exists()         # nothing is written from a changed file
