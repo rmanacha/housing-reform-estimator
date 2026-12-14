@@ -268,7 +268,7 @@ Legislators ask what happens if a bill does all of it. No study has measured the
 
 ## How the method is checked
 
-**Tests.** More than 300 automated Python tests and 50 website tests run on every push (`make test`, `make test-web`). They recompute hand-worked examples (New Hampshire's fee estimate reproduces the 842 in a teammate's independent prototype from the same inputs), check every register entry for a source and locator, recompute every current-law strength from its features, and fail if the committed bundle is older than the code that makes it.
+**Tests.** More than 300 automated Python tests and 50 website tests run on every push (`make test`, `make test-web`). They recompute hand-worked examples (New Hampshire's fee formula, before the share builders keep, reproduces the 842 in a teammate's independent prototype from the same inputs), check every register entry for a source and locator, recompute every current-law strength from its features, and fail if the committed bundle is older than the code that makes it.
 
 **The validation ledger.** Every check of the model is recorded with its evidence class, the prediction, the outcome and what it does and does not show. Calibration sources are labeled as calibration, because a number can't also test the place it came from. Hits and misses stay in the ledger. No tier rate was changed after a check; after Seattle's miss its plateau became the high case's overlay, so Seattle counts as calibration.
 

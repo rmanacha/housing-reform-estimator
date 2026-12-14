@@ -4,8 +4,8 @@ Code: `src/hre/model/scenarios/fees.py`. Register ids: `total_fee_per_unit`, `fe
 `builder_response_override`, `new_home_price_ratio`, `actual_fee_per_unit`; diagnostics
 `stock_supply_elasticity`, `stock_realization_share`.
 
-**The formula on the slide:** permits = baseline permits × builder response × (fee cut ÷ new-home
-price); fee cut = $50,000 × 50% = $25,000.
+**The formula on the slide:** permits = baseline permits × builder response × (fee cut × share
+builders keep ÷ new-home price); fee cut = $50,000 × 50% = $25,000; builders keep 68% at the middle.
 
 ## Why the low end is zero
 
@@ -25,13 +25,14 @@ fall (68% at the middle), so the fee pass-through (NAHB $1.20 per $1) belongs to
 - 24,250 baseline permits. Hillsborough: builders keep 68.4% of the $25,000 cut, $17,105 ÷ $528,312 =
   3.24%; × 0.75 = 2.43% of its 4,810 permits ≈ 117. State: **639 permits** (0 to 3,673; joint favorable 5,180); total 24,889.
 - **Reproducing the earlier prototype's number:** with its inputs (22,690 permits, statewide median $402,500 × 1.2546)
-  the same formula gives 22,690 × 0.75 × 25,000 ÷ 504,977 = **842**, its published mid
-  (`tests/test_scenarios.py::test_fees_reproduce_v2_nh_number`). Ours is higher because our
+  the formula without the kept share gives 22,690 × 0.75 × 25,000 ÷ 504,977 = **842**, the prototype's
+  published mid; with builders keeping 68% it gives 576
+  (`tests/test_scenarios.py::test_fees_reproduce_v2_nh_number`). Ours is higher than 576 because our
   baseline is the 3-year mean of permits (24,250, not its 22,690 address-count pace) and each county
   uses its own price (cheaper counties respond more per dollar).
-- **Actual-fee variant:** half of NAHB's national average fee ($13,627 ÷ 2 = $6,814) gives 254 permits
-  at mid (0 to 963): few places charge $50,000.
-- **Stock route (diagnostic):** housing stock × 0.3 × 0.5 × cut ÷ price = 5,228 homes, 5.6 times the
+- **Actual-fee variant:** half of NAHB's national average fee ($13,627 ÷ 2 = $6,814) gives 174 permits
+  at mid (0 to 1,001): few places charge $50,000.
+- **Stock route (diagnostic):** housing stock × 0.3 × 0.5 × kept cut ÷ price = 3,577 homes, 5.6 times the
   flow route. It applies a long-run stock elasticity to the whole housing stock rather than to five
   years of building, which is why it is shown for comparison only.
 

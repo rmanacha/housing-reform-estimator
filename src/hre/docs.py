@@ -6,8 +6,9 @@ A generated block in a Markdown file sits between two markers:
     ...
     <!-- END generated:core-assumptions -->
 
-``make docs`` (``uv run python -m hre.docs``) rewrites every block, and the two generated pages
-(``docs/methods/register.md`` and the tables of ``docs/evidence/validation.md``);
+``make docs`` (``uv run python -m hre.docs``) rewrites every block, and the three generated pages
+(``docs/methods/register.md`` and the tables of ``docs/evidence/validation.md`` and
+``docs/evidence/results_overview.md``);
 ``uv run python -m hre.docs --check`` and ``tests/test_docs.py`` fail when any of them differs
 from what its source gives now. Sources: the assumption register
 (``src/hre/assumptions/parameters.yaml``), the current-law files (``src/hre/current_law/{ST}.yaml``),
@@ -31,13 +32,14 @@ import yaml
 
 from hre.assumptions.loader import load_entries, register_markdown
 from hre.current_law.schema import coverage_value, gate_open
-from hre.validation import ledger
+from hre.validation import ledger, results_overview
 
 REPO = Path(__file__).resolve().parents[2]
 BUNDLE = REPO / "web" / "public" / "results"
 LAW_DIR = REPO / "src" / "hre" / "current_law"
 REGISTER_MD = REPO / "docs" / "methods" / "register.md"
 VALIDATION_MD = REPO / "docs" / "evidence" / "validation.md"
+OVERVIEW_MD = REPO / "docs" / "evidence" / "results_overview.md"
 SBOM_PATH = REPO / "docs" / "sbom" / "sbom.spdx.json"
 UV_LOCK = REPO / "uv.lock"
 NPM_LOCK = REPO / "web" / "package-lock.json"
@@ -531,6 +533,13 @@ def _validation_now(current: str) -> str:
     return ledger.render_markdown(ledger.load(), m.group(1) if m else dt.date.today().isoformat(), keep)
 
 
+def _overview_now(current: str, date: str | None = None) -> str:
+    keep = current.split(results_overview.MARKER, 1)[1].lstrip("\n") if results_overview.MARKER in current else ""
+    m = re.search(r" on (\S+) from", current)
+    date = date or (m.group(1) if m else dt.date.today().isoformat())
+    return results_overview.render(results_overview.load(BUNDLE), date, keep)
+
+
 def problems() -> list[str]:
     """Every generated table that differs from its source, as one line each."""
     out = []
@@ -547,6 +556,9 @@ def problems() -> list[str]:
     current = VALIDATION_MD.read_text(encoding="utf-8")
     if _validation_now(current) != current:
         out.append("docs/evidence/validation.md differs from validation/ledger.yaml (run 'make docs')")
+    current = OVERVIEW_MD.read_text(encoding="utf-8")
+    if _overview_now(current) != current:
+        out.append("docs/evidence/results_overview.md differs from the bundle (run 'make docs')")
     return out
 
 
@@ -567,6 +579,10 @@ def write_all() -> list[str]:
     if _validation_now(current) != current:
         ledger.write_markdown(VALIDATION_MD, dt.date.today().isoformat())
         changed.append(str(VALIDATION_MD.relative_to(REPO)))
+    current = OVERVIEW_MD.read_text(encoding="utf-8")
+    if _overview_now(current) != current:
+        OVERVIEW_MD.write_text(_overview_now(current, dt.date.today().isoformat()), encoding="utf-8")
+        changed.append(str(OVERVIEW_MD.relative_to(REPO)))
     return changed
 
 

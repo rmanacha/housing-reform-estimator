@@ -30,6 +30,14 @@ def test_each_document_carries_its_generated_tables(rel, expected):
     assert len(names) == len(set(names)), "a block appears twice"
 
 
+def test_a_stale_results_overview_is_a_problem(tmp_path, monkeypatch):
+    stale = tmp_path / "results_overview.md"
+    text = docs.OVERVIEW_MD.read_text(encoding="utf-8")
+    stale.write_text(text.replace("| AK | ", "| AK | 1", 1), encoding="utf-8")
+    monkeypatch.setattr(docs, "OVERVIEW_MD", stale)
+    assert any("results_overview.md" in p for p in docs.problems())
+
+
 def test_unknown_block_names_fail_loudly():
     with pytest.raises(KeyError):
         docs.render_text("<!-- BEGIN generated:nonsense -->\n<!-- END generated:nonsense -->")
