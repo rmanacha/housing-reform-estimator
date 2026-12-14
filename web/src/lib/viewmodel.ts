@@ -256,6 +256,32 @@ export function rankIncrements(rows: Array<{ name: ScenarioName; increment: LMH 
   return { order: order.map((r) => r.name), flips };
 }
 
+/** The middle a bar shows: the reader's value where the page computes one, else the published middle. */
+export function shownMid(v: ScenarioView): number {
+  return v.adjusted.exactness !== 'unchanged' && v.adjusted.value !== null ? v.adjusted.value : v.increment.mid;
+}
+
+/** The state page's ranking, on the middle each bar shows. */
+export function rankViews(views: ScenarioView[]): ReturnType<typeof rankIncrements> {
+  return rankIncrements(views.map((v) => ({ name: v.name, increment: { ...v.increment, mid: shownMid(v) } })));
+}
+
+/** The range under a bar; once the reader changes something that moves it, the low and high stay the published ones and say so. */
+export function rangeText(v: ScenarioView): string {
+  return `${v.adjusted.exactness === 'unchanged' ? '' : 'published range '}${fmtCount(v.increment.low)} to ${fmtCount(v.increment.high)}`;
+}
+
+/** The fee reform's line under its bar with the reader's fee and cut, or null unless the bar shows a value computed from them. */
+export function feeLine(v: ScenarioView, register: Record<string, RegisterValues>, settings: Settings): string | null {
+  const ids = ['total_fee_per_unit', 'fee_cut_share'];
+  if (v.name !== 'fees' || shownMid(v) === v.increment.mid || !ids.some((id) => settings[id])) return null;
+  const [fee, cut] = ids.map((id) => {
+    const c = settings[id];
+    return Number(c === undefined ? register[id].mid : 'level' in c ? register[id][c.level] : c.value);
+  });
+  return `Builder fees cut from $${fmtCount(fee)} to $${fmtCount(fee * (1 - cut))} per home.`;
+}
+
 /**
  * The state page's one small line when the ranking is not fixed: for each end, the reforms that rank above
  * another there although they rank below it at the middle.

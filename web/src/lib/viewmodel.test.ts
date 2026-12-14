@@ -2,13 +2,15 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { cardLimitations, equalWeightsText, FEATURE_STATUS, featureStatusText, flipsText, humanReviewText, lawCheckLead, lawClause, lawHeadline, feeNote, rankIncrements, readingNote, registerLookup, safeToSay, scenarioView, yearsNote } from './viewmodel.ts';
-import type { LawScenario, Registers, Results } from '../types/results.ts';
+import { cardLimitations, equalWeightsText, FEATURE_STATUS, featureStatusText, feeLine, flipsText, humanReviewText, lawCheckLead, lawClause, lawHeadline, feeNote, rangeText, rankIncrements, rankViews, readingNote, registerLookup, safeToSay, scenarioView, yearsNote } from './viewmodel.ts';
+import { SCENARIOS, type LawScenario, type Registers, type Results } from '../types/results.ts';
+import type { Settings } from './route.ts';
 
 const DIR = fileURLToPath(new URL('../../public/results/', import.meta.url));
 const NH = JSON.parse(readFileSync(`${DIR}NH.json`, 'utf8')) as Results;
 const WA = JSON.parse(readFileSync(`${DIR}WA.json`, 'utf8')) as Results;
 const AL = JSON.parse(readFileSync(`${DIR}AL.json`, 'utf8')) as Results;
+const OH = JSON.parse(readFileSync(`${DIR}OH.json`, 'utf8')) as Results;
 const REGISTERS = JSON.parse(readFileSync(`${DIR}registers.json`, 'utf8')) as Registers;
 const REG = registerLookup(REGISTERS.assumptions);
 const YEARS = [2026, 2027, 2028, 2029, 2030];
@@ -27,6 +29,27 @@ test('a user case reads that case from the file', () => {
   assert.deepEqual(v.increment, NH.scenarios.fees.cases.eligible_50_delay_1.estimate_permits);
   assert.equal(v.status, 'user_case');
   assert.equal(v.delay, 1);
+});
+
+test("the state page ranks on the reader's value: Ohio with a $13,627 fee ranks missing middle first", () => {
+  const views = (settings = {}) => SCENARIOS.map((n) => scenarioView(OH, n, REG, settings, { kind: 'register_default' }));
+  assert.equal(rankViews(views()).order[0], 'fees');
+  assert.equal(rankViews(views({ total_fee_per_unit: { value: 13627 } })).order[0], 'missing_middle');
+});
+
+test('once a setting moves a bar, its range is labeled as the published one', () => {
+  const fees = (settings = {}) => scenarioView(OH, 'fees', REG, settings, { kind: 'register_default' });
+  assert.match(rangeText(fees({ total_fee_per_unit: { value: 13627 } })), /^published range 0 to \d/);
+  assert.match(rangeText(fees()), /^0 to \d/);
+  assert.match(rangeText(scenarioView(OH, 'adu', REG, { total_fee_per_unit: { value: 13627 } }, { kind: 'register_default' })), /^\d[\d,]* to /);
+});
+
+test("the fee line under the bar takes the reader's fee and cut, when the bar shows them", () => {
+  const line = (settings: Settings) => feeLine(scenarioView(OH, 'fees', REG, settings, { kind: 'register_default' }), REG, settings);
+  assert.equal(line({ total_fee_per_unit: { value: 13627 } }), 'Builder fees cut from $13,627 to $6,814 per home.');
+  assert.equal(line({ fee_cut_share: { value: 0.25 } }), 'Builder fees cut from $50,000 to $37,500 per home.');
+  assert.equal(line({}), null);
+  assert.equal(line({ total_fee_per_unit: { value: -5000 } }), null); // not computed, so the bar and its line stay published
 });
 
 test('order flips are reported only for strict reversals', () => {

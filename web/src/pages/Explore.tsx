@@ -16,7 +16,7 @@ import { readingText } from '../content/readings.ts';
 import { THREE_LIMITS } from '../content/site.ts';
 import { fmtCount, fmtShare, midText } from '../lib/format.ts';
 import { SHORT, stateName } from '../lib/names.ts';
-import { flipsText, lawClause, rankIncrements, readingNote, registerLookup, scenarioView, type Flip, type ScenarioView } from '../lib/viewmodel.ts';
+import { feeLine, flipsText, lawClause, rangeText, rankViews, readingNote, registerLookup, scenarioView, shownMid, type Flip, type ScenarioView } from '../lib/viewmodel.ts';
 import { countyTable, saveFile, toCSV, viewTable } from '../lib/downloads.ts';
 import { SCENARIOS, type Results, type ScenarioName } from '../types/results.ts';
 
@@ -178,7 +178,7 @@ function Row({ r, v, name, max }: { r: Results; v: ScenarioView; name: string; m
   const second = r.meta.state !== view.state; // the row sits in the second state's chart
   const a = v.adjusted;
   const computed = a.exactness !== 'unchanged' && a.value !== null;
-  const mid = computed ? (a.value as number) : v.increment.mid;
+  const mid = shownMid(v);
   const words =
     a.exactness === 'unchanged' ? null : computed ? `with your assumptions${a.exactness === 'interpolated' ? ', interpolated' : ''}` : 'your change is not computed here; see the reform page';
   return (
@@ -187,16 +187,14 @@ function Row({ r, v, name, max }: { r: Results; v: ScenarioView; name: string; m
       <Bar low={v.increment.low} mid={mid} high={v.increment.high} max={max} />
       <div className="bar-num">
         <div className="bar-mid-n">{midText(mid)}</div>
-        <div className="bar-range-n">
-          {fmtCount(v.increment.low)} to {fmtCount(v.increment.high)}
-        </div>
+        <div className="bar-range-n">{rangeText(v)}</div>
         {words && <div className="bar-range-n">{words}</div>}
         <a className="chip" href={href({ page: 'scenario', scenario: v.name, ...(second && { state: r.meta.state, compare: null }) })}>
           How we got this number
         </a>
       </div>
       <p className="bar-reading">
-        {readingText(v.name)} {lawClause(law, name)}
+        {feeLine(v, registerLookup(registers.assumptions), view.settings) ?? readingText(v.name)} {lawClause(law, name)}
         {note && ` ${note}`}
       </p>
     </li>
@@ -361,7 +359,7 @@ function useRanked(r: Results) {
   const { view } = useView();
   const reg = useMemo(() => registerLookup(registers.assumptions), [registers]);
   const views = SCENARIOS.map((n) => scenarioView(r, n, reg, view.settings, view.caseSel));
-  return { name: stateName(index, r.meta.state), views, ...rankIncrements(views.map((v) => ({ name: v.name, increment: v.increment }))) };
+  return { name: stateName(index, r.meta.state), views, ...rankViews(views) };
 }
 
 function SecondChart({ r }: { r: Results }) {

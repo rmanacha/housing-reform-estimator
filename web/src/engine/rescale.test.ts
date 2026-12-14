@@ -20,6 +20,14 @@ const results = new Map<string, Results>(STATES.map((st) => [st, read<Results>(`
 
 const near = (a: number, b: number, tol = 1e-3) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(b));
 
+test('a typed value below zero or above ten times the register high is not computed', () => {
+  const s = results.get('OH')!.scenarios.fees;
+  assert.equal(adjust(s, REG, { total_fee_per_unit: { value: 13627 } }).exactness, 'exact');
+  assert.equal(adjust(s, REG, { total_fee_per_unit: { value: -5000 } }).exactness, 'not_available');
+  assert.equal(adjust(s, REG, { total_fee_per_unit: { value: 1e12 } }).exactness, 'not_available');
+  assert.equal(adjust(s, REG, { total_fee_per_unit: { value: 500000 } }).exactness, 'exact');
+});
+
 test('the bundle has 51 jurisdictions', () => {
   assert.equal(STATES.length, 51);
 });

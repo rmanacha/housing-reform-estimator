@@ -204,7 +204,15 @@ const REASONS = {
     'Not computed in the browser: a case combines here only with assumptions that multiply the result. The command line runs any assumption at the register default.',
   na: 'Not computed in the browser: this combination of assumptions needs the engine. The command line gives the exact value.',
   outside: 'Not computed in the browser: the value is outside the low-to-high range the engine precomputed.',
+  bounds: 'Not computed: a typed value must lie between 0 and ten times the high end of this assumption.',
 };
+
+/** A typed value is used only between 0 and ten times the assumption's high end (every value a reader can type is 0 or more). */
+function inBounds(ch: Change, reg: Record<string, RegisterValues>): boolean {
+  const e = reg[ch.id];
+  if (typeof ch.value !== 'number' || ch.level !== null || typeof e.high !== 'number') return true;
+  return ch.value >= 0 && ch.value <= 10 * Math.max(Number(e.low), Number(e.mid), e.high);
+}
 
 /**
  * The middle increment (permits) for one scenario after the user's assumption changes, under the
@@ -228,6 +236,9 @@ export function adjust(
   }
   if (changes.length === 0) {
     return { value: base, exactness: 'unchanged', route: caseKey === 'register_default' ? 'none' : 'case', changes, reason: REASONS.unchanged };
+  }
+  if (!changes.every((ch) => inBounds(ch, reg))) {
+    return { value: null, exactness: 'not_available', route: 'none', changes, reason: REASONS.bounds };
   }
   const linear = changes.filter((ch) => isMultiplicative(s, ch.id) && typeof ch.value === 'number') as Array<{ id: string; value: number }>;
   const other = changes.filter((ch) => !isMultiplicative(s, ch.id));
