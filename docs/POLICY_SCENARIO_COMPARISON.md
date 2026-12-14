@@ -21,13 +21,13 @@ Baseline, no change: 126,730 (67,889 to 201,805) permits over 2026-2030.
 
 | Rank | Reform | More permits than current law, 2026-2030: middle (low to high) | Middle as a share of the baseline | Already in state law |
 |---|---|---|---|---|
-| 1 | Missing middle | 3,600 (0 to 6,418) | 2.8% | none |
+| 1 | Missing middle | 4,000 (0 to 7,131) | 3.2% | none |
 | 2 | Fees cut in half | 2,601 (0 to 4,048) | 2.1% | none |
 | 3 | ADUs | 1,810 (364 to 7,772) | 1.4% | 50%, so 50% is new |
 | 4 | No parking minimums | 641 (0 to 997) | 0.5% | none |
 | 5 | Transit-oriented density | 46 (0 to 526) | 0.0% | none |
 
-If all five passed together (an illustration with overlaps removed, not ranked): 8,562 (364 to 19,503) permits. Register confidence in the evidence behind these ranges: low.
+If all five passed together (an illustration with overlaps removed, not ranked): 8,947 (364 to 20,187) permits. Register confidence in the evidence behind these ranges: low.
 <!-- END generated:ranking-UT -->
 
 **New Hampshire**
@@ -37,13 +37,13 @@ Baseline, no change: 24,250 (12,991 to 38,616) permits over 2026-2030.
 
 | Rank | Reform | More permits than current law, 2026-2030: middle (low to high) | Middle as a share of the baseline | Already in state law |
 |---|---|---|---|---|
-| 1 | Missing middle | 765 (0 to 1,845) | 3.2% | none |
+| 1 | Missing middle | 849 (0 to 2,050) | 3.5% | none |
 | 2 | Fees cut in half | 639 (0 to 3,673) | 2.6% | none |
 | 3 | ADUs | 219 (34 to 1,067) | 0.9% | 75%, so 25% is new |
 | 4 | No parking minimums | 61 (0 to 353) | 0.3% | 43%, so 57% is new |
 | 5 | Transit-oriented density | 3 (0 to 35) | 0.0% | none |
 
-If all five passed together (an illustration with overlaps removed, not ranked): 1,685 (34 to 6,967) permits. Register confidence in the evidence behind these ranges: low.
+If all five passed together (an illustration with overlaps removed, not ranked): 1,770 (34 to 7,172) permits. Register confidence in the evidence behind these ranges: low.
 <!-- END generated:ranking-NH -->
 
 **Arizona**
@@ -53,13 +53,13 @@ Baseline, no change: 282,635 (151,408 to 450,068) permits over 2026-2030.
 
 | Rank | Reform | More permits than current law, 2026-2030: middle (low to high) | Middle as a share of the baseline | Already in state law |
 |---|---|---|---|---|
-| 1 | Missing middle | 9,591 (0 to 17,160) | 3.4% | 4%, so 96% is new |
+| 1 | Missing middle | 10,657 (0 to 19,067) | 3.8% | 4%, so 96% is new |
 | 2 | Fees cut in half | 7,492 (0 to 16,499) | 2.7% | none |
 | 3 | No parking minimums | 1,845 (0 to 4,063) | 0.7% | none |
 | 4 | ADUs | 1,614 (309 to 6,998) | 0.6% | 80%, so 20% is new |
 | 5 | Transit-oriented density | 52 (0 to 588) | 0.0% | none |
 
-If all five passed together (an illustration with overlaps removed, not ranked): 20,466 (309 to 45,066) permits. Register confidence in the evidence behind these ranges: low.
+If all five passed together (an illustration with overlaps removed, not ranked): 21,517 (309 to 46,945) permits. Register confidence in the evidence behind these ranges: low.
 <!-- END generated:ranking-AZ -->
 
 So treat two reforms that sit close together as a tie.
@@ -70,7 +70,7 @@ So treat two reforms that sit close together as a tie.
 | Reform | Unit of the evidence (rows are not comparable) | Utah | New Hampshire | Arizona |
 |---|---|---|---|---|
 | ADUs | completed homes | 5,586 (1,858 to 15,176) | 1,707 (420 to 4,167) | 12,575 (3,964 to 34,162) |
-| Missing middle | net permits (after demolitions) | 3,845 (0 to 6,856) | 1,168 (0 to 2,083) | 12,051 (0 to 21,488) |
+| Missing middle | net permits (after demolitions) | 4,273 (0 to 7,618) | 1,298 (0 to 2,314) | 13,391 (0 to 23,875) |
 | Transit-oriented density | homes added to the stock | 48 (0 to 551) | 4 (0 to 42) | 59 (0 to 672) |
 | No parking minimums | cost-response permits | 641 (0 to 997) | 108 (0 to 619) | 1,845 (0 to 4,063) |
 | Fees cut in half | cost-response permits | 2,601 (0 to 4,048) | 639 (0 to 3,673) | 7,492 (0 to 16,499) |
@@ -109,7 +109,6 @@ Every change that reorders the top two reforms in at least one state. Each cell 
 | Builder response to lower costs: 0.00% per 1% | missing middle, then ADUs | missing middle, then ADUs | missing middle, then ADUs |
 | Missing-middle ramp, share of the source rate in years 1 to 5: 13/37/50/67/100% (Auckland) | fees, then missing middle | fees, then missing middle | fees, then missing middle |
 | ADU completions per detached home per year, tier 2 (median value $430,100 to $618,840): 0.455% | ADUs, then missing middle | same | same |
-| New home price compared with the median home value: 1.00 | same | fees, then missing middle | same |
 | ADU ramp, share of the steady-state rate in years 1 to 5: 52/82/100/100/100% | missing middle, then ADUs | same | same |
 <!-- END generated:flips -->
 

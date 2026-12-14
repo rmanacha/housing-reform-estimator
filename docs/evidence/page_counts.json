@@ -5,13 +5,13 @@
    "pages": 23,
    "limit": 25,
    "counted_on": "2026-12-14",
-   "sha256": "ab325811849dbec6524076ee1aed680b2331d2ed629d3c57afc05cf053dc865b"
+   "sha256": "2c47d7298387457e543c9cf5fe454018575233ffcc64762838a143f30d4291cf"
   },
   "docs/POLICY_SCENARIO_COMPARISON.md": {
    "pages": 4,
    "limit": 4,
    "counted_on": "2026-12-14",
-   "sha256": "c2d7afa7ed5b05103884859135cf08893eedf18aa5af39631f03c75295fae745"
+   "sha256": "71f64e6efd6bb64c1f575c8b7b438f78372834b9dff7461695d5e23fef95e977"
   }
  }
 }
