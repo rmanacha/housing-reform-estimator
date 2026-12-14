@@ -189,7 +189,8 @@ def _money(x: float) -> str:
     return f"${x:,.0f}"
 
 
-def register_block(fit: TierFit, n_cities: int, la_rate: float, run_date: str, seattle_value: float) -> str:
+def register_block(fit: TierFit, n_cities: int, la_rate: float, run_date: str, seattle_value: float,
+                   seattle_rate: float) -> str:
     """YAML for the 9 tier entries (replaces the generated block in parameters.yaml)."""
     src = ("      - title: California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only\n"
            "        url: https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year\n"
@@ -224,7 +225,8 @@ def register_block(fit: TierFit, n_cities: int, la_rate: float, run_date: str, s
     seattle_tier = int(np.searchsorted(fit.bounds, seattle_value, side="left")) + 1   # as tiers.tier_for
     for k in range(5):
         lo_b = "0" if k == 0 else _money(fit.bounds[k - 1])
-        seattle = " (Seattle's in central metro counties)" if k + 1 == seattle_tier else ""
+        # Seattle's plateau (as completions) applies in its tier's central counties only where it tops the tier's high
+        seattle = " (Seattle's in central metro counties)" if k + 1 == seattle_tier and seattle_rate > fit.high[k] else ""
         hi_b = "and above" if k == 4 else f"to {_money(fit.bounds[k])}"
         out.append(
             f"  - id: adu_rate_tier_{k + 1}\n"

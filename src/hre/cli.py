@@ -305,8 +305,10 @@ def validate(
             names = cities.name
             la = names.index(cal.LA)
             la_rate = cities.completed[la] / (3 * cities.detached[la])
-            seattle_value = float(load_params().level_value("adu_overlay_seattle_value", "mid"))
-            block = cal.register_block(fit, len(names) - 1, la_rate, today, seattle_value)
+            params = load_params()
+            seattle_value = float(params.level_value("adu_overlay_seattle_value", "mid"))
+            seattle_rate = float(params["adu_overlay_seattle"]) / float(params["adu_permits_per_completion"])
+            block = cal.register_block(fit, len(names) - 1, la_rate, today, seattle_value, seattle_rate)
             cal.write_register_tiers(block, PARAMETERS_PATH)
             typer.echo(f"wrote 4 bounds and 15 rates into {PARAMETERS_PATH}")
         return

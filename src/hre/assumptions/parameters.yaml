@@ -650,11 +650,11 @@ parameters:
     label: ADU ramp, share of the steady-state rate in years 1 to 5
     description: >-
       Activity in each year after a reform takes effect, as a share of the source rate. Low follows
-      California's statewide build-up, mid is the plan's middle path, high is Seattle's plateau by year 3.
+      California's statewide build-up, mid is the team's middle path, high is Seattle's plateau by year 3.
     unit: share of the steady-state rate, years 1 to 5
     low: [0.12, 0.21, 0.36, 0.38, 0.59]
     mid: [0.25, 0.40, 0.55, 0.70, 0.85]
-    high: [0.50, 0.80, 1.0, 1.0, 1.0]
+    high: [0.52, 0.82, 1.0, 1.0, 1.0]
     scope: global
     scenarios: [adu]
     grade: B
@@ -667,18 +667,18 @@ parameters:
         accessed: "2026-11-02"
       - title: Seattle OPCD ADU Annual Report 2024
         url: https://www.seattle.gov/documents/Departments/OPCD/OngoingInitiatives/EncouragingBackyardCottages/OPCD-ADUAnnualReport2024.pdf
-        locator: "permits 283 (2019), 490, 771, 988, 987 (2023): plateau in year 3"
+        locator: "Exhibit 2 (p. 6): permits 283 (2019), 476, 762, 924, 905 (2023), 913 (2024): plateau in year 3"
         accessed: "2026-11-02"
     citation: >-
       Low: California's statewide ADU permits in HCD APR Table A2 (every ADU row as filed) as a
       share of their 2025 level, 41,973: 2018-2021 give 9,008 / 41,973 = 21%, 15,086 = 36%, 16,041 =
       38% and 24,640 = 59% (years 2-5); year 1, about 12%, is a secondary figure for 2017, which
-      Table A2 does not cover. High: Seattle permits 490 / 771 / 988 after the 2019 reform = 50%,
-      78%, 100% of the plateau by year 3. Mid: 25, 40, 55, 70, 85%, the team's judgment between the
+      Table A2 does not cover. High: Seattle permits in the three years after the 2019 reform, 476 /
+      924, 762 / 924 and 924 / 924 = 52%, 82%, 100% of the plateau by year 3. Mid: 25, 40, 55, 70, 85%, the team's judgment between the
       two.
     rationale: Uptake builds as owners learn the rules, lenders adapt and plans are pre-approved.
     transferability: California and Seattle had strong programs; slower states sit nearer the low.
-    levels: {low: "12/21/36/38/59%", mid: "25/40/55/70/85%", high: "50/80/100/100/100%"}
+    levels: {low: "12/21/36/38/59%", mid: "25/40/55/70/85%", high: "52/82/100/100/100%"}
 
   - id: ramp_immediate
     label: No ramp (source rate from year 1)
@@ -977,7 +977,7 @@ parameters:
       0.002492 (raw completions, 403 cities).
     rationale: Under the same state law, California cities where homes are worth more completed more ADUs per detached home.
     transferability: California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it where they apply.
-    levels: {low: "0.157% (Maine's rate where lower)", mid: "0.256%", high: "0.483% (Seattle's in central metro counties)"}
+    levels: {low: "0.157% (Maine's rate where lower)", mid: "0.256%", high: "0.483%"}
   - id: adu_rate_tier_5
     label: ADU completions per detached home per year, tier 5 (median value $1,160,300 and above)
     description: Home-weighted ADU completion rate of the tier's California cities, 2023-2025; applied to a county's detached homes.
@@ -1059,9 +1059,9 @@ parameters:
       high assumption set a central metropolitan county in Seattle's home-value tier takes the larger
       of its tier's high rate and this rate, converted to completions with the mid HCD permits per completion.
     unit: ADU permits per single-family home per year
-    low: 0.0058
-    mid: 0.0058
-    high: 0.0058
+    low: 0.00545
+    mid: 0.00545
+    high: 0.00545
     scope: global
     scenarios: [adu]
     grade: A
@@ -1070,17 +1070,17 @@ parameters:
     sources:
       - title: Seattle OPCD, ADU Annual Report 2024
         url: https://www.seattle.gov/documents/Departments/OPCD/OngoingInitiatives/EncouragingBackyardCottages/OPCD-ADUAnnualReport2024.pdf
-        locator: "permits 988 (2022) and 987 (2023); Seattle's 1-unit homes 169,497 (ACS 2023)"
+        locator: "Exhibit 2 (p. 6): permits 924 (2022), 905 (2023) and 913 (2024); Seattle's 1-unit homes 169,497 (ACS 2023)"
         accessed: "2026-11-02"
     citation: >-
-      988 / 169,497 = 0.00583 and 987 / 169,497 = 0.00582 permits per single-family home in 2022
-      and 2023, years 3 and 4 after the reform: 5.8 per 1,000. As completions: 0.0058 / 1.18 =
-      0.0049 per home per year. The earlier prototype's frozen Seattle holdout under-predicted Seattle by 59%,
+      924 / 169,497 = 0.00545 permits per single-family home in 2022, year 3 after the reform, when
+      the ramp reached its plateau: 5.45 per 1,000; 2023 and 2024 held near it (905 and 913, 5.3 and
+      5.4 per 1,000). As completions: 0.00545 / 1.18 = 0.0046 per home per year. The earlier prototype's frozen Seattle holdout under-predicted Seattle by 59%,
       which is why this sets the high in places like Seattle: central metropolitan counties in Seattle's
       home-value tier (adu_overlay_seattle_value).
     rationale: A dense central city with pre-approved plans and an active program; the upper end of measured uptake.
     transferability: Applied only to central counties of metropolitan areas whose median home value is in Seattle's tier; other counties keep their tier high.
-    levels: {low: "5.8 per 1,000", mid: "5.8 per 1,000", high: "5.8 per 1,000"}
+    levels: {low: "5.45 per 1,000", mid: "5.45 per 1,000", high: "5.45 per 1,000"}
 
   - id: adu_overlay_seattle_value
     label: Median home value in Seattle (which tier gets Seattle's ADU plateau)

@@ -58,11 +58,24 @@ def test_adu_by_hand(zz_results, params):
     assert alder_high == pytest.approx(12000 * params.level_value("adu_rate_tier_1", "high") * 5)
 
 
+def test_seattle_counts_are_the_2024_reports(params):
+    """OPCD's 2024 ADU report, Exhibit 2 (p. 6): 476, 762 and 924 permits in years 1-3 after the 2019 reform;
+    Seattle's plateau is year 3's 924 over its 169,497 one-unit homes."""
+    assert params["adu_overlay_seattle"] == pytest.approx(924 / 169497, abs=5e-6)        # 0.00545
+    assert params.level_value("ramp_adu", "high") == pytest.approx([476 / 924, 762 / 924, 1, 1, 1], abs=0.005)
+
+
 def test_seattle_plateau_only_in_seattles_tier(zz_state, params, ctx):
-    """Alder at $900,000 is in Seattle's tier 4, so its high takes Seattle's plateau as completions, 0.0058 / 1.18."""
+    """Alder at $900,000 is in Seattle's tier 4, so its high is the larger of tier 4's high and Seattle's plateau as
+    completions. At 0.00545 / 1.18 = 0.00462 the plateau is below tier 4's high, so the tier's high stands; a plateau
+    above it (the 0.0058 the register held before the 2024 report's counts) takes over."""
     s = copy.deepcopy(zz_state)
     s.counties[0].median_value = 900000
-    c = SPECS["adu"].core(s, level_set(params, SPECS["adu"].band, "high"), ctx)
+    high = level_set(params, SPECS["adu"].band, "high")
+    c = SPECS["adu"].core(s, high, ctx)
+    assert c.factors["overlay"] == ["", ""]
+    assert c.benchmark_by_year[:, 0].sum() == pytest.approx(12000 * params.level_value("adu_rate_tier_4", "high") * 5)
+    c = SPECS["adu"].core(s, high.with_values({"adu_overlay_seattle": 0.0058}), ctx)
     assert c.factors["overlay"] == ["Seattle plateau", ""]          # Birch is not central
     assert c.benchmark_by_year[:, 0].sum() == pytest.approx(12000 * 0.0058 / params["adu_permits_per_completion"] * 5)
 

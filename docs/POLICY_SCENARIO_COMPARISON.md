@@ -110,7 +110,7 @@ Every change that reorders the top two reforms in at least one state. Each cell 
 | Missing-middle ramp, share of the source rate in years 1 to 5: 13/37/50/67/100% (Auckland) | fees, then missing middle | fees, then missing middle | fees, then missing middle |
 | ADU completions per detached home per year, tier 2 (median value $430,100 to $618,840): 0.455% | ADUs, then missing middle | same | same |
 | New home price compared with the median home value: 1.00 | same | fees, then missing middle | same |
-| ADU ramp, share of the steady-state rate in years 1 to 5: 50/80/100/100/100% | missing middle, then ADUs | same | same |
+| ADU ramp, share of the steady-state rate in years 1 to 5: 52/82/100/100/100% | missing middle, then ADUs | same | same |
 <!-- END generated:flips -->
 
 # What the Tool Cannot Say

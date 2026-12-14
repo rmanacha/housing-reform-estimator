@@ -178,12 +178,12 @@ entries:
     title: "Seattle's plateau as the ADU high case"
     evidence_class: calibration
     place: "Seattle, Washington"
-    years: "2022-2023 plateau"
+    years: "2022 plateau (year 3; 2023 and 2024 held near it)"
     outcome: "ADU permits per single-family home a year at the plateau"
     unit: "permits per 1,000 single-family homes a year"
     prediction: null
-    actual: 5.8
-    actual_text: "5.8"
+    actual: 5.45
+    actual_text: "5.45"
     result: not_a_test
     result_text: "The high set uses this rate in central metropolitan counties where it exceeds the tier's high, so Seattle shapes the high case and cannot also test it."
     source: {title: "Seattle OPCD ADU annual report, 2024", url: "https://www.seattle.gov/documents/Departments/OPCD/OngoingInitiatives/EncouragingBackyardCottages/OPCD-ADUAnnualReport2024.pdf"}

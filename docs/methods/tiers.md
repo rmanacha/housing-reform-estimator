@@ -38,4 +38,4 @@ This is the benchmark layer (what California's rates would produce on NH's detac
 
 ## Limits
 
-California's law is mature and its prices are high; other states start slower (the ramp) and the Seattle plateau and Maine first year bracket the range (`adu.md`). Detached homes are not eligible lots. City tiers describe an association, not a causal effect of value.
+California's law is mature and its prices are high; other states start slower (the ramp), Maine's first year brackets the low end, and Seattle's plateau would raise a high only where it topped its tier's (`adu.md`). Detached homes are not eligible lots. City tiers describe an association, not a causal effect of value.

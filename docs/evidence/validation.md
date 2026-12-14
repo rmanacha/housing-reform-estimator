@@ -1,6 +1,6 @@
 # Validation: every check of the model, hits and misses
 
-Generated 2026-12-11 by `uv run hre validate --ledger` from `validation/ledger.yaml` (the same entries the website's Validation page shows). Frozen checks keep their protocol and hash in `validation/<check>/`; `tests/test_ledger.py` recomputes every hit and miss and re-hashes every protocol.
+Generated 2026-12-14 by `uv run hre validate --ledger` from `validation/ledger.yaml` (the same entries the website's Validation page shows). Frozen checks keep their protocol and hash in `validation/<check>/`; `tests/test_ledger.py` recomputes every hit and miss and re-hashes every protocol.
 
 | Check | Evidence class | Place and years | Outcome | Model low / mid / high | Actual | Result |
 |---|---|---|---|---|---|---|
@@ -13,7 +13,7 @@ Generated 2026-12-11 by `uv run hre validate --ledger` from `validation/ledger.y
 | Seattle ADU completions, frozen in the team's earlier prototype | Frozen holdout | Seattle, Washington, 2023-2025 | new attached and detached ADUs on finaled permits, by completion year (ADUs a year) | 206 / 361 / 644 | 851, 845 and 945 (880 a year) | miss |
 | Austin ADU permits, frozen before the count was fetched | Frozen holdout | Austin, Texas, 2023-2025 | building permits for new secondary apartments (ADUs), city full-purpose jurisdiction, by year issued (ADU permits a year) | 139 / 394 / 1,217 | 247, 93 and 10 (117 a year) | miss |
 | 2026 building permits in every state, frozen before they are published | Prospective holdout, outcome not yet published | 50 states and DC, 2026 | housing units authorized by building permits in 2026, each state inside its published 2026 range (states inside their 2026 range, of 51; a hit needs at least 41 (80%)) | 41 to 51 | not yet published (expected in the first half of 2027) | pending |
-| Seattle's plateau as the ADU high case | Calibration (not a test) | Seattle, Washington, 2022-2023 plateau | ADU permits per single-family home a year at the plateau (permits per 1,000 single-family homes a year) | none | 5.8 | not a test |
+| Seattle's plateau as the ADU high case | Calibration (not a test) | Seattle, Washington, 2022 plateau (year 3; 2023 and 2024 held near it) | ADU permits per single-family home a year at the plateau (permits per 1,000 single-family homes a year) | none | 5.45 | not a test |
 | Maine's first statewide year as the ADU low case | Calibration (not a test) | Maine, 2025 | ADU permits in the first full year of the statewide law (permits per 1,000 single-family homes a year) | none | 0.95 (about 525 permits, 7% of the state's 2025 permits) | not a test |
 | Missing-middle rates and the cities they came from | Calibration context | Portland, Minneapolis, Arlington, Spokane, Austin, Charlotte, 2020-2025 | middle-housing units permitted per 1,000 detached homes a year (units per 1,000 detached homes a year) | none | 0.3 to 0.6 (Minneapolis, Arlington); 1.8 to 2.0 (Spokane, Austin, Charlotte); 3.5 to 4 (Portland) | not a test |
 | Parking, fees and transit density: borrowed responses | Borrowed from studies, no test | Studies elsewhere (national builder-response estimates; Los Angeles for transit), various | homes added per 1% cost cut; housing added near transit (see each method page) | none | not yet | not a test |

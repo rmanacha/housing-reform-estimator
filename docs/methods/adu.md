@@ -16,7 +16,8 @@ that × crowd-out scale × newly affected share × ramp; permits = increment × 
 
 **Overlays.** In the high set a central metropolitan county in Seattle's home-value tier (tier 4,
 $825,060 to $1,160,300; Seattle's median is $938,600) takes the larger of its tier high and Seattle's
-plateau (5.8 permits per 1,000 single-family homes, 0.0049 completions after ÷ 1.18); in the low set
+plateau (5.45 permits per 1,000 single-family homes in its 2024 report, 0.0046 completions after
+÷ 1.18). Tier 4's own high, 0.0048, is the larger, so the plateau changes no county's high today. In the low set
 every county takes the smaller of its tier low and Maine's first year (0.95 per 1,000, 0.00081 as
 completions). Seattle's rate was measured in a dense, high-value central city, so other counties keep
 their tier high.
