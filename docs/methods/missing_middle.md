@@ -34,14 +34,14 @@ result; dearer: it lowers it); the tornado swings it from 0 to 1.
 ## New Hampshire, worked
 
 - Central metropolitan counties: Hillsborough (100,545 detached homes) and Rockingham (89,774):
-  190,319. Benchmark mid: 190,319 × 0.8 × 0.001705 × 0.9 × 5 = **1,168** net permits (0 to 2,083; the high is the gross ceiling × 0.76 net-new).
+  190,319. Benchmark mid: 190,319 × 0.8 × 0.001705 × 1.0 × 5 = **1,298** net permits (0 to 2,314; the high is the gross ceiling × 0.76 net-new).
 - Market adjustment: Hillsborough (421,100 ÷ 581,500)^0.5 = 0.851, Rockingham 0.925. Crowd-out scale:
-  Hillsborough builds at 0.537 of the national rate, Rockingham 0.947. Increment mid: 617.1 × 0.851 ×
-  0.537 + 551.0 × 0.925 × 0.947 = **765 permits** (0 to 1,845; joint favorable 2,843). Total 25,015.
+  Hillsborough builds at 0.537 of the national rate, Rockingham 0.947. Increment mid: 685.7 × 0.851 ×
+  0.537 + 612.3 × 0.925 × 0.947 = **849 permits** (0 to 2,050; joint favorable 2,843). Total 25,099.
 - New Hampshire's current-law file finds no statewide middle-housing law (strength 0), so the newly affected share is 1.
-- Diagnostics on the same chain, never in the band: Minneapolis gross 430, the
-  Spokane/Austin/Charlotte cluster 1,302, Arlington 178; all metropolitan counties as the
-  exposure (adds Strafford): benchmark 1,359.
+- Diagnostics on the same chain, never in the band: Minneapolis gross 478, the
+  Spokane/Austin/Charlotte cluster 1,446, Arlington 198; all metropolitan counties as the
+  exposure (adds Strafford): benchmark 1,510.
 - The earlier prototype's NH: 0 / 1,600 / 3,800 (190,319 × 0.001705 × 5 = 1,622, without a single-family-only
   share, code penalty or market adjustment).
 

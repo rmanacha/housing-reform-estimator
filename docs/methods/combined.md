@@ -33,13 +33,13 @@ validator checks it again.
 | Set | ADU | Missing middle | TOD | Parking | Fees | Sum of parts | Package |
 |---|---|---|---|---|---|---|---|
 | Low | 34.4 | 0 | 0 | 0 | 0 | 34.4 | 34.4 |
-| Mid, alone | 219.1 | 764.5 | 3.0 | 61.3 | 638.7 | 1,686.7 | |
-| Mid, in the package | 218.9 | 762.9 | 3.0 | 61.3 | 638.7 | | **1,684.9** |
-| High, alone | 1,067.0 | 1,845.1 | 34.7 | 352.7 | 3,672.6 | 6,972.2 | |
-| High, in the package | 1,064.9 | 1,842.1 | 34.7 | 352.7 | 3,672.6 | | **6,967.1** |
+| Mid, alone | 219.1 | 849.4 | 3.0 | 61.3 | 638.7 | 1,771.7 | |
+| Mid, in the package | 218.9 | 847.6 | 3.0 | 61.3 | 638.7 | | **1,769.7** |
+| High, alone | 1,067.0 | 2,050.2 | 34.7 | 352.7 | 3,672.6 | 7,177.2 | |
+| High, in the package | 1,064.7 | 2,046.8 | 34.7 | 352.7 | 3,672.6 | | **7,171.5** |
 
 At mid, rule 1 moves 302 detached homes near New Hampshire's few rail and ferry stops out of the
-missing-middle exposure (764.5 to 762.9 permits), and rule 2 removes about 228 redeveloped
+missing-middle exposure (849.4 to 847.6 permits), and rule 2 removes about 253 redeveloped
 lots from the 410,440 detached homes that could add an ADU (219.1 to 218.9). The overlap is small
 in New Hampshire because little housing sits near rail; in a state with large transit-served
 central counties rule 1 moves far more. Rules 3 and 4 change nothing numerically and exist so the
