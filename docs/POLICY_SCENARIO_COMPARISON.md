@@ -8,7 +8,7 @@ If your state passed one of five housing reforms, how many more homes would get 
 
 All five benchmark reforms, each against a no-change baseline: **ADUs** (one accessory dwelling unit by right on every single-family lot), **missing middle** (two to six homes on lots now limited to one house, in the mix Portland built), **transit-oriented density** (more homes near rail, streetcar, subway and ferry stops), **no parking minimums** for new homes, and **fees cut in half** (development and impact fees from $50,000 a home to $25,000).
 
-We picked three states that differ in the ways that matter. Utah is growing fast, has a partial statewide ADU law, and publishes parcel data. New Hampshire is small and slow-growing, has little rail and thin local data, and already has a strong ADU law and a 2025 cap on parking. Arizona is a fast-growing Sun Belt state with a new ADU law that reaches 80% of its homes and a middle-housing law limited to areas near downtowns. The website has the same comparison for every state and DC.
+We picked three states that differ in the ways that matter. Utah is growing fast, has a partial statewide ADU law, and publishes parcel data. New Hampshire is small and slow-growing, has little rail and thin local data, and already has a strong ADU law and a 2025 cap on parking. Arizona is a fast-growing Sun Belt state with a new ADU law that reaches 80% of its homes and a middle-housing law for lots near downtowns and in large new developments. The website has the same comparison for every state and DC.
 
 # Ranking of Results
 
@@ -80,7 +80,7 @@ So treat two reforms that sit close together as a tie.
 
 **Fees come second in all three because they touch every home.** A fee cut lowers the cost of every permit in the baseline, houses and apartments alike, and $25,000 is a bigger share of a new home where homes cost less. Builders keep about two-thirds of it once prices fall, and the estimate rests on how strongly they respond, whose low end is no response at all. The challenge assumes $50,000 a home; impact fees averaged $13,627 where they're charged (NAHB, 2019).
 
-**Missing middle is large wherever many single-family homes sit in the central county of a metro.** The estimate counts detached homes in central metropolitan counties and applies Portland's first-year rate. New Hampshire's two central counties hold almost half its detached homes, which is why missing middle ranks first there. Arizona already has a middle-housing law, but it reaches only land near the downtowns of its largest cities (about 5% of homes), so 96% of the reform would still be new.
+**Missing middle is large wherever many single-family homes sit in the central county of a metro.** The estimate counts detached homes in central metropolitan counties and applies Portland's first-year rate. New Hampshire's two central counties hold almost half its detached homes, which is why missing middle ranks first there. Arizona's middle-housing law reaches lots near the downtowns of its largest cities (about 5% of homes) and a fifth of each new development over ten acres. The estimate counts existing lots, so 96% would still be new.
 
 **ADUs rank low because these three states already have most of the reform.** This is the dimmer switch. Arizona's ADU benchmark is about 12,600 completed ADUs, but Arizona's law already gives 80% of it, so only a fifth is new. New Hampshire's law gives 75% and Utah's 50%. A state with no ADU law would see the whole benchmark.
 

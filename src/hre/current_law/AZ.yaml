@@ -120,8 +120,10 @@ scenarios:
     strength_rationale: >-
       Three of the four benchmark features are in Arizona law (lots gaining rights, two to four
       homes, and a building envelope no stricter than for single-family homes); the three-story
-      height is not. But the law reaches only single-family lots within a mile of downtown in the
-      15 largest cities, at most 5% of the state's detached homes. So 0.75 × 0.05 = 0.04 of the
+      height is not. Among existing homes the law reaches only single-family lots within a mile of
+      downtown in the 15 largest cities, at most 5% of the state's detached homes. Its other part,
+      a fifth of each new development over ten acres, is land not yet built, which the estimate
+      doesn't count. So 0.75 × 0.05 = 0.04 of the
       benchmark is in law at most, and almost all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
     notes: "New entry 2026-11-03; coverage is an upper bound. The denominator is all detached homes; against the scenario's exposed stock (central metropolitan counties, 1,963,420 homes) the share is 0.0546 and the strength still rounds to 0.04, erring toward a larger increment (team note, 2026-11-03)."

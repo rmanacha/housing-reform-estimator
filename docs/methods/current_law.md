@@ -113,7 +113,7 @@ the stored `coverage.share`. The keys (all in `src/hre/current_law/coverage.py`)
 | `county_in_effect_from` | counties the law reaches only later count their share of 2026-2030 | WA |
 | `exclude_places`, `exclude_subdivisions` | named cities, or towns that opted out | MA (Boston), NC (coastal cities), OR, TX; CT (115 towns), MA (towns without rail) |
 | `exclude_tribal` | homes on tribal land | AZ, NV, CT |
-| `near_downtown_miles` | upper bound for a rule that reaches only land near downtown | AZ middle housing |
+| `near_downtown_miles` | upper bound for the part of a rule that reaches land near downtown | AZ middle housing (its part for new developments isn't in existing homes, so it isn't counted) |
 
 Places are Census places; a "CDP" is unincorporated and counts
 with the areas outside cities. When a statute uses the decennial census for its threshold (Arizona,
