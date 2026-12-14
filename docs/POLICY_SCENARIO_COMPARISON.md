@@ -30,6 +30,8 @@ Baseline, no change: 126,730 (67,889 to 201,805) permits over 2026-2030.
 If all five passed together (an illustration with overlaps removed, not ranked): 8,947 (364 to 20,187) permits. Register confidence in the evidence behind these ranges: low.
 <!-- END generated:ranking-UT -->
 
+**Check first in Utah:** how much middle housing its central metro counties would see. Below 65% of Portland's first-year rate, fees lead.
+
 **New Hampshire**
 
 <!-- BEGIN generated:ranking-NH -->
@@ -45,6 +47,8 @@ Baseline, no change: 24,250 (12,991 to 38,616) permits over 2026-2030.
 
 If all five passed together (an illustration with overlaps removed, not ranked): 1,770 (34 to 7,172) permits. Register confidence in the evidence behind these ranges: low.
 <!-- END generated:ranking-NH -->
+
+**Check first in New Hampshire:** how much middle housing Hillsborough and Rockingham counties would see. Below 75% of Portland's first-year rate, fees lead.
 
 **Arizona**
 
@@ -63,6 +67,8 @@ If all five passed together (an illustration with overlaps removed, not ranked):
 <!-- END generated:ranking-AZ -->
 
 So treat two reforms that sit close together as a tie.
+
+**Check first in Arizona:** how much middle housing its central metro counties would see. Below 70% of Portland's first-year rate, fees lead.
 
 **The benchmarks, unranked.** Before current law and the phase-in are applied, each reform's evidence comes in its own unit, and units can't be compared across rows:
 
