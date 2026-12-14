@@ -40,6 +40,8 @@ fall (68% at the middle), so the fee pass-through (NAHB $1.20 per $1) belongs to
 
 - The low end is zero: Mayer and Somerville found no significant impact-fee effect, and some fees
   buy the approvals that let building happen (Burge and Ihlanfeldt).
+- The high end is wide in slow-growing states, because the long-run response to lower costs is
+  spread over few new homes.
 - The challenge assumes $50,000 a home in fees; impact fees alone averaged $13,627 in 2019 where
   they're charged (NAHB; about $16,394 projected for 2024).
 - The model does not say who gains from a fee cut: builders and landowners, or buyers and renters

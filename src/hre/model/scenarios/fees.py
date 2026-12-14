@@ -107,6 +107,8 @@ SPEC = Spec(
     limits=(
         ("The low end is zero: Mayer and Somerville found no significant impact-fee effect, and some fees buy "
         "the approvals that let building happen (Burge and Ihlanfeldt)."),
+        ("The high end is wide in slow-growing states, because the long-run response to lower costs is spread "
+         "over few new homes."),
         "The challenge assumes $50,000 a home; impact fees averaged $13,627 where they're charged (NAHB, 2019).",
         ("About a third of a fee cut reaches buyers as a lower price at the middle setting; the model doesn't "
         "say how builders and landowners split the rest."),

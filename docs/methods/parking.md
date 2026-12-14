@@ -42,6 +42,8 @@ metros respond less (Rockingham 0.33, Hillsborough 0.43, non-metro 0.48% per 1%)
 ## Limits shown with the result
 
 - The builder response is measured for cost changes in general, not for parking; the low end is no response.
+- The high end is wide in slow-growing states, because the long-run response to lower costs is
+  spread over few new homes.
 - Where parking is cheap surface parking, builders keep building it; counties outside metropolitan
   cores get half the response at mid.
 - Results are statewide; the model does not say which places will build.

@@ -45,6 +45,12 @@ def test_results_validate_and_layers_are_ordered(zz_results):
         assert s["benchmark"]["outcome"] != "permits" or name == "baseline"
 
 
+def test_fee_and_parking_pages_say_why_the_high_end_is_wide():
+    for name in ("fees", "parking"):
+        assert "The high end is wide in slow-growing states, because the long-run response to lower costs is spread " \
+               "over few new homes." in SPECS[name].limits
+
+
 def test_adu_by_hand(zz_results, params):
     s = zz_results["scenarios"]["adu"]
     rate = params["adu_rate_tier_1"]                       # both counties are tier 1 (<= $430,100)

@@ -87,6 +87,8 @@ SPEC = Spec(
     limits=(
         ("The builder response is measured on cost changes in general and has not been measured for parking; "
         "the low end is no response."),
+        ("The high end is wide in slow-growing states, because the long-run response to lower costs is spread "
+         "over few new homes."),
         ("Where parking is cheap surface parking, builders keep building it; counties outside metropolitan "
         "cores get half the response at mid."),
         "Results are statewide; the model does not say which places will build.",
