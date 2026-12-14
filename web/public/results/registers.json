@@ -1645,7 +1645,7 @@
    "description": "Share of the source rate kept where three or more units trigger the commercial building code (sprinklers, accessibility, separate review), which slows small projects.",
    "unit": "multiplier on the missing-middle rate",
    "low": 0.8,
-   "mid": 0.9,
+   "mid": 1.0,
    "high": 1.0,
    "scope": "global",
    "scenarios": [
@@ -1668,12 +1668,12 @@
      "accessed": "2026-11-02"
     }
    ],
-   "citation": "Judgment anchored on Terner's ~10% cost premium for 3+ units: mid 0.9 keeps 90% of the source rate; low 0.8 doubles the penalty; high 1.0 assumes the source city's code already applied (Portland's rate was measured under the same code).",
-   "rationale": "The source rate came from a place under a similar code, so the penalty is small and its high end is none.",
+   "citation": "Portland's rate was measured under the same code, so the middle and high keep the source rate (1.0). Low 0.8 is a stress case for a state whose code bites harder than the source city's: twice Terner's ~10% cost premium for 3+ units.",
+   "rationale": "Portland's rate already carries the same code, so only the low end applies a penalty, for a state where the code bites harder.",
    "transferability": "Varies with each state's residential code for triplexes and fourplexes.",
    "levels": {
     "low": "0.8",
-    "mid": "0.9",
+    "mid": "1.0 (no penalty)",
     "high": "1.0 (no penalty)"
    }
   },

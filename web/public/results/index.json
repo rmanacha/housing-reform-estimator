@@ -25,12 +25,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 200.795,
-      "high": 716.0316
+      "mid": 223.1056,
+      "high": 795.5906
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 507.4714,
+     "benchmark_mid": 563.8571,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -69,8 +69,8 @@
    },
    "combined": {
     "low": 18.077,
-    "mid": 606.364,
-    "high": 4527.1474
+    "mid": 628.6491,
+    "high": 4606.4783
    }
   },
   {
@@ -98,12 +98,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 3455.1117,
-      "high": 7987.757
+      "mid": 3839.013,
+      "high": 8875.2856
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 7054.6796,
+     "benchmark_mid": 7838.5329,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -142,8 +142,8 @@
    },
    "combined": {
     "low": 194.8056,
-    "mid": 10335.023,
-    "high": 37716.0614
+    "mid": 10718.7352,
+    "high": 38601.7936
    }
   },
   {
@@ -171,12 +171,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 1584.102,
-      "high": 3464.8101
+      "mid": 1760.1133,
+      "high": 3849.789
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 3072.916,
+     "benchmark_mid": 3414.3512,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -215,8 +215,8 @@
    },
    "combined": {
     "low": 37.6199,
-    "mid": 5419.1331,
-    "high": 19437.8734
+    "mid": 5595.0086,
+    "high": 19822.3153
    }
   },
   {
@@ -244,12 +244,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 9591.3247,
-      "high": 17160.0627
+      "mid": 10657.0274,
+      "high": 19066.7363
      },
      "status": "register_default",
      "newly_affected_share": 0.96,
-     "benchmark_mid": 12051.472,
+     "benchmark_mid": 13390.5244,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -288,8 +288,8 @@
    },
    "combined": {
     "low": 308.682,
-    "mid": 20465.9087,
-    "high": 45065.5729
+    "mid": 21517.3764,
+    "high": 46945.3069
    }
   },
   {
@@ -317,12 +317,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 11256.504,
-      "high": 28283.729
+      "mid": 12507.2266,
+      "high": 31426.3655
      },
      "status": "register_default",
      "newly_affected_share": 0.3,
-     "benchmark_mid": 46895.744,
+     "benchmark_mid": 52106.3822,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -361,8 +361,8 @@
    },
    "combined": {
     "low": 0.0,
-    "mid": 20944.4653,
-    "high": 79394.1325
+    "mid": 22140.9142,
+    "high": 82388.5081
    }
   },
   {
@@ -390,12 +390,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 7108.4669,
-      "high": 13818.7003
+      "mid": 7898.2965,
+      "high": 15354.1114
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 7970.5245,
+     "benchmark_mid": 8856.1383,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -434,8 +434,8 @@
    },
    "combined": {
     "low": 581.3686,
-    "mid": 14176.0516,
-    "high": 36270.0819
+    "mid": 14945.4474,
+    "high": 37763.6726
    }
   },
   {
@@ -463,12 +463,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 2254.8683,
-      "high": 7432.0717
+      "mid": 2505.4092,
+      "high": 8257.8575
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 5093.0669,
+     "benchmark_mid": 5658.9632,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -507,8 +507,8 @@
    },
    "combined": {
     "low": 167.2822,
-    "mid": 4493.1215,
-    "high": 26244.9839
+    "mid": 4735.6262,
+    "high": 27045.899
    }
   },
   {
@@ -536,12 +536,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 157.671,
-      "high": 489.7067
+      "mid": 175.19,
+      "high": 544.1185
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 243.9487,
+     "benchmark_mid": 271.0541,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -580,8 +580,8 @@
    },
    "combined": {
     "low": 0.0,
-    "mid": 408.4871,
-    "high": 2426.9773
+    "mid": 420.8691,
+    "high": 2465.4341
    }
   },
   {
@@ -609,12 +609,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 525.3889,
-      "high": 1470.0714
+      "mid": 583.7655,
+      "high": 1633.4127
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 1075.3346,
+     "benchmark_mid": 1194.8163,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -653,8 +653,8 @@
    },
    "combined": {
     "low": 43.1499,
-    "mid": 1920.0867,
-    "high": 5968.6266
+    "mid": 1978.2539,
+    "high": 6130.9808
    }
   },
   {
@@ -682,12 +682,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 22465.6084,
-      "high": 43773.1727
+      "mid": 24961.7871,
+      "high": 48636.8586
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 30995.4392,
+     "benchmark_mid": 34439.3768,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -726,8 +726,8 @@
    },
    "combined": {
     "low": 1852.566,
-    "mid": 68757.4677,
-    "high": 173123.2366
+    "mid": 71237.3177,
+    "high": 177943.0569
    }
   },
   {
@@ -755,12 +755,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 8733.0098,
-      "high": 17872.8837
+      "mid": 9703.3442,
+      "high": 19858.7597
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 13206.9505,
+     "benchmark_mid": 14674.3894,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -799,8 +799,8 @@
    },
    "combined": {
     "low": 906.2114,
-    "mid": 28074.1833,
-    "high": 82339.5975
+    "mid": 29036.7437,
+    "high": 84303.6599
    }
   },
   {
@@ -828,12 +828,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 978.0511,
-      "high": 2896.708
+      "mid": 1086.7235,
+      "high": 3218.5644
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 1306.6513,
+     "benchmark_mid": 1451.8348,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -872,8 +872,8 @@
    },
    "combined": {
     "low": 221.8367,
-    "mid": 2473.4116,
-    "high": 10604.9723
+    "mid": 2580.5118,
+    "high": 10919.8625
    }
   },
   {
@@ -901,12 +901,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 1595.4102,
-      "high": 3339.7484
+      "mid": 1772.678,
+      "high": 3710.8316
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 2916.3234,
+     "benchmark_mid": 3240.3593,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -945,8 +945,8 @@
    },
    "combined": {
     "low": 0.0,
-    "mid": 4917.4009,
-    "high": 20857.3567
+    "mid": 5094.6687,
+    "high": 21228.4399
    }
   },
   {
@@ -974,12 +974,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 1695.1328,
-      "high": 3035.4949
+      "mid": 1883.4809,
+      "high": 3372.7722
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 1924.1034,
+     "benchmark_mid": 2137.8927,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -1018,8 +1018,8 @@
    },
    "combined": {
     "low": 244.7109,
-    "mid": 5511.596,
-    "high": 12731.9429
+    "mid": 5699.7766,
+    "high": 13067.9091
    }
   },
   {
@@ -1047,12 +1047,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 6026.5523,
-      "high": 18663.933
+      "mid": 6696.1692,
+      "high": 20737.7033
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 14986.3198,
+     "benchmark_mid": 16651.4665,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -1091,8 +1091,8 @@
    },
    "combined": {
     "low": 225.6144,
-    "mid": 13679.3059,
-    "high": 105857.8139
+    "mid": 14282.3445,
+    "high": 107700.1249
    }
   },
   {
@@ -1120,12 +1120,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 4226.4761,
-      "high": 9994.2322
+      "mid": 4696.0845,
+      "high": 11104.7025
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 8751.898,
+     "benchmark_mid": 9724.3311,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -1164,8 +1164,8 @@
    },
    "combined": {
     "low": 286.0099,
-    "mid": 14216.5364,
-    "high": 57445.3876
+    "mid": 14684.1971,
+    "high": 58548.5968
    }
   },
   {
@@ -1193,12 +1193,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 1817.6909,
-      "high": 3676.7325
+      "mid": 2019.6565,
+      "high": 4085.2583
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 3068.7545,
+     "benchmark_mid": 3409.7272,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -1237,8 +1237,8 @@
    },
    "combined": {
     "low": 123.2646,
-    "mid": 5696.9087,
-    "high": 25237.5882
+    "mid": 5898.7621,
+    "high": 25645.2871
    }
   },
   {
@@ -1266,12 +1266,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 2125.751,
-      "high": 4520.9725
+      "mid": 2361.9456,
+      "high": 5023.3028
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 3874.2013,
+     "benchmark_mid": 4304.6681,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -1310,8 +1310,8 @@
    },
    "combined": {
     "low": 168.184,
-    "mid": 8323.2143,
-    "high": 36599.1472
+    "mid": 8559.2868,
+    "high": 37100.4607
    }
   },
   {
@@ -1339,12 +1339,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 3031.4542,
-      "high": 7169.0855
+      "mid": 3368.2825,
+      "high": 7965.6505
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 6312.9514,
+     "benchmark_mid": 7014.3905,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -1383,8 +1383,8 @@
    },
    "combined": {
     "low": 170.5972,
-    "mid": 8624.9001,
-    "high": 35758.2533
+    "mid": 8957.0975,
+    "high": 36537.4846
    }
   },
   {
@@ -1412,12 +1412,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 4552.4539,
-      "high": 16061.3734
+      "mid": 5058.2821,
+      "high": 17845.9704
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 9212.3953,
+     "benchmark_mid": 10235.9948,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -1456,8 +1456,8 @@
    },
    "combined": {
     "low": 199.2124,
-    "mid": 7512.952,
-    "high": 40977.6792
+    "mid": 7978.6952,
+    "high": 42625.7374
    }
   },
   {
@@ -1485,12 +1485,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 2968.4297,
-      "high": 9058.918
+      "mid": 3298.2552,
+      "high": 10065.4644
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 5828.6141,
+     "benchmark_mid": 6476.2379,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -1529,8 +1529,8 @@
    },
    "combined": {
     "low": 531.1307,
-    "mid": 8645.4436,
-    "high": 43413.9484
+    "mid": 8962.0909,
+    "high": 44376.9853
    }
   },
   {
@@ -1558,12 +1558,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 449.1803,
-      "high": 877.1214
+      "mid": 499.0892,
+      "high": 974.5793
      },
      "status": "register_default",
      "newly_affected_share": 0.4,
-     "benchmark_mid": 1565.2514,
+     "benchmark_mid": 1739.1682,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -1602,8 +1602,8 @@
    },
    "combined": {
     "low": 42.7057,
-    "mid": 1931.4993,
-    "high": 7865.6579
+    "mid": 1980.6919,
+    "high": 7961.7597
    }
   },
   {
@@ -1631,12 +1631,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 4840.6135,
-      "high": 15694.4901
+      "mid": 5378.4595,
+      "high": 17438.3224
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 13851.6614,
+     "benchmark_mid": 15390.7349,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -1675,8 +1675,8 @@
    },
    "combined": {
     "low": 321.8112,
-    "mid": 14279.5437,
-    "high": 81757.1423
+    "mid": 14817.0187,
+    "high": 83496.7841
    }
   },
   {
@@ -1704,12 +1704,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 4100.2084,
-      "high": 9176.388
+      "mid": 4555.7871,
+      "high": 10195.9867
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 6625.5106,
+     "benchmark_mid": 7361.6785,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -1748,8 +1748,8 @@
    },
    "combined": {
     "low": 278.1083,
-    "mid": 11219.1818,
-    "high": 39161.6384
+    "mid": 11669.6036,
+    "high": 40165.2073
    }
   },
   {
@@ -1777,12 +1777,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 3776.1258,
-      "high": 9086.0425
+      "mid": 4195.6953,
+      "high": 10095.6028
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 7716.5217,
+     "benchmark_mid": 8573.913,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -1821,8 +1821,8 @@
    },
    "combined": {
     "low": 228.9442,
-    "mid": 11092.3169,
-    "high": 52268.189
+    "mid": 11507.7961,
+    "high": 53264.1556
    }
   },
   {
@@ -1850,12 +1850,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 1053.3982,
-      "high": 2294.1605
+      "mid": 1170.4424,
+      "high": 2549.0672
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 2085.3548,
+     "benchmark_mid": 2317.0609,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -1894,8 +1894,8 @@
    },
    "combined": {
     "low": 85.3992,
-    "mid": 4338.7966,
-    "high": 19925.6301
+    "mid": 4455.7792,
+    "high": 20180.0209
    }
   },
   {
@@ -1923,12 +1923,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 451.9748,
-      "high": 868.8974
+      "mid": 502.1942,
+      "high": 965.4415
      },
      "status": "register_default",
      "newly_affected_share": 0.57,
-     "benchmark_mid": 1004.4776,
+     "benchmark_mid": 1116.0862,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -1967,8 +1967,8 @@
    },
    "combined": {
     "low": 81.5453,
-    "mid": 1603.1687,
-    "high": 5552.0454
+    "mid": 1653.3554,
+    "high": 5648.3826
    }
   },
   {
@@ -1996,12 +1996,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 8974.592,
-      "high": 16147.3107
+      "mid": 9971.7689,
+      "high": 17941.4563
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 12082.0024,
+     "benchmark_mid": 13424.4471,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -2040,8 +2040,8 @@
    },
    "combined": {
     "low": 744.1381,
-    "mid": 31033.7499,
-    "high": 73602.0657
+    "mid": 32024.8876,
+    "high": 75382.2535
    }
   },
   {
@@ -2069,12 +2069,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 322.5168,
-      "high": 807.3628
+      "mid": 358.352,
+      "high": 897.0698
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 642.7161,
+     "benchmark_mid": 714.129,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -2113,8 +2113,8 @@
    },
    "combined": {
     "low": 21.1591,
-    "mid": 1127.3964,
-    "high": 5004.7163
+    "mid": 1163.2147,
+    "high": 5094.2417
    }
   },
   {
@@ -2142,12 +2142,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 1360.5952,
-      "high": 2442.8249
+      "mid": 1511.7725,
+      "high": 2714.2499
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 2000.8959,
+     "benchmark_mid": 2223.2177,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -2186,8 +2186,8 @@
    },
    "combined": {
     "low": 100.4351,
-    "mid": 5049.732,
-    "high": 16513.1031
+    "mid": 5200.8189,
+    "high": 16783.9787
    }
   },
   {
@@ -2215,12 +2215,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 764.502,
-      "high": 1845.1429
+      "mid": 849.4467,
+      "high": 2050.1588
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 1168.178,
+     "benchmark_mid": 1297.9756,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -2259,8 +2259,8 @@
    },
    "combined": {
     "low": 34.4394,
-    "mid": 1684.922,
-    "high": 6967.101
+    "mid": 1769.6643,
+    "high": 7171.5494
    }
   },
   {
@@ -2288,12 +2288,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 8259.1705,
-      "high": 18408.9686
+      "mid": 9176.8561,
+      "high": 20454.4095
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 11698.8868,
+     "benchmark_mid": 12998.7631,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -2332,8 +2332,8 @@
    },
    "combined": {
     "low": 1197.8632,
-    "mid": 19161.5046,
-    "high": 79767.4909
+    "mid": 20007.6695,
+    "high": 81652.6317
    }
   },
   {
@@ -2361,12 +2361,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 1079.009,
-      "high": 2935.3965
+      "mid": 1198.8989,
+      "high": 3261.5517
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 2313.627,
+     "benchmark_mid": 2570.6967,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -2405,8 +2405,8 @@
    },
    "combined": {
     "low": 94.3844,
-    "mid": 3099.7576,
-    "high": 13470.0869
+    "mid": 3218.7047,
+    "high": 13793.1748
    }
   },
   {
@@ -2434,12 +2434,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 3857.8428,
-      "high": 6878.4997
+      "mid": 4286.492,
+      "high": 7642.7775
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 4384.7785,
+     "benchmark_mid": 4871.9761,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -2478,8 +2478,8 @@
    },
    "combined": {
     "low": 502.9448,
-    "mid": 8731.2489,
-    "high": 24159.4077
+    "mid": 9159.4885,
+    "high": 24920.3866
    }
   },
   {
@@ -2507,12 +2507,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 8021.679,
-      "high": 26109.9801
+      "mid": 8912.9767,
+      "high": 29011.089
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 17151.4748,
+     "benchmark_mid": 19057.1942,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -2551,8 +2551,8 @@
    },
    "combined": {
     "low": 849.6897,
-    "mid": 24185.6093,
-    "high": 146473.6382
+    "mid": 24951.7374,
+    "high": 149006.6993
    }
   },
   {
@@ -2580,12 +2580,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 6326.749,
-      "high": 17408.116
+      "mid": 7029.7211,
+      "high": 19342.3511
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 15751.8144,
+     "benchmark_mid": 17502.016,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -2624,8 +2624,8 @@
    },
    "combined": {
     "low": 399.0921,
-    "mid": 19061.6886,
-    "high": 113219.0521
+    "mid": 19760.0484,
+    "high": 115133.8243
    }
   },
   {
@@ -2653,12 +2653,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 2340.2712,
-      "high": 4955.9584
+      "mid": 2600.3013,
+      "high": 5506.6204
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 4504.5923,
+     "benchmark_mid": 5005.1025,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -2697,8 +2697,8 @@
    },
    "combined": {
     "low": 157.8145,
-    "mid": 7970.3411,
-    "high": 33463.7224
+    "mid": 8229.9736,
+    "high": 34012.8123
    }
   },
   {
@@ -2726,12 +2726,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 1608.2674,
-      "high": 3585.7183
+      "mid": 1786.9637,
+      "high": 3984.1314
      },
      "status": "register_default",
      "newly_affected_share": 0.39,
-     "benchmark_mid": 5453.3429,
+     "benchmark_mid": 6059.2699,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -2770,8 +2770,8 @@
    },
    "combined": {
     "low": 347.2558,
-    "mid": 5292.3769,
-    "high": 21449.931
+    "mid": 5462.4143,
+    "high": 21825.525
    }
   },
   {
@@ -2799,12 +2799,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 6108.561,
-      "high": 18656.7745
+      "mid": 6787.29,
+      "high": 20729.7494
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 15214.6166,
+     "benchmark_mid": 16905.1296,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -2843,8 +2843,8 @@
    },
    "combined": {
     "low": 495.482,
-    "mid": 16851.9444,
-    "high": 103926.3254
+    "mid": 17497.6218,
+    "high": 105884.4446
    }
   },
   {
@@ -2872,12 +2872,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 711.1334,
-      "high": 2535.889
+      "mid": 790.1482,
+      "high": 2817.6545
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 1662.2563,
+     "benchmark_mid": 1846.9515,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -2916,8 +2916,8 @@
    },
    "combined": {
     "low": 24.4827,
-    "mid": 1170.9137,
-    "high": 7748.6485
+    "mid": 1248.9451,
+    "high": 8026.4264
    }
   },
   {
@@ -2945,12 +2945,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 4563.5139,
-      "high": 8179.3498
+      "mid": 5070.571,
+      "high": 9088.1664
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 6478.7695,
+     "benchmark_mid": 7198.6328,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -2989,8 +2989,8 @@
    },
    "combined": {
     "low": 470.254,
-    "mid": 17357.1695,
-    "high": 41120.6214
+    "mid": 17863.8143,
+    "high": 42026.5751
    }
   },
   {
@@ -3018,12 +3018,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 475.6014,
-      "high": 847.9932
+      "mid": 528.4461,
+      "high": 942.2147
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 659.7368,
+     "benchmark_mid": 733.0409,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -3062,8 +3062,8 @@
    },
    "combined": {
     "low": 45.061,
-    "mid": 2401.79,
-    "high": 5967.0922
+    "mid": 2454.603,
+    "high": 6061.1229
    }
   },
   {
@@ -3091,12 +3091,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 5128.1955,
-      "high": 10380.8983
+      "mid": 5697.995,
+      "high": 11534.3314
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 7848.5256,
+     "benchmark_mid": 8720.584,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -3135,8 +3135,8 @@
    },
    "combined": {
     "low": 452.9022,
-    "mid": 18008.5496,
-    "high": 47548.6125
+    "mid": 18576.9765,
+    "high": 48697.5566
    }
   },
   {
@@ -3164,12 +3164,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 24168.0158,
-      "high": 44692.5483
+      "mid": 26853.3509,
+      "high": 49658.387
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 35451.3141,
+     "benchmark_mid": 39390.349,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -3208,8 +3208,8 @@
    },
    "combined": {
     "low": 2357.7093,
-    "mid": 86133.4953,
-    "high": 202106.2756
+    "mid": 88792.7074,
+    "high": 207014.8047
    }
   },
   {
@@ -3237,12 +3237,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 3599.616,
-      "high": 6418.0837
+      "mid": 3999.5734,
+      "high": 7131.2042
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 3845.4693,
+     "benchmark_mid": 4272.7436,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -3281,8 +3281,8 @@
    },
    "combined": {
     "low": 363.6742,
-    "mid": 8562.1427,
-    "high": 19502.66
+    "mid": 8946.9773,
+    "high": 20187.0933
    }
   },
   {
@@ -3310,12 +3310,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 6228.4104,
-      "high": 14012.0186
+      "mid": 6920.4559,
+      "high": 15568.9096
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 9266.9867,
+     "benchmark_mid": 10296.6519,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -3354,8 +3354,8 @@
    },
    "combined": {
     "low": 571.4924,
-    "mid": 15965.0656,
-    "high": 58827.9846
+    "mid": 16648.0102,
+    "high": 60358.9303
    }
   },
   {
@@ -3383,12 +3383,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 55.6711,
-      "high": 99.2612
+      "mid": 61.8568,
+      "high": 110.2902
      },
      "status": "register_default",
      "newly_affected_share": 0.27,
-     "benchmark_mid": 237.2521,
+     "benchmark_mid": 263.6135,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -3427,8 +3427,8 @@
    },
    "combined": {
     "low": 16.0631,
-    "mid": 607.8452,
-    "high": 3219.0599
+    "mid": 614.0285,
+    "high": 3230.0697
    }
   },
   {
@@ -3456,12 +3456,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 6746.6231,
-      "high": 12654.7069
+      "mid": 7496.2479,
+      "high": 14060.7854
      },
      "status": "register_default",
      "newly_affected_share": 0.65,
-     "benchmark_mid": 10726.2041,
+     "benchmark_mid": 11918.0046,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -3500,8 +3500,8 @@
    },
    "combined": {
     "low": 911.6185,
-    "mid": 15388.1019,
-    "high": 42837.1205
+    "mid": 16120.305,
+    "high": 44207.7423
    }
   },
   {
@@ -3529,12 +3529,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 3240.8249,
-      "high": 7705.5895
+      "mid": 3600.9165,
+      "high": 8561.7661
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 6259.3912,
+     "benchmark_mid": 6954.8791,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -3573,8 +3573,8 @@
    },
    "combined": {
     "low": 270.2336,
-    "mid": 11349.2993,
-    "high": 47157.4009
+    "mid": 11708.9429,
+    "high": 48011.055
    }
   },
   {
@@ -3602,12 +3602,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 592.211,
-      "high": 1759.7809
+      "mid": 658.0122,
+      "high": 1955.3121
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 1781.0266,
+     "benchmark_mid": 1978.9185,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -3646,8 +3646,8 @@
    },
    "combined": {
     "low": 25.4486,
-    "mid": 2074.5267,
-    "high": 15424.665
+    "mid": 2139.7678,
+    "high": 15618.3394
    }
   },
   {
@@ -3675,12 +3675,12 @@
     "missing_middle": {
      "increment": {
       "low": 0.0,
-      "mid": 208.5935,
-      "high": 456.0527
+      "mid": 231.7706,
+      "high": 506.7252
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
-     "benchmark_mid": 349.0987,
+     "benchmark_mid": 387.8875,
      "benchmark_outcome": "net_permits"
     },
     "tod": {
@@ -3719,8 +3719,8 @@
    },
    "combined": {
     "low": 33.6082,
-    "mid": 835.7639,
-    "high": 3280.7193
+    "mid": 858.9292,
+    "high": 3331.2893
    }
   }
  ]
