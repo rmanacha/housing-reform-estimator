@@ -57,3 +57,4 @@ Belknap County: 354, 282 and 423 units in 2023-2025; mean 353 × 5 = 1,765 (band
 - A no-change continuation, not a business-cycle forecast: a recession or boom outside the 1990-2015 history would fall outside the band.
 - Permits are authorisations, not completions; conversions and many ADUs are not counted (Census BPS documentation).
 - Connecticut's 2016-2022 county figures are an allocation to planning regions.
+- A state law passed in 2024 or 2025 counts as current law, so the increment leaves it out, but its homes may not have reached 2023-2025 permits yet; where that's true, the baseline may run low.
