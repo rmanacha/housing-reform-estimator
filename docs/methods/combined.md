@@ -28,15 +28,15 @@ file quotes that in `combined.limits`.
 The code asserts that the package is never larger than the sum of the parts, and the results
 validator checks it again.
 
-## Worked example: New Hampshire (results run 2026-12-12)
+## Worked example: New Hampshire (results run 2026-12-14)
 
 | Set | ADU | Missing middle | TOD | Parking | Fees | Sum of parts | Package |
 |---|---|---|---|---|---|---|---|
 | Low | 34.4 | 0 | 0 | 0 | 0 | 34.4 | 34.4 |
 | Mid, alone | 219.1 | 764.5 | 3.0 | 61.3 | 638.7 | 1,686.7 | |
 | Mid, in the package | 218.9 | 762.9 | 3.0 | 61.3 | 638.7 | | **1,684.9** |
-| High, alone | 1,057.2 | 1,845.1 | 34.7 | 352.7 | 3,672.6 | 6,962.4 | |
-| High, in the package | 1,055.1 | 1,842.1 | 34.7 | 352.7 | 3,672.6 | | **6,957.3** |
+| High, alone | 1,067.0 | 1,845.1 | 34.7 | 352.7 | 3,672.6 | 6,972.2 | |
+| High, in the package | 1,064.9 | 1,842.1 | 34.7 | 352.7 | 3,672.6 | | **6,967.1** |
 
 At mid, rule 1 moves 302 detached homes near New Hampshire's few rail and ferry stops out of the
 missing-middle exposure (764.5 to 762.9 permits), and rule 2 removes about 228 redeveloped

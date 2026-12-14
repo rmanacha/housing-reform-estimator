@@ -40,7 +40,7 @@ every lot.
   and a newly affected share of 0.25 (each feature counts the same; review status "Team reading").
 - Increment at mid: 1,707 ÷ 5 × 0.25 × (0.25 + 0.40 + 0.55 + 0.70 + 0.85) = 235 completed ADUs before
   the crowd-out scale; counties that build slower than the nation keep between half and all of theirs,
-  which leaves 186; × 1.18 = **219 permits** (34 to 1,057; the joint favorable case, every assumption at its best end, is 1,254). Total **24,469** permits at mid.
+  which leaves 186; × 1.18 = **219 permits** (34 to 1,067; the joint favorable case, every assumption at its best end, is 1,266). Total **24,469** permits at mid.
 - The assumption that moves it most: the tier 2 rate, Rockingham's (0.056% to 0.455% a year gives 148 to 423).
 - The earlier prototype's NH benchmark was 700 / 2,000 / 4,700 with its tier rates (tier 1 mid 0.083%
   against our 0.062%, de-duplicated completions; `tiers.md`).
