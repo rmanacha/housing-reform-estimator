@@ -11,7 +11,7 @@ Three routes, documented in docs/methods/builder_response.md:
    Baum-Snow and Han 2024 for high; the arithmetic first set in the earlier build (v2.0),
    quoted from the papers in docs/methods/builder_response.md). Used whenever the entry
    has ``primary: true``. ``with_state_growth`` puts each state's own growth in the high
-   end's denominator (2.84 is the U.S. value).
+   end's denominator (2.84 is the U.S. value), capped where the fee's stock route is lower.
 
 2. Composite (diagnostic, shown per county):
        eps_s * |eps_d| / (eps_s + |eps_d|) * pass_through * adjustment_share
@@ -43,8 +43,9 @@ from typing import Any
 
 import numpy as np
 
+from hre.model.baseline import baseline
 from hre.model.params import Params
-from hre.schema import StateInputs
+from hre.schema import PERMIT_KEYS, StateInputs
 
 
 def builder_response(eps_s: Any, eps_d: float, pass_through: float, adjustment_share: float) -> Any:
@@ -69,11 +70,28 @@ def state_growth_5yr(state: StateInputs) -> float:
     return sum(p[last] for p in both) / sum(p[first] for p in both) - 1
 
 
+def stock_route_cap(params: Params, state: StateInputs, k: float) -> float:
+    """The response at which the fee high, in completed homes, equals the fee's stock route:
+    k x sum(stock / price) / (homes per permit x sum(five-year baseline permits / price)), county by county."""
+    # the scenarios package imports this module, so its helpers are imported here
+    from hre.model.scenarios.common import new_home_price
+    from hre.model.scenarios.fees import homes_per_permit
+
+    by_type = np.array([[c["by_type"][t] for t in PERMIT_KEYS] for c in baseline(state, params)["county"]], dtype=float)
+    stock = np.array([c.housing_units_pep[max(y for y in c.housing_units_pep if y.isdigit())]
+                      if any(y.isdigit() for y in c.housing_units_pep) else 0 for c in state.counties], dtype=float)
+    price = new_home_price(state, params.all_at("mid"))
+    ok = price > 0
+    den = homes_per_permit(params, by_type) * (by_type.sum(axis=1)[ok] / price[ok]).sum()
+    return float("inf") if den <= 0 else k * float((stock[ok] / price[ok]).sum()) / den
+
+
 def with_state_growth(params: Params, state: StateInputs) -> Params:
     """The register with the builder response's high end at this state's own growth: the register's rule,
-    stock elasticity x realization share / growth, with the state's growth in place of the nation's."""
-    high = stock_route_response(float(params.level_value("stock_supply_elasticity", "mid")),
-                                float(params.level_value("stock_realization_share", "mid")), state_growth_5yr(state))
+    stock elasticity x realization share / growth, with the state's growth in place of the nation's, and at
+    most what the fee's stock route implies (``stock_route_cap``)."""
+    k = float(params.level_value("stock_supply_elasticity", "mid")) * float(params.level_value("stock_realization_share", "mid"))
+    high = min(stock_route_response(k, 1.0, state_growth_5yr(state)), stock_route_cap(params, state, k))
     e = params.entry("builder_response_override")
     entries = {**params.entries, "builder_response_override": {**e, "high": high,
                                                                "levels": {**e["levels"], "high": f"{high:.2f}% per 1%"}}}

@@ -14,7 +14,7 @@ fee cut can mean nothing for construction; Mayer and Somerville's fee test, a du
 metro charges fees, is not significant. The mid (0.75% per 1%) is Mayer and Somerville's price
 response read over five years; the high is Baum-Snow and Han's unit elasticity 0.3, half
 assumed to arrive within five years, over the state's own housing growth since 2020 (2.84% at the
-nation's 5.29%). `builder_response.md` quotes both
+nation's 5.29%), and at most what the stock route below implies. `builder_response.md` quotes both
 with their pages.
 
 **No pass-through on top.** The response applies to the share of the cut builders keep once prices

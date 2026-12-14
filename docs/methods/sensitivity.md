@@ -26,7 +26,7 @@ At mid: 10,000 × 0.75 × 25,000 × 0.684 ÷ (400,000 × 1.2546) = 256.
 | New-home price ratio (1.00 / 1.25 / 1.57) | 321 | 204 | 117 |
 | Demand elasticity (-0.3 / -0.65 / -1.0; kept share 0.50 / 0.684 / 0.77) | 187 | 287 | 101 |
 
-The builder response's high end is each state's own, 0.15 ÷ the state's housing growth from 2020 to 2025; 2.84 is the U.S. value. Joint favorable: response 2.84, price ratio 1.00, demand elasticity -1.0: 10,000 × 2.84 × 25,000 × 0.769 ÷ 400,000 = 1,365. Joint unfavorable: response 0, so 0.
+The builder response's high end is each state's own, 0.15 ÷ the state's housing growth from 2020 to 2025, at most the fee's stock route; 2.84 is the U.S. value. Joint favorable: response 2.84, price ratio 1.00, demand elasticity -1.0: 10,000 × 2.84 × 25,000 × 0.769 ÷ 400,000 = 1,365. Joint unfavorable: response 0, so 0.
 
 Every scenario runs the tornado and joint cases for each scenario's five-year increment and stores them in the results file (`tornado[]`, `joint{favorable, unfavorable}`).
 

@@ -316,12 +316,14 @@ parameters:
       Han (2024), abstract: unit supply elasticities average 0.3 across urban neighborhoods; the team
       assumes half arrives within 5 years and divides by the state's own housing-unit growth from July
       2020 to July 2025 (its counties summed in the same Census file); for the United States
-      0.3 x 0.5 / 0.0529 = 2.84, the value shown here. The 5.29%:
+      0.3 x 0.5 / 0.0529 = 2.84, the value shown here. Where that would put the fee high above the
+      fee's stock route in homes, the high is where they meet: 0.15 x sum(stock / price) / (homes per
+      permit x sum(five-year baseline permits / price)) (New Jersey, Hawaii, Rhode Island and Illinois). The 5.29%:
       148,260,882 / 140,817,690 - 1 = 0.0529 (United States row of the Census county housing-unit file
       CO-EST2025-HU.xlsx, July 1 2020 and 2025, re-read 2026-11-03).
     rationale: No study measures a cut near $25,000 per unit; the range runs from no response to a long-run supply response.
     transferability: The elasticities are national; only the high end's growth is the state's own.
-    levels: {low: "0.00% per 1%", mid: "0.75% per 1%", high: "0.15 ÷ state growth (U.S.: 2.84% per 1%)"}
+    levels: {low: "0.00% per 1%", mid: "0.75% per 1%", high: "0.15 ÷ state growth, at most the stock route (U.S.: 2.84% per 1%)"}
     ported_from: v2.0
 
   - id: supply_elasticity_metro_default

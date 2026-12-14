@@ -17,7 +17,7 @@ Code: `src/hre/model/scenarios/parking.py`. Register ids: `builder_response_over
    carries the difference.
 3. **Price:** county median value × 1.25 (new homes sell above the median home).
 4. **Response:** the measured builder response, 0 / 0.75% more homes over five years per 1% of price
-   (at the high end 0.15 ÷ the state's housing growth since 2020; 2.84% for the nation), on the 68% of
+   (at the high end 0.15 ÷ the state's housing growth since 2020, at most the fee's stock route; 2.84% for the nation), on the 68% of
    the saving builders keep once prices fall (`builder_response.md`), applied to the baseline's permits in
    buildings of 5 or more homes.
 5. **Density factor:** counties outside the central counties of metropolitan areas get 0 / 50% /

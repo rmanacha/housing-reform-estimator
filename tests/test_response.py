@@ -1,5 +1,8 @@
 """Builder response: hand-computed cases and the earlier build's NH fee example."""
 
+import copy
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -79,3 +82,35 @@ def test_saiz_scaling_at_low(params, zz_state):
     eps_low, _ = county_supply_elasticity(zz_state, params.at({"supply_elasticity_metro_default": "low"}),
                                           {"99900": 0.75}, by_county)
     assert eps_low[0] == pytest.approx(0.75 * 0.6 / 1.75)
+
+
+def test_the_high_end_is_capped_at_the_fee_stock_route(zz_state, params):
+    """The high is at most what the fee's stock route implies, in homes: 0.15 x sum(stock / price) /
+    (homes per permit x sum(five-year baseline permits / price)), each county's price its median x 1.2546."""
+    s = copy.deepcopy(zz_state)
+    for c in s.counties:                          # growth 1% (20,200 and 10,100 homes in 2025): 0.15 / 0.01 = 15
+        c.housing_units_pep["2025"] = round(c.housing_units_pep["2020"] * 1.01)
+    hpp = (1180 * 1.0 + 90 * 0.92 + 400 * 0.79) / 1670                       # ZZ's baseline mix: 0.9454
+    cap = 0.15 * (20200 / 439110 + 10100 / 313650) / (hpp * (1380 / 439110 + 290 / 313650))   # 3.05
+    assert with_state_growth(params, s).level_value("builder_response_override", "high") == pytest.approx(cap)
+    # at ZZ's own 5% growth the high, 3.00, is under its route (3.17), so it stays
+    assert with_state_growth(params, zz_state).level_value("builder_response_override", "high") == pytest.approx(3.0)
+
+
+NJ = Path(__file__).resolve().parents[1] / "data" / "processed" / "NJ.json"
+
+
+@pytest.mark.skipif(not NJ.exists(), reason="needs data/processed/NJ.json (make data STATE=NJ)")
+def test_new_jerseys_fee_high_lands_on_its_stock_route(params):
+    """New Jersey's growth would put its fee high at 42,241 permits, 2.1 times its stock route in homes; capped,
+    the high in homes equals the route: 20,004 permits."""
+    from hre.model.run import run_state
+    from hre.schema import StateInputs
+
+    r = run_state(StateInputs.from_json(NJ.read_text()), params, ["baseline", "fees"],
+                  {"build_id": "x", "vintages": {}, "git_sha": "x", "run_date": "x"}, {})
+    f = r["scenarios"]["fees"]
+    high = f["increment"]["estimate"]["high"]
+    hpp = f["increment"]["completed_homes_equivalent"]["high"] / high
+    assert high * hpp == pytest.approx(f["diagnostics"]["stock_route"]["homes"], rel=1e-9)
+    assert high == pytest.approx(20004, abs=1)

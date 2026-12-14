@@ -105,7 +105,7 @@ Every change that reorders the top two reforms in at least one state. Each cell 
 | Every range at its low set | ADUs, then missing middle | ADUs, then missing middle | ADUs, then missing middle |
 | Every range at its high set | ADUs, then missing middle | fees, then missing middle | same |
 | Missing-middle units permitted per single-family lot each year: 0 (stress case) | fees, then ADUs | fees, then ADUs | fees, then parking |
-| Builder response to lower costs: 0.15 ÷ state growth (U.S.: 2.84% per 1%) | fees, then missing middle | fees, then missing middle | fees, then missing middle |
+| Builder response to lower costs: 0.15 ÷ state growth, at most the stock route (U.S.: 2.84% per 1%) | fees, then missing middle | fees, then missing middle | fees, then missing middle |
 | Builder response to lower costs: 0.00% per 1% | missing middle, then ADUs | missing middle, then ADUs | missing middle, then ADUs |
 | Missing-middle ramp, share of the source rate in years 1 to 5: 13/37/50/67/100% (Auckland) | fees, then missing middle | fees, then missing middle | fees, then missing middle |
 | ADU completions per detached home per year, tier 2 (median value $430,100 to $618,840): 0.455% | ADUs, then missing middle | same | same |

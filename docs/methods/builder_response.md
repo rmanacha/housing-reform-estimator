@@ -16,7 +16,7 @@ Apartment permits use the same single-family price: the Census publishes no sale
 |---|---|---|
 | Low | 0 | No response: some fees buy the approvals that let building happen (Burge and Ihlanfeldt 2006) |
 | Mid | 0.75 | Mayer and Somerville (2000): a 1% price rise brings "a temporary 15 percent increase in new construction" over six quarters (p. 14). The team's step: 0.15 ÷ 20 quarters = 0.75% of five years' building |
-| High | 2.84 for the U.S. | Baum-Snow and Han (2024), abstract: unit supply elasticities average 0.3 across urban neighborhoods. The team assumes half arrives within five years and divides by the state's own housing growth, July 2020 to July 2025: 0.3 × 0.5 ÷ 0.0529 = 2.84 for the nation, ÷ 0.0396 = 3.79 for Wisconsin |
+| High | 2.84 for the U.S. | Baum-Snow and Han (2024), abstract: unit supply elasticities average 0.3 across urban neighborhoods. The team assumes half arrives within five years and divides by the state's own housing growth, July 2020 to July 2025: 0.3 × 0.5 ÷ 0.0529 = 2.84 for the nation, ÷ 0.0396 = 3.79 for Wisconsin; at most what the fee's stock route implies (below) |
 
 Mayer and Somerville is read in its open working paper (https://realestate.wharton.upenn.edu/wp-content/uploads/2017/03/331.pdf, March 2000; its own page numbers); Baum-Snow and Han in the journal's abstract, since NBER's open draft did not answer on 2026-12-12.
 
@@ -38,7 +38,7 @@ Two other supply elasticities were possible. Saiz's long-run metro values (route
 
 ## Route 3, diagnostic: the stock route
 
-Route 1's high scales the stock elasticity by the state's own growth since 2020. The fee diagnostic applies 0.3 × 0.5 to the state's housing stock instead, so the two differ only where the state's permits run ahead of or behind its growth in housing units (Wisconsin, both after the price step: 22,944 against a high of 22,068). It never widens the band.
+Route 1's high scales the stock elasticity by the state's own growth since 2020. The fee diagnostic applies 0.3 × 0.5 to the state's housing stock instead, so the two differ only where the state's permits run ahead of or behind its growth in housing units (Wisconsin, both after the price step: 22,944 against a high of 22,068). It never widens the band. Where route 1 would put the fee high above the stock route in homes (the permits times the baseline's homes per permit), the high response is capped where they meet, 0.15 × Σ(stock ÷ price) ÷ (homes per permit × Σ(five-year permits ÷ price)), once per state, so parking gets the same cap. Four states are capped: New Jersey's fee high falls from 42,241 to 20,004, Hawaii's from 2,357 to 1,575, Rhode Island's from 3,509 to 2,675 and Illinois's from 52,838 to 52,763.
 
 ## Cross-check
 
