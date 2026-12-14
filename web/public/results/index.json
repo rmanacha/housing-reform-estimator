@@ -328,11 +328,11 @@
     "tod": {
      "increment": {
       "low": 0.0,
-      "mid": 208.371,
-      "high": 2374.0049
+      "mid": 260.4638,
+      "high": 2967.5061
      },
      "status": "register_default",
-     "newly_affected_share": 0.2,
+     "newly_affected_share": 0.25,
      "benchmark_mid": 779.7705,
      "benchmark_outcome": "stock_change"
     },
@@ -361,8 +361,8 @@
    },
    "combined": {
     "low": 0.0,
-    "mid": 20892.3726,
-    "high": 78800.6313
+    "mid": 20944.4653,
+    "high": 79394.1325
    }
   },
   {
@@ -401,11 +401,11 @@
     "tod": {
      "increment": {
       "low": 0.0,
-      "mid": 8.7165,
-      "high": 99.3083
+      "mid": 26.82,
+      "high": 305.5641
      },
      "status": "register_default",
-     "newly_affected_share": 0.13,
+     "newly_affected_share": 0.4,
      "benchmark_mid": 65.9248,
      "benchmark_outcome": "stock_change"
     },
@@ -434,8 +434,8 @@
    },
    "combined": {
     "low": 581.3686,
-    "mid": 14157.9481,
-    "high": 36063.8262
+    "mid": 14176.0516,
+    "high": 36270.0819
    }
   },
   {
@@ -3467,11 +3467,11 @@
     "tod": {
      "increment": {
       "low": 0.0,
-      "mid": 59.7429,
-      "high": 680.661
+      "mid": 122.4002,
+      "high": 1394.525
      },
      "status": "register_default",
-     "newly_affected_share": 0.41,
+     "newly_affected_share": 0.84,
      "benchmark_mid": 122.203,
      "benchmark_outcome": "stock_change"
     },
@@ -3500,8 +3500,8 @@
    },
    "combined": {
     "low": 911.6185,
-    "mid": 15325.4447,
-    "high": 42123.2565
+    "mid": 15388.1019,
+    "high": 42837.1205
    }
   },
   {
