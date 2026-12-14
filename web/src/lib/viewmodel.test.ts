@@ -116,9 +116,9 @@ test('a quantified strength is measured where the reform would build: the senten
   assert.equal(lawCheckLead(none, 'Oregon', YEARS), '3 of 3 benchmark features are in Oregon law, but not where this reform\'s homes would be built, so none of the reform counts as in law: all of it is new.');
   // 80% in law although the law reaches 37% of the state's detached homes
   const most = { ...base, coverage: { share: 0.37, basis: '' }, current_strength: 0.8 } as LawScenario;
-  assert.equal(lawCheckLead(most, 'California', YEARS), '3 of 3 benchmark features are in California law; weighted by where this reform\'s homes would be built, 80% of the reform is already in law and 20% is new.');
+  assert.equal(lawCheckLead(most, 'California', YEARS), '3 of 3 benchmark features are in California law; weighted by where and when it applies, 80% of the reform is already in law and 20% is new.');
   // the state page's clause (also the reform page's plain top) gives the weighted share, never the detached-home reach
-  assert.equal(lawClause(most, 'California'), 'California already has 3 of the 3 parts of this reform; weighted by where its homes would be built, 80% of it is in place, so only the rest counts.');
+  assert.equal(lawClause(most, 'California'), 'California already has 3 of the 3 parts of this reform; weighted by where and when it applies, 80% of it is in place, so only the rest counts.');
 });
 
 test('the reading notes fire only where a bundle field supports them', () => {
@@ -164,7 +164,7 @@ test('the law-check lead sentence counts the features in law, the coverage and t
   const nhParking = REGISTERS.current_law.NH.scenarios.parking!;
   assert.equal(
     lawCheckLead(nhParking, 'New Hampshire', YEARS),
-    "1 of 2 benchmark features is in New Hampshire law; weighted by where this reform's homes would be built, 43% of the reform is already in law and 57% is new.",
+    "1 of 2 benchmark features is in New Hampshire law; weighted by where and when it applies, 43% of the reform is already in law and 57% is new.",
   );
   // the gate: a feature in law without the core one counts nothing
   assert.equal(

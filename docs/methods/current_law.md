@@ -155,8 +155,8 @@ fetch.
 ## What the website shows
 
 The state page puts one sentence from the entry under each reform's bar ("Washington already has 3 of
-the 4 parts of this reform; weighted by where its homes would be built, 35% of it is in place, so only
-the rest counts"), and the reform page repeats it in its plain top under "Current law". Inside the
+the 4 parts of this reform; weighted by where and when it applies, 35% of it is in place, so only the
+rest counts"), and the reform page repeats it in its plain top under "Current law". Inside the
 reform page's "For analysts" fold, "What's already law" gives a headline ("3 of 4 parts are Washington
 law"), a lead sentence (the features in law, the reach and the share already in law), one line per
 feature with its status in words (in law, not in law, not yet in force, unknown; labels in
@@ -166,8 +166,8 @@ table with limits and sources, and "Current strength X, so Y is newly affected" 
 `strength_rationale` verbatim. That text, the feature rows and the record are written for
 legislators: plain sentences, no decision numbers, no ids (a test rejects them). Internal notes
 go in `notes` or in YAML comments, which the page never shows. For a quantified strength the lead
-says the share is weighted by where the reform's homes would be built, in place of the
-detached-home reach. Where the search found no statewide law, the entry is short (the law line,
+says the share is weighted by where and when the law applies (where the reform's homes would be
+built, and the share of 2026-2030 each part is in force), in place of the detached-home reach. Where the search found no statewide law, the entry is short (the law line,
 what was searched and when, the code's link) and the page shows those with strength 0 and no
 feature table. A pair with no entry would read "Not checked: the estimate assumes none of this is
 law yet." and strength 0; every state and DC files all five reforms (a test enforces it).

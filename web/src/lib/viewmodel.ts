@@ -68,7 +68,7 @@ export function lawCheckLead(law: LawScenario, stateName: string, years: number[
     const why = inLaw > 0 ? `${where}, so none of the reform counts as in law` : ', so none of the reform counts as in law';
     return `${count}${why}: all of it is new.`;
   }
-  if (quantified) return `${count}; weighted by where this reform's homes would be built, ${fmtShare(s)} of the reform is already in law and ${fmtShare(1 - s)} is new.`;
+  if (quantified) return `${count}; weighted by where and when it applies, ${fmtShare(s)} of the reform is already in law and ${fmtShare(1 - s)} is new.`;
   const cov = law.coverage?.share ?? 1;
   return `${count}; the law reaches ${fmtShare(cov)} of the state's detached homes ${horizonText(years)}; ${fmtShare(s)} of the reform is already in law and ${fmtShare(1 - s)} is new.`;
 }
@@ -90,7 +90,7 @@ export function lawClause(law: LawScenario | undefined, stateName: string): stri
   }
   if (inLaw === total && law.current_strength >= 1) return `${stateName} already has all ${total} parts of this reform, so none of it would be new.`;
   if (law.strength_method === 'quantified') {
-    return `${stateName} already has ${inLaw} of the ${total} parts of this reform; weighted by where its homes would be built, ${fmtShare(law.current_strength)} of it is in place, so only the rest counts.`;
+    return `${stateName} already has ${inLaw} of the ${total} parts of this reform; weighted by where and when it applies, ${fmtShare(law.current_strength)} of it is in place, so only the rest counts.`;
   }
   const cov = law.coverage?.share ?? 1;
   const where = cov < 1 ? ` in the ${fmtShare(cov)} of the state its law reaches` : '';
