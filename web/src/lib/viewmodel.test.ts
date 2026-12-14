@@ -13,6 +13,7 @@ const AL = JSON.parse(readFileSync(`${DIR}AL.json`, 'utf8')) as Results;
 const OH = JSON.parse(readFileSync(`${DIR}OH.json`, 'utf8')) as Results;
 const PA = JSON.parse(readFileSync(`${DIR}PA.json`, 'utf8')) as Results;
 const IA = JSON.parse(readFileSync(`${DIR}IA.json`, 'utf8')) as Results;
+const KS = JSON.parse(readFileSync(`${DIR}KS.json`, 'utf8')) as Results;
 const REGISTERS = JSON.parse(readFileSync(`${DIR}registers.json`, 'utf8')) as Registers;
 const REG = registerLookup(REGISTERS.assumptions);
 const YEARS = [2026, 2027, 2028, 2029, 2030];
@@ -38,8 +39,8 @@ test('the package is less than the sum only where the overlap reaches one permit
   assert.equal(overlapShows(IA.combined!), false);
 });
 
-test("the state page ranks on the reader's value: Ohio with a $13,627 fee ranks missing middle first", () => {
-  const views = (settings = {}) => SCENARIOS.map((n) => scenarioView(OH, n, REG, settings, { kind: 'register_default' }));
+test("the state page ranks on the reader's value: Kansas with a $13,627 fee ranks missing middle first", () => {
+  const views = (settings = {}) => SCENARIOS.map((n) => scenarioView(KS, n, REG, settings, { kind: 'register_default' }));
   assert.equal(rankViews(views()).order[0], 'fees');
   assert.equal(rankViews(views({ total_fee_per_unit: { value: 13627 } })).order[0], 'missing_middle');
 });
