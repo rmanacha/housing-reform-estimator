@@ -11,9 +11,9 @@ read the tool; it never argues for a reform, and the result sentences on the ref
 ## If nothing changes (`baseline`, explore)
 
 The banner is the starting point: how many homes get permitted over 2026-2030 if the state's rules stay
-as they are, the last three years averaged and carried forward. The range is as wide as 35 years of
-history say it should be: in 80% of past five-year periods the actual total
-landed inside a range this wide. It's a reading of history, with no probability attached.
+as they are, the last three years averaged and carried forward. The range is drawn so 80% of past
+five-year totals fall inside it; redrawn each year with only what was known then, it caught 61%.
+It's a reading of history, with no probability attached.
 
 ## Which reform adds the most? (`compare`, explore)
 

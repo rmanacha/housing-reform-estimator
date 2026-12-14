@@ -105,5 +105,7 @@ def test_band_history_is_in_every_results_file(zz_state, params):
     rule = r["baseline"]["band_rule"]
     assert [c["origins"] for c in rule["coverage_by_period"]][2] == [2005, 2010]
     assert rule["coverage_realtime"]["share_inside"] < 0.8 and "the bust" in rule["reading_history"]
+    for text in (rule["reading"], rule["reading_history"], r["baseline"]["narrative"][1]):
+        assert "80%" in text and "61%" in text and "known then" in text, text    # both figures, and how they differ
     del rule["coverage_by_period"]
     assert any("coverage_by_period" in p for p in validate_results(r))

@@ -47,9 +47,10 @@ def baseline_narrative(b: dict[str, Any], state_name: str) -> list[str]:
     out = [
         (f"If current rules continue, {state_name} would permit about {round_display(s['mid'])} homes "
         f"over {y0}-{y1}: the {w0}-{w1} average carried forward {b['horizon_years']} years."),
-        (f"In 80% of past five-year periods the actual total fell between {rule['low_ratio']:.2f} and "
+        (f"The range is drawn so 80% of past five-year totals fall between {rule['low_ratio']:.2f} and "
         f"{rule['high_ratio']:.2f} times this kind of estimate, which here means "
-        f"{round_display(s['low'])} to {round_display(s['high'])}. The range comes from history and "
+        f"{round_display(s['low'])} to {round_display(s['high'])}; redrawn each year with only what was "
+        f"known then, it caught {rule['coverage_realtime']['share_inside']:.0%}. It comes from history and "
         f"carries no probability."),
     ]
     if d["top_county"]:
@@ -91,10 +92,10 @@ def band_period_reading(by_period: list[dict[str, Any]]) -> str:
 def band_realtime_reading(rt: dict[str, Any]) -> str:
     """The real-time test in one sentence, from the register's ``coverage_realtime`` record."""
     a, b = rt["origins"]
-    s = (f"Redrawn each year with only the data known then, the range held {rt['share_inside']:.0%} of the time "
-         f"for forecasts made in {a}-{b}")
+    s = (f"Redrawn each year with only what was known then, the range caught {rt['share_inside']:.0%} of totals "
+         f"forecast in {a}-{b} (it is drawn to catch 80%)")
     w = rt.get("origins_under_5pct") or []
-    return s + (f", and under 5% of the time for those made in {w[0]}-{w[-1]}." if w else ".")
+    return s + (f", and under 5% of those forecast in {w[0]}-{w[-1]}." if w else ".")
 
 
 def cross_check_narrative(xc: dict[str, Any], state_name: str) -> list[str]:

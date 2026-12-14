@@ -9,9 +9,9 @@ not a business-cycle forecast.
 Band: the point times the 10th and 90th percentile of actual / forecast from the
 backtest (``baseline_band_ratio`` low and high, docs/evidence/baseline_backtest.md).
 The ratios are estimated on state totals and applied to every county as well; a
-county's own error is larger, which the results file says. The band reads "in 80%
-of past five-year periods the actual total fell inside this band": it describes
-history and carries no probability.
+county's own error is larger, which the results file says. The band reads "drawn so
+80% of past five-year totals fall inside it; redrawn each year with only what was known
+then, it caught 61%": it describes history and carries no probability.
 
 Alongside the headline band, ``alternative_band`` shows the second rule from the
 backtest: the earlier build's (v2.0) 20-year swing rule, computed exactly as
@@ -175,10 +175,10 @@ def baseline(state: StateInputs, params: Params) -> dict[str, Any]:
             "name": "empirical_p10_p90",
             "low_ratio": lo_ratio,
             "high_ratio": hi_ratio,
-            "reading": (f"In {ours_cov['estimation_share_inside']:.0%} of past five-year periods (50 "
-                        f"states and DC, forecast origins 1990-2015) the actual permit total fell inside "
-                        f"this band; on 2016-2020 forecasts, {ours_cov['test_share_inside']:.0%}. It describes "
-                        "history and carries no probability."),
+            "reading": (f"The range is drawn so {ours_cov['estimation_share_inside']:.0%} of past five-year "
+                        f"totals (50 states and DC, forecast origins 1990-2015) fall inside it; redrawn each "
+                        f"year with only what was known then, it caught {realtime['share_inside']:.0%}. It "
+                        "describes history and carries no probability."),
             "applied_to_counties": ("The ratios come from state totals and are applied to every "
                                     "county; a single county's past errors are larger."),
             "coverage_by_period": by_period,

@@ -12,7 +12,7 @@ The five reforms, as the challenge defines them:
 - **No parking minimums**: new homes no longer have to come with a set number of parking spaces.
 - **Fees cut in half**: the fees a locality charges per new home ($50,000 in the challenge's setup) are halved.
 
-Pick a state and you get a baseline first: the permits it would issue over 2026-2030 if nothing changes. New Hampshire's is 24,250, with a range of 12,991 to 38,616. The range is as wide as history says it should be: in 80% of past five-year periods, the actual total landed inside a range that wide. It comes from history and carries no probability.
+Pick a state and you get a baseline first: the permits it would issue over 2026-2030 if nothing changes. New Hampshire's is 24,250, with a range of 12,991 to 38,616. The range is drawn so 80% of past five-year totals fall inside it; redrawn each year with only what was known then, it caught 61%. It comes from history and carries no probability.
 
 Then one bar per reform, ranked, with how many more homes it would get permitted and one plain line under it. Behind each bar, "How we got this number" opens the reform's own page, where the number comes in three layers. The **benchmark** is what the reform produced where it was tried, scaled to your state (for ADUs, California's rate on New Hampshire's homes: about 1,700 finished homes). The **increment** is how much of that would be new, given what your state's law already allows: 219 permits for New Hampshire. The **total** is the baseline plus the increment. Every number carries its unit and its own low and high.
 

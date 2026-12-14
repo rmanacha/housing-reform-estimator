@@ -9,7 +9,7 @@ ids stable when you edit a definition.
 ## The three layers and their units
 
 - **Baseline** (`baseline`): The number of building permits a state would issue over 2026-2030 if nothing changes: the average of the last three years (2023-2025) carried forward five years.
-- **Range from history** (`band`): The low and high ends around the baseline. In 80% of past five-year periods (every state, 1990-2015) the actual permit total fell inside a range this wide. It describes history and carries no probability.
+- **Range from history** (`band`): The low and high ends around the baseline, drawn so 80% of past five-year totals (every state, 1990-2015) fall inside a range this wide; redrawn each year with only what was known then, it caught 61%. It describes history and carries no probability.
 - **Benchmark** (`benchmark`): What the source policy produced where it was measured (a California city's ADUs, Portland's middle housing, Los Angeles near transit), moved to this state's homes and lots, in the source's own unit. It does not subtract what current law already allows.
 - **Increment over current law** (`increment`): The part of the benchmark that would be new in this state: the benchmark times the share of homes or lots the reform newly affects, phased in over the years, converted to building permits. This is the number to compare across reforms.
 - **Total** (`total`): Baseline plus increment, low with low, middle with middle, high with high.

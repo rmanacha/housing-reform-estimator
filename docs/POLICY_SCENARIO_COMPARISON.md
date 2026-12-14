@@ -118,7 +118,7 @@ Every change that reorders the top two reforms in at least one state. Each cell 
 - **Which towns, neighborhoods or lots would build.** The results are statewide.
 - **Whether homes get cheaper, or who lives in them.** The tool counts permits. It doesn't estimate prices, rents, affordability, displacement or homelessness.
 - **How likely any number is.** Low, middle and high are named assumption sets. Nobody can say the middle is twice as likely as the low.
-- **What happens in a downturn.** The baseline comes from history; in the 2005-2010 bust only 56% of real five-year totals landed inside its range.
+- **What happens in a downturn.** The baseline comes from history; drawn without hindsight, its range caught under 5% of totals forecast in 2005-2008.
 - **How towns will implement a state law.** Local fees, permitting speed, review and opposition can slow a reform that looks strong on paper. The tool reads state law only.
 - **What happens after 2030**, or when several reforms pass together. The combined figure removes the overlaps we can name and is an illustration.
 - **A difference of a few dozen permits.** That is inside the noise of the inputs.

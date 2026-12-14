@@ -10,7 +10,7 @@
   {
    "id": "band",
    "term": "Range from history",
-   "definition": "The low and high ends around the baseline. In 80% of past five-year periods (every state, 1990-2015) the actual permit total fell inside a range this wide. It describes history and carries no probability.",
+   "definition": "The low and high ends around the baseline, drawn so 80% of past five-year totals (every state, 1990-2015) fall inside a range this wide; redrawn each year with only what was known then, it caught 61%. It describes history and carries no probability.",
    "section": "The three layers and their units"
   },
   {

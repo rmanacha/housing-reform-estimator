@@ -15,7 +15,7 @@ The three years are the latest three in the processed file (`baseline_window_yea
 
 ## The band, in plain language
 
-0.5357 and 1.5924 are the 10th and 90th percentiles of *actual ÷ forecast* when this exact rule is rerun on every state and DC for every forecast origin 1990-2015. So: **in 80% of past five-year periods, the actual statewide total fell between 0.54 and 1.59 times what this rule would have said.** On 2016-2020 origins, left out of the fit (their years overlap its last ones), 251 of 255 runs fell inside. The band summarizes history; it is not a probability that the future lands inside. It was fitted on state totals; it is applied to counties too, where real errors are larger, and the results file says so.
+0.5357 and 1.5924 are the 10th and 90th percentiles of *actual ÷ forecast* when this exact rule is rerun on every state and DC for every forecast origin 1990-2015. So: **the range is drawn so 80% of past five-year totals fall between 0.54 and 1.59 times what this rule would have said; redrawn each year with only what was known then, it caught 61%.** On 2016-2020 origins, left out of the fit (their years overlap its last ones), 251 of 255 runs fell inside. The band summarizes history; it is not a probability that the future lands inside. It was fitted on state totals; it is applied to counties too, where real errors are larger, and the results file says so.
 
 ## A second way to draw the range, shown on the Validation page
 
@@ -36,7 +36,7 @@ The 20 years are the state's own annual totals from the Census state files (`sta
 | Starting point | 3-year average × 5 | last five years' total |
 | How wide | same multipliers for every state, 0.54 to 1.59 | each state's own swings (NH 0.67 to 1.31, Utah 0.50 to 1.48) |
 | Its promise | inside in 80% of past periods, by construction | none fixed; coverage is what history gives |
-| Past record | 98% inside on 2016-2020 forecasts | 71% inside over its 255 runs; 87% on 2016-2020; 20 of 51 states after 2005 |
+| Past record | 98% inside on 2016-2020 forecasts; 61% when redrawn each year with only what was known then | 71% inside over its 255 runs; 87% on 2016-2020; 20 of 51 states after 2005 |
 | Typical high ÷ low, 2016-2020 | 2.97 | 2.44 |
 | NH today | 12,991 to 38,616 | 16,174 to 31,632 |
 
