@@ -73,9 +73,12 @@ def horizon_share(in_effect_from: str | None) -> float:
 
 
 def feature_share(features: list[dict[str, Any]]) -> float:
+    """Equal-weight share of parts in law, each counted from its own date or its gate's, whichever is later."""
     if not features:
         return 0.0
-    return sum(STATUS_WEIGHT[f["status"]] * horizon_share(f.get("in_effect_from"))
+    gate_from = next((f.get("in_effect_from") for f in features if f.get("id") in GATES.values()), None)
+    return sum(STATUS_WEIGHT[f["status"]]
+               * horizon_share(max((str(d) for d in (f.get("in_effect_from"), gate_from) if d), default=None))
                for f in features) / len(features)
 
 

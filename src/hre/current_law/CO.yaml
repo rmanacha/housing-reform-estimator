@@ -342,19 +342,20 @@ scenarios:
         the state''s list, none of which has a rail stop. ACS 2020-2024: 600,909 detached homes in 274 covered places
         + 187,724 outside incorporated places = 49.6% of 1,590,419. The strength is measured on the reform''s own
         benchmark county by county (strength_arithmetic).'
-    current_strength: 0.87
+    current_strength: 0.6
     strength_method: quantified
     strength_arithmetic: 'Quantified because the transit estimate counts homes near rail and ferry stops, which the
       law''s places hold in a different share than they hold of the state''s detached homes. Weights: each county''s
       tod benchmark before current law (middle, homes added; web/public/results/CO.json, components.by_county): Denver
       County 31.6, Arapahoe County 13.6, Jefferson County 9.8, Adams County 8.1, of 65.9 in 64 counties. Feature share
-      0.8669 (equal features, density from its date). Share each county''s benchmark the law reaches: its detached
-      homes in the places of coverage.rule. Sum of weight x share / total weight = 0.8669, stored 0.87.'
+      0.6008 (equal features, each counted from the density rule''s date, since none counts before the gate). Share
+      each county''s benchmark the law reaches: its detached homes in the places of coverage.rule, 0.9999. Feature
+      share x sum of weight x share / total weight = 0.6008 x 0.9999 = 0.6007, stored 0.60.'
     strength_rationale: By December 31, 2027, Colorado's 32 transit-oriented communities must zone their transit areas
       for at least 40 homes per acre on average, and since June 30, 2025 parking minimums are removed near frequent
-      transit in metropolitan areas. Every rail stop in the transit estimate's data is in these communities. With
-      the density rule in force for 60% of 2026 to 2030, the three features give 0.87 of the benchmark in law, and
-      0.13 would be newly affected.
+      transit in metropolitan areas. Every rail stop in the transit estimate's data is in these communities. Nothing
+      counts until the density rule, the reform's core, is in force, so the three features count for the 60% of
+      2026 to 2030 after it and give 0.60 of the benchmark in law; 0.40 would be newly affected.
     human_review:
       status: team_only
       by: null

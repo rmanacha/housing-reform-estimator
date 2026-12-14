@@ -14,6 +14,7 @@ from hre.current_law.schema import (
     INTERNAL,
     SCENARIOS,
     coverage_value,
+    feature_share,
     horizon_share,
     rule_problems,
     shown_text,
@@ -115,6 +116,20 @@ def test_horizon_share_counts_the_years_in_force():
     assert horizon_share("2031-01-01") == 0.0
     assert horizon_share("2027-01-01") == pytest.approx(1461 / 1826)     # four of five years
     assert horizon_share("2028-07-01") == pytest.approx(914 / 1826)
+
+
+def test_no_part_counts_before_its_gate():
+    """A reading's other parts count from their own date or the gate's, whichever is later (Washington's transit
+    shape: density from Dec 31, 2029; stops defined now; a third part that differs)."""
+    gate_h = horizon_share("2029-12-31")                                  # 366 of 1,826 days
+    assert gate_h == pytest.approx(366 / 1826)
+    feats = [_feat("tod_density", "supported_with_limits"), _feat("tod_stops", "supported_with_limits"),
+             _feat("tod_parking", "differs")]
+    feats[0]["in_effect_from"] = "2029-12-31"
+    assert feature_share(feats) == pytest.approx((gate_h + gate_h + 0) / 3)      # was (gate_h + 1 + 0) / 3
+    assert strength_by_rule("tod", feats) == pytest.approx(2 * gate_h / 3)
+    feats[1]["in_effect_from"] = "2030-06-01"                              # a part later than its gate keeps its own date
+    assert feature_share(feats) == pytest.approx((gate_h + horizon_share("2030-06-01")) / 3)
 
 
 def test_gate_rule_scores_an_enabling_law_zero():

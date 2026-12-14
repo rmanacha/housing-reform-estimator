@@ -65,7 +65,8 @@ strength = gate x feature share x coverage share
    that lets towns allow ADUs but requires none scores 0, and why Utah's definition of station
    areas does not count without a density rule to apply in them.
 2. **Feature share.** Every feature counts equally: 1 when supported with limits (times the share
-   of 2026-2030 it is in force), 0 otherwise. This is the starting rule the team set;
+   of 2026-2030 it is in force, counted from its own date or the gate's, whichever is later, since
+   nothing counts until the core feature does), 0 otherwise. This is the starting rule the team set;
    New Hampshire's ADU law has three of four features, 0.75. The equal weight is an
    assumption, not a measurement: each feature counts the same share of the reform (a quarter of
    the ADU benchmark), and the model has no evidence on how much of the source policy's effect

@@ -429,20 +429,22 @@ scenarios:
         San Mateo, Santa Clara); unincorporated land is excluded until the seventh housing element cycle. ACS 2020-2024:
         3,108,893 detached homes in 514 covered places = 37.2% of 8,354,468. The strength is measured on the reform''s
         own benchmark county by county (strength_arithmetic).'
-    current_strength: 0.8
+    current_strength: 0.75
     strength_method: quantified
     strength_arithmetic: 'Quantified because the transit estimate counts homes near rail and ferry stops, which the
       law''s places hold in a different share than they hold of the state''s detached homes. Weights: each county''s
       tod benchmark before current law (middle, homes added; web/public/results/CA.json, components.by_county): Los
       Angeles County 278.0, San Francisco County 149.1, San Diego County 88.4, Santa Clara County 83.9, of 779.8 in
-      58 counties. Feature share 0.9670 (equal features, density from its date). Share each county''s benchmark the
-      law reaches: its detached homes in the places of coverage.rule. Sum of weight x share / total weight = 0.7997,
-      stored 0.80.'
+      58 counties. Feature share 0.9009 (equal features, each counted from the density rule''s date, since none counts
+      before the gate). Share each county''s benchmark the law reaches: its detached homes in the places of
+      coverage.rule, 0.8270. Feature share x sum of weight x share / total weight = 0.9009 x 0.8270 = 0.74503, stored
+      0.75.'
     strength_rationale: From July 1, 2026, cities in California's seven urban transit counties must allow apartment
       buildings of 55 to 95 feet near rail and bus rapid transit stops, and since 2023 no parking minimum applies
-      within half a mile of a major transit stop. With the density rule in force for 90% of 2026 to 2030, the three
-      features give 0.97. Counting each county's homes inside its cities, weighted by where the transit estimate's
-      homes near stops are, the law reaches 83% of the benchmark, so 0.97 × 0.83 = 0.80 is in law and 0.20 newly affected.
+      within half a mile of a major transit stop. Nothing counts until the density rule, the reform's core, is in
+      force, so the three features count for the 90% of 2026 to 2030 after it and give 0.90. Counting each county's
+      homes inside its cities, weighted by where the transit estimate's homes near stops are, the law reaches 83% of
+      the benchmark, so 0.90 × 0.83 = 0.75 is in law and 0.25 newly affected.
     human_review:
       status: team_only
       by: null

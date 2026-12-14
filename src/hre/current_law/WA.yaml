@@ -495,19 +495,21 @@ scenarios:
         plan under the Growth Management Act = 56.4% of 2,047,311. The law binds cities only. Measured against all
         detached homes, as the method sets; nearly all of the state''s rail stations are in these cities, so against
         homes near rail stations the share would be close to 100%.'
-    current_strength: 0.59
+    current_strength: 0.16
     strength_method: quantified
     strength_arithmetic: 'Quantified because the transit estimate counts homes near rail and ferry stops, which the
       law''s places hold in a different share than they hold of the state''s detached homes. Weights: each county''s
       tod benchmark before current law (middle, homes added; web/public/results/WA.json, components.by_county): King
       County 105.1, Pierce County 9.4, Snohomish County 4.8, Kitsap County 1.7, of 122.2 in 39 counties. Feature share
-      0.7335 (equal features, density from its date). Share each county''s benchmark the law reaches: its detached
-      homes in the places of coverage.rule. Sum of weight x share / total weight = 0.5912, stored 0.59.'
+      0.2004 (equal features, each counted from the density rule''s date, since none counts before the gate). Share
+      each county''s benchmark the law reaches: its detached homes in the places of coverage.rule, 0.8060. Feature
+      share x sum of weight x share / total weight = 0.2004 x 0.8060 = 0.1616, stored 0.16.'
     strength_rationale: Washington requires cities with rail stations to allow an average floor area ratio of 3.5
       in rail station areas from December 31, 2029, in the Puget Sound counties where its rail stations are, and since
-      July 2025 bars parking minimums there. With the density rule in force for the last fifth of 2026 to 2030, the
-      three features give 0.73. The cities these rules bind hold 81% of the homes near rail stops that the transit
-      estimate counts, so 0.73 × 0.81 = 0.59 of the benchmark is in law and 0.41 newly affected.
+      July 2025 bars parking minimums there. Nothing counts until the density rule, the reform's core, is in force,
+      so the three features count only for the last fifth of 2026 to 2030 and give 0.20. The cities these rules bind
+      hold 81% of the homes near rail stops that the transit estimate counts, so 0.20 × 0.81 = 0.16 of the benchmark
+      is in law and 0.84 newly affected.
     human_review:
       status: team_only
       by: null
