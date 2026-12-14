@@ -79,6 +79,16 @@ strength = gate x feature share x coverage share
 Worked: Arizona ADUs, 4 of 4 features × 0.7989 = 0.80; Utah ADUs, 2 of 4 × 1 = 0.50; New
 Hampshire ADUs, 3 of 4 × 1 = 0.75; Arizona middle housing, 3 of 4 × 0.0523 = 0.04.
 
+**What the equal weights do, worked on New Hampshire's ADUs.** Three of the four features are in
+law; the missing one is no added parking, since towns may require one more space. With equal
+weights that feature is a quarter of the reform, so 25% is new and the published middle is 219
+permits over 2026-2030. The increment moves in proportion to the share that's new: if the parking
+feature were 10% of the reform, the middle would be 88 (219 × 10 / 25), and if it were none of it,
+0. Those two figures only illustrate the rule; the tool doesn't publish them. Each reproduces with
+`hre run --state NH --law-dir` on a copy of the law files with New Hampshire's ADU strength set to
+0.90 or 1. The local fact that would settle it: how many New Hampshire towns use their power to
+require a parking space for an ADU, and how often that stops a project.
+
 **Quantified strengths.** A file may store `strength_method: quantified` with the arithmetic in
 `strength_arithmetic` when the detached-home measure would misstate the reform. Every parking law,
 every transit law that binds part of a state, and the middle-housing laws whose rounded strength
