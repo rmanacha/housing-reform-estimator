@@ -3221,7 +3221,7 @@
       "basis": "Upper bound, ACS 2020-2024 and the 2025 Gazetteer: in each of the 15 cities of 75,000 or more, the detached homes in a circle of two miles' radius around downtown (a downtown up to a mile across plus the one-mile reach) at the city's average density, 107,133 in all, out of 2,048,854 in the state. Downtowns hold fewer detached homes than the city average, so the true share is lower."
      },
      "current_strength": 0.04,
-     "strength_rationale": "Three of the four benchmark features are in Arizona law (lots gaining rights, two to four homes, and a building envelope no stricter than for single-family homes); the three-story height is not. But the law reaches only single-family lots within a mile of downtown in the 15 largest cities, at most 5% of the state's detached homes. So 0.75 \u00d7 0.05 = 0.04 of the benchmark is in law at most, and almost all of it would be newly affected.",
+     "strength_rationale": "Three of the four benchmark features are in Arizona law (lots gaining rights, two to four homes, and a building envelope no stricter than for single-family homes); the three-story height is not. Among existing homes the law reaches only single-family lots within a mile of downtown in the 15 largest cities, at most 5% of the state's detached homes. Its other part, a fifth of each new development over ten acres, is land not yet built, which the estimate doesn't count. So 0.75 \u00d7 0.05 = 0.04 of the benchmark is in law at most, and almost all of it would be newly affected.",
      "human_review": {
       "status": "team_only",
       "by": null,
