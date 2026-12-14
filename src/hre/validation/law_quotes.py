@@ -105,6 +105,8 @@ def page_text(url: str, cache: Path, fetch: bool) -> tuple[str | None, str]:
                 raw = _get(url.rsplit("/", 1)[0] + f"/{m.group(1)}.html")
         except net.ERRORS as e:
             return None, f"fetch failed ({type(e).__name__})"
+        if ".pdf" in url.lower() and raw.lstrip()[:5] != b"%PDF-":
+            return None, "fetch failed (the site sent a web page, not the PDF)"
         cache.mkdir(parents=True, exist_ok=True)
         path.write_bytes(raw)
     raw = path.read_bytes()

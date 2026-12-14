@@ -46,6 +46,15 @@ def test_uncached_page_without_fetch_is_reported_not_guessed(tmp_path):
     assert rows[0]["found"] is None and "not cached" in rows[0]["status"]
 
 
+def test_a_web_page_served_for_a_pdf_link_is_a_failed_fetch(tmp_path, monkeypatch):
+    law = _law_file(tmp_path, "x", "y")
+    shell = b"<!doctype html><html><body><div id='root'></div></body></html>"
+    monkeypatch.setattr(lq, "_get", lambda url: shell)
+    rows = lq.check(law, fetch=True, data_dir=tmp_path / "raw")
+    assert rows[2]["found"] is None and rows[2]["status"].startswith("fetch failed")
+    assert not lq._cache_path("https://example.gov/act.pdf", tmp_path / "raw" / "law_pages").exists()
+
+
 def test_glued_line_numbers_go_but_thousands_stay():
     text = "is hereby amended by12\nan ADU of at least 1,000\nsquare feet"
     assert lq.GLUED_LINE_NUMBER.sub("", text) == "is hereby amended by\nan ADU of at least 1,000\nsquare feet"

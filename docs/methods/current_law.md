@@ -146,8 +146,10 @@ Indiana and South Dakota code sites draw their text with JavaScript. Their quote
 hand and are recorded with date and method in `docs/evidence/current_law_hand_checks.yaml`; the
 check reports them as "checked by hand", never as found. Pages Python cannot fetch (in December
 2026: Connecticut, Illinois, Tennessee's public chapters and one Colorado page, whose certificate
-chains fail its TLS check, and Indiana's enrolled bill, which the site serves only to a browser)
-are fetched with curl into the same cache and searched by the script.
+chains fail its TLS check) are fetched with curl into the same cache and searched by the script.
+Indiana's enrolled bill opens in a browser, but on December 14, 2026 the site sent any script,
+curl included, a web page in its place; the check counts a web page sent for a PDF link as a failed
+fetch.
 
 ## What the website shows
 
