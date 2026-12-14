@@ -8,6 +8,7 @@
 import { useMemo, useState } from 'react';
 import { useShared, useView } from '../app/context.tsx';
 import { StateResults } from '../components/StateResults.tsx';
+import { loadState, useAsync } from '../data/load.ts';
 import { Button } from '../components/ds/Button.tsx';
 import { Select } from '../components/ds/Select.tsx';
 import { tourStart } from '../components/Tour.tsx';
@@ -16,7 +17,7 @@ import { readingText } from '../content/readings.ts';
 import { THREE_LIMITS } from '../content/site.ts';
 import { fmtCount, fmtShare, midText } from '../lib/format.ts';
 import { SHORT, stateName } from '../lib/names.ts';
-import { feeLine, flipsText, lawClause, rangeText, rankViews, readingNote, registerLookup, scenarioView, shownMid, type Flip, type ScenarioView } from '../lib/viewmodel.ts';
+import { chartMax, feeLine, flipsText, lawClause, rangeText, rankViews, readingNote, registerLookup, scenarioView, shownMid, type Flip, type ScenarioView } from '../lib/viewmodel.ts';
 import { countyTable, saveFile, toCSV, viewTable } from '../lib/downloads.ts';
 import { SCENARIOS, type Results, type ScenarioName } from '../types/results.ts';
 
@@ -201,10 +202,9 @@ function Row({ r, v, name, max }: { r: Results; v: ScenarioView; name: string; m
   );
 }
 
-function Chart({ r, views, name, order, flips }: { r: Results; views: ScenarioView[]; name: string; order: ScenarioName[]; flips: Flip[] }) {
+function Chart({ r, views, name, order, flips, max }: { r: Results; views: ScenarioView[]; name: string; order: ScenarioName[]; flips: Flip[]; max: number }) {
   const { view, update, href } = useView();
   const byName = new Map(views.map((v) => [v.name, v]));
-  const max = Math.max(1, ...views.map((v) => Math.max(v.increment.high, v.adjusted.value ?? 0)));
   const y = r.baseline.forecast_years;
   const nChanged = Object.keys(view.settings).length;
   const caseOn = views[0]?.caseKey !== 'register_default';
@@ -218,6 +218,12 @@ function Chart({ r, views, name, order, flips }: { r: Results; views: ScenarioVi
         More homes permitted over {y[0]} to {y[y.length - 1]} than under today's law. The bar is the middle estimate; the paler
         band behind it runs to the high end of the evidence.
       </p>
+      {paired && (
+        <p className="small">
+          If nothing changes, {fmtCount(r.baseline.state.mid)} permits ({fmtCount(r.baseline.state.low)} to {fmtCount(r.baseline.state.high)}).
+          {!second && ' Both charts use one scale.'}
+        </p>
+      )}
       {!second && (nChanged > 0 || caseOn) && (
         <p className="note">
           {nChanged > 0 && `You changed ${nChanged} assumption${nChanged > 1 ? 's' : ''}; the bars show the result where this page can compute it. `}
@@ -353,18 +359,24 @@ function Actions({ r, views }: { r: Results; views: ScenarioView[] }) {
   );
 }
 
-/** One state's five reforms under the reader's view, ranked: the state page's chart, and the second state's beside it. */
-function useRanked(r: Results) {
-  const { registers, index } = useShared();
+/** One state's five reforms under the reader's view (none while its file loads). */
+function useViews(r: Results | null): ScenarioView[] {
+  const { registers } = useShared();
   const { view } = useView();
   const reg = useMemo(() => registerLookup(registers.assumptions), [registers]);
-  const views = SCENARIOS.map((n) => scenarioView(r, n, reg, view.settings, view.caseSel));
+  return r ? SCENARIOS.map((n) => scenarioView(r, n, reg, view.settings, view.caseSel)) : [];
+}
+
+/** The five reforms ranked: the state page's chart, and the second state's beside it. */
+function useRanked(r: Results) {
+  const { index } = useShared();
+  const views = useViews(r);
   return { name: stateName(index, r.meta.state), views, ...rankViews(views) };
 }
 
-function SecondChart({ r }: { r: Results }) {
+function SecondChart({ r, max }: { r: Results; max: number }) {
   const { name, views, order, flips } = useRanked(r);
-  return <Chart r={r} views={views} name={name} order={order} flips={flips} />;
+  return <Chart r={r} views={views} name={name} order={order} flips={flips} max={max} />;
 }
 
 /** The second state picker: its chart goes beside the first, and the choice is kept in the link. */
@@ -387,14 +399,16 @@ function ExploreState({ r }: { r: Results }) {
   const { view } = useView();
   const { name, views, order, flips } = useRanked(r);
   const vs = view.compare !== r.meta.state ? view.compare : null;
+  const second = useAsync(vs, () => loadState(vs as string)); // the cached file the second chart reads, for one shared scale
+  const max = chartMax(views, useViews(second.data?.meta.state === vs ? second.data : null));
   return (
     <>
       <Banner r={r} name={name} />
       <div className="page sections">
         <ComparePicker state={r.meta.state} />
         <div className={vs ? 'compare' : undefined}>
-          <Chart r={r} views={views} name={name} order={order} flips={flips} />
-          {vs && <StateResults state={vs}>{(r2) => <SecondChart r={r2} />}</StateResults>}
+          <Chart r={r} views={views} name={name} order={order} flips={flips} max={max} />
+          {vs && <StateResults state={vs}>{(r2) => <SecondChart r={r2} max={max} />}</StateResults>}
         </div>
         <Columns r={r} order={order} />
         <Actions r={r} views={views} />

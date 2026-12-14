@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { cardLimitations, equalWeightsText, FEATURE_STATUS, featureStatusText, feeLine, flipsText, humanReviewText, lawCheckLead, lawClause, lawHeadline, feeNote, rangeText, rankIncrements, rankViews, readingNote, registerLookup, safeToSay, scenarioView, yearsNote } from './viewmodel.ts';
+import { cardLimitations, chartMax, equalWeightsText, FEATURE_STATUS, featureStatusText, feeLine, flipsText, humanReviewText, lawCheckLead, lawClause, lawHeadline, feeNote, rangeText, rankIncrements, rankViews, readingNote, registerLookup, safeToSay, scenarioView, yearsNote } from './viewmodel.ts';
 import { SCENARIOS, type LawScenario, type Registers, type Results } from '../types/results.ts';
 import type { Settings } from './route.ts';
 
@@ -11,6 +11,7 @@ const NH = JSON.parse(readFileSync(`${DIR}NH.json`, 'utf8')) as Results;
 const WA = JSON.parse(readFileSync(`${DIR}WA.json`, 'utf8')) as Results;
 const AL = JSON.parse(readFileSync(`${DIR}AL.json`, 'utf8')) as Results;
 const OH = JSON.parse(readFileSync(`${DIR}OH.json`, 'utf8')) as Results;
+const PA = JSON.parse(readFileSync(`${DIR}PA.json`, 'utf8')) as Results;
 const REGISTERS = JSON.parse(readFileSync(`${DIR}registers.json`, 'utf8')) as Registers;
 const REG = registerLookup(REGISTERS.assumptions);
 const YEARS = [2026, 2027, 2028, 2029, 2030];
@@ -35,6 +36,15 @@ test("the state page ranks on the reader's value: Ohio with a $13,627 fee ranks 
   const views = (settings = {}) => SCENARIOS.map((n) => scenarioView(OH, n, REG, settings, { kind: 'register_default' }));
   assert.equal(rankViews(views()).order[0], 'fees');
   assert.equal(rankViews(views({ total_fee_per_unit: { value: 13627 } })).order[0], 'missing_middle');
+});
+
+test("a chart's scale runs to its largest high end or reader's value; compare mode takes the larger of the two states'", () => {
+  const views = (r: Results, settings: Settings = {}) => SCENARIOS.map((n) => scenarioView(r, n, REG, settings, { kind: 'register_default' }));
+  const highs = (r: Results) => Math.max(...SCENARIOS.map((n) => r.scenarios[n].increment.estimate.high));
+  assert.equal(chartMax(views(OH)), highs(OH));
+  assert.equal(chartMax(views(OH), views(PA)), Math.max(highs(OH), highs(PA)));
+  const big = views(OH, { total_fee_per_unit: { value: 500000 } }); // ten times the fee: the reader's middle passes every high end
+  assert.equal(chartMax(big), big.find((v) => v.name === 'fees')!.adjusted.value);
 });
 
 test('once a setting moves a bar, its range is labeled as the published one', () => {

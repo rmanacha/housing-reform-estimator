@@ -261,6 +261,11 @@ export function shownMid(v: ScenarioView): number {
   return v.adjusted.exactness !== 'unchanged' && v.adjusted.value !== null ? v.adjusted.value : v.increment.mid;
 }
 
+/** The end of a chart's scale: the largest high end or reader's value over the views given (both states' in compare mode, so their bars share one scale). */
+export function chartMax(...charts: ScenarioView[][]): number {
+  return Math.max(1, ...charts.flat().map((v) => Math.max(v.increment.high, v.adjusted.value ?? 0)));
+}
+
 /** The state page's ranking, on the middle each bar shows. */
 export function rankViews(views: ScenarioView[]): ReturnType<typeof rankIncrements> {
   return rankIncrements(views.map((v) => ({ name: v.name, increment: { ...v.increment, mid: shownMid(v) } })));
