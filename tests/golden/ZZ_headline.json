@@ -19,9 +19,9 @@
   "mid": 1670.0
  },
  "combined": {
-  "high": 476.7569,
+  "high": 487.4615,
   "low": 3.3844,
-  "mid": 147.4793
+  "mid": 153.4916
  },
  "fees": {
   "benchmark": {
@@ -39,14 +39,14 @@
  },
  "missing_middle": {
   "benchmark": {
-   "high": 131.328,
+   "high": 145.92,
    "low": 0.0,
-   "mid": 73.656
+   "mid": 81.84
   },
   "increment": {
-   "high": 101.8865,
+   "high": 113.2072,
    "low": 0.0,
-   "mid": 57.1436
+   "mid": 63.4928
   },
   "outcome": "net_permits",
   "top_tornado": "mm_rate_per_lot"

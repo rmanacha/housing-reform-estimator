@@ -88,7 +88,7 @@ def test_seattle_plateau_only_in_seattles_tier(zz_state, params, ctx):
 
 def test_missing_middle_by_hand(zz_results):
     s = zz_results["scenarios"]["missing_middle"]
-    bench = 12000 * 0.8 * 0.001705 * 0.9 * 5               # only Alder is central
+    bench = 12000 * 0.8 * 0.001705 * 1.0 * 5               # only Alder is central; code penalty 1.0 at mid
     assert s["benchmark"]["mid"] == pytest.approx(bench)
     market = (350000 / 581500) ** 0.5
     assert s["increment"]["estimate"]["high"] > 0 and s["benchmark"]["mid"] == pytest.approx(bench)
@@ -99,8 +99,8 @@ def test_missing_middle_by_hand(zz_results):
     assert s["increment"]["completed_homes_equivalent"]["mid"] == pytest.approx(homes)
     assert s["label"] == "Missing middle: two to six homes on single-family lots"
     # high set moves only the band (rate and ramp): the gross ceiling x the mid net-new factor 0.76,
-    # with the single-family-only share (0.8) and code penalty (0.9) at mid
-    assert s["benchmark"]["high"] == pytest.approx(12000 * 0.8 * 0.004 * 0.76 * 0.9 * 5)
+    # with the single-family-only share (0.8) and code penalty (1.0) at mid
+    assert s["benchmark"]["high"] == pytest.approx(12000 * 0.8 * 0.004 * 0.76 * 1.0 * 5)
     # the joint favorable case moves everything: share 0.9, net 0.83, penalty 1.0, gamma 0 (Alder is below Portland)
     assert s["joint"]["favorable"]["value"] == pytest.approx(12000 * 0.9 * 0.004 * 0.83 * 1.0 * 5)
 
@@ -111,7 +111,7 @@ def test_crowd_out_by_hand(zz_results, ctx, params):
     per_year = ctx["baseline_by_type"].sum(axis=1) / 5
     scale = np.minimum(per_year / (np.array([21000.0, 10500.0]) * 0.009919), 1.0)   # July 2025 housing units
     mm = zz_results["scenarios"]["missing_middle"]
-    bench = 12000 * 0.8 * 0.001705 * 0.9 * 5
+    bench = 12000 * 0.8 * 0.001705 * 1.0 * 5
     assert mm["increment"]["estimate"]["mid"] == pytest.approx(bench * (350000 / 581500) ** 0.5 * scale[0])
     adu = zz_results["scenarios"]["adu"]
     rate, ramp = params["adu_rate_tier_1"], sum(params["ramp_adu"])

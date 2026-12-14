@@ -13,7 +13,7 @@ adjustment × crowd-out scale × newly affected share × ramp.
 
 | Layer | Unit | How |
 |---|---|---|
-| Benchmark | permits net of demolitions (`net_permits`) | detached homes in counties with `metro_role == "central"` × single-family-only share (0.7 / 0.8 / 0.9) × rate per lot (0 / 0.1705% / 0.4% a year, Portland) × code penalty for 3+ units (0.8 / 0.9 / 1.0) × 5. The high rate is Portland's gross ceiling and is multiplied by the net-new factor (0.69 / 0.76 / 0.83) |
+| Benchmark | permits net of demolitions (`net_permits`) | detached homes in counties with `metro_role == "central"` × single-family-only share (0.7 / 0.8 / 0.9) × rate per lot (0 / 0.1705% / 0.4% a year, Portland) × code penalty for 3+ units (0.8 / 1.0 / 1.0) × 5. The high rate is Portland's gross ceiling and is multiplied by the net-new factor (0.69 / 0.76 / 0.83) |
 | Increment | permits | benchmark by year × market adjustment × crowd-out scale × (1 − current strength) × ramp (mid: from year 1, because the rate is Portland's first year; low: Auckland's build-up) |
 | Total | permits | baseline + increment; net permits enter as permits (conversion 1). Completed homes per permit follow Portland's mix: 269 of 271 homes at the 2-4 rate (0.92), 2 in a sixplex at the 5+ rate (0.79), so 0.919 |
 
