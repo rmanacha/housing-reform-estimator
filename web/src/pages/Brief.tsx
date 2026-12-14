@@ -18,7 +18,7 @@ function BriefBody({ r }: { r: Results }) {
   const views = SCENARIOS.map((n) => scenarioView(r, n, reg, view.settings, view.caseSel));
   const b = r.baseline;
   const changed = Object.keys(view.settings);
-  const caseLabel = views[0]?.caseLabel ?? '';
+  const caseLabel = views[0]?.caseKey === 'register_default' ? "each reform less what the state's law already does" : (views[0]?.caseLabel ?? '');
   const years = horizonText(b.forecast_years);
   return (
     <article className="brief">
@@ -56,7 +56,7 @@ function BriefBody({ r }: { r: Results }) {
         <tbody>
           {views.map((v) => (
             <tr key={v.name}>
-              <th scope="row">{SHORT[v.name]}</th>
+              <th scope="row">{v.name === 'adu' ? 'ADUs (accessory dwelling units) by right' : SHORT[v.name]}</th>
               <td className="num-col">{fmtCount(v.increment.low)}</td>
               <td className="num-col">
                 {midText(v.increment.mid)}
