@@ -20,6 +20,7 @@ function BriefBody({ r }: { r: Results }) {
   const changed = Object.keys(view.settings);
   const caseLabel = views[0]?.caseKey === 'register_default' ? "each reform less what the state's law already does" : (views[0]?.caseLabel ?? '');
   const years = horizonText(b.forecast_years);
+  const reopen = `${SITE_URL}${href({})}`;
   return (
     <article className="brief">
       <p className="no-print">
@@ -35,6 +36,9 @@ function BriefBody({ r }: { r: Results }) {
         <p className="small">
           Housing Reform Estimator brief. Build <code>{r.meta.build_id}</code>, results run {r.meta.run_date}, bundle exported {meta.export_date}.
           Case: {caseLabel}.{changed.length > 0 && ` Changed assumptions: ${changed.join(', ')}.`}
+        </p>
+        <p className="small">
+          Reopen this brief at <a href={reopen}>{reopen}</a>
         </p>
       </header>
       <h2>If nothing changes</h2>
