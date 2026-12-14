@@ -17,6 +17,8 @@ adjustment × crowd-out scale × newly affected share × ramp.
 | Increment | permits | benchmark by year × market adjustment × crowd-out scale × (1 − current strength) × ramp (mid: from year 1, because the rate is Portland's first year; low: Auckland's build-up) |
 | Total | permits | baseline + increment; net permits enter as permits (conversion 1). Completed homes per permit follow Portland's mix: 269 of 271 homes at the 2-4 rate (0.92), 2 in a sixplex at the 5+ rate (0.79), so 0.919 |
 
+**Net, beside gross counts:** the middle rate is Portland's 271 permitted homes less the 46 houses they replaced, so it counts homes added, while the baseline and the other reforms count permits before any demolition; read as a permit count like theirs, the middle estimate runs about a sixth low (225 against 271).
+
 **Crowd-out scale:** each county keeps its permits a year per existing home over the nation's (0.99%), between a floor and 1: the floor is 0 / 0.5 / 1 (low / middle / high). No study measures crowd-out, so the middle sits halfway between full crowd-out and none; Wayne County, Michigan, building at 0.35 of the national rate, keeps half, and Franklin County, Ohio (1.41), keeps all.
 
 **Single-family-only share:** 0.7 / 0.8 / 0.9 is a national judgment. The national zoning survey's only

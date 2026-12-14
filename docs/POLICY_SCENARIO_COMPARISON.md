@@ -12,7 +12,7 @@ We picked three states that differ in the ways that matter. Utah is growing fast
 
 # Ranking of Results
 
-Ranked by the middle increment. All five are in the same unit (building permits), so they can be ranked.
+Ranked by the middle increment. All five count building permits (middle housing after demolitions), so they can be ranked.
 
 **Utah**
 
