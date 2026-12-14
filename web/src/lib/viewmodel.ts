@@ -140,7 +140,7 @@ export function readingNote(r: Results, name: ScenarioName, stateName: string): 
   if (name === 'tod') {
     const detached = (r.scenarios.adu.factors.exposure ?? []).reduce((a, b) => a + b, 0);
     const near = Number(r.scenarios.tod.diagnostics.homes_within_half_mile ?? 0);
-    if (near === 0) return `${stateName} has no train or ferry stops in the data, so there is nothing to build on.`;
+    if (near === 0) return `${stateName} has no train or ferry stops in the data (bus routes aren't counted), so there is nothing to build on.`;
     if (detached > 0 && near / detached < 0.02) return `${stateName} has very few train or ferry stops, so there is little to build on.`;
   }
   return null;
