@@ -713,11 +713,11 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
    "name": "empirical_p10_p90",
    "low_ratio": 0.5357,
    "high_ratio": 1.5924,
-   "reading": "In 80% of past five-year periods (50 states and DC, forecast origins 1990-2015) the actual permit total fell inside this band; on 2016-2020 forecasts, 98%. It describes history and carries no probability."
+   "reading": "The range is drawn so 80% of past five-year totals (50 states and DC, forecast origins 1990-2015) fall inside it; redrawn each year with only what was known then, it caught 61%. It describes history and carries no probability."
   },
   "narrative": [
    "If current rules continue, New Hampshire would permit about 24,300 homes over 2026-2030: the 2023-2025 average carried forward 5 years.",
-   "In 80% of past five-year periods the actual total fell between 0.54 and 1.59 times this kind of estimate, which here means 13,000 to 38,600. The range comes from history and carries no probability.",
+   "The range is drawn so 80% of past five-year totals fall between 0.54 and 1.59 times this kind of estimate, which here means 13,000 to 38,600; redrawn each year with only what was known then, it caught 61%. It comes from history and carries no probability.",
    "Rockingham County accounts for 27% of the total, and single-family homes make up 63% of it."
   ]
  },
