@@ -1,7 +1,6 @@
 """Baseline backtest on the Census BPS state annual files, 1980-2025.
 
-Ported from ``planning/research/scratch/backtest.py`` (the research script behind
-``evidence_base.md`` section 7), typed and tested, plus the two band rules:
+Ported from the team's earlier research script, typed and tested, plus the two band rules:
 
 Rule A, ours
     point = mean of the last 3 years x 5 (the engine's baseline rule);
@@ -105,7 +104,7 @@ METHODS: dict[str, tuple[str, Callable[[list[float]], list[float]]]] = {
 
 
 def method_table(panel: Panel, origins: tuple[int, ...] = tuple(range(1999, 2021))) -> dict[str, dict[str, float]]:
-    """evidence_base.md section 7: each method's error on the five-year total (ten years of history)."""
+    """Each method's error on the five-year total (ten years of history)."""
     history = METHOD_HISTORY
     out: dict[str, dict[str, float]] = {}
     for key, (label, fn) in METHODS.items():
@@ -357,7 +356,7 @@ def render_markdown(r: dict, run_date: str) -> str:
         "assumption sets fitted to history. \"Inside in 80% of past periods\" is a count of past "
         "periods, not a probability that the future lands inside."),
         "",
-        "## 1. Which simple forecast to use (reproduces evidence_base.md section 7)",
+        "## 1. Which simple forecast to use",
         "",
         "Origins 1999-2020, ten years of history required, error of the five-year total.",
         "",
