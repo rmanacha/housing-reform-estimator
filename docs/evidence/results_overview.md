@@ -95,7 +95,7 @@ Outlier flags (more than 3x or under 1/3 of the median; scenarios with a median 
 
 | Scenario | Earlier prototype low / mid / high | Ours: benchmark mid (unit) | Ours: increment low / mid / high (permits) |
 |---|---|---|---|
-| adu | 700 / 2,000 / 4,700 (completed homes) | 1,707 (completed_homes; 420 to 4,167) | 34 / 219 / 1,057 |
+| adu | 700 / 2,000 / 4,700 (completed homes) | 1,707 (completed_homes; 420 to 4,167) | 34 / 219 / 1,067 |
 | missing_middle | 0 / 1,600 / 3,800 (net permits) | 1,168 (net_permits; 0 to 2,083) | 0 / 765 / 1,845 |
 | tod | 0 / 0 / 0 (stock change (3.7 and 42 unrounded)) | 4 (stock_change; 0 to 42) | 0 / 3 / 35 |
 | parking | 0 / 100 / 400 (cost-response proxy) | 108 (cost_response_proxy; 0 to 619) | 0 / 61 / 353 |

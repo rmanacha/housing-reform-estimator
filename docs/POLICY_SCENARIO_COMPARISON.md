@@ -23,11 +23,11 @@ Baseline, no change: 126,730 (67,889 to 201,805) permits over 2026-2030.
 |---|---|---|---|---|
 | 1 | Missing middle | 3,600 (0 to 6,418) | 2.8% | none |
 | 2 | Fees cut in half | 2,601 (0 to 4,048) | 2.1% | none |
-| 3 | ADUs | 1,810 (364 to 7,701) | 1.4% | 50%, so 50% is new |
+| 3 | ADUs | 1,810 (364 to 7,772) | 1.4% | 50%, so 50% is new |
 | 4 | No parking minimums | 641 (0 to 997) | 0.5% | none |
 | 5 | Transit-oriented density | 46 (0 to 526) | 0.0% | none |
 
-If all five passed together (an illustration with overlaps removed, not ranked): 8,562 (364 to 19,431) permits. Register confidence in the evidence behind these ranges: low.
+If all five passed together (an illustration with overlaps removed, not ranked): 8,562 (364 to 19,503) permits. Register confidence in the evidence behind these ranges: low.
 <!-- END generated:ranking-UT -->
 
 **New Hampshire**
@@ -39,11 +39,11 @@ Baseline, no change: 24,250 (12,991 to 38,616) permits over 2026-2030.
 |---|---|---|---|---|
 | 1 | Missing middle | 765 (0 to 1,845) | 3.2% | none |
 | 2 | Fees cut in half | 639 (0 to 3,673) | 2.6% | none |
-| 3 | ADUs | 219 (34 to 1,057) | 0.9% | 75%, so 25% is new |
+| 3 | ADUs | 219 (34 to 1,067) | 0.9% | 75%, so 25% is new |
 | 4 | No parking minimums | 61 (0 to 353) | 0.3% | 43%, so 57% is new |
 | 5 | Transit-oriented density | 3 (0 to 35) | 0.0% | none |
 
-If all five passed together (an illustration with overlaps removed, not ranked): 1,685 (34 to 6,957) permits. Register confidence in the evidence behind these ranges: low.
+If all five passed together (an illustration with overlaps removed, not ranked): 1,685 (34 to 6,967) permits. Register confidence in the evidence behind these ranges: low.
 <!-- END generated:ranking-NH -->
 
 **Arizona**
@@ -56,10 +56,10 @@ Baseline, no change: 282,635 (151,408 to 450,068) permits over 2026-2030.
 | 1 | Missing middle | 9,591 (0 to 17,160) | 3.4% | 4%, so 96% is new |
 | 2 | Fees cut in half | 7,492 (0 to 16,499) | 2.7% | none |
 | 3 | No parking minimums | 1,845 (0 to 4,063) | 0.7% | none |
-| 4 | ADUs | 1,614 (309 to 6,934) | 0.6% | 80%, so 20% is new |
+| 4 | ADUs | 1,614 (309 to 6,998) | 0.6% | 80%, so 20% is new |
 | 5 | Transit-oriented density | 52 (0 to 588) | 0.0% | none |
 
-If all five passed together (an illustration with overlaps removed, not ranked): 20,466 (309 to 45,001) permits. Register confidence in the evidence behind these ranges: low.
+If all five passed together (an illustration with overlaps removed, not ranked): 20,466 (309 to 45,066) permits. Register confidence in the evidence behind these ranges: low.
 <!-- END generated:ranking-AZ -->
 
 So treat two reforms that sit close together as a tie.
