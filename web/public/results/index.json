@@ -15,7 +15,7 @@
      "increment": {
       "low": 18.077,
       "mid": 246.3532,
-      "high": 1552.3741
+      "high": 1566.8148
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -70,7 +70,7 @@
    "combined": {
     "low": 18.077,
     "mid": 606.364,
-    "high": 4512.72
+    "high": 4527.1474
    }
   },
   {
@@ -88,7 +88,7 @@
      "increment": {
       "low": 194.8056,
       "mid": 2230.7316,
-      "high": 10852.9104
+      "high": 10953.8677
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -143,7 +143,7 @@
    "combined": {
     "low": 194.8056,
     "mid": 10335.023,
-    "high": 37615.2531
+    "high": 37716.0614
    }
   },
   {
@@ -161,7 +161,7 @@
      "increment": {
       "low": 37.6199,
       "mid": 475.2636,
-      "high": 2294.8394
+      "high": 2316.1868
      },
      "status": "register_default",
      "newly_affected_share": 0.35,
@@ -216,7 +216,7 @@
    "combined": {
     "low": 37.6199,
     "mid": 5419.1331,
-    "high": 19416.5487
+    "high": 19437.8734
    }
   },
   {
@@ -234,7 +234,7 @@
      "increment": {
       "low": 308.682,
       "mid": 1614.2303,
-      "high": 6933.5189
+      "high": 6998.0167
      },
      "status": "register_default",
      "newly_affected_share": 0.2,
@@ -289,7 +289,7 @@
    "combined": {
     "low": 308.682,
     "mid": 20465.9087,
-    "high": 45001.2429
+    "high": 45065.5729
    }
   },
   {
@@ -380,7 +380,7 @@
      "increment": {
       "low": 581.3686,
       "mid": 2902.3574,
-      "high": 11910.6793
+      "high": 12021.4764
      },
      "status": "register_default",
      "newly_affected_share": 0.37,
@@ -435,7 +435,7 @@
    "combined": {
     "low": 581.3686,
     "mid": 14157.9481,
-    "high": 35953.3265
+    "high": 36063.8262
    }
   },
   {
@@ -453,7 +453,7 @@
      "increment": {
       "low": 167.2822,
       "mid": 1217.261,
-      "high": 6458.5652
+      "high": 6518.6449
      },
      "status": "register_default",
      "newly_affected_share": 0.79,
@@ -508,7 +508,7 @@
    "combined": {
     "low": 167.2822,
     "mid": 4493.1215,
-    "high": 26185.0603
+    "high": 26244.9839
    }
   },
   {
@@ -599,7 +599,7 @@
      "increment": {
       "low": 43.1499,
       "mid": 425.6531,
-      "high": 1844.2524
+      "high": 1861.4082
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -654,7 +654,7 @@
    "combined": {
     "low": 43.1499,
     "mid": 1920.0867,
-    "high": 5951.498
+    "high": 5968.6266
    }
   },
   {
@@ -672,7 +672,7 @@
      "increment": {
       "low": 1852.566,
       "mid": 13227.694,
-      "high": 54466.8471
+      "high": 54973.5154
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -727,7 +727,7 @@
    "combined": {
     "low": 1852.566,
     "mid": 68757.4677,
-    "high": 172617.8155
+    "high": 173123.2366
    }
   },
   {
@@ -745,7 +745,7 @@
      "increment": {
       "low": 906.2114,
       "mid": 6582.9785,
-      "high": 27582.8145
+      "high": 27839.3988
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -800,7 +800,7 @@
    "combined": {
     "low": 906.2114,
     "mid": 28074.1833,
-    "high": 82083.5402
+    "high": 82339.5975
    }
   },
   {
@@ -818,7 +818,7 @@
      "increment": {
       "low": 221.8367,
       "mid": 1209.5007,
-      "high": 5953.8668
+      "high": 5930.5357
      },
      "status": "register_default",
      "newly_affected_share": 0.8,
@@ -873,7 +873,7 @@
    "combined": {
     "low": 221.8367,
     "mid": 2473.4116,
-    "high": 11497.9233
+    "high": 11474.749
    }
   },
   {
@@ -964,7 +964,7 @@
      "increment": {
       "low": 244.7109,
       "mid": 1383.299,
-      "high": 5696.7593
+      "high": 5749.7524
      },
      "status": "register_default",
      "newly_affected_share": 0.69,
@@ -1019,7 +1019,7 @@
    "combined": {
     "low": 244.7109,
     "mid": 5511.596,
-    "high": 12679.0585
+    "high": 12731.9429
    }
   },
   {
@@ -1037,7 +1037,7 @@
      "increment": {
       "low": 225.6144,
       "mid": 3561.8091,
-      "high": 21352.2201
+      "high": 21550.8454
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -1092,7 +1092,7 @@
    "combined": {
     "low": 225.6144,
     "mid": 13679.3059,
-    "high": 105748.6398
+    "high": 105946.9551
    }
   },
   {
@@ -1110,7 +1110,7 @@
      "increment": {
       "low": 286.0099,
       "mid": 3025.9121,
-      "high": 14527.4552
+      "high": 14662.5943
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -1165,7 +1165,7 @@
    "combined": {
     "low": 286.0099,
     "mid": 14216.5364,
-    "high": 57310.434
+    "high": 57445.3876
    }
   },
   {
@@ -1183,7 +1183,7 @@
      "increment": {
       "low": 123.2646,
       "mid": 1389.3169,
-      "high": 6243.0218
+      "high": 6301.0964
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -1238,7 +1238,7 @@
    "combined": {
     "low": 123.2646,
     "mid": 5696.9087,
-    "high": 25179.5821
+    "high": 25237.5882
    }
   },
   {
@@ -1256,7 +1256,7 @@
      "increment": {
       "low": 168.184,
       "mid": 2008.4188,
-      "high": 9173.188
+      "high": 9258.52
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -1311,7 +1311,7 @@
    "combined": {
     "low": 168.184,
     "mid": 8323.2143,
-    "high": 36513.8995
+    "high": 36599.1472
    }
   },
   {
@@ -1329,7 +1329,7 @@
      "increment": {
       "low": 170.5972,
       "mid": 1936.2644,
-      "high": 9257.3105
+      "high": 9343.425
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -1384,7 +1384,7 @@
    "combined": {
     "low": 170.5972,
     "mid": 8624.9001,
-    "high": 35672.2698
+    "high": 35758.2533
    }
   },
   {
@@ -1402,7 +1402,7 @@
      "increment": {
       "low": 199.2124,
       "mid": 1253.0448,
-      "high": 7392.0386
+      "high": 7460.8018
      },
      "status": "register_default",
      "newly_affected_share": 0.27,
@@ -1457,7 +1457,7 @@
    "combined": {
     "low": 199.2124,
     "mid": 7512.952,
-    "high": 40909.1196
+    "high": 40977.6792
    }
   },
   {
@@ -1475,7 +1475,7 @@
      "increment": {
       "low": 531.1307,
       "mid": 3162.155,
-      "high": 17649.3758
+      "high": 17813.556
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -1530,7 +1530,7 @@
    "combined": {
     "low": 531.1307,
     "mid": 8645.4436,
-    "high": 43250.1204
+    "high": 43413.9484
    }
   },
   {
@@ -1548,7 +1548,7 @@
      "increment": {
       "low": 42.7057,
       "mid": 288.52,
-      "high": 1281.4437
+      "high": 1293.3641
      },
      "status": "register_default",
      "newly_affected_share": 0.25,
@@ -1603,7 +1603,7 @@
    "combined": {
     "low": 42.7057,
     "mid": 1931.4993,
-    "high": 7853.7458
+    "high": 7865.6579
    }
   },
   {
@@ -1621,7 +1621,7 @@
      "increment": {
       "low": 321.8112,
       "mid": 3823.2329,
-      "high": 22577.4329
+      "high": 22787.4556
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -1676,7 +1676,7 @@
    "combined": {
     "low": 321.8112,
     "mid": 14279.5437,
-    "high": 81547.4123
+    "high": 81757.1423
    }
   },
   {
@@ -1694,7 +1694,7 @@
      "increment": {
       "low": 278.1083,
       "mid": 2653.0972,
-      "high": 11785.3753
+      "high": 11895.0067
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -1749,7 +1749,7 @@
    "combined": {
     "low": 278.1083,
     "mid": 11219.1818,
-    "high": 39052.1892
+    "high": 39161.6384
    }
   },
   {
@@ -1767,7 +1767,7 @@
      "increment": {
       "low": 228.9442,
       "mid": 2787.4723,
-      "high": 13371.7685
+      "high": 13496.157
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -1822,7 +1822,7 @@
    "combined": {
     "low": 228.9442,
     "mid": 11092.3169,
-    "high": 52143.968
+    "high": 52268.189
    }
   },
   {
@@ -1840,7 +1840,7 @@
      "increment": {
       "low": 85.3992,
       "mid": 1245.8488,
-      "high": 6243.613
+      "high": 6301.6931
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -1895,7 +1895,7 @@
    "combined": {
     "low": 85.3992,
     "mid": 4338.7966,
-    "high": 19867.5928
+    "high": 19925.6301
    }
   },
   {
@@ -1913,7 +1913,7 @@
      "increment": {
       "low": 81.5453,
       "mid": 519.191,
-      "high": 2363.3557
+      "high": 2385.3404
      },
      "status": "register_default",
      "newly_affected_share": 0.51,
@@ -1968,7 +1968,7 @@
    "combined": {
     "low": 81.5453,
     "mid": 1603.1687,
-    "high": 5530.0779
+    "high": 5552.0454
    }
   },
   {
@@ -1986,7 +1986,7 @@
      "increment": {
       "low": 744.1381,
       "mid": 5658.826,
-      "high": 21635.3025
+      "high": 21836.5612
      },
      "status": "register_default",
      "newly_affected_share": 0.78,
@@ -2041,7 +2041,7 @@
    "combined": {
     "low": 744.1381,
     "mid": 31033.7499,
-    "high": 73401.1632
+    "high": 73602.0657
    }
   },
   {
@@ -2059,7 +2059,7 @@
      "increment": {
       "low": 21.1591,
       "mid": 265.6124,
-      "high": 1437.9425
+      "high": 1451.3187
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -2114,7 +2114,7 @@
    "combined": {
     "low": 21.1591,
     "mid": 1127.3964,
-    "high": 4991.3552
+    "high": 5004.7163
    }
   },
   {
@@ -2132,7 +2132,7 @@
      "increment": {
       "low": 100.4351,
       "mid": 1040.6516,
-      "high": 4136.1839
+      "high": 4174.6601
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -2187,7 +2187,7 @@
    "combined": {
     "low": 100.4351,
     "mid": 5049.732,
-    "high": 16474.6725
+    "high": 16513.1031
    }
   },
   {
@@ -2205,7 +2205,7 @@
      "increment": {
       "low": 34.4394,
       "mid": 219.1171,
-      "high": 1057.1585
+      "high": 1066.9925
      },
      "status": "register_default",
      "newly_affected_share": 0.25,
@@ -2260,7 +2260,7 @@
    "combined": {
     "low": 34.4394,
     "mid": 1684.922,
-    "high": 6957.2859
+    "high": 6967.101
    }
   },
   {
@@ -2278,7 +2278,7 @@
      "increment": {
       "low": 1197.8632,
       "mid": 6486.5541,
-      "high": 32105.7054
+      "high": 32404.3631
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -2333,7 +2333,7 @@
    "combined": {
     "low": 1197.8632,
     "mid": 19161.5046,
-    "high": 109546.9583
+    "high": 109844.8187
    }
   },
   {
@@ -2351,7 +2351,7 @@
      "increment": {
       "low": 94.3844,
       "mid": 887.8443,
-      "high": 5044.5741
+      "high": 5091.5004
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -2406,7 +2406,7 @@
    "combined": {
     "low": 94.3844,
     "mid": 3099.7576,
-    "high": 13423.2361
+    "high": 13470.0869
    }
   },
   {
@@ -2424,7 +2424,7 @@
      "increment": {
       "low": 502.9448,
       "mid": 2402.371,
-      "high": 10787.4818
+      "high": 10887.8305
      },
      "status": "register_default",
      "newly_affected_share": 0.62,
@@ -2479,7 +2479,7 @@
    "combined": {
     "low": 502.9448,
     "mid": 8731.2489,
-    "high": 24059.3327
+    "high": 24159.4077
    }
   },
   {
@@ -2497,7 +2497,7 @@
      "increment": {
       "low": 849.6897,
       "mid": 7622.335,
-      "high": 45871.4624
+      "high": 46269.4238
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -2552,7 +2552,7 @@
    "combined": {
     "low": 849.6897,
     "mid": 24185.6093,
-    "high": 146076.6427
+    "high": 146473.6382
    }
   },
   {
@@ -2570,7 +2570,7 @@
      "increment": {
       "low": 399.0921,
       "mid": 4705.024,
-      "high": 25502.3366
+      "high": 25739.5676
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -2625,7 +2625,7 @@
    "combined": {
     "low": 399.0921,
     "mid": 19061.6886,
-    "high": 112982.1712
+    "high": 113219.0521
    }
   },
   {
@@ -2643,7 +2643,7 @@
      "increment": {
       "low": 157.8145,
       "mid": 1867.4655,
-      "high": 8671.9598
+      "high": 8752.6292
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -2698,7 +2698,7 @@
    "combined": {
     "low": 157.8145,
     "mid": 7970.3411,
-    "high": 33383.1454
+    "high": 33463.7224
    }
   },
   {
@@ -2716,7 +2716,7 @@
      "increment": {
       "low": 347.2558,
       "mid": 1769.2365,
-      "high": 9283.514
+      "high": 9369.8723
      },
      "status": "register_default",
      "newly_affected_share": 0.44,
@@ -2771,7 +2771,7 @@
    "combined": {
     "low": 347.2558,
     "mid": 5292.3769,
-    "high": 21363.6574
+    "high": 21449.931
    }
   },
   {
@@ -2789,7 +2789,7 @@
      "increment": {
       "low": 495.482,
       "mid": 4564.4517,
-      "high": 29893.2305
+      "high": 30171.307
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -2844,7 +2844,7 @@
    "combined": {
     "low": 495.482,
     "mid": 16851.9444,
-    "high": 103648.7722
+    "high": 103926.3254
    }
   },
   {
@@ -2862,7 +2862,7 @@
      "increment": {
       "low": 24.4827,
       "mid": 209.4332,
-      "high": 1672.8567
+      "high": 1688.4181
      },
      "status": "register_default",
      "newly_affected_share": 0.5,
@@ -2917,7 +2917,7 @@
    "combined": {
     "low": 24.4827,
     "mid": 1170.9137,
-    "high": 8815.2629
+    "high": 8830.7789
    }
   },
   {
@@ -2935,7 +2935,7 @@
      "increment": {
       "low": 470.254,
       "mid": 3592.0066,
-      "high": 13677.7752
+      "high": 13805.0104
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -2990,7 +2990,7 @@
    "combined": {
     "low": 470.254,
     "mid": 17357.1695,
-    "high": 40993.6238
+    "high": 41120.6214
    }
   },
   {
@@ -3008,7 +3008,7 @@
      "increment": {
       "low": 45.061,
       "mid": 463.041,
-      "high": 1835.3443
+      "high": 1852.4173
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -3063,7 +3063,7 @@
    "combined": {
     "low": 45.061,
     "mid": 2401.79,
-    "high": 5950.035
+    "high": 5967.0922
    }
   },
   {
@@ -3081,7 +3081,7 @@
      "increment": {
       "low": 452.9022,
       "mid": 4050.9161,
-      "high": 15516.3691
+      "high": 15660.7074
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -3136,7 +3136,7 @@
    "combined": {
     "low": 452.9022,
     "mid": 18008.5496,
-    "high": 47404.5056
+    "high": 47548.6125
    }
   },
   {
@@ -3154,7 +3154,7 @@
      "increment": {
       "low": 2357.7093,
       "mid": 17650.8308,
-      "high": 70444.4393
+      "high": 71099.7364
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -3209,7 +3209,7 @@
    "combined": {
     "low": 2357.7093,
     "mid": 86133.4953,
-    "high": 201452.169
+    "high": 202106.2756
    }
   },
   {
@@ -3227,7 +3227,7 @@
      "increment": {
       "low": 363.6742,
       "mid": 1810.4505,
-      "high": 7700.5533
+      "high": 7772.1863
      },
      "status": "register_default",
      "newly_affected_share": 0.5,
@@ -3282,7 +3282,7 @@
    "combined": {
     "low": 363.6742,
     "mid": 8562.1427,
-    "high": 19431.2111
+    "high": 19502.66
    }
   },
   {
@@ -3300,7 +3300,7 @@
      "increment": {
       "low": 571.4924,
       "mid": 3736.0852,
-      "high": 15818.6274
+      "high": 15955.97
      },
      "status": "register_default",
      "newly_affected_share": 0.65,
@@ -3355,7 +3355,7 @@
    "combined": {
     "low": 571.4924,
     "mid": 15965.0656,
-    "high": 58690.9364
+    "high": 58827.9846
    }
   },
   {
@@ -3373,7 +3373,7 @@
      "increment": {
       "low": 16.0631,
       "mid": 108.0293,
-      "high": 541.6133
+      "high": 546.6515
      },
      "status": "register_default",
      "newly_affected_share": 0.25,
@@ -3428,7 +3428,7 @@
    "combined": {
     "low": 16.0631,
     "mid": 607.8452,
-    "high": 3214.0232
+    "high": 3219.0599
    }
   },
   {
@@ -3446,7 +3446,7 @@
      "increment": {
       "low": 911.6185,
       "mid": 4763.7195,
-      "high": 17780.2135
+      "high": 17838.9041
      },
      "status": "register_default",
      "newly_affected_share": 0.46,
@@ -3501,7 +3501,7 @@
    "combined": {
     "low": 911.6185,
     "mid": 15325.4447,
-    "high": 42064.6344
+    "high": 42123.2565
    }
   },
   {
@@ -3519,7 +3519,7 @@
      "increment": {
       "low": 270.2336,
       "mid": 2767.4627,
-      "high": 12358.1804
+      "high": 12473.1402
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -3574,7 +3574,7 @@
    "combined": {
     "low": 270.2336,
     "mid": 11349.2993,
-    "high": 47042.5847
+    "high": 47157.4009
    }
   },
   {
@@ -3592,7 +3592,7 @@
      "increment": {
       "low": 25.4486,
       "mid": 510.256,
-      "high": 2954.3611
+      "high": 2981.8435
      },
      "status": "register_default",
      "newly_affected_share": 0.72,
@@ -3647,7 +3647,7 @@
    "combined": {
     "low": 25.4486,
     "mid": 2074.5267,
-    "high": 15397.206
+    "high": 15424.665
    }
   },
   {
@@ -3665,7 +3665,7 @@
      "increment": {
       "low": 33.6082,
       "mid": 321.9912,
-      "high": 1370.3115
+      "high": 1383.0586
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -3720,7 +3720,7 @@
    "combined": {
     "low": 33.6082,
     "mid": 835.7639,
-    "high": 3267.9807
+    "high": 3280.7193
    }
   }
  ]

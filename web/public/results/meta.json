@@ -6,12 +6,12 @@
   "2026-12-14"
  ],
  "git_shas": [
-  "e1fb224a6dfc5f62f5fc04e9e3660ce0f0abfce6"
+  "3493c2df481ea11d989edc0c55222b85cba1b43b"
  ],
  "input_schema_versions": [
   "3"
  ],
- "parameters_sha256": "c47a02437dfeb65fbe643a9f1ed5359bf3c20702cd31d6573a98101e4a9b1970",
+ "parameters_sha256": "31f6a5960c82a041d34e71f5ca9c4e957f6e5890b14b26b49dd5a3b5ad1235ed",
  "vintages": {
   "aclf": "excluded",
   "acs": "ACS 5-year 2020-2024 (2024 release)",
