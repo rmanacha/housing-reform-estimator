@@ -14,7 +14,7 @@ ids stable when you edit a definition.
 - **Increment over current law** (`increment`): The part of the benchmark that would be new in this state: the benchmark times the share of homes or lots the reform newly affects, phased in over the years, converted to building permits. This is the number to compare across reforms.
 - **Total** (`total`): Baseline plus increment, low with low, middle with middle, high with high.
 - **Outcome label** (`outcome-label`): The unit a number is in. Numbers with different labels are never added together or ranked against each other.
-- **Permits** (`outcome-permits`): Building permits for new homes, as counted by the Census Building Permits Survey. The headline unit of this tool. A permit is not yet a finished home.
+- **Permits** (`outcome-permits`): Building permits for new homes, as counted by the Census Building Permits Survey. The headline unit of this tool. Counts are in homes, so a permit for a 20-home building counts 20. A permit is not yet a finished home.
 - **Net permits** (`outcome-net-permits`): Permits for new homes minus the homes demolished to make room for them (the unit of the missing-middle evidence).
 - **Completed homes** (`outcome-completed-homes`): Homes finished and ready to live in (the unit of the ADU evidence from California).
 - **Homes added to the stock** (`outcome-stock-change`): The change in the number of homes in an area, after any losses (the unit of the transit-oriented density studies).

@@ -40,7 +40,7 @@
   {
    "id": "outcome-permits",
    "term": "Permits",
-   "definition": "Building permits for new homes, as counted by the Census Building Permits Survey. The headline unit of this tool. A permit is not yet a finished home.",
+   "definition": "Building permits for new homes, as counted by the Census Building Permits Survey. The headline unit of this tool. Counts are in homes, so a permit for a 20-home building counts 20. A permit is not yet a finished home.",
    "section": "The three layers and their units"
   },
   {

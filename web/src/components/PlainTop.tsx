@@ -33,7 +33,7 @@ export function PlainTop({ r, v, stateLabel }: { r: Results; v: ScenarioView; st
           </span>
         </p>
         <p className="small">
-          Range {fmtCount(v.increment.low)} to {fmtCount(v.increment.high)}. A permit is a town's approval to build one home.
+          Range {fmtCount(v.increment.low)} to {fmtCount(v.increment.high)}. Each home counted is one a town approved with a building permit.
         </p>
       </div>
       <div className="plain-top">
