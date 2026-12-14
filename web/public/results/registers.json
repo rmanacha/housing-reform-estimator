@@ -573,7 +573,7 @@
      "accessed": "2026-11-02"
     }
    ],
-   "citation": "NAHB: $1.20 of price per $1 of fee (mid); Mathur (2007), King County: $1.66 per $1 for new homes (high); low 1.0 is full pass-through with no markup. As summarized in evidence_base.md section 5.",
+   "citation": "NAHB: $1.20 of price per $1 of fee (mid); Mathur (2007), King County: $1.66 per $1 for new homes (high); low 1.0 is full pass-through with no markup. Both figures as the UCLA Lewis Center and California YIMBY review (2024) reports them.",
    "rationale": "Builders mark fees up with financing and margin; at least full pass-through is the norm in the studies.",
    "transferability": "Mixed national and King County evidence.",
    "levels": {
@@ -600,9 +600,9 @@
    "direction": 1,
    "sources": [
     {
-     "title": "Topel and Rosen, Housing Investment in the United States, Journal of Political Economy 96(4), 1988 (via evidence_base.md section 6)",
+     "title": "Topel and Rosen, Housing Investment in the United States, Journal of Political Economy 96(4), 1988",
      "url": "https://doi.org/10.1086/261562",
-     "locator": "short-run flow elasticity about 1, long-run about 3 (secondary source)",
+     "locator": "short-run flow elasticity about 1, long-run about 3, as secondary sources report them (the paper was not opened)",
      "accessed": "2026-11-02"
     }
    ],
@@ -891,7 +891,7 @@
     {
      "title": "California HCD APR Table A2 (ADU rows) and HCD ADU handbook",
      "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
-     "locator": "statewide ADU permits by report year 2016-2025 (evidence_base.md section 1)",
+     "locator": "statewide ADU permits by report year, 2018-2025, every ADU row as filed (make hcd writes them to data/processed/CA_hcd_adu.json)",
      "accessed": "2026-11-02"
     },
     {
@@ -901,7 +901,7 @@
      "accessed": "2026-11-02"
     }
    ],
-   "citation": "Low: California statewide ADU activity as a share of its later level, years 1-5 = 12, 21, 36, 38, 59% (evidence_base.md parameter table). High: Seattle permits 490 / 771 / 988 after the 2019 reform = 50%, 78%, 100% of the plateau by year 3. Mid: 25, 40, 55, 70, 85% (master plan, between the two).",
+   "citation": "Low: California's statewide ADU permits in HCD APR Table A2 (every ADU row as filed) as a share of their 2025 level, 41,973: 2018-2021 give 9,008 / 41,973 = 21%, 15,086 = 36%, 16,041 = 38% and 24,640 = 59% (years 2-5); year 1, about 12%, is a secondary figure for 2017, which Table A2 does not cover. High: Seattle permits 490 / 771 / 988 after the 2019 reform = 50%, 78%, 100% of the plateau by year 3. Mid: 25, 40, 55, 70, 85%, the team's judgment between the two.",
    "rationale": "Uptake builds as owners learn the rules, lenders adapt and plans are pre-approved.",
    "transferability": "California and Seattle had strong programs; slower states sit nearer the low.",
    "levels": {
@@ -1418,7 +1418,7 @@
     {
      "title": "Seattle OPCD, ADU Annual Report 2024",
      "url": "https://www.seattle.gov/documents/Departments/OPCD/OngoingInitiatives/EncouragingBackyardCottages/OPCD-ADUAnnualReport2024.pdf",
-     "locator": "permits 988 (2022) and 987 (2023); ACS 2023 1-unit homes 169,497 (evidence_base.md section 1)",
+     "locator": "permits 988 (2022) and 987 (2023); Seattle's 1-unit homes 169,497 (ACS 2023)",
      "accessed": "2026-11-02"
     }
    ],
@@ -1482,11 +1482,11 @@
     {
      "title": "Maine State Housing Authority, housing data blog on 2025 permits",
      "url": "https://www.mainestatehousingdata.org/permits/blog",
-     "locator": "ADUs 7% of 2025 permits (evidence_base.md section 1)",
+     "locator": "ADUs 7% of 2025 permits",
      "accessed": "2026-11-02"
     }
    ],
-   "citation": "ADUs were 7% of Maine's 2025 permits, about 525 ADUs; 525 / 550,321 single-family homes = 0.00095 per home per year (evidence_base.md section 1, computed). As completions: 0.00095 / 1.18 = 0.00081.",
+   "citation": "ADUs were 7% of Maine's 2025 permits (the blog), about 525 ADUs (the team's arithmetic); 525 / 550,321 single-family homes = 0.00095 per home per year. The 550,321 is an ACS count of Maine's 1-unit homes whose release the team did not record; the ACS 2020-2024 5-year table B25024 gives 545,369, within 1%. As completions: 0.00095 / 1.18 = 0.00081.",
    "rationale": "A statewide law in a low-price, rural state in its first year. It is above tier 1's and tier 2's own low rates, so it lowers only tiers 3 to 5.",
    "transferability": "Statewide; rural and small-town housing like much of New England.",
    "levels": {
@@ -1658,7 +1658,7 @@
     {
      "title": "Terner Center, Missing Middle Development Math (June 2024) and construction-cost figures (2023 dollars)",
      "url": "https://ternercenter.berkeley.edu/wp-content/uploads/2024/06/Missing-Middle-Development-Math-Final-June-2024.pdf",
-     "locator": "about a 10% commercial-code cost premium for 3+ units (evidence_base.md section 8)",
+     "locator": "about a 10% commercial-code cost premium for 3+ units",
      "accessed": "2026-11-02"
     },
     {
@@ -1883,7 +1883,7 @@
     {
      "title": "Greenaway-McGrevy and Phillips, The impact of upzoning on housing construction in Auckland, Journal of Urban Economics (2023)",
      "url": "https://gwern.net/doc/economics/georgism/2023-greenawaymcgrevy.pdf",
-     "locator": "spillover-adjusted additional permits per 1,000 dwellings, 2017-2021: 2.1, 6.1, 8.1, 10.9, 16.3 (evidence_base.md section 2)",
+     "locator": "spillover-adjusted additional dwellings permitted each year, 2017-2021: 1,121, 3,252, 4,287, 5,791, 8,622, over a stock of 530,300 = 2.1, 6.1, 8.1, 10.9, 16.3 per 1,000 (the team's division)",
      "accessed": "2026-11-02"
     }
    ],
@@ -2148,7 +2148,7 @@
     {
      "title": "Sohoni and Lee, Parking the Minimum Parking Requirement, Evidence from Nine U.S. Cities, Journal of Planning Education and Research 46(1), 2026 (online June 2025)",
      "url": "https://doi.org/10.1177/0739456X251343047",
-     "locator": "abstract: car-oriented, low-density cities saw little to no change in parking supplied (evidence_base.md section 4)",
+     "locator": "abstract: car-oriented, low-density cities saw little to no change in parking supplied",
      "accessed": "2026-11-02"
     }
    ],
@@ -2288,7 +2288,7 @@
      "accessed": "2026-11-02"
     }
    ],
-   "citation": "evidence_base.md section 2: Spokane 2024 about 1.9 per 1,000 single-family lots; Austin HOME phase 1 about 1.8 per 1,000 [computed]; Charlotte about 1.8 annualized [secondary]. Approvals and permits, not completions.",
+   "citation": "Spokane 2024: 140 of 1,394 units were middle housing, about 1.9 per 1,000 single-family lots (Spokane Journal; the team's division); Austin HOME phase 1: 436 new units approved in year 1, about 1.8 per 1,000 (city memo; the team's division); Charlotte, about 1.8 annualized, is a secondary figure with no original source on record. Approvals and permits, not completions.",
    "rationale": "A second cluster of cities, kept as a check on the Portland rate.",
    "transferability": "Approvals in the first year or two.",
    "levels": {
@@ -2320,7 +2320,7 @@
      "accessed": "2026-11-02"
     }
    ],
-   "citation": "evidence_base.md section 2: about 0.26 units per 1,000 single-family lots a year completed or under construction under Arlington's capped program [computed].",
+   "citation": "About 0.26 units per 1,000 single-family lots a year completed or under construction under Arlington's capped program, computed by the team from the report's 6 completed and 21 under-construction units.",
    "rationale": "Shows how far approvals can sit from homes built.",
    "transferability": "A capped program, interrupted by litigation.",
    "levels": {
