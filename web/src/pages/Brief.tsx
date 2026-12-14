@@ -5,7 +5,7 @@ import { NeedState, StateResults } from '../components/StateResults.tsx';
 import { cliCommand } from '../engine/rescale.ts';
 import { fmtCount, horizonText, midText } from '../lib/format.ts';
 import { SHORT, stateName } from '../lib/names.ts';
-import { feeNote, registerLookup, scenarioView } from '../lib/viewmodel.ts';
+import { feeNote, overlapShows, registerLookup, scenarioView } from '../lib/viewmodel.ts';
 import { SITE_URL } from '../content/site.ts';
 import { Button } from '../components/ds/Button.tsx';
 import { SCENARIOS, type Results } from '../types/results.ts';
@@ -80,8 +80,8 @@ function BriefBody({ r }: { r: Results }) {
       </div>
       <p className="small">
         Low, middle and high are assumption sets; they are not probabilities. All five together is shown at the register default with overlaps
-        removed, so it is less than the sum; it is not a forecast of a package. Each reform's law check, benchmark and case are on its
-        page at {SITE_URL}.
+        removed, so it is {r.combined && !overlapShows(r.combined) ? 'the same as' : 'less than'} the sum; it is not a forecast of a package.
+        Each reform's law check, benchmark and case are on its page at {SITE_URL}.
       </p>
       <h2>Key assumptions</h2>
       <ul className="small">

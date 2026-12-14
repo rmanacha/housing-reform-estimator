@@ -17,7 +17,7 @@ import { readingText } from '../content/readings.ts';
 import { THREE_LIMITS } from '../content/site.ts';
 import { fmtCount, fmtShare, midText } from '../lib/format.ts';
 import { SHORT, stateName } from '../lib/names.ts';
-import { chartMax, feeLine, flipsText, lawClause, rangeText, rankViews, readingNote, registerLookup, scenarioView, shownMid, type Flip, type ScenarioView } from '../lib/viewmodel.ts';
+import { chartMax, feeLine, flipsText, lawClause, overlapShows, rangeText, rankViews, readingNote, registerLookup, scenarioView, shownMid, type Flip, type ScenarioView } from '../lib/viewmodel.ts';
 import { countyTable, saveFile, toCSV, viewTable } from '../lib/downloads.ts';
 import { SCENARIOS, type Results, type ScenarioName } from '../types/results.ts';
 
@@ -243,7 +243,8 @@ function Chart({ r, views, name, order, flips, max }: { r: Results; views: Scena
         <div className="package-line">
           <span className="package-n">All five together: about {fmtCount(combined.increment.estimate.mid)}.</span>
           <span className="small muted">
-            Less than the sum, because the reforms overlap.{(nChanged > 0 || caseOn) && ' Shown at default assumptions.'}{' '}
+            {overlapShows(combined) ? 'Less than the sum, because the reforms overlap.' : 'The same as the sum, because the reforms barely overlap here.'}
+            {(nChanged > 0 || caseOn) && ' Shown at default assumptions.'}{' '}
             <a href={href({ page: 'methods', at: 'package' })}>Why</a>
           </span>
         </div>

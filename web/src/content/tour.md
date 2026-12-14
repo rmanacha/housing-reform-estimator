@@ -20,7 +20,7 @@ It's a reading of history, with no probability attached.
 Each bar is one reform's middle estimate of the homes it would add over 2026-2030, largest first; the paler band
 behind it runs to its high end. The small line under the bars says where the order changes
 between the low, middle and high assumption sets: a ranking that flips isn't one to repeat on its own.
-"All five together" is less than the sum, because the reforms overlap.
+"All five together" is less than the sum where the reforms overlap.
 
 ## One line per reform (`reading`, explore)
 

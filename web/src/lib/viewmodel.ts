@@ -8,6 +8,7 @@ import { SHORT } from './names.ts';
 import { caseKey, type CaseSel, type Settings } from './route.ts';
 import {
   SCENARIOS,
+  type Combined,
   type HumanReview,
   type LawFeature,
   type LawScenario,
@@ -269,6 +270,11 @@ export function chartMax(...charts: ScenarioView[][]): number {
 /** The state page's ranking, on the middle each bar shows. */
 export function rankViews(views: ScenarioView[]): ReturnType<typeof rankIncrements> {
   return rankIncrements(views.map((v) => ({ name: v.name, increment: { ...v.increment, mid: shownMid(v) } })));
+}
+
+/** Whether "all five together" is less than the sum as the page counts it: the overlap the package removes reaches one permit. */
+export function overlapShows(c: Combined): boolean {
+  return Math.round(c.overlap_removed.mid) > 0;
 }
 
 /** The range under a bar; once the reader changes something that moves it, the low and high stay the published ones and say so. */

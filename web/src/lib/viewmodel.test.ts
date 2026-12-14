@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { cardLimitations, chartMax, equalWeightsText, FEATURE_STATUS, featureStatusText, feeLine, flipsText, humanReviewText, lawCheckLead, lawClause, lawHeadline, feeNote, rangeText, rankIncrements, rankViews, readingNote, registerLookup, safeToSay, scenarioView, yearsNote } from './viewmodel.ts';
+import { cardLimitations, chartMax, equalWeightsText, FEATURE_STATUS, featureStatusText, feeLine, flipsText, humanReviewText, lawCheckLead, lawClause, lawHeadline, feeNote, overlapShows, rangeText, rankIncrements, rankViews, readingNote, registerLookup, safeToSay, scenarioView, yearsNote } from './viewmodel.ts';
 import { SCENARIOS, type LawScenario, type Registers, type Results } from '../types/results.ts';
 import type { Settings } from './route.ts';
 
@@ -12,6 +12,7 @@ const WA = JSON.parse(readFileSync(`${DIR}WA.json`, 'utf8')) as Results;
 const AL = JSON.parse(readFileSync(`${DIR}AL.json`, 'utf8')) as Results;
 const OH = JSON.parse(readFileSync(`${DIR}OH.json`, 'utf8')) as Results;
 const PA = JSON.parse(readFileSync(`${DIR}PA.json`, 'utf8')) as Results;
+const IA = JSON.parse(readFileSync(`${DIR}IA.json`, 'utf8')) as Results;
 const REGISTERS = JSON.parse(readFileSync(`${DIR}registers.json`, 'utf8')) as Registers;
 const REG = registerLookup(REGISTERS.assumptions);
 const YEARS = [2026, 2027, 2028, 2029, 2030];
@@ -30,6 +31,11 @@ test('a user case reads that case from the file', () => {
   assert.deepEqual(v.increment, NH.scenarios.fees.cases.eligible_50_delay_1.estimate_permits);
   assert.equal(v.status, 'user_case');
   assert.equal(v.delay, 1);
+});
+
+test('the package is less than the sum only where the overlap reaches one permit: Ohio yes, Iowa no', () => {
+  assert.equal(overlapShows(OH.combined!), true);
+  assert.equal(overlapShows(IA.combined!), false);
 });
 
 test("the state page ranks on the reader's value: Ohio with a $13,627 fee ranks missing middle first", () => {
