@@ -30,12 +30,12 @@ const TITLES: Record<Page, string> = {
   brief: 'Printable brief',
 };
 
-function StatePicker() {
+export function StatePicker() {
   const { index } = useShared();
   const { view, update } = useView();
   return (
     <Select
-      className="state-picker"
+      className="state-picker state-picker--lg no-print"
       label="State"
       placeholder="Choose a state…"
       value={view.state ?? ''}
@@ -52,6 +52,8 @@ function Shell() {
   // the landing, with no state: the Home link's and the lockup name's target; current only when no state is chosen
   const home = href({ page: 'explore', state: null });
   const onLanding = view.page === 'explore' && !view.state;
+  // the state page holds the picker in its banner; the landing has its own; a state with no file keeps it here
+  const inBanner = view.page === 'explore' && stateName !== undefined;
   // read from the address bar on each render: the message goes once a choice on the page rewrites the link
   const unknown = unknownPart(window.location.hash);
   useEffect(() => {
@@ -107,7 +109,6 @@ function Shell() {
               <a href={home}>Housing Reform Estimator</a>
             </p>
           </div>
-          {(view.page !== 'explore' || view.state) && <StatePicker />}
           <nav className="site-nav" aria-label="Pages">
             <ul>
               <li>
@@ -126,6 +127,7 @@ function Shell() {
           </nav>
         </div>
       </header>
+      {!onLanding && !inBanner && <StatePicker />}
       <main id="main" tabIndex={-1}>
         {unknown && (
           <p className="note page-note" role="status">

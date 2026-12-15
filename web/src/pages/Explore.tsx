@@ -7,6 +7,7 @@
 // landing: the hero with the state picker, the five reforms on Navy, every state's baseline, the close.
 import { useMemo, useState } from 'react';
 import { useShared, useView } from '../app/context.tsx';
+import { StatePicker } from '../app/App.tsx';
 import { StateResults } from '../components/StateResults.tsx';
 import { loadState, useAsync } from '../data/load.ts';
 import { Button } from '../components/ds/Button.tsx';
@@ -143,9 +144,12 @@ function Banner({ r, name }: { r: Results; name: string }) {
   return (
     <section className="band band--navy banner" aria-labelledby="banner-h" data-tour="baseline">
       <div className="band-inner">
-        <p className="ds-eyebrow">
-          {name}, {y[0]} to {y[y.length - 1]}
-        </p>
+        <div className="band-top">
+          <p className="ds-eyebrow">
+            {name}, {y[0]} to {y[y.length - 1]}
+          </p>
+          <StatePicker />
+        </div>
         <h1 id="banner-h">If nothing changes, {fmtCount(b.state.mid)} new homes get permitted in the next five years</h1>
         <p>
           Range {fmtCount(b.state.low)} to {fmtCount(b.state.high)}, drawn so 80% of <a href={href({ page: 'validation' })}>past five-year totals</a> fall

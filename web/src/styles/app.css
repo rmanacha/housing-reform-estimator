@@ -178,6 +178,11 @@ main { padding: var(--space-0); }
 .ds-check--disabled { opacity: 0.5; cursor: not-allowed; }
 .state-picker { flex-direction: row; align-items: center; gap: var(--space-2); }
 .state-picker .ds-select { min-width: var(--picker-min); }
+/* the page's own state picker, larger (the landing's and the comparison's keep the field above) */
+.state-picker--lg .ds-field__label { font-size: var(--picker-lg-label); }
+.state-picker--lg .ds-select { min-width: var(--picker-lg-min); }
+.state-picker--lg .ds-select select { font-size: var(--picker-lg-font); font-weight: var(--fw-semibold); padding: var(--picker-lg-pad); }
+.state-picker--lg .ds-select__chevron { width: var(--picker-lg-chevron); height: var(--picker-lg-chevron); right: var(--picker-lg-chevron-right); }
 
 /* --- Glossary terms ------------------------------------------------------------------- */
 .term { display: inline; }
@@ -340,6 +345,9 @@ section[id] { scroll-margin-top: var(--space-4); }
 .banner .band-inner { padding: var(--space-7) var(--container-pad); gap: var(--space-3); }
 .banner .ds-eyebrow, .banner p { color: var(--cs-sand); max-width: var(--measure); }
 .banner h1 { font-size: var(--banner-title); max-width: var(--measure); }
+/* a banner's top line: the eyebrow, with the state picker at the right (wrapped under it, full width, on phones) */
+.band-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5); }
+.banner .ds-field__label { color: var(--cs-sand); }
 .bars { list-style: none; padding: var(--space-0); margin: var(--space-4) var(--space-0); display: flex; flex-direction: column; gap: var(--space-4); }
 .bar-row { display: grid; grid-template-columns: var(--bar-name-w) minmax(0, 1fr) var(--bar-num-w); gap: var(--space-2) var(--space-4); align-items: center; }
 .bar-name { font-weight: var(--fw-bold); }

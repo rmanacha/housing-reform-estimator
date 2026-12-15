@@ -250,6 +250,13 @@
   --nav-gap: 20px;
   --nav-link-h: 44px; /* above the smallest target a pointer has to hit, 24px (WCAG 2.5.8) */
   --picker-min: 240px;
+  /* the page's own state picker, larger than the other fields */
+  --picker-lg-font: 20px;
+  --picker-lg-label: 16px;
+  --picker-lg-pad: 14px 52px 14px 18px;
+  --picker-lg-min: 340px;
+  --picker-lg-chevron: 18px;
+  --picker-lg-chevron-right: 18px;
 
   /* the brand motif (web/public/brand/quarter-block.svg): a CSS mask, so it takes a token color */
   --motif-url: url("/brand/quarter-block.svg");

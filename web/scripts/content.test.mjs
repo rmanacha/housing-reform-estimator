@@ -95,6 +95,16 @@ test('every feature id in the register has a label, the core marks match the eng
   assert.deepEqual(words, statuses, 'FEATURE_STATUS in viewmodel.ts must map exactly the schema\'s status values');
 });
 
+test("the state page holds the state picker in its banner, not in the header", () => {
+  const app = readFileSync(join(SRC, 'app', 'App.tsx'), 'utf8');
+  const header = app.slice(app.indexOf('<header'), app.indexOf('</header>'));
+  assert.ok(header.includes('site-nav') && !header.includes('<StatePicker'), 'the header holds no state picker');
+  const explore = readFileSync(join(SRC, 'pages', 'Explore.tsx'), 'utf8');
+  const banner = explore.slice(explore.indexOf('function Banner'), explore.indexOf('function Bar('));
+  assert.ok(banner.includes('<StatePicker />'), "the state page's banner holds the picker");
+  assert.match(explore, /import \{ StatePicker \} from '\.\.\/app\/App\.tsx'/, 'the banner reuses the one StatePicker');
+});
+
 test('the tour reads the state page from top to bottom (banner, bars, one reading line), then the reform page, then Validation', () => {
   const { stops } = JSON.parse(readFileSync(join(SRC, 'content', 'tour.json'), 'utf8'));
   const explore = readFileSync(join(SRC, 'pages', 'Explore.tsx'), 'utf8');
