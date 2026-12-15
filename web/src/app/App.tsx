@@ -49,7 +49,7 @@ function Shell() {
   const { view, href, update } = useView();
   const { index } = useShared();
   const stateName = index.states.find((s) => s.state === view.state)?.name;
-  // the landing, with no state: the house icon's and the lockup name's target; current only when no state is chosen
+  // the landing, with no state: the Home link's and the lockup name's target; current only when no state is chosen
   const home = href({ page: 'explore', state: null });
   const onLanding = view.page === 'explore' && !view.state;
   // read from the address bar on each render: the message goes once a choice on the page rewrites the link
@@ -111,13 +111,8 @@ function Shell() {
           <nav className="site-nav" aria-label="Pages">
             <ul>
               <li>
-                <a className="nav-home" href={home} aria-label="Home" aria-current={onLanding ? 'page' : undefined}>
-                  <svg className="nav-home-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-                    <path d="M3 11l9-8 9 8" />
-                    <path d="M5 10v11h14V10" />
-                    <path d="M10 21v-6h4v6" />
-                  </svg>
-                  <span className="sr-only">Home</span>
+                <a href={home} aria-current={onLanding ? 'page' : undefined}>
+                  Home
                 </a>
               </li>
               {NAV.map((n) => (
