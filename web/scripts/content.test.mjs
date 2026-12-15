@@ -95,7 +95,7 @@ test('every feature id in the register has a label, the core marks match the eng
   assert.deepEqual(words, statuses, 'FEATURE_STATUS in viewmodel.ts must map exactly the schema\'s status values');
 });
 
-test('the state picker sits in the banner of the state page and of Assumptions and data, in a bar under the header elsewhere', () => {
+test('the state picker sits in the banner of the state page and of Assumptions & Data, in a bar under the header elsewhere', () => {
   const app = readFileSync(join(SRC, 'app', 'App.tsx'), 'utf8');
   const header = app.slice(app.indexOf('<header'), app.indexOf('</header>'));
   assert.ok(header.includes('site-nav') && !header.includes('<StatePicker'), 'the header holds no state picker');

@@ -13,18 +13,18 @@ import { Tour } from '../components/Tour.tsx';
 
 const NAV: Array<{ page: Page; label: string }> = [
   { page: 'explore', label: 'Explore' },
-  { page: 'scenario', label: 'Reform detail' },
-  { page: 'data', label: 'Assumptions and data' },
-  { page: 'methods', label: 'Methods and limits' },
+  { page: 'scenario', label: 'Reform Detail' },
+  { page: 'data', label: 'Assumptions & Data' },
+  { page: 'methods', label: 'Methods & Limits' },
   { page: 'validation', label: 'Validation' },
   { page: 'about', label: 'About' },
 ];
 
 const TITLES: Record<Page, string> = {
   explore: 'Explore',
-  scenario: 'Reform detail',
-  data: 'Assumptions and data',
-  methods: 'Methods and limits',
+  scenario: 'Reform Detail',
+  data: 'Assumptions & Data',
+  methods: 'Methods & Limits',
   validation: 'Validation',
   about: 'About',
   brief: 'Printable brief',
@@ -52,7 +52,7 @@ function Shell() {
   // the landing, with no state: the Home link's and the lockup name's target; current only when no state is chosen
   const home = href({ page: 'explore', state: null });
   const onLanding = view.page === 'explore' && !view.state;
-  // the state page and Assumptions and data hold the picker in their banner; the landing has its own; a state
+  // the state page and Assumptions & Data hold the picker in their banner; the landing has its own; a state
   // with no file keeps it in the bar
   const inBanner = (view.page === 'explore' || view.page === 'data') && stateName !== undefined;
   // read from the address bar on each render: the message goes once a choice on the page rewrites the link

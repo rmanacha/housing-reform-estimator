@@ -115,7 +115,7 @@ function Limits() {
       </ul>
       <p className="small">
         Every state and DC has a <Term term="current-law">current-law</Term> reading for all five reforms: the statute where one
-        exists, or the search that found none. Each reform's own limits are on its Reform detail page.
+        exists, or the search that found none. Each reform's own limits are on its Reform Detail page.
       </p>
     </section>
   );
@@ -150,7 +150,7 @@ export function MethodsPage() {
   return (
     <div className="page sections">
       <div className="page-head">
-        <h1>Methods and limits</h1>
+        <h1>Methods & Limits</h1>
         <p className="note">
           <Term term="templates">{meta.no_llm}</Term>
         </p>

@@ -1,8 +1,8 @@
 # What this tool cannot tell you
 
-The plain-language limits shown on the website's Methods and limits page. This file is the
+The plain-language limits shown on the website's Methods & Limits page. This file is the
 source: `cd web && npm run content` turns it into `web/src/content/limits.json`. Each scenario
-also carries its own limits in the results file (`limits[]`), shown on its Reform detail page.
+also carries its own limits in the results file (`limits[]`), shown on its Reform Detail page.
 Each line is `- **Short title**: sentence`.
 
 - **Which places will build**: Results are statewide totals built from county figures; the tool does not say which towns, neighborhoods or lots will see new homes.
@@ -17,4 +17,4 @@ Each line is `- **Short title**: sentence`.
 - **Reforms together**: The combined package is an illustration. No study has measured the five reforms passed together, so the overlaps are removed by rules the team set, and no evidence sets their size.
 - **Bus rapid transit**: Only rail, streetcar and ferry stops count for transit-oriented density, because the national stop map cannot identify bus rapid transit.
 - **Small numbers**: Increments of a few dozen permits are within the uncertainty of the inputs; read them as "about zero".
-- **The data's date**: Every figure reflects the data releases listed on the Assumptions and data page (for example, permits through 2025 and the 2020-2024 American Community Survey).
+- **The data's date**: Every figure reflects the data releases listed on the Assumptions & Data page (for example, permits through 2025 and the 2020-2024 American Community Survey).

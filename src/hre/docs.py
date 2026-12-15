@@ -151,7 +151,7 @@ def core_assumptions() -> str:
     n = len(lines) - 2
     lines += ["", (f"{n} entries. The page, table or paragraph each value comes from, and the arithmetic word for word, "
                    "are in the full register ([docs/methods/register.md](methods/register.md)) and on the website's "
-                   "Assumptions and data page.")]
+                   "Assumptions & Data page.")]
     return "\n".join(lines)
 
 

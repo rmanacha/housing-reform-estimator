@@ -250,7 +250,7 @@ function DataBody({ r }: { r: Results }) {
             <p className="ds-eyebrow">{name}</p>
             <StatePicker />
           </div>
-          <h1 id="data-h">Assumptions and data</h1>
+          <h1 id="data-h">Assumptions & Data</h1>
           <p className="hero-lead">
             What the model assumes, where every input comes from, and what was left out. Build{' '}
             <Term term="build-id">
@@ -277,7 +277,7 @@ export function DataPage() {
   if (!view.state) {
     return (
       <div className="page">
-        <NeedState title="Assumptions and data" what="its assumptions and data sources" />
+        <NeedState title="Assumptions & Data" what="its assumptions and data sources" />
       </div>
     );
   }

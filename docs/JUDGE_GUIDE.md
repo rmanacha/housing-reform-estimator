@@ -6,7 +6,7 @@ Where each part of the challenge is answered: a file in this repository, a secti
 
 | What a judge looks for | Where it is answered |
 |---|---|
-| Every assumption stated, with its value and why | [Model & Assumptions Overview](MODEL_AND_ASSUMPTIONS.md), "Core Assumptions and Their Rationale" (eight assumptions in words, all 55 register entries in a generated table); the full register with page locators and arithmetic, [docs/methods/register.md](methods/register.md); the website's [Assumptions and data page](https://rmanacha.github.io/housing-reform-estimator/#/data?st=NH) |
+| Every assumption stated, with its value and why | [Model & Assumptions Overview](MODEL_AND_ASSUMPTIONS.md), "Core Assumptions and Their Rationale" (eight assumptions in words, all 55 register entries in a generated table); the full register with page locators and arithmetic, [docs/methods/register.md](methods/register.md); the website's [Assumptions & Data page](https://rmanacha.github.io/housing-reform-estimator/#/data?st=NH) |
 | How the tool is built and how a number is made | Overview, "Methodological Approach" (logic-flow figure, one formula per reform, New Hampshire worked through); [the website note](methods/ui.md); `src/hre/` (one module per part, named as in the methods notes) |
 | What data each state has, what was used and why | The website's [data page for each state](https://rmanacha.github.io/housing-reform-estimator/#/data?st=UT) (sources, releases, licences; parcel counts where a state has them: seven Utah counties, Maricopa and Pinal in Arizona; New Hampshire on the Census count and why); [Data Provenance](DATA_PROVENANCE.md) |
 | Sources a reader can retrieve | `data/manifests/` (URL, size, SHA-256 and date of every downloaded file); a URL and locator on every register entry; every current-law quote checked against its official page ([docs/evidence/current_law_quotes.md](evidence/current_law_quotes.md), `make law-check`) |
@@ -35,7 +35,7 @@ Where each part of the challenge is answered: a file in this repository, a secti
 | Easy comparison of scenarios | The ranked chart on the state page (five bars in permits over 2026-2030 on one scale, the range as a paler band behind each bar, one small line when the order flips between assumption sets, "All five together" with a link to its overlap rule); the [printable brief](https://rmanacha.github.io/housing-reform-estimator/#/brief?st=NH); the Policy Scenario Comparison |
 | Clear labels, instructions and outputs | Every number carries its outcome label; CSV and JSON downloads with an outcome column; [the website note](methods/ui.md) |
 | Fast and stable | A static site with no server and no model in the browser; phone width supported; the equality test in `make test-web` |
-| Plain-language terms | The glossary beside each term and on the [Methods and limits page](https://rmanacha.github.io/housing-reform-estimator/#/methods); [docs/GLOSSARY.md](GLOSSARY.md) |
+| Plain-language terms | The glossary beside each term and on the [Methods & Limits page](https://rmanacha.github.io/housing-reform-estimator/#/methods); [docs/GLOSSARY.md](GLOSSARY.md) |
 
 ## Methodological soundness
 
@@ -53,7 +53,7 @@ Where each part of the challenge is answered: a file in this repository, a secti
 |---|---|
 | What drives the differences | Policy Scenario Comparison, "What Drives the Differences"; "What moves these numbers most" on the state page and the tornado on every reform page |
 | Which assumptions matter most, with evidence | Policy Scenario Comparison, "Which Assumptions Matter Most" (every single assumption that reorders the top two reforms in each state); the tornado |
-| What the model can't say, and where it applies | [Limits](methods/limits.md) on the website's Methods and limits page; Policy Scenario Comparison, "What the Tool Cannot Say"; Overview, "Intended Users and Appropriate Use Cases" |
+| What the model can't say, and where it applies | [Limits](methods/limits.md) on the website's Methods & Limits page; Policy Scenario Comparison, "What the Tool Cannot Say"; Overview, "Intended Users and Appropriate Use Cases" |
 | Works for states with thin data | All 50 states and DC run from national public data; New Hampshire, with no usable parcel data and little transit, is a showcase state on the national path; state parcel data are optional and used only within 30% of the Census count |
 
 ## The parts of this tool a judge may ask about

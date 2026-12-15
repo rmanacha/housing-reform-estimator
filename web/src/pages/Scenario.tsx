@@ -680,7 +680,7 @@ export function ScenarioPage() {
   if (!view.state) {
     return (
       <div className="page">
-        <NeedState title="Reform detail" what="each reform in detail" />
+        <NeedState title="Reform Detail" what="each reform in detail" />
       </div>
     );
   }

@@ -2,7 +2,8 @@
 // limits a reader sees; the engine's result sentences live in the bundle and are not scanned here):
 //   1. A heading says what the section holds, in sentence case, with no period at the end. That covers
 //      <h1>, <h2>, <h3>, every eyebrow (className "ds-eyebrow"), the content files' titles (a tour stop,
-//      a limit, a glossary term, a feature, a reading line, a mover) and the document title.
+//      a limit, a glossary term, a feature, a reading line, a mover) and the document title. Three page
+//      names keep their capitals wherever they appear: Reform Detail, Assumptions & Data, Methods & Limits.
 //   2. None of these words: simply, just, easy, robust, seamless, leverage, unlock, empower, delve,
 //      crucial, pivotal, holistic, landscape, harness, elevate, streamline.
 //   3. None of these phrases: "one click down", "said out loud", "at a glance", "in plain words",

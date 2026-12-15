@@ -112,7 +112,7 @@ These eight assumptions carry the model. Each has a value, a range, a source and
 | **Arlington completed or under-construction middle housing (diagnostic only)** (missing middle; B, low) | 0.26 per 1,000 (fixed) | Shows how far approvals can sit from homes built. | [Arlington County, Expanded Housing Option Annual Data Report (March 2026)](https://www.arlingtonva.us/files/sharedassets/public/v/1/housing/documents/missing-middle/eho-annual-data-report-march-2026.pdf) |
 | **Local transit-boundary response (diagnostic only)** (transit; B, low) | 0.003378 (fixed) | Keep local reallocation separate from the statewide evidence. | [Kestelman, Effects of Transit-Oriented Incentive Programs, Harvard JCHS working paper (May 2025)](https://www.jchs.harvard.edu/research-areas/working-papers/effects-transit-oriented-incentive-programs-evidence-los-angeles) |
 
-59 entries. The page, table or paragraph each value comes from, and the arithmetic word for word, are in the full register ([docs/methods/register.md](methods/register.md)) and on the website's Assumptions and data page.
+59 entries. The page, table or paragraph each value comes from, and the arithmetic word for word, are in the full register ([docs/methods/register.md](methods/register.md)) and on the website's Assumptions & Data page.
 <!-- END generated:core-assumptions -->
 
 ## What state law already does

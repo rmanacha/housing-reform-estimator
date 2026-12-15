@@ -115,7 +115,7 @@ function Landing() {
               taken out, and what's left is phased in over five years.
             </p>
             <Button variant="outline" href={href({ page: 'methods' })}>
-              Methods and limits
+              Methods & Limits
             </Button>
           </div>
           <div>

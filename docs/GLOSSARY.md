@@ -2,7 +2,7 @@
 
 Plain-language definitions of the terms the Housing Reform Estimator website uses. This file is the
 source: `cd web && npm run content` turns it into `web/src/content/glossary.json`, which the
-site shows beside each term and on the Methods and limits page, and a test fails when the two
+site shows beside each term and on the Methods & Limits page, and a test fails when the two
 differ. Each line is `- **Term** (`id`): definition`; the id is what the site links to, so keep
 ids stable when you edit a definition.
 

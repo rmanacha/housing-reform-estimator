@@ -39,5 +39,5 @@ same; that is an assumption we chose.
 
 This ledger lists every check we ran against real places, misses included. The Austin check was written down
 and fingerprinted before the count was fetched: the model said 139 to 1,217 ADU permits a year, Austin issued
-117, and the miss stays on the page. The [Methods and limits](#/methods?st=NH) page lists what the tool can't
+117, and the miss stays on the page. The [Methods & Limits](#/methods?st=NH) page lists what the tool can't
 tell you: which towns will build, prices or rents, or how likely any number is.

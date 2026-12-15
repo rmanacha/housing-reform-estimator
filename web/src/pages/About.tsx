@@ -98,7 +98,7 @@ make test    # the automated tests (offline)`}</pre>
       <p className="ds-eyebrow">The terms</p>
       <h2 id="licence-h">Licence, AI use and privacy</h2>
       <p>
-        The code is open source under Apache-2.0; each dataset keeps its own terms (Assumptions and data page). AI coding assistants
+        The code is open source under Apache-2.0; each dataset keeps its own terms (Assumptions & Data page). AI coding assistants
         helped write the code; {TEST_COUNTS.python} Python tests and {TEST_COUNTS.web} website tests check it on every change, and
         the <a href={doc('docs/DISCLOSURES.md')}>disclosures</a> list the tools. {meta.no_llm}
       </p>

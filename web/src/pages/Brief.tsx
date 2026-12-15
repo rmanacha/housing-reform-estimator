@@ -115,7 +115,7 @@ function BriefBody({ r }: { r: Results }) {
           .filter(([k]) => k !== 'aclf')
           .map(([k, v]) => `${registers.sources.find((s) => s.id === k.split('_')[0])?.title ?? k}: ${v}`)
           .join('. ')}
-        . Every assumption, source and locator: {SITE_URL} (Assumptions and data). {r.no_llm}
+        . Every assumption, source and locator: {SITE_URL} (Assumptions & Data). {r.no_llm}
       </p>
     </article>
   );
