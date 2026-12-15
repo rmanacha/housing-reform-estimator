@@ -30,6 +30,9 @@ const TITLES: Record<Page, string> = {
   brief: 'Printable brief',
 };
 
+// On the home page the Explore link has nowhere to go without a state, so it asks the page to point at its picker.
+export const CHOOSE_STATE = 'hre:choose-state';
+
 export function StatePicker() {
   const { index } = useShared();
   const { view, update } = useView();
@@ -119,7 +122,11 @@ function Shell() {
               </li>
               {NAV.map((n) => (
                 <li key={n.page}>
-                  <a href={href({ page: n.page })} aria-current={view.page === n.page && !(n.page === 'explore' && onLanding) ? 'page' : undefined}>
+                  <a
+                    href={href({ page: n.page })}
+                    aria-current={view.page === n.page && !(n.page === 'explore' && onLanding) ? 'page' : undefined}
+                    onClick={n.page === 'explore' && onLanding ? (e) => { e.preventDefault(); window.dispatchEvent(new Event(CHOOSE_STATE)); } : undefined}
+                  >
                     {n.label}
                   </a>
                 </li>

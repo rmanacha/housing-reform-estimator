@@ -5,9 +5,9 @@
 // chart beside the first (`vs=`). No tags, no model vocabulary, no unit but permits;
 // everything that defends a number is on the reform page. Without a state, the
 // landing: the hero with the state picker, the five reforms on Navy, every state's baseline, the close.
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useShared, useView } from '../app/context.tsx';
-import { StatePicker } from '../app/App.tsx';
+import { CHOOSE_STATE, StatePicker } from '../app/App.tsx';
 import { StateResults } from '../components/StateResults.tsx';
 import { loadState, useAsync } from '../data/load.ts';
 import { Button } from '../components/ds/Button.tsx';
@@ -25,6 +25,18 @@ import { SCENARIOS, type Results, type ScenarioName } from '../types/results.ts'
 function Landing() {
   const { index } = useShared();
   const { update, href } = useView();
+  // the header's Explore link, clicked here: bring the picker into view, focus it and say what to do
+  const [asked, setAsked] = useState(false);
+  useEffect(() => {
+    const ask = () => {
+      const field = document.querySelector<HTMLSelectElement>('#choose-state select');
+      field?.scrollIntoView({ block: 'nearest' });
+      field?.focus({ preventScroll: true });
+      setAsked(true);
+    };
+    window.addEventListener(CHOOSE_STATE, ask);
+    return () => window.removeEventListener(CHOOSE_STATE, ask);
+  }, []);
   return (
     <>
       <section className="band band--sand hero" aria-labelledby="hero-h">
@@ -37,14 +49,17 @@ function Landing() {
             than if nothing changes. The assumptions behind each number are on the page.
           </p>
           <div className="hero-actions">
-            <Select
-              className="state-picker"
-              label="State"
-              placeholder="Choose a state…"
-              value=""
-              options={index.states.map((s) => ({ value: s.state, label: s.name }))}
-              onChange={(e) => e.target.value && update({ state: e.target.value }, { push: true })}
-            />
+            <div id="choose-state" className="choose-state">
+              <Select
+                className="state-picker"
+                label="State"
+                placeholder="Choose a state…"
+                value=""
+                options={index.states.map((s) => ({ value: s.state, label: s.name }))}
+                onChange={(e) => e.target.value && update({ state: e.target.value }, { push: true })}
+              />
+              <p className="pick-note" role="status">{asked ? 'Choose a state to explore' : ''}</p>
+            </div>
             <Button variant="outline" href={tourStart(null)}>
               Show me around
             </Button>

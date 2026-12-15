@@ -107,8 +107,21 @@ test('the state picker sits in the banner of the state page and of Assumptions &
   const hero = data.slice(data.indexOf('function DataBody'), data.indexOf('export function DataPage'));
   assert.ok(/band--sand[\s\S]*<StatePicker \/>[\s\S]*<h1/.test(hero), "the Assumptions page's sand banner holds the picker above its title");
   for (const [f, text] of [['Explore.tsx', explore], ['Data.tsx', data]]) {
-    assert.match(text, /import \{ StatePicker \} from '\.\.\/app\/App\.tsx'/, `${f} reuses the one StatePicker`);
+    assert.match(text, /import \{[^}]*\bStatePicker\b[^}]*\} from '\.\.\/app\/App\.tsx'/, `${f} reuses the one StatePicker`);
   }
+});
+
+test('on the home page, Explore points at the state picker instead of doing nothing', () => {
+  const app = readFileSync(join(SRC, 'app', 'App.tsx'), 'utf8');
+  const nav = app.slice(app.indexOf('<nav'), app.indexOf('</nav>'));
+  assert.ok(/onClick=\{[^}]*onLanding/.test(nav), 'the Explore link has its own click on the home page');
+  assert.ok(app.includes('window.dispatchEvent(new Event(CHOOSE_STATE))'), 'the click asks the home page to point at its picker');
+  const explore = readFileSync(join(SRC, 'pages', 'Explore.tsx'), 'utf8');
+  const landing = explore.slice(explore.indexOf('function Landing'), explore.indexOf('function Banner'));
+  assert.ok(landing.includes('addEventListener(CHOOSE_STATE'), 'the home page listens for it');
+  assert.ok(landing.includes('id="choose-state"') && landing.includes("'#choose-state select'"), 'it finds its own picker');
+  assert.ok(landing.includes('.focus('), 'it moves the focus to the picker');
+  assert.match(landing, /<p className="pick-note" role="status">\{asked \? 'Choose a state to explore' : ''\}<\/p>/, 'a status note says what to do');
 });
 
 test('the tour reads the state page from top to bottom (banner, bars, one reading line), then the reform page, then Validation', () => {

@@ -382,6 +382,11 @@ section[id] { scroll-margin-top: var(--space-4); }
 .hero-title { font-size: var(--hero-title); }
 .hero-lead { font-size: var(--fs-lead); line-height: var(--lh-snug); max-width: var(--hero-lead-max); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+/* the home page's picker, and the note the header's Explore link brings up under it */
+.choose-state { position: relative; }
+.pick-note { position: absolute; top: calc(100% + var(--space-3)); left: var(--space-0); z-index: 1; margin: var(--space-0); padding: var(--space-2) var(--space-4); background: var(--cs-sky); color: var(--cs-navy); font-weight: var(--fw-bold); font-size: var(--fs-small); line-height: var(--lh-snug); white-space: nowrap; }
+.pick-note:empty { padding: var(--space-0); }
+.pick-note:not(:empty)::before { content: ""; position: absolute; top: calc(var(--space-3) / -2); left: var(--space-7); width: var(--space-3); height: var(--space-3); background: var(--cs-sky); transform: rotate(45deg); }
 .band--navy .band-inner { gap: var(--band-gap); }
 .five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); }
 .five > div { border-top: var(--border-heavy) solid var(--cs-sky); padding-top: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
@@ -404,6 +409,9 @@ section[id] { scroll-margin-top: var(--space-4); }
   .bar-row { grid-template-columns: 1fr; gap: var(--space-1); }
   .state-picker, .value-form .ds-field { min-width: 0; width: 100%; }
   .state-picker .ds-select { flex: 1; min-width: 0; }
+  .choose-state { width: 100%; }
+  .pick-note { position: relative; top: auto; margin-top: var(--space-3); white-space: normal; }
+  .pick-note:empty { margin-top: var(--space-0); }
 }
 
 @media print {
