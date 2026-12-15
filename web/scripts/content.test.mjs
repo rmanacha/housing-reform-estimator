@@ -95,14 +95,20 @@ test('every feature id in the register has a label, the core marks match the eng
   assert.deepEqual(words, statuses, 'FEATURE_STATUS in viewmodel.ts must map exactly the schema\'s status values');
 });
 
-test("the state page holds the state picker in its banner, not in the header", () => {
+test('the state picker sits in the banner of the state page and of Assumptions and data, in a bar under the header elsewhere', () => {
   const app = readFileSync(join(SRC, 'app', 'App.tsx'), 'utf8');
   const header = app.slice(app.indexOf('<header'), app.indexOf('</header>'));
   assert.ok(header.includes('site-nav') && !header.includes('<StatePicker'), 'the header holds no state picker');
+  assert.match(app, /<\/header>\s*\{[^}]*\(\s*<div className="picker-bar no-print">\s*<div className="picker-bar-inner">\s*<StatePicker \/>/, 'the other pages have it in a bar under the header');
   const explore = readFileSync(join(SRC, 'pages', 'Explore.tsx'), 'utf8');
   const banner = explore.slice(explore.indexOf('function Banner'), explore.indexOf('function Bar('));
   assert.ok(banner.includes('<StatePicker />'), "the state page's banner holds the picker");
-  assert.match(explore, /import \{ StatePicker \} from '\.\.\/app\/App\.tsx'/, 'the banner reuses the one StatePicker');
+  const data = readFileSync(join(SRC, 'pages', 'Data.tsx'), 'utf8');
+  const hero = data.slice(data.indexOf('function DataBody'), data.indexOf('export function DataPage'));
+  assert.ok(/band--sand[\s\S]*<StatePicker \/>[\s\S]*<h1/.test(hero), "the Assumptions page's sand banner holds the picker above its title");
+  for (const [f, text] of [['Explore.tsx', explore], ['Data.tsx', data]]) {
+    assert.match(text, /import \{ StatePicker \} from '\.\.\/app\/App\.tsx'/, `${f} reuses the one StatePicker`);
+  }
 });
 
 test('the tour reads the state page from top to bottom (banner, bars, one reading line), then the reform page, then Validation', () => {

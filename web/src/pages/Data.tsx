@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useShared, useView } from '../app/context.tsx';
+import { StatePicker } from '../app/App.tsx';
 import { NeedState, StateResults } from '../components/StateResults.tsx';
 import { LevelControl } from '../components/Controls.tsx';
 import { GRADE_TEXT, SourceList } from '../components/Sources.tsx';
@@ -245,7 +246,10 @@ function DataBody({ r }: { r: Results }) {
     <>
       <section className="band band--sand hero hero--page" aria-labelledby="data-h">
         <div className="band-inner">
-          <p className="ds-eyebrow">{name}</p>
+          <div className="band-top">
+            <p className="ds-eyebrow">{name}</p>
+            <StatePicker />
+          </div>
           <h1 id="data-h">Assumptions and data</h1>
           <p className="hero-lead">
             What the model assumes, where every input comes from, and what was left out. Build{' '}

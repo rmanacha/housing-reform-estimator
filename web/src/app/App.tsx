@@ -52,8 +52,9 @@ function Shell() {
   // the landing, with no state: the Home link's and the lockup name's target; current only when no state is chosen
   const home = href({ page: 'explore', state: null });
   const onLanding = view.page === 'explore' && !view.state;
-  // the state page holds the picker in its banner; the landing has its own; a state with no file keeps it here
-  const inBanner = view.page === 'explore' && stateName !== undefined;
+  // the state page and Assumptions and data hold the picker in their banner; the landing has its own; a state
+  // with no file keeps it in the bar
+  const inBanner = (view.page === 'explore' || view.page === 'data') && stateName !== undefined;
   // read from the address bar on each render: the message goes once a choice on the page rewrites the link
   const unknown = unknownPart(window.location.hash);
   useEffect(() => {
@@ -127,7 +128,13 @@ function Shell() {
           </nav>
         </div>
       </header>
-      {!onLanding && !inBanner && <StatePicker />}
+      {!onLanding && !inBanner && (
+        <div className="picker-bar no-print">
+          <div className="picker-bar-inner">
+            <StatePicker />
+          </div>
+        </div>
+      )}
       <main id="main" tabIndex={-1}>
         {unknown && (
           <p className="note page-note" role="status">

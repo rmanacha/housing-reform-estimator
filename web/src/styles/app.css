@@ -59,6 +59,9 @@ pre { background: var(--color-surface); border-left: var(--border-heavy) solid v
 @media (max-width: 640px) {
   .site-hairline { display: none; }
 }
+/* the bar under the header that holds the state picker on the pages that open on white */
+.picker-bar { background: var(--cs-white); border-bottom: var(--border-thin) solid var(--cs-gray-200); }
+.picker-bar-inner { max-width: var(--content-max); margin: var(--space-0) auto; padding: var(--space-3) var(--container-pad); }
 
 main { padding: var(--space-0); }
 .page { max-width: var(--content-max); margin: var(--space-0) auto; padding: var(--space-2) var(--container-pad) var(--space-8); }
