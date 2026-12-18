@@ -21,6 +21,10 @@ report, 0.0046 completions after ÷ 1.18) is below the curve's high at Seattle's
 a high case that took Seattle's rate would change nothing. Seattle's first three years still set the ramp's
 high.
 
+**Ramp.** Both ends of the ramp are permit counts: California's statewide ADU building permits by report
+year as a share of 2025's, and Seattle's permits after its 2019 reform. So the ramp follows permit timing,
+and the time from permit to completion isn't counted twice when the completion rate is turned into permits.
+
 **Market adjustment = 1.0**: the tiers already depend on home values; the increment's one county
 factor is the crowd-out scale, as for missing middle. **Design modifiers** (owner
 occupancy, ADU fees, discretionary review) are not separate factors: the benchmark uses the
