@@ -145,8 +145,9 @@ export function readingNote(r: Results, name: ScenarioName, stateName: string): 
   if (name === 'tod') {
     const detached = (r.scenarios.adu.factors.exposure ?? []).reduce((a, b) => a + b, 0);
     const near = Number(r.scenarios.tod.diagnostics.homes_within_half_mile ?? 0);
-    if (near === 0) return `${stateName} has no train or ferry stops in the data (bus routes aren't counted), so there is nothing to build on.`;
-    if (detached > 0 && near / detached < 0.02) return `${stateName} has very few train or ferry stops, so there is little to build on.`;
+    const stop = 'within half a mile of a rail, streetcar or ferry stop';
+    if (near === 0) return `In ${stateName}, the model counts no homes ${stop}. That's why this estimate is zero. Bus routes aren't counted.`;
+    if (detached > 0 && near / detached < 0.02) return `Fewer than 2% of ${stateName}'s detached homes are ${stop}, so this estimate is small.`;
   }
   return null;
 }

@@ -134,8 +134,8 @@ test('the reading notes fire only where a bundle field supports them', () => {
   // the fee line always carries the engine's one fee sentence (the bundle's limit that names $50,000)
   assert.ok(feeNote(NH).includes('$50,000') && NH.scenarios.fees.limits.includes(feeNote(NH)));
   assert.equal(readingNote(NH, 'fees', 'New Hampshire'), `${feeNote(NH)} The widest range of the five: it depends on how strongly builders respond to lower costs.`);
-  assert.equal(readingNote(NH, 'tod', 'New Hampshire'), 'New Hampshire has very few train or ferry stops, so there is little to build on.');
-  assert.equal(readingNote(AL, 'tod', 'Alabama'), 'Alabama has no train or ferry stops in the data (bus routes aren\'t counted), so there is nothing to build on.');
+  assert.equal(readingNote(NH, 'tod', 'New Hampshire'), "Fewer than 2% of New Hampshire's detached homes are within half a mile of a rail, streetcar or ferry stop, so this estimate is small.");
+  assert.equal(readingNote(AL, 'tod', 'Alabama'), "In Alabama, the model counts no homes within half a mile of a rail, streetcar or ferry stop. That's why this estimate is zero. Bus routes aren't counted.");
   assert.equal(readingNote(WA, 'tod', 'Washington'), null); // 10% of its detached homes are near a stop
   assert.equal(readingNote(WA, 'fees', 'Washington'), feeNote(WA)); // ADUs have the wider range there
   assert.equal(readingNote(NH, 'adu', 'New Hampshire'), null);
