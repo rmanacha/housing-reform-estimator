@@ -36,6 +36,28 @@ def test_pep_joins_by_name(sample_dir):
     assert pep["99001"][fetch_pep.APRIL_2020_KEY] == 20000
 
 
+def test_pep_reads_a_county_row_without_its_leading_dot(sample_dir, tmp_path):
+    """Census writes every county with a leading dot except one (Benson County, North Dakota, in Vintage 2025):
+    a county row is read with or without it, and a title or note line is still skipped."""
+    import shutil
+
+    import openpyxl
+
+    raw = tmp_path / "raw"
+    shutil.copytree(sample_dir, raw)
+    wb = openpyxl.load_workbook(fetch_pep.pep_path(raw))
+    ws = wb.active
+    for row in ws.iter_rows():
+        if row[0].value == ".Birch County, Zetaland":
+            row[0].value = "Birch County, Zetaland"
+    ws.append(["Note: The estimates are based on the 2020 Census, see census.gov"])
+    wb.save(fetch_pep.pep_path(raw))
+    counties = fetch_gazetteer.load_counties("99", raw)
+    pep = fetch_pep.load_pep("Zetaland", counties, raw)
+    assert pep["99003"]["2020"] == 10000 and pep["99001"]["2025"] == 21000
+    assert all(name and series for (name, _), series in fetch_pep.read_pep(raw).items())   # no title, note or US row
+
+
 def test_bps_county_total_matches_state_file(sample_dir):
     permits, notes = fetch_bps.load_county_permits("99", sample_dir)
     state = fetch_bps.load_state_permits("99", sample_dir, years=(2024, 2025))

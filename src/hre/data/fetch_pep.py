@@ -4,7 +4,8 @@ URL: https://www2.census.gov/programs-surveys/popest/tables/2020-2025/housing/to
 Layout: title rows, a header row starting "Geographic Area", a year row
 (None, None, 2020, ..., 2025), then ".Belknap County, New Hampshire" rows with
 the April 1 2020 base in column B and July 1 estimates in C onward. Names carry a
-leading dot; we join to FIPS through the Gazetteer by normalised name.
+leading dot (all but Benson County, North Dakota, in Vintage 2025); we join to FIPS through the
+Gazetteer by normalised name.
 """
 
 from __future__ import annotations
@@ -62,10 +63,11 @@ def read_pep(data_dir: Path | None = None) -> dict[tuple[str, str], dict[str, in
                 header = row
             continue
         label = row[0]
-        if not isinstance(label, str) or not label.startswith("."):
+        # a county row: "County, State" with numbers; Census drops the leading dot on one (Benson County, ND)
+        if not isinstance(label, str) or not (label.startswith(".") or isinstance(row[1], (int, float))):
             continue
-        name, _, state = label[1:].rpartition(", ")
-        if not state:
+        name, _, state = label.removeprefix(".").rpartition(", ")
+        if not name or not state:
             continue
         series = {}
         for j, year in enumerate(years):
