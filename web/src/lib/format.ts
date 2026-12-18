@@ -44,7 +44,7 @@ export function outcomeLabel(o: Outcome | string): string {
   return (OUTCOME_LABELS as Record<string, { short: string }>)[o]?.short ?? o;
 }
 
-export const STATUS_LABELS: Record<string, string> = {
+const STATUS_LABELS: Record<string, string> = {
   register_default: 'Register default',
   user_case: 'User case',
   assumed_zero: 'Assumed zero',

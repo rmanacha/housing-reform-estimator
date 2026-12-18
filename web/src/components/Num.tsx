@@ -3,7 +3,7 @@ import { fmtCount, horizonText, OUTCOME_LABELS, outcomeLabel } from '../lib/form
 import type { LMH, Outcome } from '../types/results.ts';
 import { Term } from './Term.tsx';
 
-export function Label({ outcome, linked = true }: { outcome: Outcome | string; linked?: boolean }) {
+function Label({ outcome, linked }: { outcome: Outcome | string; linked: boolean }) {
   const meta = (OUTCOME_LABELS as Record<string, { glossary: string }>)[outcome];
   const text = outcomeLabel(outcome);
   if (!linked || !meta) return <span className="num-label">{text}</span>;

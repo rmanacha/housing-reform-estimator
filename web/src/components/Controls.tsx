@@ -1,12 +1,12 @@
-// The control for one assumption's level or value (the reform page's editors).
+// The control for one assumption's level or value (the reform page's editors and the register table).
 import { useId, useState } from 'react';
 import { useView } from '../app/context.tsx';
-import type { Choice } from '../lib/route.ts';
+import type { Choice } from '../engine/rescale.ts';
 import type { Level, RegisterEntry } from '../types/results.ts';
 import { Button } from './ds/Button.tsx';
 import { Input } from './ds/Input.tsx';
 
-function levelText(e: RegisterEntry, lv: Level): string {
+export function levelText(e: RegisterEntry, lv: Level): string {
   const t = e.levels?.[lv];
   if (t) return t;
   const v = e[lv];

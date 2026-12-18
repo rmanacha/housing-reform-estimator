@@ -348,7 +348,6 @@ export interface LawScenario {
   /** "quantified" when the strength is measured on the reform's own homes by county (docs/methods/current_law.md). */
   strength_method?: string;
   strength_rationale: string;
-  human_review?: unknown;
   [extra: string]: unknown;
 }
 

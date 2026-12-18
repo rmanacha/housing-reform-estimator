@@ -1,6 +1,5 @@
 // The result after the user's assumption changes, with how it was computed.
-import type { Adjusted } from '../engine/rescale.ts';
-import { cliCommand } from '../engine/rescale.ts';
+import { cliCommand, type Adjusted } from '../engine/rescale.ts';
 import type { Settings } from '../lib/route.ts';
 import { ExactBadge } from './Badge.tsx';
 import { Num } from './Num.tsx';

@@ -29,7 +29,7 @@ export function SourceList({ sources }: { sources: SourceRef[] }) {
 export function GradeLine({ e }: { e: RegisterEntry }) {
   return (
     <p className="small muted">
-      <Term term="grade">Grade</Term> {GRADE_TEXT[e.grade] ?? e.grade}; confidence {String(e.confidence).replace(/_/g, ' ')}.
+      <Term term="grade">Grade</Term> {GRADE_TEXT[e.grade] ?? e.grade}; confidence {e.confidence.replace(/_/g, ' ')}.
     </p>
   );
 }

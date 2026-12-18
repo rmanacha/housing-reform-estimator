@@ -20,8 +20,6 @@ import {
 
 export interface ScenarioView {
   name: ScenarioName;
-  label: string;
-  formula: string;
   benchmark: LMH & { outcome: Outcome; interpretation: string };
   caseKey: string;
   caseLabel: string;
@@ -42,10 +40,6 @@ export interface ScenarioView {
   /** "register" when a current-law file covers this reform, "default" when none does (strength 0). */
   lawSource: string;
   mover: TornadoBar | null;
-}
-
-function scale(x: LMH, f: number): LMH {
-  return { low: x.low * f, mid: x.mid * f, high: x.high * f };
 }
 
 /** How many benchmark features the record lists, and how many of them are in law. */
@@ -202,7 +196,7 @@ export function scenarioView(
 ): ScenarioView {
   const s = r.scenarios[name];
   const key = caseKey(caseSel);
-  const cs = s.cases[key] ?? s.cases.register_default;
+  const cs = s.cases[key];
   const increment = key === 'register_default' ? s.increment.estimate : cs.estimate_permits;
   const base = r.baseline.state;
   const inc = s.increment.estimate;
@@ -212,8 +206,6 @@ export function scenarioView(
   ) ?? 1;
   return {
     name,
-    label: s.label,
-    formula: s.formula,
     benchmark: s.benchmark,
     caseKey: key,
     caseLabel: cs.label,
@@ -223,7 +215,7 @@ export function scenarioView(
     increment,
     years: s.increment.years,
     total: { low: base.low + increment.low, mid: base.mid + increment.mid, high: base.high + increment.high },
-    homes: scale(increment, homesRatio),
+    homes: { low: increment.low * homesRatio, mid: increment.mid * homesRatio, high: increment.high * homesRatio },
     adjusted: adjust(s, register, settings, key),
     shareOfBaseline: base.mid ? increment.mid / base.mid : 0,
     lawNote: s.increment.current_law.note,

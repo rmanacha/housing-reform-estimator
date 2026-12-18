@@ -7,7 +7,7 @@ import { useShared, useView } from '../app/context.tsx';
 import { mainPart, readingText } from '../content/readings.ts';
 import { horizonText, midText } from '../lib/format.ts';
 import { RULES } from '../lib/names.ts';
-import { lawClause, plainSummary, yoursText, type ScenarioView } from '../lib/viewmodel.ts';
+import { lawClause, plainSummary, shownMid, yoursText, type ScenarioView } from '../lib/viewmodel.ts';
 import type { Results } from '../types/results.ts';
 
 export function PlainTop({ r, v, stateLabel }: { r: Results; v: ScenarioView; stateLabel: string }) {
@@ -16,7 +16,7 @@ export function PlainTop({ r, v, stateLabel }: { r: Results; v: ScenarioView; st
   const law = v.lawSource === 'register' ? registers.current_law[r.meta.state]?.scenarios?.[v.name] : undefined;
   const a = v.adjusted;
   const computed = a.exactness !== 'unchanged' && a.value !== null;
-  const mid = computed ? (a.value as number) : v.increment.mid;
+  const mid = shownMid(v);
   const caseOn = v.caseKey !== 'register_default';
   const yours = computed || caseOn;
   const published = r.scenarios[v.name].increment.estimate;

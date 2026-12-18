@@ -10,8 +10,7 @@ import { LEVELS, SCENARIOS, type Level, type ScenarioName } from '../types/resul
 export const PAGES = ['explore', 'scenario', 'data', 'methods', 'validation', 'about', 'brief'] as const;
 export type Page = (typeof PAGES)[number];
 
-/** A user's choice for one register id: a named level or, where the page can compute it, any number (the engine's type). */
-export type { Choice };
+/** A user's choice per register id: a named level or, where the page can compute it, any number. */
 export type Settings = Record<string, Choice>;
 
 /** The user-case grid: share newly affected (percent) by delay (years), as the engine's cases block names them. */
@@ -64,7 +63,7 @@ export function caseKey(c: CaseSel): string {
 }
 
 /** The case as the `case=` query value; null for the register default (left out of the link). */
-export function encodeCase(c: CaseSel): string | null {
+function encodeCase(c: CaseSel): string | null {
   switch (c.kind) {
     case 'register_default':
       return null;

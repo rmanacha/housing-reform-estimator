@@ -1,6 +1,6 @@
 // Community Solutions design system: Tabs (uppercase condensed labels, 4px sky rule under the
 // active tab). className replaces style. Keyboard: Left/Right/Home/End move between tabs; the
-// caller marks the content with role="tabpanel" and aria-labelledby={tabId(value)}.
+// caller marks the content with role="tabpanel" and aria-labelledby={tabId(idPrefix, value)}.
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 
 export interface TabItem {

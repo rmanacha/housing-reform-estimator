@@ -49,7 +49,6 @@ export interface Adjusted {
   value: number | null;
   exactness: Exactness;
   route: Route;
-  changes: Change[];
   reason: string;
 }
 
@@ -87,7 +86,7 @@ export function acceptsValue(s: RescaleScenario, id: string): 'exact' | 'interpo
 }
 
 /** The user's choices that apply to this scenario, as values, leaving out anything at mid. */
-export function resolveChanges(
+function resolveChanges(
   s: RescaleScenario,
   register: Record<string, RegisterValues>,
   settings: Record<string, Choice>,
@@ -107,9 +106,8 @@ export function resolveChanges(
 }
 
 /** Route 1: the exact multiplicative rescale, county by county. Null when it cannot apply. */
-export function rescaleMultiplicative(c: Components, changes: Array<{ id: string; value: number }>): number | null {
+function rescaleMultiplicative(c: Components, changes: Array<{ id: string; value: number }>): number | null {
   for (const ch of changes) {
-    if (!(ch.id in c.linear_in) || typeof ch.value !== 'number') return null;
     if (c.linear_in[ch.id] === 0) return null;
   }
   let total = 0;
@@ -125,10 +123,10 @@ export function rescaleMultiplicative(c: Components, changes: Array<{ id: string
 }
 
 /** The product of new/old for multiplicative ids that multiply every county; null if any is county-scoped. */
-export function uniformRatio(c: Components, changes: Array<{ id: string; value: number }>): number | null {
+function uniformRatio(c: Components, changes: Array<{ id: string; value: number }>): number | null {
   let r = 1;
   for (const ch of changes) {
-    if (!(ch.id in c.linear_in) || c.linear_counties?.[ch.id] !== undefined) return null;
+    if (c.linear_counties?.[ch.id] !== undefined) return null;
     if (c.linear_in[ch.id] === 0) return null;
     r *= ch.value / c.linear_in[ch.id];
   }
@@ -230,44 +228,40 @@ export function adjust(
   const reg = { ...register };
   for (const [id, [low, mid, high]] of Object.entries(c.level_values ?? {})) if (reg[id]) reg[id] = { ...reg[id], low, mid, high };
   const changes = resolveChanges(s, reg, settings);
-  const base = caseKey === 'register_default' ? c.increment_mid_permits : s.cases[caseKey]?.estimate_permits.mid;
-  if (base === undefined) {
-    return { value: null, exactness: 'not_available', route: 'none', changes, reason: `No case "${caseKey}".` };
-  }
+  const base = caseKey === 'register_default' ? c.increment_mid_permits : s.cases[caseKey].estimate_permits.mid;
   if (changes.length === 0) {
-    return { value: base, exactness: 'unchanged', route: caseKey === 'register_default' ? 'none' : 'case', changes, reason: REASONS.unchanged };
+    return { value: base, exactness: 'unchanged', route: caseKey === 'register_default' ? 'none' : 'case', reason: REASONS.unchanged };
   }
   if (!changes.every((ch) => inBounds(ch, reg))) {
-    return { value: null, exactness: 'not_available', route: 'none', changes, reason: REASONS.bounds };
+    return { value: null, exactness: 'not_available', route: 'none', reason: REASONS.bounds };
   }
   const linear = changes.filter((ch) => isMultiplicative(s, ch.id) && typeof ch.value === 'number') as Array<{ id: string; value: number }>;
   const other = changes.filter((ch) => !isMultiplicative(s, ch.id));
 
   if (caseKey !== 'register_default') {
     const r = other.length === 0 ? uniformRatio(c, linear) : null;
-    if (r === null) return { value: null, exactness: 'not_available', route: 'case', changes, reason: REASONS.caseNa };
-    return { value: base * r, exactness: 'exact', route: 'case', changes, reason: REASONS.caseScaled };
+    if (r === null) return { value: null, exactness: 'not_available', route: 'case', reason: REASONS.caseNa };
+    return { value: base * r, exactness: 'exact', route: 'case', reason: REASONS.caseScaled };
   }
 
   // 1. only multiplicative ids
   if (other.length === 0) {
     const v = rescaleMultiplicative(c, linear);
-    if (v === null) return { value: null, exactness: 'not_available', route: 'multiplicative', changes, reason: REASONS.na };
-    return { value: v, exactness: 'exact', route: 'multiplicative', changes, reason: REASONS.multiplicative };
+    if (v === null) return { value: null, exactness: 'not_available', route: 'multiplicative', reason: REASONS.na };
+    return { value: v, exactness: 'exact', route: 'multiplicative', reason: REASONS.multiplicative };
   }
 
   // 2. the grid covers every non-multiplicative change
   const grid = s.grid;
   if (grid && other.every((ch) => grid.params.includes(ch.id) && typeof ch.value === 'number')) {
     const r = uniformRatio(c, linear);
-    if (r === null) return { value: null, exactness: 'not_available', route: 'grid', changes, reason: REASONS.na };
+    if (r === null) return { value: null, exactness: 'not_available', route: 'grid', reason: REASONS.na };
     const g = gridValue(grid, reg, Object.fromEntries(other.map((ch) => [ch.id, ch.value as number])));
-    if (g === null) return { value: null, exactness: 'not_available', route: 'grid', changes, reason: REASONS.outside };
+    if (g === null) return { value: null, exactness: 'not_available', route: 'grid', reason: REASONS.outside };
     return {
       value: g.value * r,
       exactness: g.exact ? 'exact' : 'interpolated',
       route: 'grid',
-      changes,
       reason: g.exact ? REASONS.gridExact : REASONS.gridInterp,
     };
   }
@@ -278,10 +272,10 @@ export function adjust(
     const r = uniformRatio(c, linear);
     if (bar && r !== null) {
       const v = (other[0].level === 'low' ? bar.at_low : bar.at_high) * r;
-      return { value: v, exactness: 'exact', route: 'tornado', changes, reason: REASONS.tornado };
+      return { value: v, exactness: 'exact', route: 'tornado', reason: REASONS.tornado };
     }
   }
-  return { value: null, exactness: 'not_available', route: 'none', changes, reason: REASONS.na };
+  return { value: null, exactness: 'not_available', route: 'none', reason: REASONS.na };
 }
 
 /** The command that computes any setting exactly with the engine. */

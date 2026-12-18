@@ -39,19 +39,19 @@ function Tooltip({ x, y, text }: { x: number; y: number; text: string }) {
   );
 }
 
-export interface TornadoRow {
+interface TornadoRow {
   key: string;
   label: string;
   atLow: number;
   atHigh: number;
   base: number;
-  lowText?: string;
-  highText?: string;
+  lowText: string;
+  highText: string;
   note?: string;
 }
 
 /** One bar per assumption from its result at the low end to its result at the high end. */
-export function TornadoChart({ rows, unit, ariaLabel }: { rows: TornadoRow[]; unit: string; ariaLabel: string }) {
+export function TornadoChart({ rows, ariaLabel }: { rows: TornadoRow[]; ariaLabel: string }) {
   const [hover, setHover] = useState<number | null>(null);
   const rowH = 42;
   const barH = 18;
@@ -66,7 +66,7 @@ export function TornadoChart({ rows, unit, ariaLabel }: { rows: TornadoRow[]; un
   const hi = Math.max(1, ...values);
   const x = (v: number) => x0 + ((v - lo) / (hi - lo)) * (x1 - x0);
   const h = top + rows.length * rowH + 30;
-  const base = rows[0]?.base ?? 0;
+  const base = rows[0].base;
   const hv = hover === null ? null : rows[hover];
   return (
     <svg className="chart-svg" viewBox={`0 0 ${W} ${h}`} role="img" aria-label={ariaLabel} onMouseLeave={() => setHover(null)}>
@@ -94,13 +94,13 @@ export function TornadoChart({ rows, unit, ariaLabel }: { rows: TornadoRow[]; un
       })}
       <line className="chart-base" x1={x(base)} x2={x(base)} y1={top - 4} y2={h - 26} />
       <text className="chart-tick" x={x(base)} y={h - 8} textAnchor="middle">
-        middle {fmtCount(base)} {unit}
+        middle {fmtCount(base)} permits
       </text>
       {hv && hover !== null && (
         <Tooltip
           x={(x(hv.atLow) + x(hv.atHigh)) / 2}
           y={top + hover * rowH + 4}
-          text={`${fmtCount(hv.atLow)} ${unit} at ${hv.lowText ?? 'the low end'}; ${fmtCount(hv.atHigh)} at ${hv.highText ?? 'the high end'}`}
+          text={`${fmtCount(hv.atLow)} permits at ${hv.lowText}; ${fmtCount(hv.atHigh)} at ${hv.highText}`}
         />
       )}
     </svg>
@@ -108,12 +108,11 @@ export function TornadoChart({ rows, unit, ariaLabel }: { rows: TornadoRow[]; un
 }
 
 /** Vertical bars by year (middle), with a line from low to high. */
-export function YearChart({ years, low, mid, high, unit, ariaLabel }: {
+export function YearChart({ years, low, mid, high, ariaLabel }: {
   years: number[];
   low: number[];
   mid: number[];
   high: number[];
-  unit: string;
   ariaLabel: string;
 }) {
   const [hover, setHover] = useState<number | null>(null);
@@ -148,13 +147,13 @@ export function YearChart({ years, low, mid, high, unit, ariaLabel }: {
       })}
       <line className="chart-axis" x1={left} x2={W - left} y1={base} y2={base} />
       <text className="chart-tick" x={left} y={16}>
-        {unit} per year (bars: middle; lines: low to high)
+        permits per year (bars: middle; lines: low to high)
       </text>
       {hover !== null && (
         <Tooltip
           x={left + colW * hover + colW / 2}
           y={Math.max(36, y(high[hover]) - 4)}
-          text={`${years[hover]}: middle ${fmtCount(mid[hover])} ${unit}; low ${fmtCount(low[hover])}, high ${fmtCount(high[hover])}`}
+          text={`${years[hover]}: middle ${fmtCount(mid[hover])} permits; low ${fmtCount(low[hover])}, high ${fmtCount(high[hover])}`}
         />
       )}
     </svg>

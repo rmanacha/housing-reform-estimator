@@ -48,7 +48,7 @@ export function ReviewBadge({ review }: { review: { tag: string; text: string } 
   );
 }
 
-export function PlainTag({ children, tone = 'sand' }: { children: string; tone?: TagProps['tone'] }) {
+export function PlainTag({ children, tone }: { children: string; tone: TagProps['tone'] }) {
   return (
     <Tag tone={tone} size="sm">
       {children}

@@ -5,14 +5,10 @@ import type { BundleIndex, BundleMeta, Registers, Results } from '../types/resul
 
 const cache = new Map<string, Promise<unknown>>();
 
-export function bundleUrl(file: string): string {
-  return `${import.meta.env.BASE_URL}results/${file}`;
-}
-
-export function loadJSON<T>(file: string): Promise<T> {
+function loadJSON<T>(file: string): Promise<T> {
   let p = cache.get(file) as Promise<T> | undefined;
   if (!p) {
-    p = fetch(bundleUrl(file)).then((r) => {
+    p = fetch(`${import.meta.env.BASE_URL}results/${file}`).then((r) => {
       if (!r.ok) throw new Error(`Could not load ${file} (HTTP ${r.status}).`);
       return r.json() as Promise<T>;
     });
@@ -29,7 +25,7 @@ export const loadRegisters = () => loadJSON<Registers>('registers.json');
 export const loadMeta = () => loadJSON<BundleMeta>('meta.json');
 export const loadState = (st: string) => loadJSON<Results>(`${st}.json`);
 
-export interface Async<T> {
+interface Async<T> {
   data: T | null;
   error: string | null;
 }

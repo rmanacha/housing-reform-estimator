@@ -40,7 +40,7 @@ export function Tour() {
     let el: Element | null = null;
     const find = () => {
       const found = document.querySelector(`[data-tour="${stop.target}"]`);
-      if (!found || found === el) return;
+      if (!found) return;
       el = found;
       el.classList.add('tour-target');
       reveal(el);

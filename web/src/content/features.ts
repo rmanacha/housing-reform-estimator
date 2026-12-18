@@ -1,14 +1,7 @@
 import data from './features.json';
 
-export interface Feature {
-  id: string;
-  label: string;
-  /** The reform's gate: when this feature is not in law, none of the reform counts as in law. */
-  core: boolean;
-}
-
-export const FEATURES: Feature[] = data.features;
-const BY_ID = new Map(FEATURES.map((f) => [f.id, f]));
+// `core` marks the reform's gate: when that feature is not in law, none of the reform counts as in law.
+const BY_ID = new Map(data.features.map((f) => [f.id, f]));
 
 /** The short label for a benchmark feature id; the id itself when the content file lacks it (a test fails first). */
 export function featureLabel(id: string): string {
