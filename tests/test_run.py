@@ -54,6 +54,27 @@ def test_narrative_templates(zz_state, params):
     assert round_display(944) == "940" and round_display(24250) == "24,300"
 
 
+def test_scenario_sentences_name_what_moves_the_estimate(zz_state, params):
+    """6t-D: the top assumption by name with its own swing; fees and parking put the builder response first."""
+    r = run_state(zz_state, params, ["baseline", "adu", "fees", "parking"], META, {}, state_name="Zetaland")
+    for name in ("adu", "fees", "parking"):
+        s = r["scenarios"][name]
+        t = s["tornado"][0]
+        head = t["label"].split(", ")[0].split(" (")[0]
+        head = head[0].lower() + head[1:] if head[1].islower() else head   # acronyms (ADU) keep their capitals
+        assert (f"The estimate depends most on {head}. Changing that "
+                f"assumption alone gives estimates from {round_display(t['at_low'])} to {round_display(t['at_high'])} "
+                "additional homes permitted.") in s["narrative"]
+    fees, parking = r["scenarios"]["fees"], r["scenarios"]["parking"]
+    assert fees["narrative"][0] == (
+        "We estimated how builders might respond to a $25,000 drop in fees per home. The middle estimate is about "
+        f"{round_display(fees['benchmark']['mid'])} additional homes permitted over five years. If builders don't "
+        "change their plans, the estimate falls to zero.")
+    assert parking["narrative"][0].startswith("We estimated how builders might respond to no longer having to build")
+    assert not any("source policy's activity" in t for t in fees["narrative"] + parking["narrative"])
+    assert "/" not in NO_LLM_STATEMENT   # no source path in a sentence the brief prints
+
+
 def test_engine_is_fast(zz_state, params):
     t0 = time.perf_counter()
     for _ in range(51):

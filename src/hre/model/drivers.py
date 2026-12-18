@@ -13,7 +13,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
-NO_LLM_STATEMENT = "No language model runs inside this tool: every result sentence is a fixed template filled with the engine's numbers (src/hre/model/drivers.py). AI tools helped the team build it, as docs/DISCLOSURES.md describes."
+NO_LLM_STATEMENT = "No language model runs inside this tool: every result sentence is a fixed template filled with the engine's numbers. AI tools helped the team build it, as the disclosures describe."
 BUST, RECOVERY = (2005, 2010), (2011, 2015)   # the two origin periods the band sentence names
 TYPE_WORDS = {"u1": "single-family homes", "u2": "two-unit buildings", "u34": "three- and four-unit buildings",
               "u5": "buildings with five or more homes"}
@@ -121,15 +121,29 @@ def _lower_first(s: str) -> str:
     return s[0].lower() + s[1:] if len(s) > 1 and s[1].islower() else s
 
 
+def _plain_label(label: str) -> str:
+    """A tornado row's register label as a sentence names it: its head, before any comma or bracket."""
+    return _lower_first(label.split(", ")[0].split(" (")[0])
+
+
 def scenario_narrative(res: dict[str, Any], state_name: str) -> list[str]:
     """Four template sentences: benchmark, increment, the assumption that moves it most, one limit."""
     b, inc = res["benchmark"], res["increment"]
     e = inc["estimate"]
     share = inc["newly_affected_share"]
+    if b["outcome"] == "cost_response_proxy":   # fees and parking: a builder response, not a policy measured elsewhere
+        cut = res["factors"].get("fee_cut")
+        what = (f"a ${cut:,.0f} drop in fees per home" if cut is not None
+                else "no longer having to build the parking local rules require")
+        first = (f"We estimated how builders might respond to {what}. The middle estimate is about "
+                 f"{round_display(b['mid'])} additional homes permitted over five years. If builders don't change "
+                 f"their plans, the estimate falls to {'zero' if b['low'] == 0 else round_display(b['low'])}.")
+    else:
+        first = (f"{res['label']}: the source policy's activity, transferred to {state_name}, comes to about "
+                 f"{round_display(b['mid'])} {OUTCOME_WORDS[b['outcome']]} over five years "
+                 f"({round_display(b['low'])} to {round_display(b['high'])} across the low and high assumption sets).")
     out = [
-        (f"{res['label']}: the source policy's activity, transferred to {state_name}, comes to about "
-         f"{round_display(b['mid'])} {OUTCOME_WORDS[b['outcome']]} over five years "
-         f"({round_display(b['low'])} to {round_display(b['high'])} across the low and high assumption sets)."),
+        first,
         (f"Over current law the register default counts {share:.0%} of it as newly affected"
          + ("" if share == 1 else f" (current strength {1 - share:.2f})")
          + f", which gives about {round_display(e['mid'])} more permits "
@@ -140,8 +154,8 @@ def scenario_narrative(res: dict[str, Any], state_name: str) -> list[str]:
         out += [n for n in res["factors"].get("notes", []) if "zero" in n][:1]
     if res["tornado"]:
         t = res["tornado"][0]
-        out.append(f"The assumption that moves this most is {_lower_first(t['label'])}: from {t['low_text']} to "
-                   f"{t['high_text']} the increment runs {round_display(t['at_low'])} to "
-                   f"{round_display(t['at_high'])} permits.")
+        out.append(f"The estimate depends most on {_plain_label(t['label'])}. Changing that assumption alone gives "
+                   f"estimates from {round_display(t['at_low'])} to {round_display(t['at_high'])} additional homes "
+                   "permitted.")
     out.append(res["limits"][0])
     return out
