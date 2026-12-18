@@ -23,7 +23,7 @@ make run       # build the website and serve it at http://localhost:8080
 make check     # the submission checklist, item by item
 ```
 
-`docker compose up` serves the same site without Node. A cold-cache run of these commands took 45 seconds on 2026-11-04 (`docs/evidence/fresh_clone_2026-11.md`).
+`docker compose up` serves the same site without Node. A cold-cache run of these commands took 48 seconds on 2026-12-11 (`docs/evidence/fresh_clone_2026-12.md`).
 
 ## Attached to this release
 

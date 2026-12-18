@@ -4,7 +4,7 @@ Code: `src/hre/model/scenarios/parking.py`. Register ids: `builder_response_over
 `parking_required_spaces`, `parking_built_share`, `parking_cost_per_space`, `new_home_price_ratio`,
 `parking_low_density_factor`; NZLUD `parking_median` per metro from the processed input.
 
-**The formula on the slide:** permits = baseline 5+ permits × builder response × (required spaces
+**The formula:** permits = baseline 5+ permits × builder response × (required spaces
 × (1 − share still built) × cost per space ÷ new-home price) × density factor.
 
 ## Steps

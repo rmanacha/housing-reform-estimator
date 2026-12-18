@@ -5,7 +5,7 @@ Code: `src/hre/model/scenarios/missing_middle.py`. Register ids: `mm_rate_per_lo
 `value_ratio_exponent`, `market_adjustment_bounds`, `ramp_missing_middle`; diagnostics
 `mm_diag_minneapolis_gross`, `mm_diag_cluster`, `mm_diag_arlington`.
 
-**The formula on the slide:** net permits = detached homes in central metro counties ×
+**The formula:** net permits = detached homes in central metro counties ×
 single-family-only share × rate per lot × code penalty × 5 years; increment = that × market
 adjustment × crowd-out scale × newly affected share × ramp.
 

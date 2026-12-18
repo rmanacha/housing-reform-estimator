@@ -34,7 +34,7 @@ This is the benchmark layer (what California's rates would produce on NH's detac
 
 ## Check: fit on half the cities, test on the other half
 
-1,000 random halves (Los Angeles never in the fit). Without Los Angeles, the held-out half's actual 2023-2025 completions were inside the low-high range in **1,000 of 1,000** splits (median 0.99 times the mid). With Los Angeles in the pool, **975 of 1,000** (median 1.21); the misses come from Los Angeles, which completed ADUs at 0.914% a year, about three times its tier. The earlier prototype's run: 953 and 1,000. This checks calibration inside California; transfer to other states is tested by the Seattle check and the Maine holdout (`docs/evidence/validation.md`).
+1,000 random halves (Los Angeles never in the fit). Without Los Angeles, the held-out half's actual 2023-2025 completions were inside the low-high range in **1,000 of 1,000** splits (median 0.99 times the mid). With Los Angeles in the pool, **975 of 1,000** (median 1.21); the misses come from Los Angeles, which completed ADUs at 0.914% a year, about three times its tier. The earlier prototype's run: 953 and 1,000. This checks calibration inside California; transfer to other states is checked on Seattle and Austin (`docs/evidence/validation.md`).
 
 ## Limits
 

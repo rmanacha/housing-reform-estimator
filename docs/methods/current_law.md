@@ -101,7 +101,7 @@ stop. The feature rule would halve every parking law, because parking provision 
 assumption, not law. New Hampshire's one-space cap: 0.43 (the rule would say 0.50). Oregon's
 transit rules leave out the Portland area, where its rail stops are: 0.
 
-**Rubric bands as a cross-check.** The brief's rubric (by-right statewide and equivalent 0.9 to
+**Rubric bands as a cross-check.** A coarser rubric (by-right statewide and equivalent 0.9 to
 1.0; statewide with material limits 0.4 to 0.8; enabling or partial 0.1 to 0.3; none 0) is used
 to check the rule's result, not to set it. Two systematic departures, both on purpose: an
 enabling-only statute scores 0, not 0.1 to 0.3, because it requires nothing (the gate); and a law

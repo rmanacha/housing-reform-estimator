@@ -3,7 +3,7 @@
 Code: `src/hre/model/scenarios/adu.py`. Register ids: `adu_rate_tier_1..5`, `adu_value_bound_1..4`,
 `adu_overlay_seattle`, `adu_overlay_maine`, `ramp_adu`, `adu_permits_per_completion`.
 
-**The formula on the slide:** ADUs completed = detached homes × tier rate × 5 years; increment =
+**The formula:** ADUs completed = detached homes × tier rate × 5 years; increment =
 that × crowd-out scale × newly affected share × ramp; permits = increment × HCD permits per completion.
 
 ## The three layers

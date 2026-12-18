@@ -4,7 +4,7 @@ Code: `src/hre/model/scenarios/fees.py`. Register ids: `total_fee_per_unit`, `fe
 `builder_response_override`, `new_home_price_ratio`, `actual_fee_per_unit`; diagnostics
 `stock_supply_elasticity`, `stock_realization_share`.
 
-**The formula on the slide:** permits = baseline permits × builder response × (fee cut × share
+**The formula:** permits = baseline permits × builder response × (fee cut × share
 builders keep ÷ new-home price); fee cut = $50,000 × 50% = $25,000; builders keep 68% at the middle.
 
 ## Why the low end is zero

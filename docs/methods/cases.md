@@ -24,7 +24,7 @@ Low, mid and high pair like with like: the low benchmark with the low ramp. Each
 
 ## Worked examples
 
-- Delay only (the earlier prototype's case): NH ADU benchmark middle 2,046.2 over five years is 409.2 a year; a 1-year delay leaves 4 × 409.2 = **1,637.0**.
+- Delay only: a benchmark of 2,046.2 over five years is 409.2 a year; a 1-year delay leaves 4 × 409.2 = **1,637.0**.
 - Register default for NH ADUs: three of four benchmark features (one ADU per lot, attached or detached, at least 600 sq ft) are already in RSA 674:72, the fourth (no added parking) differs, so strength = 3 ÷ 4 = 0.75 and the newly affected share is 0.25. With a benchmark of 100 a year and the mid ramp: 0.25 × 100 × (0.25 + 0.40 + 0.55 + 0.70 + 0.85) = **68.75**.
 - Hand case: 50% affected, 2-year delay, mid ramp, 100 a year: years 3-5 get 0.5 × 100 × 0.25, 0.40, 0.55 = 12.5 + 20 + 27.5 = **60**.
 

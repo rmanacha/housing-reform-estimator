@@ -94,7 +94,7 @@ The bundle is committed, so the website builds without running the engine: after
 inputs, run `make results-all export` from a clean checkout and commit it; `tests/test_bundle.py`
 fails CI when it is stale. The Pages build only copies it.
 
-## New Hampshire scenario example (trimmed from `results/NH.json`, 2026-12-11)
+## New Hampshire scenario example (trimmed from an earlier run of `results/NH.json`: the layout is current, the numbers are not; `web/public/results/NH.json` has today's)
 
 The fee scenario, the combined package and the cross-check (lists cut to their first entry):
 
@@ -635,7 +635,7 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
 }
 ```
 
-## New Hampshire baseline example (trimmed from `results/NH.json`, 2026-12-11)
+## New Hampshire baseline example (trimmed from an earlier run of `results/NH.json`: the layout is current, the numbers are not; `web/public/results/NH.json` has today's)
 
 ```json
 {

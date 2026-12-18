@@ -4,7 +4,7 @@ Code: `src/hre/model/scenarios/tod.py`. Register ids: `tod_rate_per_home`, `tod_
 `tod_source_city_value`, `value_ratio_exponent`, `market_adjustment_bounds`, `ramp_tod`,
 `completions_per_permit_5plus`; diagnostic `tod_boundary_rate`.
 
-**The formula on the slide:** stock change = homes within half a mile of a rail or ferry stop ×
+**The formula:** stock change = homes within half a mile of a rail or ferry stop ×
 rate per home × 5 years; increment = that × market adjustment × newly affected share × ramp;
 permits = homes ÷ 0.79.
 

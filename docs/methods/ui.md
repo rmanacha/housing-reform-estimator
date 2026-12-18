@@ -24,8 +24,7 @@ line under each bar, one line for all five together, what moves the numbers, wha
 four buttons. It carries no status tags, no law chips, no unit but permits and no model vocabulary. The
 **reform page** (`#/scenario?st=XX&sc=YY`) is the detail tier, one page per reform, where every number
 on the state page is defended: the year-by-year chart, the formula and the three layers, the law check
-with the statute's quotes, the tornado, the reader's own assumptions, the limits. Nothing was deleted
-in the move from one page to two tiers; everything that defends a number is on the reform page, behind
+with the statute's quotes, the tornado, the reader's own assumptions, the limits. Everything that defends a number is on the reform page, behind
 the chip "How we got this number".
 
 ## The six pages
@@ -51,11 +50,11 @@ behind the state page's buttons. Downloads are built in the browser; nothing is 
 
 ## The tour
 
-Five stops on New Hampshire, about three minutes, in the order the state page reads and then one
+Five stops on the chosen state (New Hampshire from the landing), about three minutes, in the order the state page reads and then one
 step down: the banner and its range; the chart of five bars and the line about the order; one
 reform's reading line and its chip (ADUs); the reform page's "What's already law" section (a
-cross-page stop); the validation ledger with a miss and a link to the limits. **Show me around** on
-the landing and the state page opens `#/explore?st=NH&tour=1`. The stop lives in the address bar
+cross-page stop); the validation ledger with a miss and a link to the limits. **Show me around** opens
+`#/explore?st=NH&tour=1` from the landing and the same stop on the state page's own state. The stop lives in the address bar
 (`tour=N`), never in cookies or browser storage, so a link opens the tour at any stop, and closing it
 (Done or Escape) drops the parameter. Each stop outlines one element (`data-tour="..."` in the page
 markup), scrolls to it and moves focus to a dialog with the stop's title and text, so screen readers
@@ -85,7 +84,7 @@ the page order, and that the text carries no internal wording.
   every page (the wordmark drawn white, a hairline, the name, then the menu in Raleway, sentence case,
   Home first and the current page in bold on a 4px Sky rule along the header's bottom edge; below 1180px
   the menu takes its own row; Home and the name both open the landing with no state); the state picker,
-  a larger field, in the top line of the state page's Navy banner and the Assumptions page's Sand banner,
+  a larger field, in the top line of the state page's Navy banner and the Assumptions & Data page's Sand banner,
   and in a white bar under the header on the pages that open on white (the landing's hero has its own); full-bleed Sand, Sand 50 and Navy fields with the 1200px container inside (`.band`,
   `.band-inner`; plain pages sit in `.page`); every section an eyebrow, a headline and a 4px Navy rule
   (`.sec`); pills for buttons, tabs and filters; square corners and flat surfaces; 2px navy form
@@ -99,7 +98,7 @@ the page order, and that the text carries no internal wording.
   assets outside Apache-2.0. No photography, slogans or Biro Script.
 - **Charts** (`web/src/components/charts.tsx`): plain SVG, one series per chart (increments in
   Sky, range lines in Navy, a solid baseline), the value as text on every bar, a hover readout,
-  and a table view. The palette was checked with the dataviz validator: Sky is 2.3:1 on white and
+  and a table view. Sky is 2.3:1 on white and
   Lime too light to read as a mark, so the text labels and table carry the numbers and the
   combined package is a line of text rather than a bar. The state page's five bars
   are one small SVG per row on a shared scale, with the number, the range and the reading line as

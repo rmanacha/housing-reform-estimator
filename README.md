@@ -24,12 +24,6 @@ Where to click first: open the site, press **Show me around** (five stops on New
 
 **Open it:** https://rmanacha.github.io/housing-reform-estimator/ (no account, nothing to install). Or run it yourself with the three commands below.
 
-Every reform comes out in three layers, each with its unit (its outcome label):
-
-- the **benchmark**: what the reform produced where it was measured, moved to this state, in the source's own unit;
-- the **increment over current law**: the part that would be new here, given what the state's statutes already allow, in building permits (the number to compare across reforms);
-- the **total**: baseline plus increment.
-
 ## A ten-minute tour for reviewers
 
 1. **Every state at once** (1 minute). Open the site: each state's no-change baseline.

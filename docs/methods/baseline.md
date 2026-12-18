@@ -42,7 +42,7 @@ The 20 years are the state's own annual totals from the Census state files (`sta
 
 **Why ours is the headline.** It makes one checkable claim, and that claim held on origins left out of the fit. It allows for a shock the size of 2008. The earlier prototype's band is narrower and fits each state's own history, which makes it a useful second view, but it missed most states in the bust. It was tested with its own starting point, so it is shown exactly as tested rather than grafted onto ours.
 
-## Worked example: New Hampshire (`results/NH.json`)
+## Worked example: New Hampshire (`web/public/results/NH.json`)
 
 | | 2023 | 2024 | 2025 | Mean | × 5 |
 |---|---|---|---|---|---|
