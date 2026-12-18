@@ -25,6 +25,7 @@ The challenge's pass/fail gates for security: no committed secrets with secret s
 | Nine pull requests open on 2026-12-12 (pandas, pyshp, pypdf 7, ruff, vite 7.3.8, two type packages, the node image digest, setup-uv) | Taken: the same versions committed on `main` (`cdc12fa`), with the tests passing |
 | Pull request #6, "Bump python from 3.12-slim to 3.13-slim" | Closed by the owner on 2026-12-12: the project pins Python 3.12 (CI, `uv.lock`, `requires-python`), and the image serves the static site and runs the offline tests, taking no input from the internet |
 | Pull request #10, "Bump typer from 0.27.3 to 0.29.3" | Closed by the owner on 2026-12-12: typer only parses the `hre` command's own flags, typed by the person running it; no advisory is filed against 0.27.3 |
+| Seven pull requests open on 2026-12-18 (pypdf 7.4.0, pyyaml 6.0.5, ruff 0.17.7, @types/react 19.3.4, @types/node 24.19.5, pyshp 3.2.0, typer 0.29.3) | Taken: pypdf, pyyaml, ruff and the two type packages, committed on `main` with the tests passing and every state's inputs rebuilt byte for byte. pyshp removed rather than updated: nothing in the code imports it. typer 0.29.3 not taken: it adds four packages (pydantic, pydantic-core, annotated-types, typing-inspection) the tool doesn't need; closed by the owner with that reason |
 | mypy 1.16 and later | Skipped: they depend on pathspec (MPL-2.0); the type check stays on mypy 1.15, and `.github/dependabot.yml` ignores later versions |
 
 ## Code scanning alerts dismissed on 2026-12-12
