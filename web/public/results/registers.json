@@ -1423,7 +1423,7 @@
      "accessed": "2026-11-02"
     }
    ],
-   "citation": "924 / 169,497 = 0.00545 permits per single-family home in 2022, year 3 after the reform, when the ramp reached its plateau: 5.45 per 1,000; 2023 and 2024 held near it (905 and 913, 5.3 and 5.4 per 1,000). As completions: 0.00545 / 1.18 = 0.0046 per home per year. The earlier prototype's frozen Seattle holdout under-predicted Seattle by 59%, which is why this sets the high in places like Seattle: central metropolitan counties in Seattle's home-value tier (adu_overlay_seattle_value).",
+   "citation": "924 / 169,497 = 0.00545 permits per single-family home in 2022, year 3 after the reform, when the ramp reached its plateau: 5.45 per 1,000; 2023 and 2024 held near it (905 and 913, 5.3 and 5.4 per 1,000). As completions: 0.00545 / 1.18 = 0.0046 per home per year. The earlier prototype's Seattle check under-predicted Seattle by 59%, which is why this sets the high in places like Seattle: central metropolitan counties in Seattle's home-value tier (adu_overlay_seattle_value).",
    "rationale": "A dense central city with pre-approved plans and an active program; the upper end of measured uptake.",
    "transferability": "Applied only to central counties of metropolitan areas whose median home value is in Seattle's tier; other counties keep their tier high.",
    "levels": {
@@ -14472,14 +14472,14 @@
    "state": "PA",
    "scenarios": {
     "adu": {
-     "rechecked": "2026-12-12",
+     "rechecked": "2026-12-18",
      "record": {
       "law": "No statewide ADU law found. Local zoning authority: Pennsylvania Municipalities Planning Code, Act 247 of 1968, section 601 (53 P.S. 10601).",
       "summary": "Pennsylvania law leaves accessory dwelling units to each municipality; no statute requires them to be allowed.",
       "quote": "may enact, amend and repeal zoning ordinances to implement comprehensive plans and to accomplish any of the purposes of this act",
       "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1968&ActNum=0247.&SessInd=0",
-      "accessed": "2026-12-12",
-      "in_effect": "Not applicable: no statewide ADU law (checked through December 12, 2026)."
+      "accessed": "2026-12-18",
+      "in_effect": "Not applicable: no statewide ADU law (checked through December 18, 2026)."
      },
      "features": [
       {
@@ -14562,7 +14562,7 @@
       "by": null,
       "date": null
      },
-     "notes": "Re-checked 2026-12-12 on palegis.us (record, sources and in-effect dates refreshed; reading unchanged). The two live bills of 2026-11-03 died when the 2025-26 session ended on November 30, 2026: H.B. 2186 ('providing for accessory dwelling units', Title 53) passed the House 139-62 on 2026-06-01 and was referred to Senate Urban Affairs and Housing on 2026-06-05, its last action; S.B. 1346 (MPC amendments, 'Lowering Housing Costs: Accessory Dwelling Unit Reform') was reported from Senate Urban Affairs and Housing on 2026-07-12 and laid on the table under Senate Rule 9 on 2026-11-17, its last action. The MPC text on palegis.us is current through Act 58 of 2026 (section 503.1 amended 2026-10-08); its only amendments since 2019 are Act 44 of 2024 (section 110, electronic transmittals) and Act 58 of 2026 (section 503.1, water supply), and it has no accessory dwelling text. The quote is section 601 (counties' zoning power is limited by section 602). Earlier record (2026-11-03) flagged both bills as live."
+     "notes": "Re-checked 2026-12-18 on palegis.us, reading unchanged: H.B. 2186's last action is still 2026-06-05 and S.B. 1346's 2026-11-17; the MPC's chronological history still ends at Act 58 of 2026 (section 503.1, 2026-10-08); the section 601 quote is in the current PDF and the text has no accessory dwelling language. Re-checked 2026-12-12 on palegis.us (record, sources and in-effect dates refreshed; reading unchanged). The two live bills of 2026-11-03 died when the 2025-26 session ended on November 30, 2026: H.B. 2186 ('providing for accessory dwelling units', Title 53) passed the House 139-62 on 2026-06-01 and was referred to Senate Urban Affairs and Housing on 2026-06-05, its last action; S.B. 1346 (MPC amendments, 'Lowering Housing Costs: Accessory Dwelling Unit Reform') was reported from Senate Urban Affairs and Housing on 2026-07-12 and laid on the table under Senate Rule 9 on 2026-11-17, its last action. The MPC text on palegis.us is current through Act 58 of 2026 (section 503.1 amended 2026-10-08); its only amendments since 2019 are Act 44 of 2024 (section 110, electronic transmittals) and Act 58 of 2026 (section 503.1, water supply), and it has no accessory dwelling text. The quote is section 601 (counties' zoning power is limited by section 602). Earlier record (2026-11-03) flagged both bills as live."
     },
     "missing_middle": {
      "record": {
@@ -18918,8 +18918,8 @@
    },
    {
     "id": "adu_seattle_v2",
-    "title": "Seattle ADU completions, frozen in the team's earlier prototype",
-    "evidence_class": "frozen_holdout",
+    "title": "Seattle ADU completions, a check from the team's earlier prototype",
+    "evidence_class": "internal_historical_check",
     "place": "Seattle, Washington",
     "years": "2023-2025",
     "outcome": "new attached and detached ADUs on finaled permits, by completion year",
@@ -18933,20 +18933,15 @@
     "actual_text": "851, 845 and 945 (880 a year)",
     "result": "miss",
     "result_text": "Seattle completed more than twice the middle estimate in each of the three years, and above the high every year (pooled 2,641 against 619 to 1,931). A city with Seattle's program outruns California's typical rate; this miss is why the high set now takes Seattle's plateau in central metropolitan counties, so Seattle is a calibration source from then on.",
-    "frozen": {
-     "sha256": "b2a1649b5bc2c74c018321279f90dc866d4b89e88bb16f1fd554ee654dbf4259",
-     "protocol": "the archive of the team's earlier prototype: validation/seattle_adu_2023_2025/protocol.json (not in this repository)",
-     "commit": null
-    },
     "source": {
      "title": "City of Seattle, detached ADU layer (and the attached ADU layer)",
      "url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Detached_Accessory_Dwelling_Units_(DADUs)/FeatureServer/0"
     },
-    "independence": "Seattle outcomes were unused in the earlier prototype's calibration; the geography, years, outcome, denominator and predictions were frozen and hashed before the counts were retrieved. A retrospective holdout chosen for convenience; it was not pre-registered as a forecast.",
+    "independence": "Seattle outcomes were unused in the earlier prototype's calibration, which set the geography, years, outcome, denominator and predictions before the counts were retrieved. A retrospective check chosen for convenience; it was not pre-registered as a forecast.",
     "supports": "An honest transfer miss for a strong local ADU program.",
     "does_not_support": "A causal law effect, a statewide increment over current law, or a single correction factor.",
     "next_check": "A frozen holdout in a place neither model has used (below).",
-    "credit": "Designed, frozen and run in the team's earlier prototype (October 2026). That archive is not in this repository, so the hash is recorded as reported there."
+    "credit": "Designed and run in the team's earlier prototype (October 2026)."
    },
    {
     "id": "austin_adu_2023_2025",
