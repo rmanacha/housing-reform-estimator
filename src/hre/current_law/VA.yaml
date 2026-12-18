@@ -269,7 +269,7 @@ scenarios:
     strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
       and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
       Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/VA.json, components.by_county):
-      Richmond city 319.5, Fairfax County 208.6, Henrico County 194.9, Chesterfield County 125.6, of 1,720.3 in 133
+      Richmond city 218.6, Fairfax County 142.7, Henrico County 133.3, Chesterfield County 86.0, of 1,177.1 in 133
       counties. Share each county''s benchmark the law removes: a cap of 0.5 spaces per home for those homes within
       0.5 mile of a stop, removing 1 - cap / required spaces, in force for 0.9009 of 2026-2030. Sum of weight x share
       / total weight = 0.0515, stored 0.05.'

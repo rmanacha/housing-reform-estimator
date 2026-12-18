@@ -312,7 +312,7 @@ scenarios:
     strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
       and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
       Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/NC.json, components.by_county):
-      Wake County 819.1, Mecklenburg County 787.8, Guilford County 459.3, Buncombe County 370.0, of 4,281.2 in 100
+      Wake County 560.4, Mecklenburg County 539.0, Guilford County 314.3, Buncombe County 253.1, of 2,929.2 in 100
       counties. Share each county''s benchmark the law removes: within the places of coverage.rule (each county''s
       share of its detached homes in them); no minimums, in force for 0.8001 of 2026-2030. Sum of weight x share /
       total weight = 0.7303, stored 0.73.'

@@ -244,7 +244,7 @@ scenarios:
     strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
       and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
       Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/TX.json, components.by_county):
-      Harris County 3,741.4, Dallas County 1,459.8, Travis County 1,339.2, Tarrant County 1,041.6, of 12,277.1 in
+      Harris County 2,559.9, Dallas County 998.8, Travis County 916.3, Tarrant County 712.7, of 8,400.2 in
       254 counties. Share each county''s benchmark the law removes: within the places of coverage.rule (each county''s
       share of its detached homes in them); a cap of 1 spaces per home on the rest, removing 1 - cap / the engine''s
       required spaces (results factors.required_spaces). Sum of weight x share / total weight = 0.2236, stored 0.22.'

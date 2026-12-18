@@ -433,8 +433,8 @@ scenarios:
     strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
       and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
       Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/CT.json, components.by_county):
-      Capitol Planning Region 192.0, South Central Connecticut Planning Region 143.7, Western Connecticut Planning
-      Region 99.4, Greater Bridgeport Planning Region 52.9, of 569.2 in 9 counties. Share each county''s benchmark
+      Capitol Planning Region 131.4, South Central Connecticut Planning Region 98.3, Western Connecticut Planning
+      Region 68.0, Greater Bridgeport Planning Region 36.2, of 389.4 in 9 counties. Share each county''s benchmark
       the law removes: no minimums for the county''s homes in buildings of 5 to 19 units (ACS B25024), the stand-in
       for developments of 16 or fewer, in force for 0.9009 of 2026-2030; then a cap of 1.5 spaces per home on the
       rest, removing 1 - cap / the engine''s required spaces (results factors.required_spaces), in force for 0.9009

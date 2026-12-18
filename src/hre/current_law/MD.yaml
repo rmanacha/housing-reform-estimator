@@ -276,7 +276,7 @@ scenarios:
     strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
       and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
       Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/MD.json, components.by_county):
-      Baltimore city 322.6, Montgomery County 181.2, Baltimore County 106.4, Prince George''s County 94.9, of 947.3
+      Baltimore city 220.7, Montgomery County 124.0, Baltimore County 72.8, Prince George''s County 64.9, of 648.1
       in 24 counties. Share each county''s benchmark the law removes: no minimums for the county''s homes in buildings
       of 5 or more units in block groups within 0.25 mile of a rail, streetcar or ferry stop, in force for 0.8505
       of 2026-2030. Sum of weight x share / total weight = 0.1000, stored 0.10.'

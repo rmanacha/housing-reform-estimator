@@ -256,8 +256,8 @@ scenarios:
     strength_arithmetic: 'Quantified because the middle-housing estimate counts detached homes in central metropolitan
       counties, and measured there the law''s reach changes the rounded strength (current_law.md, coverage, the exposed-stock
       clause). Weights: each county''s missing middle benchmark before current law (middle, net permits; web/public/results/OR.json,
-      components.by_county): Multnomah County 1,207.5, Washington County 855.1, Clackamas County 722.2, Lane County
-      637.6, of 5,453.3 in 36 counties. Feature share 0.7500. Share each county''s benchmark the law reaches: its
+      components.by_county): Multnomah County 1,341.7, Washington County 950.2, Clackamas County 802.4, Lane County
+      708.5, of 6,059.3 in 36 counties. Feature share 0.7500. Share each county''s benchmark the law reaches: its
       detached homes in the places of coverage.rule (with any county''s later date). Sum of weight x share / total
       weight = 0.6059, stored 0.61.'
     strength_rationale: Oregon requires cities of 25,000 or more, Portland-area cities of 1,000 or more and urban
@@ -577,7 +577,7 @@ scenarios:
     strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
       and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
       Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/OR.json, components.by_county):
-      Multnomah County 119.7, Marion County 116.0, Lane County 110.9, Deschutes County 90.3, of 614.5 in 36 counties.
+      Multnomah County 81.9, Marion County 79.4, Lane County 75.9, Deschutes County 61.8, of 420.4 in 36 counties.
       Share each county''s benchmark the law removes: within the places of coverage.rule (each county''s share of
       its detached homes in them); no minimums for the county''s homes in buildings of 5 or more units in block groups
       within 0.5 mile of a rail, streetcar or ferry stop; then a cap of 1 spaces per home on the rest, removing 1

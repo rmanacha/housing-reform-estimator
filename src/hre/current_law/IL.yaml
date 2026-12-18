@@ -202,7 +202,7 @@ scenarios:
     strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
       and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
       Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/IL.json, components.by_county):
-      Cook County 703.9, Champaign County 165.0, Lake County 93.0, McHenry County 84.5, of 1,410.2 in 102 counties.
+      Cook County 481.6, Champaign County 112.9, Lake County 63.6, McHenry County 57.8, of 964.9 in 102 counties.
       Share each county''s benchmark the law removes: no minimums for the county''s homes in buildings of 5 or more
       units in block groups within 0.5 mile of a rail, streetcar or ferry stop, in force for 0.9173 of 2026-2030.
       Sum of weight x share / total weight = 0.2987, stored 0.30.'

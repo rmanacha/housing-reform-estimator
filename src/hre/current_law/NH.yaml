@@ -184,8 +184,8 @@ scenarios:
       (Manchester-Nashua metro), 1.9139 in Rockingham and Strafford (Boston metro), and the register's
       1 elsewhere. The cap already removes the spaces above one, a share 1 - 1/spaces of each
       county's benchmark: 0.4431 and 0.4775, and 0 where one space is required. Weighted by the mid
-      increment before the cap (Hillsborough 61.37, Rockingham 58.26, Strafford 25.00 of 157.29
-      permits): (61.37 x 0.4431 + 58.26 x 0.4775 + 25.00 x 0.4775) / 157.29 = 0.426.
+      increment before the cap (Hillsborough 41.99, Rockingham 39.87, Strafford 17.10 of 107.62
+      permits): (41.99 x 0.4431 + 39.87 x 0.4775 + 17.10 x 0.4775) / 107.62 = 0.426.
     strength_rationale: >-
       Since September 2025 New Hampshire towns may require at most one parking space per home. The
       parking estimate removes the spaces local codes require, about 1.8 to 1.9 per home in the

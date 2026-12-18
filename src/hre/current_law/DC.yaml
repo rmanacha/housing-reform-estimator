@@ -290,7 +290,7 @@ scenarios:
     strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
       and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
       Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/DC.json, components.by_county):
-      District of Columbia 195.8, of 195.8 in 1 counties. Share each county''s benchmark the law removes: a cap of
+      District of Columbia 134.0, of 134.0 in 1 counties. Share each county''s benchmark the law removes: a cap of
       0.3333 spaces per home on the rest, removing 1 - cap / the engine''s required spaces (results factors.required_spaces).
       Sum of weight x share / total weight = 0.8578, stored 0.86.'
     strength_rationale: District zoning requires about one parking space for every three homes in apartment buildings,

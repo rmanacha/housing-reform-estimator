@@ -267,7 +267,7 @@ scenarios:
     strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
       and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
       Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/ME.json, components.by_county):
-      Cumberland County 72.0, York County 55.3, Androscoggin County 23.8, Penobscot County 14.8, of 184.3 in 16 counties.
+      Cumberland County 49.3, York County 37.8, Androscoggin County 16.3, Penobscot County 10.1, of 126.1 in 16 counties.
       Share each county''s benchmark the law removes: within the places of coverage.rule (each county''s share of
       its detached homes in them); a cap of 1 spaces per home on the rest, removing 1 - cap / the engine''s required
       spaces (results factors.required_spaces), in force for 0.7010 of 2026-2030. Sum of weight x share / total weight

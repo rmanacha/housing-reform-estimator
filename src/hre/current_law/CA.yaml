@@ -277,8 +277,8 @@ scenarios:
     strength_arithmetic: 'Quantified because the middle-housing estimate counts detached homes in central metropolitan
       counties, and measured there the law''s reach changes the rounded strength (current_law.md, coverage, the exposed-stock
       clause). Weights: each county''s missing middle benchmark before current law (middle, net permits; web/public/results/CA.json,
-      components.by_county): Los Angeles County 10,598.5, San Diego County 3,841.4, Riverside County 3,658.0, Orange
-      County 3,472.8, of 46,895.7 in 58 counties. Feature share 0.7500. Share each county''s benchmark the law reaches:
+      components.by_county): Los Angeles County 11,776.1, San Diego County 4,268.2, Riverside County 4,064.4, Orange
+      County 3,858.7, of 52,106.4 in 58 counties. Feature share 0.7500. Share each county''s benchmark the law reaches:
       its detached homes in the places of coverage.rule (with any county''s later date). Sum of weight x share / total
       weight = 0.6955, stored 0.70.'
     strength_rationale: California requires every city and county to approve two homes on each single-family lot,
@@ -523,7 +523,7 @@ scenarios:
     strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
       and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
       Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/CA.json, components.by_county):
-      Los Angeles County 715.2, San Diego County 455.9, San Bernardino County 303.6, Riverside County 289.6, of 2,855.3
+      Los Angeles County 489.4, San Diego County 311.9, San Bernardino County 207.7, Riverside County 198.2, of 1,953.7
       in 58 counties. Share each county''s benchmark the law removes: no minimums for the county''s homes in buildings
       of 5 or more units in block groups within 0.5 mile of a rail, streetcar or ferry stop. Sum of weight x share
       / total weight = 0.1461, stored 0.15.'

@@ -351,8 +351,8 @@ scenarios:
     strength_arithmetic: 'Quantified because the middle-housing estimate counts detached homes in central metropolitan
       counties, and measured there the law''s reach changes the rounded strength (current_law.md, coverage, the exposed-stock
       clause). Weights: each county''s missing middle benchmark before current law (middle, net permits; web/public/results/WA.json,
-      components.by_county): King County 3,080.5, Pierce County 1,479.9, Snohomish County 1,300.2, Spokane County
-      926.0, of 10,726.2 in 39 counties. Feature share 0.7500. Share each county''s benchmark the law reaches: its
+      components.by_county): King County 3,422.8, Pierce County 1,644.4, Snohomish County 1,444.6, Spokane County
+      1,028.9, of 11,918.0 in 39 counties. Feature share 0.7500. Share each county''s benchmark the law reaches: its
       detached homes in the places of coverage.rule (with any county''s later date). Sum of weight x share / total
       weight = 0.3516, stored 0.35.'
     strength_rationale: Washington requires cities of 25,000 or more in counties that plan under the Growth Management
@@ -602,7 +602,7 @@ scenarios:
     strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
       and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
       Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/WA.json, components.by_county):
-      King County 360.4, Spokane County 237.7, Pierce County 129.2, Clark County 125.6, of 1,323.2 in 39 counties.
+      King County 246.6, Spokane County 162.7, Pierce County 88.4, Clark County 85.9, of 905.4 in 39 counties.
       Share each county''s benchmark the law removes: within the places of coverage.rule (each county''s share of
       its detached homes in them); no minimums for the county''s homes in buildings of 5 or more units in block groups
       within 0.5 mile of a rail, streetcar or ferry stop; then a cap of 0.5 spaces per home on the rest, removing

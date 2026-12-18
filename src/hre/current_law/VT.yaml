@@ -282,7 +282,7 @@ scenarios:
     strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
       and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
       Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/VT.json, components.by_county):
-      Chittenden County 75.8, Orleans County 4.9, Windsor County 4.6, Franklin County 4.2, of 98.6 in 14 counties.
+      Chittenden County 51.8, Orleans County 3.3, Windsor County 3.2, Franklin County 2.9, of 67.5 in 14 counties.
       Share each county''s benchmark the law removes: within the places of coverage.rule (each county''s share of
       its detached homes in them); a cap of 1 spaces per home on the rest, removing 1 - cap / the engine''s required
       spaces (results factors.required_spaces). Sum of weight x share / total weight = 0.1431, stored 0.14.'

@@ -230,8 +230,8 @@ scenarios:
     strength_arithmetic: 'Quantified because the middle-housing estimate counts detached homes in central metropolitan
       counties, and measured there the law''s reach changes the rounded strength (current_law.md, coverage, the exposed-stock
       clause). Weights: each county''s missing middle benchmark before current law (middle, net permits; web/public/results/MT.json,
-      components.by_county): Yellowstone County 297.8, Gallatin County 204.4, Missoula County 201.7, Cascade County
-      162.5, of 1,004.5 in 56 counties. Feature share 0.7500. Share each county''s benchmark the law reaches: its
+      components.by_county): Yellowstone County 330.9, Gallatin County 227.1, Missoula County 224.1, Cascade County
+      180.6, of 1,116.1 in 56 counties. Feature share 0.7500. Share each county''s benchmark the law reaches: its
       detached homes in the places of coverage.rule (with any county''s later date). Sum of weight x share / total
       weight = 0.4340, stored 0.43.'
     strength_rationale: Montana requires cities of 5,000 or more to allow a duplex wherever a single-family home is
@@ -376,7 +376,7 @@ scenarios:
     strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
       and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
       Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/MT.json, components.by_county):
-      Gallatin County 30.1, Missoula County 24.5, Yellowstone County 14.6, Flathead County 11.8, of 103.3 in 56 counties.
+      Gallatin County 20.6, Missoula County 16.8, Yellowstone County 10.0, Flathead County 8.1, of 70.7 in 56 counties.
       Share each county''s benchmark the law removes: within the places of coverage.rule (each county''s share of
       its detached homes in them); a cap of 1 spaces per home on the rest, removing 1 - cap / the engine''s required
       spaces (results factors.required_spaces), in force for 0.8505 of 2026-2030. Sum of weight x share / total weight

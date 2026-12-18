@@ -272,7 +272,7 @@ scenarios:
     strength_arithmetic: 'Quantified because the parking estimate removes a quantity, the spaces local codes require,
       and parking provision is a modeling assumption, not law, so the feature rule would halve every parking law.
       Weights: each county''s parking benchmark before current law (middle, permits; web/public/results/RI.json, components.by_county):
-      Providence County 55.7, Kent County 18.5, Newport County 6.4, Washington County 4.5, of 85.1 in 5 counties.
+      Providence County 38.1, Kent County 12.7, Newport County 4.4, Washington County 3.1, of 58.2 in 5 counties.
       Share each county''s benchmark the law removes: a cap of 1 spaces per home for those homes within 0.25 mile
       of a stop, removing 1 - cap / required spaces, in force for 0.9053 of 2026-2030. Sum of weight x share / total
       weight = 0.0105, stored 0.01.'
