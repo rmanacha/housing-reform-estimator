@@ -76,8 +76,10 @@ SPEC = Spec(
     conversion_text=("Completed ADUs x California HCD permits per completed ADU (two-year lag, 1.18 at "
                      "mid): some permits are never built, so a completed ADU stands for more than one permit."),
     limits=(
-        ("The Census Building Permits Survey undercounts ADUs (conversions and many attached units are "
-        "not new-building permits), so the baseline and this increment are not measured the same way."),
+        ("California's ADU counts, which set these rates, include garage and basement conversions that the "
+        "Census permit count behind the baseline leaves out, so this estimate counts some homes the baseline "
+        "doesn't. In a 2021 survey of California ADU owners, 53% of ADUs were new detached buildings; one "
+        "state's survey can't set that share everywhere."),
         "Rates come from California cities, and the fastest phase-in from Seattle; uptake elsewhere may be slower.",
         "Results are statewide; the model does not say which places will build.",
         ("Where a county builds slower than the nation, the middle estimate keeps between half and all of its "

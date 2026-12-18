@@ -21,6 +21,14 @@ report, 0.0046 completions after ÷ 1.18) is below the curve's high at Seattle's
 a high case that took Seattle's rate would change nothing. Seattle's first three years still set the ramp's
 high.
 
+**Conversions.** The rates count every ADU California's cities reported, garage and basement conversions
+included, while the Census permit count behind the baseline counts new buildings. In the Center for
+Community Innovation's 2021 survey of California ADU owners (*Implementing the Backyard Revolution*, p. 8,
+Figure 4, 724 owners), 53% of ADUs were new detached buildings, 23% garage or other building conversions,
+13% attached additions and 9% basement or attic conversions. If only new detached buildings counted, the
+national ADU middle would be about 73,600 permits instead of 138,914; one state's survey can't set the
+national share, so the estimate isn't cut.
+
 **Ramp.** Both ends of the ramp are permit counts: California's statewide ADU building permits by report
 year as a share of 2025's, and Seattle's permits after its 2019 reform. So the ramp follows permit timing,
 and the time from permit to completion isn't counted twice when the completion rate is turned into permits.
@@ -52,8 +60,10 @@ every lot.
 
 ## Limits shown with the result
 
-- The Census Building Permits Survey undercounts ADUs (conversions and many attached units are not
-  new-building permits), so the baseline and this increment are not measured the same way.
+- California's ADU counts, which set these rates, include garage and basement conversions that the
+  Census permit count behind the baseline leaves out, so this estimate counts some homes the baseline
+  doesn't. In a 2021 survey of California ADU owners, 53% of ADUs were new detached buildings; one
+  state's survey can't set that share everywhere.
 - Rates come from California cities, and the fastest phase-in from Seattle; uptake elsewhere may be slower.
 - Results are statewide; the model does not say which places will build.
 - Where a county builds slower than the nation, the middle estimate keeps between half and all of its increment by its permit rate; the high end assumes no homes are crowded out.

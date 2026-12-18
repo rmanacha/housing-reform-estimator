@@ -43,6 +43,8 @@ export function PlainTop({ r, v, stateLabel }: { r: Results; v: ScenarioView; st
           {plainSummary(stateLabel, RULES[v.name], v.years, published, (law?.current_strength ?? 0) > 0, yours)}
           {yours && ` ${yoursText(published, mid, caseOn ? v.caseLabel : null)}`} Each home counted is one a town approved with a building
           permit.
+          {v.name === 'adu' &&
+            ' For ADUs that includes some garage and basement conversions, which the Census permit count leaves out. If only new buildings count, this estimate would be about half as large.'}
         </p>
       </div>
       <div className="plain-top">
