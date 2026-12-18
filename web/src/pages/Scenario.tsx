@@ -21,7 +21,7 @@ import { TornadoChart, YearChart } from '../components/charts.tsx';
 import { GradeLine, SourceList } from '../components/Sources.tsx';
 import { acceptsValue, isMultiplicative, relevantIds } from '../engine/rescale.ts';
 import { fmtCount, fmtNumber, fmtShare, horizonText, outcomeLabel } from '../lib/format.ts';
-import { SCENARIO_TERM, SHORT, stateName } from '../lib/names.ts';
+import { ESTIMATE, SCENARIO_TERM, SHORT, stateName } from '../lib/names.ts';
 import { DELAYS, SHARES, caseKey, type CaseSel } from '../lib/route.ts';
 import { cardLimitations, equalWeightsText, humanReviewText, lawCheckLead, lawHeadline, registerLookup, scenarioView, yearsNote, type ScenarioView } from '../lib/viewmodel.ts';
 import { SCENARIOS, type Results, type Scenario, type ScenarioName } from '../types/results.ts';
@@ -628,8 +628,11 @@ function ScenarioBody({ r, name }: { r: Results; name: ScenarioName }) {
       <div className="sections">
       <Years r={r} s={s} v={v} />
       <section id="words" aria-labelledby="words-h" className="sec">
-        <p className="ds-eyebrow">The engine's sentences</p>
-        <h2 id="words-h">The result, in words</h2>
+        <p className="ds-eyebrow">In words</p>
+        <h2 id="words-h">Why the {ESTIMATE[name]} estimate changes</h2>
+        {(v.adjusted.exactness !== 'unchanged' || v.caseKey !== 'register_default') && (
+          <p className="small muted">These sentences describe the published estimate, before your changes.</p>
+        )}
         <ul className="narrative">
           {s.narrative.map((t) => (
             <li key={t}>{t}</li>
