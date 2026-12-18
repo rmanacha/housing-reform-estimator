@@ -95,6 +95,13 @@ def build_state(code: str, data_dir: Path | None = None, *, lenient: bool = Fals
     cbsa = fetch_cbsa.load_cbsa(data_dir) if fetch_cbsa.cbsa_path(data_dir).exists() else {}
     permits, bps_notes = fetch_bps.load_county_permits(state.fips, data_dir)
     history = {y: sum(v.values()) for y, v in sorted(fetch_bps.load_state_permits(state.fips, data_dir).items())}
+    # permits Census places in no county (county code 000): kept apart, added to the state baseline only
+    unassigned = permits.get(state.fips + "000", {})
+    in_window = {y: sum(unassigned[y].values()) for y in sorted(unassigned)[-3:]}
+    if any(in_window.values()):
+        notes.append("permits: Census reports " + ", ".join(f"{n:,} in {y}" for y, n in in_window.items())
+                     + f" for {state.name} with no county (county code 000); kept as the state baseline's "
+                       "unassigned part, which no reform applies to.")
     pep = fetch_pep.load_pep(state.name, gaz, data_dir) if fetch_pep.pep_path(data_dir).exists() else {}
     acs_county = fetch_acs.load_county_acs(state.fips, data_dir)
     aclf_series, ratio_rows, aclf_note = _aclf_block(state, data_dir, pep)
@@ -186,7 +193,7 @@ def build_state(code: str, data_dir: Path | None = None, *, lenient: bool = Fals
             "transit": "National Transit Map stops as cached (see data/manifests/transit.json)",
         },
         counties=counties, block_groups=bgs, zoning_by_cbsa=zoning, state_permits_history=history,
-        notes=notes,
+        unassigned_permits=unassigned, notes=notes,
     )
     problems = validate(si.to_dict())
     if problems:

@@ -86,3 +86,36 @@ def test_alternative_band_is_separate_and_explained(zz_state, params):
     short = copy.deepcopy(zz_state)
     short.state_permits_history = {}
     assert baseline(short, params)["alternative_band"]["available"] is False
+
+
+def test_permits_census_reports_with_no_county_count_in_the_state_baseline(sample_dir, tmp_path, params):
+    """A county code 000 row (permits Census places in no county) joins the state baseline as its own unassigned
+    part: state = county sum + unassigned, by structure type and year; the counties and the band ratios stay."""
+    import shutil
+
+    from hre.build.build_state_inputs import build_state
+    from hre.schema import PERMIT_KEYS
+
+    raw = tmp_path / "raw"
+    shutil.copytree(sample_dir, raw)
+    for y, n in (("2023", 30), ("2024", 33), ("2025", 36)):    # 1-unit only, as in the four real states
+        f = raw / "bps" / f"co{y}a.txt"
+        f.write_text(f.read_text() + f"{y},99,000,4,8,Statewide                     ,{n},{n},0,0,0,0,0,0,0,0,0,0,"
+                     f"{n},{n},0,0,0,0,0,0,0,0,0,0\n")
+    s, _ = build_state("ZZ", raw)
+    assert s.unassigned_permits["2025"] == {"u1": 36, "u2": 0, "u34": 0, "u5": 0}
+    assert any("no county" in n for n in s.notes)
+    b = baseline(s, params)
+    u = b["unassigned"]
+    assert u["mid"] == pytest.approx(33 * 5) and u["by_type"]["u1"] == pytest.approx(165)
+    assert u["recent_annual"] == {"2023": 30.0, "2024": 33.0, "2025": 36.0}
+    for k in PERMIT_KEYS:
+        assert b["state"]["by_type"][k] == pytest.approx(sum(c["by_type"][k] for c in b["county"]) + u["by_type"][k])
+    assert b["state"]["mid"] == pytest.approx(1670 + 165)
+    assert [y["mid"] for y in b["state"]["by_year"]] == pytest.approx([334 + 33] * 5)
+    lo = params.level_value("baseline_band_ratio", "low")
+    assert b["state"]["low"] == pytest.approx((1670 + 165) * lo) and u["low"] == pytest.approx(165 * lo)
+    assert [c["mid"] for c in b["county"]] == [1380.0, 290.0]
+    assert "no county" in b["method"]
+    plain = baseline(build_state("ZZ", sample_dir)[0], params)
+    assert plain["unassigned"]["mid"] == 0 and "no county" not in plain["method"]

@@ -133,6 +133,7 @@ def validate_results(r: Any) -> list[str]:
     if b.get("outcome") not in OUTCOMES:
         p.append(f"baseline.outcome {b.get('outcome')!r} not in {OUTCOMES}")
     _band("baseline.state", b.get("state"), p)
+    _band("baseline.unassigned", b.get("unassigned"), p)
     for i, c in enumerate(b.get("county", [])):
         _band(f"baseline.county[{i}]", c, p)
     if not b.get("county"):

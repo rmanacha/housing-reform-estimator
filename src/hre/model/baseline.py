@@ -2,7 +2,9 @@
 
 Point, per county and structure type (1, 2, 3-4, 5+ units):
     mean of the latest ``baseline_window_years`` annual BPS totals x ``horizon_years``.
-The state total is the sum of the counties. The per-year series is flat (the
+The state total is the sum of the counties plus the permits Census reports for the state with no
+county (BPS county code 000, ``unassigned``), averaged the same way; no reform applies to that
+part, so it moves the baseline and nothing else. The per-year series is flat (the
 point divided by the horizon in each year): this is a no-change continuation,
 not a business-cycle forecast.
 
@@ -101,6 +103,10 @@ def baseline(state: StateInputs, params: Params) -> dict[str, Any]:
     cube = permit_cube(state, years)
     point = baseline_point(cube, window, horizon)            # [counties, 4]
     county_mid = point.sum(axis=1)                           # [counties]
+    un_cube = np.array([[state.unassigned_permits.get(y, {}).get(k, 0) for k in PERMIT_KEYS] for y in years],
+                       dtype=float).reshape(len(years), len(PERMIT_KEYS))
+    un_point = un_cube[-window:].mean(axis=0) * horizon      # [4]
+    un_mid = float(un_point.sum())
     first = int(years[-1]) + 1
     forecast_years = [first + k for k in range(horizon)]
     annual = np.repeat((county_mid / horizon)[None, :], horizon, axis=0)  # [horizon, counties]
@@ -119,8 +125,8 @@ def baseline(state: StateInputs, params: Params) -> dict[str, Any]:
             "by_type": {k: float(point[j, t]) for t, k in enumerate(PERMIT_KEYS)},
             "recent_annual": {y: float(cube[years.index(y), j].sum()) for y in win_years},
         })
-    state_mid = float(county_mid.sum())
-    state_annual = annual.sum(axis=1)
+    state_mid = float(county_mid.sum()) + un_mid
+    state_annual = annual.sum(axis=1) + un_mid / horizon
     ours_cov = params.entry("baseline_band_ratio")["coverage"]
     by_period = [{"origins": list(c["origins"]), "runs": c["runs"], "inside": c["inside"], "above": c["above"],
                   "below": c["below"], "share_inside": c["share_inside"]}
@@ -167,9 +173,16 @@ def baseline(state: StateInputs, params: Params) -> dict[str, Any]:
             "low": state_mid * lo_ratio,
             "mid": state_mid,
             "high": state_mid * hi_ratio,
-            "by_type": {k: float(point[:, t].sum()) for t, k in enumerate(PERMIT_KEYS)},
+            "by_type": {k: float(point[:, t].sum() + un_point[t]) for t, k in enumerate(PERMIT_KEYS)},
             "by_year": [{"year": y, "low": float(v * lo_ratio), "mid": float(v),
                          "high": float(v * hi_ratio)} for y, v in zip(forecast_years, state_annual)],
+        },
+        "unassigned": {
+            "low": un_mid * lo_ratio,
+            "mid": un_mid,
+            "high": un_mid * hi_ratio,
+            "by_type": {k: float(un_point[t]) for t, k in enumerate(PERMIT_KEYS)},
+            "recent_annual": {y: float(un_cube[years.index(y)].sum()) for y in win_years},
         },
         "band_rule": {
             "name": "empirical_p10_p90",
@@ -189,6 +202,8 @@ def baseline(state: StateInputs, params: Params) -> dict[str, Any]:
         },
         "alternative_band": alternative,
         "method": (f"Mean of {win_years[0]}-{win_years[-1]} Census BPS units authorised "
-                   f"(estimates with imputation), by county and structure type, x {horizon}."),
+                   f"(estimates with imputation), by county and structure type, x {horizon}"
+                   + (f", plus {un_mid:,.0f} permits Census reports for the state with no county."
+                      if un_mid else ".")),
         "notes": missing,
     }

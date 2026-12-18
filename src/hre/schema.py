@@ -21,7 +21,7 @@ import json
 from dataclasses import asdict, dataclass, field, fields
 from typing import Any
 
-SCHEMA_VERSION = "3"  # 2: + state_permits_history; 3: housing_units_pep gains "2020-04"
+SCHEMA_VERSION = "4"  # 2: + state_permits_history; 3: housing_units_pep gains "2020-04"; 4: + unassigned_permits
 
 METRO_ROLES = ("central", "outlying", "none")
 CBSA_TYPES = ("metropolitan", "micropolitan")
@@ -92,6 +92,7 @@ class StateInputs:
     block_groups: list[BlockGroupInputs] = field(default_factory=list)
     zoning_by_cbsa: dict[str, dict[str, Any]] = field(default_factory=dict)
     state_permits_history: dict[str, int] = field(default_factory=dict)
+    unassigned_permits: dict[str, dict[str, int]] = field(default_factory=dict)  # BPS county code 000, by year
     notes: list[str] = field(default_factory=list)
     schema_version: str = SCHEMA_VERSION
     adapter: dict[str, Any] = field(default_factory=dict)   # parcel adapter provenance; {} if none
@@ -122,6 +123,7 @@ class StateInputs:
             block_groups=bgs,
             zoning_by_cbsa=dict(d.get("zoning_by_cbsa", {})),
             state_permits_history=dict(d.get("state_permits_history", {})),
+            unassigned_permits=dict(d.get("unassigned_permits", {})),
             notes=list(d.get("notes", [])),
             schema_version=str(d.get("schema_version", SCHEMA_VERSION)),
             adapter=dict(d.get("adapter", {})),
@@ -193,6 +195,16 @@ def validate(d: dict[str, Any]) -> list[str]:
                 p.append(f"state_permits_history key {year!r} is not 'YYYY'")
             if not (_is_int(units) and units >= 0):
                 p.append(f"state_permits_history[{year}] must be a non-negative int")
+    unassigned = d.get("unassigned_permits", {})
+    if not isinstance(unassigned, dict):
+        p.append("unassigned_permits must be an object")
+    else:
+        for year, cell in unassigned.items():
+            if not (isinstance(year, str) and len(year) == 4 and year.isdigit()):
+                p.append(f"unassigned_permits key {year!r} is not 'YYYY'")
+            if not (isinstance(cell, dict) and set(cell) == set(PERMIT_KEYS)
+                    and all(_is_int(v) and v >= 0 for v in cell.values())):
+                p.append(f"unassigned_permits[{year}] must have non-negative int keys {PERMIT_KEYS}")
     if not isinstance(d.get("adapter", {}), dict):
         p.append("adapter must be an object")
     if str(d.get("schema_version", SCHEMA_VERSION)) != SCHEMA_VERSION:

@@ -84,6 +84,8 @@ export interface Baseline {
   forecast_years: number[];
   county: BaselineCounty[];
   state: LMH & { by_type: Record<string, number>; by_year: Array<LMH & { year: number }> };
+  /** Permits Census reports for the state with no county (county code 000), in `state` too; 0 in most states. */
+  unassigned: LMH & { by_type: Record<string, number>; recent_annual: Record<string, number> };
   band_rule: BandRule;
   alternative_band: AlternativeBand;
   method: string;

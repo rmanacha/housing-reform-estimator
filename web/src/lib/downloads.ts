@@ -54,6 +54,11 @@ export function countyTable(r: Results) {
   for (const c of r.baseline.county) {
     rows.push([st, c.fips, c.name, 'baseline', c.low, c.mid, c.high, 'permits', r.baseline.band_rule.applied_to_counties]);
   }
+  const u = r.baseline.unassigned;
+  if (u.mid > 0) {
+    rows.push([st, `${r.meta.state_fips}000`, 'statewide, no county', 'baseline', u.low, u.mid, u.high, 'permits',
+      'Permits Census reports for the state with no county; counted in the state baseline, and no reform applies to them.']);
+  }
   for (const [name, s] of Object.entries(r.scenarios) as Array<[ScenarioName, Results['scenarios'][ScenarioName]]>) {
     for (const c of s.benchmark.by_county) {
       rows.push([st, c.fips, c.name, `${name} benchmark`, c.low, c.mid, c.high, s.benchmark.outcome, s.benchmark.interpretation]);

@@ -7,11 +7,11 @@ Code: `src/hre/model/baseline.py`. Evidence: `docs/evidence/baseline_backtest.md
 For each county *c* and structure type *t* (1 unit, 2 units, 3-4 units, 5+ units), with Census Building Permits Survey units authorised (estimates with imputation) *P*:
 
     point[c, t] = mean(P[c, t, 2023], P[c, t, 2024], P[c, t, 2025]) × 5
-    state point = sum over counties and types
+    state point = sum over counties and types, plus the permits with no county
     band        = point × 0.5357 (low)  to  point × 1.5924 (high)
     each year   = point ÷ 5 (flat)
 
-The three years are the latest three in the processed file (`baseline_window_years` = 3); 5 is the challenge horizon. A county with no BPS row in a year (no permit-issuing place reported) counts as zero for that year and is listed in the results file's `notes`.
+The three years are the latest three in the processed file (`baseline_window_years` = 3); 5 is the challenge horizon. A county with no BPS row in a year (no permit-issuing place reported) counts as zero for that year and is listed in the results file's `notes`. Census also reports some permits for a state with no county (county code 000: in Maine, Michigan, New Mexico and Oregon, all single-family); they're averaged the same way and counted in the state baseline, and no reform applies to them.
 
 ## The band, in plain language
 

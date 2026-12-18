@@ -24,12 +24,13 @@ Conventions:
 |---|---|---|
 | `state` | USPS code, e.g. `"NH"` | fixed table in `src/hre/data/states.py` |
 | `state_fips` | 2-digit FIPS, e.g. `"33"` | same |
-| `schema_version` | `"3"` | bumped when a field is added or changes meaning. Version 2 (2026-11-03) added `state_permits_history` (for the 20-year swing band); version 3 (2026-11-03) adds the April 1 2020 estimates base (for the housing-unit cross-check) to `housing_units_pep` under the key `"2020-04"`; files written as an older version fail validation and must be rebuilt with `hre build` |
+| `schema_version` | `"4"` | bumped when a field is added or changes meaning. Version 2 (2026-11-03) added `state_permits_history` (for the 20-year swing band); version 3 (2026-11-03) adds the April 1 2020 estimates base (for the housing-unit cross-check) to `housing_units_pep` under the key `"2020-04"`; version 4 (2026-12-18) adds `unassigned_permits`; files written as an older version fail validation and must be rebuilt with `hre build` |
 | `vintages` | which release of each source went in, e.g. `{"bps": "2025", "acs": "2020-2024 (2024 release)"}` | each fetcher |
 | `counties` | list of `CountyInputs` (below), one per county equivalent | |
 | `block_groups` | list of `BlockGroupInputs` (below) | |
 | `zoning_by_cbsa` | metro-level zoning survey values keyed by CBSA code (NZLUD) | `fetch_nzlud.py` |
 | `state_permits_history` | total units authorised in the state each year, 1980-2025 (NH: `{"1990": 4126, ...}`; 1 + 2 + 3-4 + 5+ units, estimates with imputation). Feeds the 20-year swing band shown beside the baseline | BPS state annual files, `fetch_bps.load_state_permits` |
+| `unassigned_permits` | units authorised that Census reports for the state with no county (county code 000), by year and structure type, like a county's `permits`; nonzero in Maine, Michigan, New Mexico and Oregon. Added to the state baseline only | BPS county annual files, `fetch_bps.load_county_permits` |
 | `notes` | state-level caveats in plain English (Connecticut's county break, excluded series) | `build_state_inputs.py` |
 
 ## County (`CountyInputs`)

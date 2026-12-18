@@ -25,3 +25,13 @@ test('every downloaded row carries an outcome label', () => {
   const counties = countyTable(UT);
   assert.ok(counties.rows.every((r) => typeof r[counties.header.indexOf('caveats')] === 'string'));
 });
+
+test("the county download ends the baseline rows with the permits Census reports for the state with no county", () => {
+  const NM = JSON.parse(readFileSync(`${DIR}NM.json`, 'utf8')) as Results;
+  const base = (r: Results) => countyTable(r).rows.filter((row) => row[3] === 'baseline');
+  const nm = base(NM);
+  assert.deepEqual(nm.at(-1)!.slice(1, 4), ['35000', 'statewide, no county', 'baseline']);
+  const sum = nm.reduce((t, row) => t + (row[5] as number), 0);
+  assert.ok(Math.abs(sum - NM.baseline.state.mid) < 1e-6 * NM.baseline.state.mid);
+  assert.equal(base(UT).length, UT.baseline.county.length);   // no row where Census reports none
+});
