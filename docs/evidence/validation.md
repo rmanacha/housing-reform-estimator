@@ -181,13 +181,15 @@ year in the frozen permit class against a middle of 394 (below the low; the firs
 inside at 0.63 times the middle). A California-rate benchmark sits between a city with a strong
 ADU program and one where local rules still bind. That is what the benchmark is meant to be (what
 the source policy produced, moved to another place), and it is why the increment over current law,
-not the benchmark, is the policy number. What the misses say about the range: the high case now
-takes Seattle's plateau in central metropolitan counties (so Seattle is calibration from then on),
+not the benchmark, is the policy number. What the misses say about the range: the high case took
+Seattle's plateau in central metropolitan counties (so Seattle is calibration from then on; the step
+was removed in December 2026 because the plateau never topped the high it was compared with, and
+Seattle's first years still set the ADU ramp's high),
 and the low case does not reach Austin's later years. Austin's 2024 and 2025 counts may also
 reflect a change in how Austin classifies these permits after its 2024 code changes; that was not
 checked, and the frozen score stands.
 
-**No tier rate was changed after these checks.** The one change is the high case's Seattle overlay above. The team's rule is to change a
+**No tier rate was changed after these checks.** The one change was the high case's Seattle overlay above, since removed. The team's rule is to change a
 register value only when a check shows it clearly off, then relabel that check as calibration and
 reserve another test, and never to tune to one city. Two ADU checks that disagree in
 direction, one with an outcome definition in doubt, are not grounds to move the tier rates.
