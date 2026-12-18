@@ -153,3 +153,20 @@ test('the landing takes its three limits from the constant the state page uses a
     if (!f.endsWith('site.ts')) assert.ok(!text.includes('Which towns will build'), `${f.slice(SRC.length + 1)} retypes the three limits`);
   }
 });
+
+test('every reform whose tornado has a top bar, in every state file, has a phrase in movers.md', () => {
+  const { movers } = JSON.parse(readFileSync(join(SRC, 'content', 'movers.json'), 'utf8'));
+  const ids = new Set(movers.map((m) => m.id));
+  const dir = join(REPO, 'web', 'public', 'results');
+  const missing = new Set();
+  const files = readdirSync(dir).filter((f) => /^[A-Z]{2}\.json$/.test(f));
+  assert.equal(files.length, 51);
+  for (const f of files) {
+    const r = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+    for (const n of SCENARIOS) {
+      const top = r.scenarios[n].tornado[0];
+      if (top && !ids.has(top.id)) missing.add(top.id);
+    }
+  }
+  assert.deepEqual([...missing].sort(), [], 'assumption ids with no phrase in web/src/content/movers.md');
+});

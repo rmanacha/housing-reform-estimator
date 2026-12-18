@@ -35,6 +35,21 @@
    "id": "tod_rate_per_home",
    "label": "Housing response near transit",
    "text": "how much new housing follows a zoning change near a stop"
+  },
+  {
+   "id": "ramp_adu",
+   "label": "ADU ramp",
+   "text": "how quickly homeowners start adding ADUs after the law changes"
+  },
+  {
+   "id": "crowd_out_floor",
+   "label": "Crowd-out floor",
+   "text": "how much construction in slow-growing counties would have happened even without the reform"
+  },
+  {
+   "id": "parking_built_share",
+   "label": "Parking builders still provide",
+   "text": "how much parking builders would still provide if the minimum went away"
   }
  ]
 }

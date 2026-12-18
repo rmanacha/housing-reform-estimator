@@ -280,7 +280,8 @@ function Columns({ r, order }: { r: Results; order: ScenarioView['name'][] }) {
         <h2 id="movers-h">What moves these numbers most</h2>
         {order.map((n) => {
           const top = r.scenarios[n].tornado[0];
-          const phrase = top ? moverPhrase(top.id) : null;
+          // a phrase from movers.md, else the assumption's own label; "no assumption" only where the tornado is empty
+          const phrase = top ? (moverPhrase(top.id) ?? top.label) : null;
           return (
             <p key={n}>
               <strong>{SHORT[n]}:</strong> {phrase ?? 'no assumption moves it here.'}

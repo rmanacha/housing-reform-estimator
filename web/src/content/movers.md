@@ -14,3 +14,6 @@ reform in any state file has no phrase here, or when a phrase uses internal word
 - **Missing-middle units per lot** (`mm_rate_per_lot`): how many eligible lots get redeveloped each year
 - **Builder response to lower costs** (`builder_response_override`): how strongly builders respond when building gets cheaper
 - **Housing response near transit** (`tod_rate_per_home`): how much new housing follows a zoning change near a stop
+- **ADU ramp** (`ramp_adu`): how quickly homeowners start adding ADUs after the law changes
+- **Crowd-out floor** (`crowd_out_floor`): how much construction in slow-growing counties would have happened even without the reform
+- **Parking builders still provide** (`parking_built_share`): how much parking builders would still provide if the minimum went away
