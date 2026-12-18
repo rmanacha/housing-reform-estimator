@@ -19,7 +19,7 @@ function levelsText(e: RegisterEntry): string {
 }
 
 function Register({ r }: { r: Results }) {
-  const { registers } = useShared();
+  const { registers, index } = useShared();
   const { view, update } = useView();
   const [filter, setFilter] = useState<'all' | ScenarioName | 'baseline'>('all');
   const accepts = useMemo(() => {
@@ -53,12 +53,12 @@ function Register({ r }: { r: Results }) {
       </p>
       <h2 id="reg-h">Every assumption and its source</h2>
       <p className="small muted">
-        Every assumption the model uses: {registers.assumptions.length} entries, each with its low, middle and high values, source,{' '}
-        <Term term="locator">locator</Term>, arithmetic and <Term term="grade">grade</Term>. For the {accepts.size} that move a
-        result in {r.meta.state}, choose a level; the choice applies on every page.{' '}
+        Change an assumption to see how it affects the estimates. Your choices carry across pages and are saved in the link. Each
+        entry has its low, middle and high values, source, <Term term="locator">locator</Term>, arithmetic and{' '}
+        <Term term="grade">grade</Term>.{' '}
         {changed > 0 && (
           <Button variant="ghost" size="sm" onClick={() => update({ settings: {} })}>
-            Reset all {changed} to the register
+            Reset to defaults
           </Button>
         )}
       </p>
@@ -69,6 +69,9 @@ function Register({ r }: { r: Results }) {
           </button>
         ))}
       </div>
+      <p className="small muted">
+        {accepts.size} of the {registers.assumptions.length} assumptions can be changed for {stateName(index, r.meta.state)}.
+      </p>
       <div className="table-wrap">
         <table className="data-table register-table">
           <thead>
