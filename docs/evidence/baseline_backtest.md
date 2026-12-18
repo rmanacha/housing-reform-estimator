@@ -16,7 +16,7 @@ Origins 1999-2020, ten years of history required, error of the five-year total.
 | 10-yr mean x 5 | 1,122 | 30.2% | 40% | 73% | -6.4% |
 | 10-yr linear trend | 1,122 | 36.3% | 39% | 57% | +0.7% |
 
-Post-2010 origins, 3-year mean: 561 runs, median absolute error 20.7%, 64% within ±25%, median bias -20.0% (under-forecast in the recovery). The research script counted 1,123 runs because it kept one Virgin Islands series (BPS code 52); excluding territories gives the counts above, and every rate matches the research table to the rounding shown there.
+Post-2010 origins, 3-year mean: 561 runs, median absolute error 20.7%, 64% within ±25%, median bias -20.0% (under-forecast in the recovery). The team's earlier prototype counted 1,123 runs because it kept one Virgin Islands series (BPS code 52); excluding territories gives the counts above, and every rate matches the prototype's table to the rounding shown there.
 
 The tool uses the 3-year mean (`baseline_window_years` = 3): within 3 points of the best method, and one unusual year moves it a third as much as the last-year rule.
 
@@ -120,7 +120,7 @@ Drawn with hindsight, the range held 56% of the time for forecasts made in 2005-
 
 Point = the last five years' total. Band = point × (slowest ÷ average) to point × (fastest ÷ average), over the rolling five-year totals of the 20 years up to the origin. Origins 2000, 2005, 2010, 2015, 2020, as in the earlier prototype's run.
 
-Reproduction: **181 of 255 inside (71%), 37 above, 37 below**; worst origin 2005 with 20 of 51 inside and a median miss of 39.2% (|forecast − actual| ÷ forecast, his measure; 64.6% measured against the actual). The team's earlier prototype reported 181 of 255, 37 above, 37 below, worst start year 2005 with 20 of 51 inside and a median miss of 39%.
+Reproduction: **181 of 255 inside (71%), 37 above, 37 below**; worst origin 2005 with 20 of 51 inside and a median miss of 39.2% (|forecast − actual| ÷ forecast, the prototype's measure; 64.6% measured against the actual). The team's earlier prototype reported 181 of 255, 37 above, 37 below, worst start year 2005 with 20 of 51 inside and a median miss of 39%.
 
 | Origin | Runs | Inside | Above | Below | Share inside | Median abs. error | Median high ÷ low |
 |---|---|---|---|---|---|---|---|

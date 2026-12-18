@@ -320,7 +320,7 @@ def render_markdown(c: Cities, fit: TierFit, with_la: dict, without_la: dict, ru
         f"{without_la['inside'] / without_la['splits']:.0%} of splits without Los Angeles; when Los Angeles lands "
         "in the held-out half, its rate (about three times its tier) can push the total above the high end. "
         "This is a calibration check inside California, not a test of transfer to other states; the Seattle "
-        "check (`docs/evidence/validation.md`) is that test."),
+        "and Austin checks (`docs/evidence/validation.md`) are those tests."),
         "",
     ]
     return "\n".join(L)

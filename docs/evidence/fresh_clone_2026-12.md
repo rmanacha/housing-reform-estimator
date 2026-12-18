@@ -15,7 +15,7 @@ A stranger's first run, repeated on the December build: clone the public reposit
 | Checklist | `make check` | 0 | 18 | 14 pass, 0 fail, 2 pending (the release, and the live site until the Pages deploy of this commit landed) |
 | Run | `make run` on a spare port, opened in a browser | | | the state page renders; the About page shows the bundle built from `35c8ddb` |
 
-The tests ran offline. Before this run, one command-line test made `hre fetch` download 341 MB of Census files before it refused the demo state, and the suite took 31 seconds; with `hre fetch` refusing first, it takes 16. The two skipped tests need downloaded data, by design: the current-law coverage recomputation and the all-states golden run. `make data STATE=NH` and `make law-check` run them on a machine with the data.
+The tests ran offline. The two skipped tests need downloaded data, by design: the current-law coverage recomputation and the all-states golden run. `make data STATE=NH` and `make law-check` run them on a machine with the data.
 
 ## Machine
 

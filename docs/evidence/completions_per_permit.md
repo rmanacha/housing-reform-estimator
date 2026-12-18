@@ -25,7 +25,7 @@ Ratio = cumulative completions ÷ cumulative permits over the period (thousands 
 
 ## Register values
 
-| Register entry | NRC column | Low (2010-2024) | Mid and high (1995-2024) | Research (low / mid, all areas) |
+| Register entry | NRC column | Low (2010-2024) | Mid and high (1995-2024) | Earlier prototype (low / mid, all areas) |
 |---|---|---|---|---|
 | `completions_per_permit_1unit` | 1 unit | 0.98 | 1.00 | 0.99 / 1.03 |
 | `completions_per_permit_2to4` | All structures | 0.88 | 0.92 | 0.89 / 0.94 |
@@ -33,7 +33,7 @@ Ratio = cumulative completions ÷ cumulative permits over the period (thousands 
 
 ## Reading
 
-- **Like for like.** The baseline counts permits in permit-issuing places, so the conversion uses completions in the same places. All-area completions add homes built where no permit is needed (about 2.5% of all homes, nearly all single-family, per Census), which is why the team's earlier research had a one-unit ratio above 1.
+- **Like for like.** The baseline counts permits in permit-issuing places, so the conversion uses completions in the same places. All-area completions add homes built where no permit is needed (about 2.5% of all homes, nearly all single-family, per Census), which is why the team's earlier prototype had a one-unit ratio above 1.
 - **Two to four units.** Census publishes 2-4 unit completions, but they are not a completion rate: permit offices often file townhouses as multifamily, and the Survey of Construction reclassifies them as one-unit structures (https://www.census.gov/construction/pdf/nrc_relationships.pdf, p. 1). The 2-4 entry therefore uses the all-structures ratio, which reclassification cannot move.
 - **Five or more units.** About a fifth of apartment units permitted are never completed or are re-permitted; the two completion series agree because almost no apartments are built outside permit-issuing places.
 - **Low end.** 2010-2024 includes the slow recovery, when more permits lapsed and apartment pipelines lengthened; the window's last years are still under construction, which also lowers it.

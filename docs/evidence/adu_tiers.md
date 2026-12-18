@@ -29,4 +29,4 @@ Fit the tiers on a random half of the cities (Los Angeles never in the fit), pre
 | With Los Angeles | 458 | 975 of 1000 | 1.21 | 0.70 to 2.02 | 480 | 953 of 1,000; median 1.31 (0.69 to 2.08) |
 | Without Los Angeles | 457 | 1000 of 1000 | 0.99 | 0.68 to 1.43 | 0 | 1,000 of 1,000; median 0.98 |
 
-Reading: the range is wide enough to hold a held-out half of California's cities in 100% of splits without Los Angeles; when Los Angeles lands in the held-out half, its rate (about three times its tier) can push the total above the high end. This is a calibration check inside California, not a test of transfer to other states; the Seattle check (`docs/evidence/validation.md`) is that test.
+Reading: the range is wide enough to hold a held-out half of California's cities in 100% of splits without Los Angeles; when Los Angeles lands in the held-out half, its rate (about three times its tier) can push the total above the high end. This is a calibration check inside California, not a test of transfer to other states; the Seattle and Austin checks (`docs/evidence/validation.md`) are those tests.

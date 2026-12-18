@@ -1,6 +1,6 @@
 """Baseline backtest on the Census BPS state annual files, 1980-2025.
 
-Ported from the team's earlier research script, typed and tested, plus the two band rules:
+Ported from the team's earlier prototype, typed and tested, plus the two band rules:
 
 Rule A, ours
     point = mean of the last 3 years x 5 (the engine's baseline rule);
@@ -21,7 +21,7 @@ origin to avoid confusing it with the first forecast year.
 
 Jurisdictions: the 50 states and DC. Territories (Puerto Rico, Virgin Islands under
 code 52 in 2007-2021) are excluded, which is why the method table has 1,122 runs
-where the research script had 1,123.
+where the team's earlier prototype had 1,123.
 """
 
 from __future__ import annotations
@@ -367,9 +367,9 @@ def render_markdown(r: dict, run_date: str) -> str:
         "",
         (f"Post-2010 origins, 3-year mean: {p['n']} runs, median absolute error {_pct(p['mdape'])}, "
         f"{p['within25']:.0%} within ±25%, median bias {100 * p['bias_median']:+.1f}% (under-forecast "
-        "in the recovery). The research script counted 1,123 runs because it kept one Virgin Islands "
-        "series (BPS code 52); excluding territories gives the counts above, and every rate matches "
-        "the research table to the rounding shown there."),
+        "in the recovery). The team's earlier prototype counted 1,123 runs because it kept one Virgin "
+        "Islands series (BPS code 52); excluding territories gives the counts above, and every rate "
+        "matches the prototype's table to the rounding shown there."),
         "",
         ("The tool uses the 3-year mean (`baseline_window_years` = 3): within 3 points of the best "
         "method, and one unusual year moves it a third as much as the last-year rule."),
@@ -434,7 +434,7 @@ def render_markdown(r: dict, run_date: str) -> str:
         "",
         (f"Reproduction: **{ac['inside']} of {ac['n']} inside ({ac['share_inside']:.0%}), {ac['above']} above, "
         f"{ac['below']} below**; worst origin {worst[0]} with {worst[1]['inside']} of {worst[1]['n']} inside "
-        f"and a median miss of {_pct(worst[1]['miss_vs_point'])} (|forecast − actual| ÷ forecast, his "
+        f"and a median miss of {_pct(worst[1]['miss_vs_point'])} (|forecast − actual| ÷ forecast, the prototype's "
         f"measure; {_pct(worst[1]['mdape'])} measured against the actual). The team's earlier prototype reported 181 of 255, 37 "
         "above, 37 below, worst start year 2005 with 20 of 51 inside and a median miss of 39%."),
         "",
