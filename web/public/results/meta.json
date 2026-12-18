@@ -1,17 +1,17 @@
 {
  "results_schema_version": "1",
  "jurisdictions": 51,
- "export_date": "2026-12-17",
+ "export_date": "2026-12-18",
  "run_dates": [
-  "2026-12-17"
+  "2026-12-18"
  ],
  "git_shas": [
-  "5be048f71169728934b2a4b84b1fc1954266eb7a"
+  "98eef7fb90e5618582c0ea8001ef63e9ff8bb5c3"
  ],
  "input_schema_versions": [
   "3"
  ],
- "parameters_sha256": "122dab294687ae81ef0c0a911c9b9d51ffa6048369e43340cee29855741d73ed",
+ "parameters_sha256": "616e10576724867d30284e3008016db3e20e7220cf6a9aa999c11bc41099ccc2",
  "vintages": {
   "aclf": "excluded",
   "acs": "ACS 5-year 2020-2024 (2024 release)",
