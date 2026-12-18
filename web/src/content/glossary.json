@@ -159,8 +159,8 @@
   },
   {
    "id": "exact-rescale",
-   "term": "Exact rescale",
-   "definition": "When an assumption multiplies the result, the page recomputes it from the engine's own numbers with the same arithmetic as the engine. A test checks it against the engine to one part in a billion.",
+   "term": "Calculated directly",
+   "definition": "When an assumption multiplies the result, the page calculates it from the engine's own numbers with the same arithmetic as the engine, so the result matches the model's. Any other change requires a model run, and the page gives the command.",
    "section": "Assumptions and cases"
   },
   {

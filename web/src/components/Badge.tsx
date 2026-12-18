@@ -22,9 +22,9 @@ export function StatusBadge({ status }: { status: string }) {
 
 const EXACT: Record<Exactness, { text: string; tone: TagProps['tone']; term: string }> = {
   unchanged: { text: 'register default', tone: 'navy', term: 'register-default' },
-  exact: { text: 'exact', tone: 'lime', term: 'exact-rescale' },
-  interpolated: { text: 'interpolated', tone: 'sunshine', term: 'interpolated' },
-  not_available: { text: 'not computed in the browser', tone: 'coral', term: 'exact-rescale' },
+  exact: { text: 'Calculated directly', tone: 'lime', term: 'exact-rescale' },
+  interpolated: { text: 'Interpolated', tone: 'sunshine', term: 'interpolated' },
+  not_available: { text: 'Requires a model run', tone: 'coral', term: 'exact-rescale' },
 };
 
 export function ExactBadge({ exactness }: { exactness: Exactness }) {
