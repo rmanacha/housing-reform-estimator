@@ -1,6 +1,6 @@
 // The bundle contract: every committed file has the keys and types src/types/results.ts
 // declares and the pages read (docs/methods/results_schema.md). A schema change in the engine
-// that the site does not know about fails here, not on a judge's screen.
+// that the site does not know about fails here, before it reaches a reader's screen.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';

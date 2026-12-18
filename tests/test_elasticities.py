@@ -12,7 +12,7 @@ def test_table_has_95_metros_ranked_and_sorted():
     assert vals == sorted(vals) and vals[0] == 0.60 and vals[-1] == 5.45
 
 
-def test_brief_checks_salt_lake_and_maricopa():
+def test_salt_lake_maricopa_and_two_county_values():
     by_cbsa, by_county = load_elasticities()
     assert by_cbsa["41620"] == 0.75   # Salt Lake City (Salt Lake County 49035)
     assert by_cbsa["38060"] == 1.61   # Phoenix-Mesa (Maricopa 04013)

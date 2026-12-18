@@ -77,7 +77,7 @@ def test_none_found_entry_is_short_and_loads_from_the_register(tmp_path):
     assert any("features" in p for p in problems) and any("quote" in p for p in problems)
 
 
-# --- Phase 5: the strength rule, coverage, plain text (docs/methods/current_law.md) ---------
+# --- The strength rule, coverage, plain text (docs/methods/current_law.md) ---------
 
 STATE_FILES = sorted(p for p in HERE.glob("[A-Z][A-Z].yaml"))
 

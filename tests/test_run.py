@@ -46,7 +46,7 @@ def test_validator_catches_problems(zz_state, params):
 def test_unknown_and_future_scenarios(zz_state, params):
     with pytest.raises(ValueError):
         run_state(zz_state, params, ["housing_vouchers"], META, {})
-    r = run_state(zz_state, params, ["baseline", "adu"], META, {})      # Phase 3: scenarios run
+    r = run_state(zz_state, params, ["baseline", "adu"], META, {})      # only the scenarios asked for are run
     assert list(r["scenarios"]) == ["adu"]
 
 
@@ -61,7 +61,7 @@ def test_narrative_templates(zz_state, params):
 
 
 def test_scenario_sentences_name_what_moves_the_estimate(zz_state, params):
-    """6t-D: the top assumption by name with its own swing; fees and parking put the builder response first."""
+    """The top assumption by name with its own swing; fees and parking put the builder response first."""
     r = run_state(zz_state, params, ["baseline", "adu", "fees", "parking"], META, {}, state_name="Zetaland")
     for name in ("adu", "fees", "parking"):
         s = r["scenarios"][name]

@@ -33,7 +33,7 @@ def test_build_zz_end_to_end(sample_dir):
     assert any("no ACS" in n for n in si.notes)
 
 
-def test_aclf_excluded_by_decision_46(sample_dir):
+def test_aclf_series_is_excluded_from_the_build(sample_dir):
     from hre.data import fetch_aclf
 
     assert fetch_aclf.SERIES_APPROVED is False

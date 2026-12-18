@@ -1,4 +1,4 @@
-// Rishabh restyles the site later, so the styling has one home: src/styles/tokens.css.
+// The styling has one home, src/styles/tokens.css, so a restyle changes one file.
 // These rules keep it that way: components carry class names only (no inline styles), and no
 // color, font family or length is written anywhere but tokens.css.
 import { test } from 'node:test';

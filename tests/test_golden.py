@@ -57,7 +57,7 @@ def _close(a, b, tol=1e-6) -> bool:
 
 
 def check_properties(r: dict) -> list[str]:
-    """Properties from the Phase 3 brief that every results file must keep."""
+    """Properties every results file must keep."""
     p = []
     for name, s in r["scenarios"].items():
         if s["benchmark"]["outcome"] not in OUTCOMES or s["increment"]["outcome"] != "permits":

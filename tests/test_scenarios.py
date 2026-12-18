@@ -1,4 +1,4 @@
-"""The five scenarios on the synthetic state ZZ, by hand, plus the brief's properties.
+"""The five scenarios on the synthetic state ZZ, by hand, plus the properties every scenario keeps.
 
 ZZ: Alder County (99001, central metro, median value $350,000, 12,000 detached homes) and
 Birch County (99003, outside any CBSA, $250,000, 8,000 detached). No current-law file, so
