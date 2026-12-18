@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { cardLimitations, chartMax, equalWeightsText, FEATURE_STATUS, featureStatusText, feeLine, flipsText, humanReviewText, lawCheckLead, lawClause, lawHeadline, feeNote, overlapShows, rangeText, rankIncrements, rankViews, readingNote, registerLookup, safeToSay, scenarioView, yearsNote } from './viewmodel.ts';
+import { cardLimitations, chartMax, equalWeightsText, FEATURE_STATUS, featureStatusText, feeLine, humanReviewText, lawCheckLead, lawClause, lawHeadline, feeNote, overlapShows, rangeText, rankIncrements, rankViews, readingNote, registerLookup, safeToSay, scenarioView, yearsNote } from './viewmodel.ts';
 import { SCENARIOS, type LawScenario, type Registers, type Results } from '../types/results.ts';
 import type { Settings } from './route.ts';
 
@@ -71,14 +71,13 @@ test("the fees row names the fee and cut the bar shows (the reader's when it sho
   assert.equal(feeLine(scenarioView(OH, 'adu', REG, {}, { kind: 'register_default' }), REG, {}), null);
 });
 
-test('order flips are reported only for strict reversals', () => {
-  const { order, flips } = rankIncrements([
+test('the ranking orders the reforms by their middle, largest first', () => {
+  const { order } = rankIncrements([
     { name: 'adu', increment: { low: 40, mid: 277, high: 1556 } },
     { name: 'fees', increment: { low: 0, mid: 934, high: 3535 } },
     { name: 'parking', increment: { low: 0, mid: 157, high: 596 } },
   ]);
   assert.deepEqual(order, ['fees', 'adu', 'parking']);
-  assert.deepEqual(flips, [{ above: 'fees', below: 'adu', level: 'low' }]);
 });
 
 test('the state page law clause takes one of six branches: no file, nothing in law, parts without the main one, every part statewide, parts statewide, parts in a share of the state', () => {
@@ -142,26 +141,22 @@ test('the reading notes fire only where a bundle field supports them', () => {
   assert.equal(readingNote(NH, 'adu', 'New Hampshire'), null);
 });
 
-test('the flips line names, for each end, the reform that rises above another', () => {
-  const { flips } = rankIncrements(Object.values(NH.scenarios).map((s, i) => ({ name: Object.keys(NH.scenarios)[i] as 'adu', increment: s.increment.estimate })));
+test('the leaders line names the reform that leads under the middle, low and high assumptions, only when they differ', () => {
+  const CT = JSON.parse(readFileSync(`${DIR}CT.json`, 'utf8')) as Results;
+  const rows = (r: Results) => SCENARIOS.map((n) => ({ name: n, increment: r.scenarios[n].increment.estimate }));
   assert.equal(
-    flipsText(flips),
-    "The bars use the middle assumptions; with the low ones, ADUs by right ranks above Missing middle and Fees cut in half; with the high ones, Fees cut in half ranks above Missing middle.",
+    rankIncrements(rows(CT)).lead,
+    'Under the middle assumptions, Missing middle has the largest estimate (+2,505). Under the low assumptions, ADUs by right leads (+167). Under the high assumptions, Fees cut in half leads (+9,680).',
   );
-  assert.equal(flipsText([]), '');
-  // two reforms rising at the same end share one clause (Montana's line read "at the high end" twice)
+  // one reform leads in all three sets: no line
+  assert.equal(rankIncrements([{ name: 'fees', increment: { low: 5, mid: 900, high: 3000 } }, { name: 'adu', increment: { low: 1, mid: 200, high: 900 } }]).lead, '');
+  // a tie names both; every reform at zero under the low assumptions says none shows an increase
   assert.equal(
-    flipsText([
-      { above: 'fees', below: 'missing_middle', level: 'high' },
-      { above: 'adu', below: 'missing_middle', level: 'high' },
-      { above: 'adu', below: 'fees', level: 'high' },
-    ]),
-    "The bars use the middle assumptions; with the high ones, Missing middle ranks above Fees cut in half and ADUs by right, and Fees cut in half above ADUs by right.",
-  );
-  // the same flip at both ends is said once (Washington's line said it twice before its current law was filed)
-  assert.equal(
-    flipsText([{ above: 'missing_middle', below: 'adu', level: 'low' }, { above: 'missing_middle', below: 'adu', level: 'high' }]),
-    'The bars use the middle assumptions; with the low or the high ones, ADUs by right ranks above Missing middle.',
+    rankIncrements([
+      { name: 'fees', increment: { low: 0, mid: 900, high: 3000 } },
+      { name: 'adu', increment: { low: 0, mid: 200, high: 3000.2 } },
+    ]).lead,
+    'Under the middle assumptions, Fees cut in half has the largest estimate (+900). Under the low assumptions, none shows an increase. Under the high assumptions, Fees cut in half and ADUs by right lead (+3,000).',
   );
 });
 

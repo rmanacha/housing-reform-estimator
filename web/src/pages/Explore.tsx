@@ -18,7 +18,7 @@ import { mainPart, readingText } from '../content/readings.ts';
 import { THREE_LIMITS } from '../content/site.ts';
 import { fmtCount, fmtShare, midText } from '../lib/format.ts';
 import { SHORT, stateName } from '../lib/names.ts';
-import { chartMax, feeLine, flipsText, lawClause, overlapShows, rangeText, rankViews, readingNote, registerLookup, scenarioView, shownMid, type Flip, type ScenarioView } from '../lib/viewmodel.ts';
+import { chartMax, feeLine, lawClause, overlapShows, rangeText, rankViews, readingNote, registerLookup, scenarioView, shownMid, type ScenarioView } from '../lib/viewmodel.ts';
 import { countyTable, saveFile, toCSV, viewTable } from '../lib/downloads.ts';
 import { SCENARIOS, type Results, type ScenarioName } from '../types/results.ts';
 
@@ -227,7 +227,7 @@ function Row({ r, v, name, max }: { r: Results; v: ScenarioView; name: string; m
   );
 }
 
-function Chart({ r, views, name, order, flips, max }: { r: Results; views: ScenarioView[]; name: string; order: ScenarioName[]; flips: Flip[]; max: number }) {
+function Chart({ r, views, name, order, lead, max }: { r: Results; views: ScenarioView[]; name: string; order: ScenarioName[]; lead: string; max: number }) {
   const { view, update, href } = useView();
   const byName = new Map(views.map((v) => [v.name, v]));
   const y = r.baseline.forecast_years;
@@ -263,7 +263,7 @@ function Chart({ r, views, name, order, flips, max }: { r: Results; views: Scena
           <Row key={n} r={r} v={byName.get(n)!} name={name} max={max} />
         ))}
       </ol>
-      {flips.length > 0 && <p className="small muted">{flipsText(flips)}</p>}
+      {lead && <p className="small muted">{lead}</p>}
       {combined && (
         <div className="package-line">
           <span className="package-n">All five together: about {fmtCount(combined.increment.estimate.mid)}.</span>
@@ -402,8 +402,8 @@ function useRanked(r: Results) {
 }
 
 function SecondChart({ r, max }: { r: Results; max: number }) {
-  const { name, views, order, flips } = useRanked(r);
-  return <Chart r={r} views={views} name={name} order={order} flips={flips} max={max} />;
+  const { name, views, order, lead } = useRanked(r);
+  return <Chart r={r} views={views} name={name} order={order} lead={lead} max={max} />;
 }
 
 /** The second state picker: its chart goes beside the first, and the choice is kept in the link. */
@@ -424,7 +424,7 @@ function ComparePicker({ state }: { state: string }) {
 
 function ExploreState({ r }: { r: Results }) {
   const { view } = useView();
-  const { name, views, order, flips } = useRanked(r);
+  const { name, views, order, lead } = useRanked(r);
   const vs = view.compare !== r.meta.state ? view.compare : null;
   const second = useAsync(vs, () => loadState(vs as string)); // the cached file the second chart reads, for one shared scale
   const max = chartMax(views, useViews(second.data?.meta.state === vs ? second.data : null));
@@ -434,7 +434,7 @@ function ExploreState({ r }: { r: Results }) {
       <div className="page sections">
         <ComparePicker state={r.meta.state} />
         <div className={vs ? 'compare' : undefined}>
-          <Chart r={r} views={views} name={name} order={order} flips={flips} max={max} />
+          <Chart r={r} views={views} name={name} order={order} lead={lead} max={max} />
           {vs && <StateResults state={vs}>{(r2) => <SecondChart r={r2} max={max} />}</StateResults>}
         </div>
         <Columns r={r} order={order} />

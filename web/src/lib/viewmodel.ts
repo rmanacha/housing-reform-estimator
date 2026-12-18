@@ -226,33 +226,30 @@ export function scenarioView(
   };
 }
 
-export interface Flip {
-  above: ScenarioName;
-  below: ScenarioName;
-  level: 'low' | 'high';
+/** The reforms that lead one assumption set (more than one on a tie at the shown count; none when every one is zero). */
+function leaders(rows: Array<{ name: ScenarioName; increment: LMH }>, level: keyof LMH): ScenarioName[] {
+  const top = Math.max(...rows.map((r) => Math.round(r.increment[level])));
+  return top > 0 ? rows.filter((r) => Math.round(r.increment[level]) === top).map((r) => r.name) : [];
 }
 
 /**
- * Rank scenarios by their middle increment (all in permits, so comparable), largest first, and
- * list every pair whose order reverses at the low or high end (ties are not reversals).
+ * Rank scenarios by their middle increment (all in permits, so comparable), largest first, and the state
+ * page's one line on which reform leads under the middle, low and high assumptions, shown only when the
+ * leader differs between them.
  */
-export function rankIncrements(rows: Array<{ name: ScenarioName; increment: LMH }>): {
-  order: ScenarioName[];
-  flips: Flip[];
-} {
+export function rankIncrements(rows: Array<{ name: ScenarioName; increment: LMH }>): { order: ScenarioName[]; lead: string } {
   const order = [...rows].sort((a, b) => b.increment.mid - a.increment.mid || a.name.localeCompare(b.name));
-  const flips: Flip[] = [];
-  for (let i = 0; i < order.length; i++) {
-    for (let j = i + 1; j < order.length; j++) {
-      const a = order[i];
-      const b = order[j];
-      if (!(a.increment.mid > b.increment.mid)) continue;
-      for (const level of ['low', 'high'] as const) {
-        if (a.increment[level] < b.increment[level]) flips.push({ above: a.name, below: b.name, level });
-      }
-    }
-  }
-  return { order: order.map((r) => r.name), flips };
+  const sets = (['mid', 'low', 'high'] as const).map((level) => ({ level, names: leaders(order, level) }));
+  if (new Set(sets.map((x) => x.names.join())).size === 1) return { order: order.map((r) => r.name), lead: '' };
+  const lead = sets.map(({ level, names }) => {
+    const set = `Under the ${level === 'mid' ? 'middle' : level} assumptions`;
+    if (!names.length) return `${set}, none shows an increase.`;
+    const value = midText(order.find((r) => r.name === names[0])!.increment[level]);
+    const plural = names.length > 1;
+    const verb = level === 'mid' ? `${plural ? 'have' : 'has'} the largest estimate` : plural ? 'lead' : 'leads';
+    return `${set}, ${joinWords(names.map((n) => SHORT[n]))} ${verb} (${value}).`;
+  });
+  return { order: order.map((r) => r.name), lead: lead.join(' ') };
 }
 
 /** The middle a bar shows: the reader's value where the page computes one, else the published middle. */
@@ -297,24 +294,6 @@ export function feeLine(v: ScenarioView, register: Record<string, RegisterValues
     'The estimate depends most on how many more homes builders would plan at the lower cost. ' +
     `For comparison, impact fees alone averaged $${fmtCount(Number(register.actual_fee_per_unit.mid))} per home where towns charged them in 2019 (NAHB).`
   );
-}
-
-/**
- * The state page's one small line when the ranking is not fixed: for each end, the reforms that rank above
- * another there although they rank below it at the middle.
- */
-export function flipsText(flips: Flip[]): string {
-  const clauses = (['low', 'high'] as const).map((level) => {
-    const rises = new Map<ScenarioName, ScenarioName[]>();
-    for (const f of flips) if (f.level === level) rises.set(f.below, [...(rises.get(f.below) ?? []), f.above]);
-    // one clause per end: "A ranks above B, and C above D"
-    return [...rises].map(([b, above], i) => `${SHORT[b]}${i === 0 ? ' ranks' : ''} above ${joinWords(above.map((a) => SHORT[a]))}`).join(', and ');
-  });
-  const [low, high] = clauses;
-  // the same flip at both ends is said once (Washington's line said it twice)
-  if (low && low === high) return `The bars use the middle assumptions; with the low or the high ones, ${low}.`;
-  const parts = [low && `with the low ones, ${low}`, high && `with the high ones, ${high}`].filter(Boolean);
-  return parts.length ? `The bars use the middle assumptions; ${parts.join('; ')}.` : '';
 }
 
 /** The year chart's caption, only when the years shown differ (a reform with no phase-in has equal years). */
