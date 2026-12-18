@@ -6,13 +6,13 @@ The challenge's pass/fail gates for security: no committed secrets with secret s
 
 | Gate | Status | How it was checked |
 |---|---|---|
-| CodeQL runs on every push | yes | GitHub's default setup (the "CodeQL" workflow) analyses Python, JavaScript and TypeScript, and the workflow files; all three passed on every pushed commit of this phase, for example https://github.com/rmanacha/housing-reform-estimator/actions/runs/41849728015 |
+| CodeQL runs on every push | yes | GitHub's default setup (the "CodeQL" workflow) analyses Python, JavaScript and TypeScript, and the workflow files; all three passed on every pushed commit checked, for example https://github.com/rmanacha/housing-reform-estimator/actions/runs/41849728015 |
 | Dependabot on | yes | "Dependabot Updates" and "Dependency Graph" workflows active; `.github/dependabot.yml` covers GitHub Actions, uv, npm and Docker |
 | Private vulnerability reporting | on | `GET /repos/rmanacha/housing-reform-estimator/private-vulnerability-reporting` returns `{"enabled": true}` |
 | Known vulnerabilities in pinned packages | none | All 116 exact versions in `uv.lock` (22 packages besides the project) and `web/package-lock.json` (94 entries) sent to the OSV database (`api.osv.dev/v1/querybatch`, the open database GitHub's advisories feed): no advisory for any of them |
 | Secrets in the history | none | All 281 commits on every branch searched on 2026-12-14 (`git log --all -p`) for AWS, GitHub, Slack, Google, Anthropic and OpenAI key patterns and private-key headers: 0 matches. No `.env`, key, certificate or credentials file was ever committed; the only environment file is `.env.example`, which holds no values |
 | Dependencies pinned | yes | `uv sync --frozen` from `uv.lock` (CI also runs `uv lock --check`), `npm ci` from `web/package-lock.json`, Docker base images by digest, actions by commit SHA (since 2026-12-12) |
-| Copyleft dependencies | none | `tests/test_sbom.py` checks every licence in the stored SBOM; certifi (MPL-2.0) was removed with `requests` in this phase |
+| Copyleft dependencies | none | `tests/test_sbom.py` checks every licence in the stored SBOM; certifi (MPL-2.0) was removed with `requests` |
 
 ## Dependabot items and their resolution
 

@@ -47,7 +47,7 @@ Each dataset keeps its own terms; the code licence doesn't change them. The ones
 
 **Exceptions found and resolved.**
 
-- **certifi (MPL-2.0)**, the certificate bundle the `requests` library depends on, was found in this review. `requests` was removed: downloads now use Python's standard library (`src/hre/data/net.py`) with the operating system's certificate store. The Census 2025 permit file and the Utah parcel count query were fetched again and match their recorded hashes and counts.
+- **certifi (MPL-2.0)**, the certificate bundle the `requests` library depends on, was found in the licence review. `requests` was removed: downloads now use Python's standard library (`src/hre/data/net.py`) with the operating system's certificate store. The Census 2025 permit file and the Utah parcel count query were fetched again and match their recorded hashes and counts.
 - **Vite 8** requires lightningcss (MPL-2.0), so the website stays on Vite 7, and Dependabot is told to skip Vite's major versions.
 
 **Notes on the table.** GitHub's SBOM reads et-xmlfile's licence as "0BSD AND BSD-3-Clause AND MIT AND Python-2.0" (the package itself declares MIT; Python-2.0, like typing-extensions' Python-2.0.1, is the permissive PSF-style licence). numpy bundles code under 0BSD, MIT, Zlib and CC0-1.0, all permissive. GitHub Actions have no licence in the SBOM; each action's repository states MIT, and they run only on GitHub's CI machines. The SBOM also gives this project's own Python entry no licence, although `pyproject.toml` and `web/package.json` both declare Apache-2.0. `pypdf` (BSD-3-Clause) is the optional extra `law`, used only by the quote check (`hre validate --law-quotes`), with a floor of 6.21.4, the first release with no published advisory when it was added.
