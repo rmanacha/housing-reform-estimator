@@ -6,6 +6,7 @@ import { cliCommand } from '../engine/rescale.ts';
 import { fmtCount, horizonText, midText } from '../lib/format.ts';
 import { SHORT, stateName } from '../lib/names.ts';
 import { feeNote, overlapShows, registerLookup, scenarioView } from '../lib/viewmodel.ts';
+import { moverPhrase } from '../content/movers.ts';
 import { SITE_URL } from '../content/site.ts';
 import { Button } from '../components/ds/Button.tsx';
 import { SCENARIOS, type Results } from '../types/results.ts';
@@ -20,6 +21,7 @@ function BriefBody({ r }: { r: Results }) {
   const changed = Object.keys(view.settings);
   const caseLabel = views[0]?.caseKey === 'register_default' ? "each reform less what the state's law already does" : (views[0]?.caseLabel ?? '');
   const years = horizonText(b.forecast_years);
+  const span = `${b.forecast_years[0]}–${b.forecast_years[b.forecast_years.length - 1]}`;
   const reopen = `${SITE_URL}${href({})}`;
   return (
     <article className="brief">
@@ -47,14 +49,25 @@ function BriefBody({ r }: { r: Results }) {
         {b.band_rule.reading}
       </p>
       <h2>What each reform adds over current law, permits {years}</h2>
+      <p>
+        Under current rules, {name}'s estimated total is {fmtCount(b.state.mid)} homes permitted in {span}. The table shows how many
+        more homes could receive permits under each proposal.
+      </p>
       <div className="table-wrap">
       <table className="data-table brief-table">
         <thead>
           <tr>
-            <th scope="col">Reform</th>
-            <th scope="col" className="num-col">Low, permits</th>
-            <th scope="col" className="num-col">Middle, permits</th>
-            <th scope="col" className="num-col">High, permits</th>
+            <th scope="col" rowSpan={2}>
+              Reform
+            </th>
+            <th scope="colgroup" colSpan={3} className="num-col">
+              Additional homes permitted
+            </th>
+          </tr>
+          <tr>
+            <th scope="col" className="num-col">Low</th>
+            <th scope="col" className="num-col">Middle</th>
+            <th scope="col" className="num-col">High</th>
           </tr>
         </thead>
         <tbody>
@@ -93,7 +106,7 @@ function BriefBody({ r }: { r: Results }) {
           <li key={v.name}>
             <strong>{SHORT[v.name]}:</strong> {v.lawNote}
             {v.name === 'fees' && ` ${feeNote(r)}`}
-            {v.mover && ` Moves most: ${v.mover.label} (${fmtCount(v.mover.at_low)} to ${fmtCount(v.mover.at_high)} permits).`}
+            {v.mover && ` The biggest uncertainty is ${moverPhrase(v.mover.id) ?? v.mover.label}.`}
           </li>
         ))}
         {changed.length > 0 && (
