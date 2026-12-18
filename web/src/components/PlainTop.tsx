@@ -4,7 +4,7 @@
 // page can compute it), the law in the state page's words, and one sentence that is safe to repeat. The
 // plain-words test keeps the model's words out of this file.
 import { useShared } from '../app/context.tsx';
-import { readingText } from '../content/readings.ts';
+import { mainPart, readingText } from '../content/readings.ts';
 import { fmtCount, horizonText, midText } from '../lib/format.ts';
 import { lawClause, safeToSay, type ScenarioView } from '../lib/viewmodel.ts';
 import type { Results } from '../types/results.ts';
@@ -40,7 +40,7 @@ export function PlainTop({ r, v, stateLabel }: { r: Results; v: ScenarioView; st
         <p className="ds-eyebrow">The reform</p>
         <p>{readingText(v.name)}</p>
         <p className="ds-eyebrow">Current law</p>
-        <p>{lawClause(law, stateLabel)}</p>
+        <p>{lawClause(law, stateLabel, mainPart(v.name))}</p>
         <p className="ds-eyebrow">What you can safely say</p>
         <p>{safeToSay(stateLabel, v.years, mid, v.increment, yours, (law?.current_strength ?? 0) > 0)}</p>
         {a.exactness !== 'unchanged' && !computed && (

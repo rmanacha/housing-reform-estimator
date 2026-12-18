@@ -170,3 +170,14 @@ test('every reform whose tornado has a top bar, in every state file, has a phras
   }
   assert.deepEqual([...missing].sort(), [], 'assumption ids with no phrase in web/src/content/movers.md');
 });
+
+test('every reform has a reading line and a main part (the gate feature, in plain words), with no internal wording', () => {
+  const { readings } = JSON.parse(readFileSync(join(SRC, 'content', 'readings.json'), 'utf8'));
+  const { movers } = JSON.parse(readFileSync(join(SRC, 'content', 'movers.json'), 'utf8'));
+  assert.deepEqual(readings.map((r) => r.id).sort(), [...SCENARIOS].sort());
+  for (const r of readings) {
+    assert.ok(r.main, `${r.id} has no main part`);
+    assert.equal(internal.exec(`${r.text} ${r.main}`), null, `the reading line for ${r.id} uses internal wording`);
+  }
+  for (const m of movers) assert.equal(internal.exec(m.text), null, `the phrase for ${m.id} uses internal wording`);
+});

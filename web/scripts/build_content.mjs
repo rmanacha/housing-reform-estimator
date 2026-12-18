@@ -4,7 +4,7 @@
 //   docs/methods/limits.md  -> web/src/content/limits.json     lines "- **Title**: sentence"
 //   web/src/content/tour.md -> web/src/content/tour.json       stops "## Title (`target`, page)" and their text
 //   web/src/content/features.md -> web/src/content/features.json  lines "- **Label** (`feature_id`[, core]): requirement"
-//   web/src/content/readings.md -> web/src/content/readings.json  lines "- **Reform** (`scenario`): sentence"
+//   web/src/content/readings.md -> web/src/content/readings.json  lines "- **Reform** (`scenario`, main: phrase): sentence"
 //   web/src/content/movers.md   -> web/src/content/movers.json    lines "- **Label** (`register_id`): phrase"
 // `npm run content` writes the JSON; scripts/content.test.mjs fails when the JSON is out of date.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -63,13 +63,13 @@ export function parseFeatures(md) {
   return out;
 }
 
-/** Plain lines keyed by an id: the reading under each bar (by reform) and the top mover's phrase (by register id). */
+/** Plain lines keyed by an id: the reading under each bar (by reform, with its main part) and the top mover's phrase (by register id). */
 export function parseLines(md) {
   const out = [];
   for (const line of md.split('\n')) {
-    const m = /^- \*\*(.+?)\*\* \(`([a-z0-9_]+)`\): (.+)$/.exec(line);
-    if (m) out.push({ id: m[2], label: m[1], text: m[3].trim() });
-    else if (/^- \*\*/.test(line)) throw new Error(`line not in the "- **Label** (\`id\`): text" form: ${line}`);
+    const m = /^- \*\*(.+?)\*\* \(`([a-z0-9_]+)`(?:, main: ([^)]+))?\): (.+)$/.exec(line);
+    if (m) out.push({ id: m[2], label: m[1], ...(m[3] && { main: m[3].trim() }), text: m[4].trim() });
+    else if (/^- \*\*/.test(line)) throw new Error(`line not in the "- **Label** (\`id\`[, main: phrase]): text" form: ${line}`);
   }
   if (new Set(out.map((l) => l.id)).size !== out.length) throw new Error('duplicate id');
   return out;

@@ -83,7 +83,7 @@ test('the state page law clause takes one of six branches: no file, nothing in l
   const cl = REGISTERS.current_law;
   assert.equal(lawClause(undefined, 'Washington'), 'Not checked: the estimate assumes none of this is law yet.');
   assert.equal(lawClause(cl.IN.scenarios.adu!, 'Indiana'), "Indiana law doesn't require this statewide today.");
-  assert.equal(lawClause(cl.UT.scenarios.tod!, 'Utah'), 'Utah has 1 of the 3 parts of this reform but not the main one, so the estimate counts none of it as in place.');
+  assert.equal(lawClause(cl.UT.scenarios.tod!, 'Utah', 'requiring towns to allow more homes near stations'), 'Utah has 1 of the 3 parts of this reform, but not the main one: requiring towns to allow more homes near stations. So the estimate counts none of it as in place.');
   assert.equal(lawClause(cl.CA.scenarios.adu!, 'California'), 'California already has all 4 parts of this reform, so none of it would be new.');
   assert.equal(lawClause(cl.NH.scenarios.adu!, 'New Hampshire'), 'New Hampshire already has 3 of the 4 parts of this reform, so only the rest counts.');
   assert.equal(lawClause(cl.WA.scenarios.adu!, 'Washington'), 'Washington already has 3 of the 4 parts of this reform in places holding 72% of its detached homes. After allowing for where and when the rules apply, the estimate treats 54% of it as already in place.');

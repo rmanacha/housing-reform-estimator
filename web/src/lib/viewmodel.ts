@@ -76,9 +76,10 @@ export function lawCheckLead(law: LawScenario, stateName: string, years: number[
 
 /**
  * The law clause under a reform's bar on the state page: one plain sentence from the same register fields
- * (feature statuses, coverage share, current strength). `law` is undefined when no file covers the reform.
+ * (feature statuses, coverage share, current strength). `law` is undefined when no file covers the reform;
+ * `main` is the reform's main part as readings.md words it, named where the state lacks only it.
  */
-export function lawClause(law: LawScenario | undefined, stateName: string): string {
+export function lawClause(law: LawScenario | undefined, stateName: string, main = ''): string {
   if (!law) return 'Not checked: the estimate assumes none of this is law yet.';
   const { total, inLaw } = lawCounts(law);
   if (law.current_strength === 0) {
@@ -86,7 +87,7 @@ export function lawClause(law: LawScenario | undefined, stateName: string): stri
       return `${stateName} has ${inLaw} of the ${total} parts of this reform, but not where its homes would be built, so the estimate counts none of it as in place.`;
     }
     return inLaw > 0
-      ? `${stateName} has ${inLaw} of the ${total} parts of this reform but not the main one, so the estimate counts none of it as in place.`
+      ? `${stateName} has ${inLaw} of the ${total} parts of this reform, but not the main one: ${main}. So the estimate counts none of it as in place.`
       : `${stateName} law doesn't require this statewide today.`;
   }
   if (inLaw === total && law.current_strength >= 1) return `${stateName} already has all ${total} parts of this reform, so none of it would be new.`;

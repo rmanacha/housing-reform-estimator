@@ -14,7 +14,7 @@ import { Button } from '../components/ds/Button.tsx';
 import { Select } from '../components/ds/Select.tsx';
 import { tourStart } from '../components/Tour.tsx';
 import { moverPhrase } from '../content/movers.ts';
-import { readingText } from '../content/readings.ts';
+import { mainPart, readingText } from '../content/readings.ts';
 import { THREE_LIMITS } from '../content/site.ts';
 import { fmtCount, fmtShare, midText } from '../lib/format.ts';
 import { SHORT, stateName } from '../lib/names.ts';
@@ -216,7 +216,7 @@ function Row({ r, v, name, max }: { r: Results; v: ScenarioView; name: string; m
         </a>
       </div>
       <p className="bar-reading">
-        {feeLine(v, registerLookup(registers.assumptions), view.settings) ?? readingText(v.name)} {lawClause(law, name)}
+        {feeLine(v, registerLookup(registers.assumptions), view.settings) ?? readingText(v.name)} {lawClause(law, name, mainPart(v.name))}
         {note && ` ${note}`}
       </p>
     </li>
