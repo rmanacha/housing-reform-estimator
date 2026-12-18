@@ -1,5 +1,5 @@
-// Site text that is not a model result lives in Markdown under docs/ (readable on GitHub) and is
-// turned into JSON the site imports:
+// Site text that is not a model result lives in Markdown (docs/ and web/src/content/, readable on
+// GitHub) and is turned into JSON the site imports:
 //   docs/GLOSSARY.md        -> web/src/content/glossary.json   lines "- **Term** (`id`): definition"
 //   docs/methods/limits.md  -> web/src/content/limits.json     lines "- **Title**: sentence"
 //   web/src/content/tour.md -> web/src/content/tour.json       stops "## Title (`target`, page)" and their text
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const REPO = fileURLToPath(new URL('../../', import.meta.url));
 
-export function parseGlossary(md) {
+function parseGlossary(md) {
   const terms = [];
   let section = '';
   for (const line of md.split('\n')) {
@@ -30,7 +30,7 @@ export function parseGlossary(md) {
   return terms;
 }
 
-export function parseLimits(md) {
+function parseLimits(md) {
   const out = [];
   for (const line of md.split('\n')) {
     const m = /^- \*\*(.+?)\*\*: (.+)$/.exec(line);
@@ -40,7 +40,7 @@ export function parseLimits(md) {
 }
 
 /** The tour's stops: a heading names the stop, its target element and its page; the lines under it are its text. */
-export function parseTour(md) {
+function parseTour(md) {
   const stops = [];
   for (const line of md.split('\n')) {
     const h = /^## (.+?) \(`([a-z-]+)`, ([a-z]+)\)$/.exec(line);
@@ -52,7 +52,7 @@ export function parseTour(md) {
 }
 
 /** The benchmark features' short labels, one per register feature id; `core` marks the reform's gate feature. */
-export function parseFeatures(md) {
+function parseFeatures(md) {
   const out = [];
   for (const line of md.split('\n')) {
     const m = /^- \*\*(.+?)\*\* \(`([a-z_]+)`(, core)?\): (.+)$/.exec(line);
@@ -64,7 +64,7 @@ export function parseFeatures(md) {
 }
 
 /** Plain lines keyed by an id: the reading under each bar (by reform, with its main part) and the top mover's phrase (by register id). */
-export function parseLines(md) {
+function parseLines(md) {
   const out = [];
   for (const line of md.split('\n')) {
     const m = /^- \*\*(.+?)\*\* \(`([a-z0-9_]+)`(?:, main: ([^)]+))?\): (.+)$/.exec(line);
