@@ -33,14 +33,11 @@ function BriefBody({ r }: { r: Results }) {
       </p>
       <header>
         <h1>
-          {name}: five housing reforms and building permits, {b.forecast_years[0]}-{b.forecast_years[b.forecast_years.length - 1]}
+          {name} housing reforms, {span}
         </h1>
+        <p>Estimates under current law and five proposed changes</p>
         <p className="small">
-          Housing Reform Estimator brief. Build <code>{r.meta.build_id}</code>, results run {r.meta.run_date}, bundle exported {meta.export_date}.
           Case: {caseLabel}.{changed.length > 0 && ` Changed assumptions: ${changed.join(', ')}.`}
-        </p>
-        <p className="small">
-          Reopen this brief at <a href={reopen}>{reopen}</a>
         </p>
       </header>
       <h2>If nothing changes</h2>
@@ -86,7 +83,10 @@ function BriefBody({ r }: { r: Results }) {
           ))}
           {r.combined && (
             <tr className="illustration-row">
-              <th scope="row">{r.combined.label}</th>
+              <th scope="row">
+                {r.combined.label}
+                {(changed.length > 0 || views[0]?.caseKey !== 'register_default') && <span className="small"> (default assumptions only)</span>}
+              </th>
               <td className="num-col">{fmtCount(r.combined.increment.estimate.low)}</td>
               <td className="num-col">{fmtCount(r.combined.increment.estimate.mid)}</td>
               <td className="num-col">{fmtCount(r.combined.increment.estimate.high)}</td>
@@ -130,6 +130,14 @@ function BriefBody({ r }: { r: Results }) {
           .join('. ')}
         . Every assumption, source and locator: {SITE_URL} (Assumptions & Data). {r.no_llm}
       </p>
+      <footer className="small">
+        <p>
+          Housing Reform Estimator brief. Build <code>{r.meta.build_id}</code>, results run {r.meta.run_date}, bundle exported {meta.export_date}.
+        </p>
+        <p>
+          Reopen this brief at <a href={reopen}>{reopen}</a>
+        </p>
+      </footer>
     </article>
   );
 }
