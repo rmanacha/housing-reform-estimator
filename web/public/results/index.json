@@ -2053,12 +2053,12 @@
     "mid": 12295.0,
     "high": 19578.558
    },
-   "pep_net_change_since_2020": 15037,
+   "pep_net_change_since_2020": 15046,
    "scenarios": {
     "adu": {
      "increment": {
-      "low": 21.1591,
-      "mid": 265.6124,
+      "low": 20.7977,
+      "mid": 263.7493,
       "high": 1451.3187
      },
      "status": "register_default",
@@ -2092,7 +2092,7 @@
      "increment": {
       "low": 0.0,
       "mid": 76.5716,
-      "high": 390.0375
+      "high": 392.4829
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -2103,7 +2103,7 @@
      "increment": {
       "low": 0.0,
       "mid": 462.8468,
-      "high": 2357.6315
+      "high": 2372.4128
      },
      "status": "register_default",
      "newly_affected_share": 1.0,
@@ -2112,9 +2112,9 @@
     }
    },
    "combined": {
-    "low": 21.1591,
-    "mid": 1163.1803,
-    "high": 5093.8694
+    "low": 20.7977,
+    "mid": 1161.3173,
+    "high": 5111.0961
    }
   },
   {
