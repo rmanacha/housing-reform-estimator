@@ -165,8 +165,8 @@ fetch.
 ## What the website shows
 
 The state page puts one sentence from the entry under each reform's bar ("Washington already has 3 of
-the 4 parts of this reform; weighted by where and when it applies, 35% of it is in place, so only the
-rest counts"), and the reform page repeats it in its plain top under "Current law". Inside the
+the 4 parts of this reform. Counting where and when it applies, current law covers 35% of the change;
+the estimate counts the other 65%"), and the reform page repeats it in its plain top under "Current law". Inside the
 reform page's fold ("See the law, calculations and assumptions"), "What's already law" gives a headline ("3 of 4 parts are Washington
 law"), a lead sentence (the features in law, the reach and the share already in law), one line per
 feature with its status in words (in law, not in law, not yet in force, unknown; labels in
