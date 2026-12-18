@@ -91,7 +91,7 @@ export function lawClause(law: LawScenario | undefined, stateName: string): stri
   }
   if (inLaw === total && law.current_strength >= 1) return `${stateName} already has all ${total} parts of this reform, so none of it would be new.`;
   if (law.strength_method === 'quantified') {
-    return `${stateName} already has ${inLaw} of the ${total} parts of this reform; weighted by where and when it applies, ${fmtShare(law.current_strength)} of it is in place, so only the rest counts.`;
+    return `${stateName} already has ${inLaw} of the ${total} parts of this reform. Counting where and when it applies, current law covers ${fmtShare(law.current_strength)} of the change; the estimate counts the other ${fmtShare(1 - law.current_strength)}.`;
   }
   const cov = law.coverage?.share ?? 1;
   const parts = `${stateName} already has ${inLaw} of the ${total} parts of this reform`;

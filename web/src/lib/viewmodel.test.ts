@@ -126,7 +126,8 @@ test('a quantified strength is measured where the reform would build: the senten
   const most = { ...base, coverage: { share: 0.37, basis: '' }, current_strength: 0.8 } as LawScenario;
   assert.equal(lawCheckLead(most, 'California', YEARS), '3 of 3 benchmark features are in California law; weighted by where and when it applies, 80% of the reform is already in law and 20% is new.');
   // the state page's clause (also the reform page's plain top) gives the weighted share, never the detached-home reach
-  assert.equal(lawClause(most, 'California'), 'California already has 3 of the 3 parts of this reform; weighted by where and when it applies, 80% of it is in place, so only the rest counts.');
+  assert.equal(lawClause(most, 'California'), 'California already has 3 of the 3 parts of this reform. Counting where and when it applies, current law covers 80% of the change; the estimate counts the other 20%.');
+  assert.equal(lawClause(REGISTERS.current_law.CT.scenarios.parking!, 'Connecticut'), 'Connecticut already has 1 of the 2 parts of this reform. Counting where and when it applies, current law covers 47% of the change; the estimate counts the other 53%.');
 });
 
 test('the reading notes fire only where a bundle field supports them', () => {
