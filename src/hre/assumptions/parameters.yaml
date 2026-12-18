@@ -1078,7 +1078,7 @@ parameters:
     citation: >-
       924 / 169,497 = 0.00545 permits per single-family home in 2022, year 3 after the reform, when
       the ramp reached its plateau: 5.45 per 1,000; 2023 and 2024 held near it (905 and 913, 5.3 and
-      5.4 per 1,000). As completions: 0.00545 / 1.18 = 0.0046 per home per year. The earlier prototype's frozen Seattle holdout under-predicted Seattle by 59%,
+      5.4 per 1,000). As completions: 0.00545 / 1.18 = 0.0046 per home per year. The earlier prototype's Seattle check under-predicted Seattle by 59%,
       which is why this sets the high in places like Seattle: central metropolitan counties in Seattle's
       home-value tier (adu_overlay_seattle_value).
     rationale: A dense central city with pre-approved plans and an active program; the upper end of measured uptake.

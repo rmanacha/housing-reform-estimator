@@ -117,8 +117,8 @@ entries:
     credit: "Split design from the team's earlier prototype (953 of 1,000 with Los Angeles in that version)."
 
   - id: adu_seattle_v2
-    title: "Seattle ADU completions, frozen in the team's earlier prototype"
-    evidence_class: frozen_holdout
+    title: "Seattle ADU completions, a check from the team's earlier prototype"
+    evidence_class: internal_historical_check
     place: "Seattle, Washington"
     years: "2023-2025"
     outcome: "new attached and detached ADUs on finaled permits, by completion year"
@@ -128,13 +128,12 @@ entries:
     actual_text: "851, 845 and 945 (880 a year)"
     result: miss
     result_text: "Seattle completed more than twice the middle estimate in each of the three years, and above the high every year (pooled 2,641 against 619 to 1,931). A city with Seattle's program outruns California's typical rate; this miss is why the high set now takes Seattle's plateau in central metropolitan counties, so Seattle is a calibration source from then on."
-    frozen: {sha256: b2a1649b5bc2c74c018321279f90dc866d4b89e88bb16f1fd554ee654dbf4259, protocol: "the archive of the team's earlier prototype: validation/seattle_adu_2023_2025/protocol.json (not in this repository)", commit: null}
     source: {title: "City of Seattle, detached ADU layer (and the attached ADU layer)", url: "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Detached_Accessory_Dwelling_Units_(DADUs)/FeatureServer/0"}
-    independence: "Seattle outcomes were unused in the earlier prototype's calibration; the geography, years, outcome, denominator and predictions were frozen and hashed before the counts were retrieved. A retrospective holdout chosen for convenience; it was not pre-registered as a forecast."
+    independence: "Seattle outcomes were unused in the earlier prototype's calibration, which set the geography, years, outcome, denominator and predictions before the counts were retrieved. A retrospective check chosen for convenience; it was not pre-registered as a forecast."
     supports: "An honest transfer miss for a strong local ADU program."
     does_not_support: "A causal law effect, a statewide increment over current law, or a single correction factor."
     next_check: "A frozen holdout in a place neither model has used (below)."
-    credit: "Designed, frozen and run in the team's earlier prototype (October 2026). That archive is not in this repository, so the hash is recorded as reported there."
+    credit: "Designed and run in the team's earlier prototype (October 2026)."
 
   - id: austin_adu_2023_2025
     title: "Austin ADU permits, 2023 to 2025"

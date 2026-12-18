@@ -321,8 +321,8 @@ def render_markdown(c: Cities, fit: TierFit, with_la: dict, without_la: dict, ru
         ("Reading: the range is wide enough to hold a held-out half of California's cities in "
         f"{without_la['inside'] / without_la['splits']:.0%} of splits without Los Angeles; when Los Angeles lands "
         "in the held-out half, its rate (about three times its tier) can push the total above the high end. "
-        "This is a calibration check inside California, not a test of transfer to other states; the frozen "
-        "Seattle holdout (`docs/evidence/validation.md`) is that test."),
+        "This is a calibration check inside California, not a test of transfer to other states; the Seattle "
+        "check (`docs/evidence/validation.md`) is that test."),
         "",
     ]
     return "\n".join(L)
