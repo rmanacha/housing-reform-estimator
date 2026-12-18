@@ -1924,8 +1924,8 @@
     {
      "title": "Kestelman, Effects of Transit-Oriented Incentive Programs, Harvard JCHS working paper (May 2025)",
      "url": "https://www.jchs.harvard.edu/research-areas/working-papers/effects-transit-oriented-incentive-programs-evidence-los-angeles",
-     "locator": "562.01 additional Los Angeles units over six years; 308,866 near-transit parcels (pp. 8-11)",
-     "accessed": "2026-10-15"
+     "locator": "562.01 additional Los Angeles units over six years; 308,866 near-transit parcels (pp. 8-11); Table 1, p. 31: \"Number of residential units 2.6\" on parcels within .5 mile of major transit",
+     "accessed": "2026-12-18"
     },
     {
      "title": "Stacy and others, Urban Studies (2023)",
@@ -1940,7 +1940,7 @@
      "accessed": "2026-11-02"
     }
    ],
-   "citation": "Low zero reflects the possibility of no aggregate response, supported by Freemark (2020) for Chicago and the limited aggregate effect described by Kestelman. Middle: Kestelman reports 562.01 additional Los Angeles units over six years; 308,866 near-transit parcels x 2.6 homes per parcel (the team's own estimate, carried from its earlier prototype, with no published source) = 803,052 homes; 562.01 / 803,052 / 6 = 0.000117. High is an indirect broad-reform association: Stacy and others find 0.8% more housing within three to nine years; the retained six-year annualization is 0.008 / 6 = 0.001333.",
+   "citation": "Low zero reflects the possibility of no aggregate response, supported by Freemark (2020) for Chicago and the limited aggregate effect described by Kestelman. Middle: Kestelman reports 562.01 additional Los Angeles units over six years; 308,866 near-transit parcels x 2.6 homes per parcel (Kestelman's Table 1: the average number of homes on a parcel within half a mile of major transit) = 803,052 homes; 562.01 / 803,052 / 6 = 0.000117. High is an indirect broad-reform association: Stacy and others find 0.8% more housing within three to nine years; the retained six-year annualization is 0.008 / 6 = 0.001333.",
    "rationale": "Applications rose sharply in Los Angeles but supply did not (Kestelman), so the middle is small.",
    "transferability": "Los Angeles and US metros; rail-served places only (bus rapid transit cannot be identified).",
    "levels": {
