@@ -236,8 +236,8 @@ function Chart({ r, views, name, order, flips, max }: { r: Results; views: Scena
     <section aria-labelledby={`chart-h-${r.meta.state}`} data-tour="compare" className="sec">
       <h2 id={`chart-h-${r.meta.state}`}>Which reform adds the most{paired && ` in ${name}`}?</h2>
       <p className="small muted">
-        More homes permitted over {y[0]} to {y[y.length - 1]} than under today's law. The bar is the middle estimate; the paler
-        band behind it runs to the high end of the evidence.
+        More homes permitted over {y[0]} to {y[y.length - 1]} than under current rules. The dark bar shows the middle estimate of
+        additional homes permitted. The pale extension reaches the high estimate. The numbers show the full range.
       </p>
       {paired && (
         <p className="small">
