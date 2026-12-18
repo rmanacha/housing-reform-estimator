@@ -19,7 +19,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join, relative, sep, win32 } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const REPO = fileURLToPath(new URL('../../', import.meta.url));
@@ -51,7 +51,9 @@ const read = (p) => {
   // the glossary may quote a statute's words; quoted text is the statute's, not the site's
   return p.endsWith('GLOSSARY.md') ? text.replace(/"[^"\n]*"|“[^”\n]*”/g, '""') : text;
 };
-const name = (p) => relative(REPO, p);
+// a repository path written with '/', so the names match on Windows too (where relative() gives '\\')
+const slashes = (p, s = sep) => p.split(s).join('/');
+const name = (p) => slashes(relative(REPO, p));
 
 /** The text of a JSX heading: tags and {expressions} removed, whitespace collapsed. */
 const plain = (s) => s.replace(/<[^>]*>/g, '').replace(/\{[^{}]*\}/g, '').replace(/\s+/g, ' ').trim();
@@ -120,6 +122,10 @@ function fnSource(text, fn) {
   const start = text.indexOf(`export function ${fn}(`);
   return start < 0 ? '' : text.slice(start, text.indexOf('\n}\n', start) + 2);
 }
+
+test('a scanned file is named with forward slashes on Windows too', () => {
+  assert.equal(slashes(win32.relative('C:\\repo\\', 'C:\\repo\\web\\src\\pages\\Explore.tsx'), win32.sep), 'web/src/pages/Explore.tsx');
+});
 
 test("the reform page's plain top uses none of the model's words", () => {
   const vm = readFileSync(join(REPO, 'web/src/lib/viewmodel.ts'), 'utf8');
