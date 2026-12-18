@@ -11,7 +11,7 @@ Each line is `- **Short title**: sentence`.
 - **Local rules and local opposition**: The tool reads state law only. Local zoning, fee schedules, how fast towns issue permits and local opposition are not modeled, and a town can comply with a state law on paper while still slowing building.
 - **Prices, rents and homelessness**: The tool estimates building permits. It does not estimate prices, rents, affordability, homelessness or who moves in.
 - **Permits are not homes**: A permit is not a finished home; about 79 of every 100 apartment permits and nearly all house permits lead to a finished home. Where the page shows homes, it says how the conversion was made.
-- **Homes built without a permit count**: The Census permit survey misses homes built where no permit is required and many ADU conversions, so the baseline and the ADU increment are not measured the same way.
+- **What the permit survey misses**: The Census survey misses homes built where permits aren't required and many conversions to ADUs. That makes it harder to compare the ADU estimate with the baseline.
 - **After 2030**: Every estimate stops at five years; anything a reform produces after 2030 is outside it.
 - **Two to six homes, as Portland built them**: The rate counts Portland's first year, when 269 of the 271 new homes were in buildings of two to four and 2 in a sixplex; places that build more six-home buildings could add more.
 - **Reforms together**: The combined package is an illustration. No study has measured the five reforms passed together, so the overlaps are removed by rules the team set, and no evidence sets their size.
