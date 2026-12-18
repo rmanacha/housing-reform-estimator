@@ -79,7 +79,7 @@ the page order, and that the text carries no internal wording.
   (headings 900, body 400) and Asap Condensed Bold (eyebrows, buttons, tags, labels) are self-hosted
   in `web/public/fonts/` from the official Google Fonts files, with their SIL Open Font License texts
   and a manifest (`scripts/fonts.test.mjs` checks every file's SHA-256); the components the pages
-  use (Button, Tag, Card, StatCallout, Tabs, Select, Input, Checkbox) are ported to TypeScript in
+  use (Button, Tag, Card, StatCallout, Tabs, Select, Input), and Checkbox, are ported to TypeScript in
   `web/src/components/ds/` with their props checked against the system's own declarations
   (`scripts/ds-reference/index.d.ts`, `scripts/ds_props.test.mjs`). The look: one Navy header row on
   every page (the wordmark drawn white, a hairline, the name, then the menu in Raleway, sentence case,

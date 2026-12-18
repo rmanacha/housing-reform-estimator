@@ -47,7 +47,7 @@ Each page needs the owner's sign-in. Expected counts are all zero.
 5. Close the two Dependabot pull requests above with the reason given (https://github.com/rmanacha/housing-reform-estimator/pulls), then write the counts below and commit. `make check` reads this block; `make check STRICT=1` fails until every line is filled and every count is 0 (or the line says why a finding is justified).
 
 <!-- filled in by the repository owner -->
-- Code scanning open alerts: 0 (two High alerts dismissed on 2026-12-12; see above)
+- Code scanning open alerts: 0 (two High alerts dismissed on 2026-12-12 because neither is reachable from outside the repository; reasons in the table above)
 - Dependabot open alerts: 0 (67 closed)
 - Secret scanning open alerts: 0
 - Push protection: on (read on the settings page on 2026-11-04; not reread on 2026-12-12)
