@@ -296,9 +296,19 @@ def test_homes_per_permit_weights_every_structure_type(params):
     assert fees.homes_per_permit(params, by_type) == pytest.approx(want)
 
 
+def test_the_package_counts_lots_after_demolitions(zz_results, params):
+    """The lot line divides net units (the rate per lot is Portland's 271 units less 46 demolished homes) by
+    net units per lot, (271 - 46) / 81 = 2.78, at every assumption set."""
+    assert params["mm_units_per_lot"] == round((271 - 46) / 81, 2) == 2.78
+    c = zz_results["combined"]
+    for lv in ("low", "mid", "high"):
+        mm = c["parts_in_package"][lv]["missing_middle"]
+        assert c["adjustments"][lv]["lots_removed_from_adu_exposure"] == pytest.approx(mm / 2.78)
+
+
 def test_package_overlap_by_hand(zz_results, params):
     """Rules 1 and 2 at mid: Alder's 630 detached homes near a stop leave missing middle, then the lots
-    missing middle redevelops (its permits / 3.35 units per lot) leave the ADU exposure."""
+    missing middle redevelops (its permits / 2.78 net units per lot) leave the ADU exposure."""
     c = zz_results["combined"]
     alone = c["parts_alone"]["mid"]
     mm = alone["missing_middle"] * (12000 - 630) / 12000      # only Alder is eligible; linear in its lots

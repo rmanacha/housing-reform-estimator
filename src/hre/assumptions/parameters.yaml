@@ -1707,11 +1707,11 @@ parameters:
   - id: mm_units_per_lot
     label: Missing-middle units per redeveloped lot (combined package only)
     description: Turns missing-middle units into lots used, so those lots leave the ADU exposure in the combined package.
-    unit: permitted units per lot
+    unit: permitted units net of demolitions per lot
     divisor: true
-    low: 3.35
-    mid: 3.35
-    high: 3.35
+    low: 2.78
+    mid: 2.78
+    high: 2.78
     scope: global
     scenarios: [missing_middle, adu]
     grade: B
@@ -1720,14 +1720,15 @@ parameters:
     sources:
       - title: City of Portland, Residential Infill Project Year-One Report (June 2023), one city's first year
         url: https://www.portland.gov/bps/planning/rip/news/2023/7/5/new-study-shows-promising-housing-production-results-residential
-        locator: "PDF p. 28: 271 units permitted on 81 lots"
+        locator: "PDF p. 28: 81 lots, 46 houses demolished, 271 units permitted, August 2021 to July 2022"
         accessed: "2026-10-15"
     citation: >-
-      Portland's first year: 271 units / 81 lots = 3.35 units per lot (the numerator carried from the earlier prototype,
-      Residential Infill Project Year-One Report PDF p. 28).
+      Portland's first year, counted net of demolitions like the rate per lot it divides: (271 units - 46
+      houses demolished) / 81 lots = 2.78 net units per lot (Residential Infill Project Year-One Report
+      PDF p. 28).
     rationale: A lot redeveloped as a triplex or fourplex is no longer a candidate for a backyard ADU.
     transferability: Portland's mix of duplexes to sixplexes.
-    levels: {low: "3.35", mid: "3.35", high: "3.35"}
+    levels: {low: "2.78", mid: "2.78", high: "2.78"}
 
   - id: mm_diag_minneapolis_gross
     label: Minneapolis gross permitted activity (diagnostic only)

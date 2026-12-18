@@ -17,7 +17,7 @@ file quotes that in `combined.limits`.
    or ferry stop, in central metropolitan counties, leave the missing-middle exposure: those lots
    are counted under transit-oriented density.
 2. **Missing middle before ADUs.** Lots redeveloped as middle housing (the scenario's net units
-   divided by Portland's 3.35 units per lot, register `mm_units_per_lot`) leave the ADU exposure.
+   divided by Portland's 2.78 net units per lot, (271 - 46 demolished) / 81, register `mm_units_per_lot`) leave the ADU exposure.
 3. **One builder response for parking and fees.** On an apartment permit the parking saving and
    the fee cut are one cost cut, and the response is applied once. The response is proportional
    to the cut, so this equals parking plus fees exactly; the rule is stated so nobody counts the

@@ -5,7 +5,7 @@ Rules, each applied at the same assumption set (low with low, high with high):
 1. Transit first: the detached homes in block groups within the TOD distance of a major
    stop leave the missing-middle exposure (those lots are counted under TOD).
 2. Missing middle before ADUs: the lots redeveloped under missing middle (its net units
-   divided by Portland's 3.35 units per lot) leave the ADU exposure.
+   divided by Portland's 2.78 net units per lot) leave the ADU exposure.
 3. Parking and fees share one builder response: the parking saving and the fee cut are one
    cost cut on each apartment permit, applied once. The response is linear in the cut, so
    this equals parking plus fees exactly; the rule is stated so nobody counts it twice.
@@ -30,7 +30,7 @@ LABEL = "If all five passed together (illustration)"
 RULES = (
     ("Detached homes within the transit distance of a rail or ferry stop count under transit-oriented "
     "density, not missing middle."),
-    "Lots redeveloped as missing middle (net units / 3.35 units per lot) cannot also get an ADU.",
+    "Lots redeveloped as missing middle (net units / 2.78 net units per lot) cannot also get an ADU.",
     ("The parking saving and the fee cut are one cost cut on each apartment permit, applied once "
     "(the response is proportional to the cut, so this equals the sum of the two)."),
     "Totals are added only in permits, after each scenario's conversion.",
