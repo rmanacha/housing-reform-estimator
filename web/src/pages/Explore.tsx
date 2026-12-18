@@ -165,7 +165,9 @@ function Banner({ r, name }: { r: Results; name: string }) {
           </p>
           <StatePicker />
         </div>
-        <h1 id="banner-h">If nothing changes, {fmtCount(b.state.mid)} new homes get permitted in the next five years</h1>
+        <h1 id="banner-h">
+          If current rules stay in place, we estimate {name} will permit {fmtCount(b.state.mid)} new homes from {y[0]} through {y[y.length - 1]}
+        </h1>
         <p>
           Range {fmtCount(b.state.low)} to {fmtCount(b.state.high)}, drawn so 80% of <a href={href({ page: 'validation' })}>past five-year totals</a> fall
           inside it; redrawn each year with only what was known then, it caught {fmtShare(b.band_rule.coverage_realtime.share_inside)}. Each home counted is one a town
