@@ -120,9 +120,15 @@ export function parseHash(hash: string): View {
     caseSel: decodeCase(q.get('case')),
     settings: decodeSettings(q.get('set')),
     tour: /^[1-9]$/.test(q.get('tour') ?? '') ? Number(q.get('tour')) : 0,
-    at: /^[a-z-]+$/.test(q.get('at') ?? '') ? q.get('at') : null,
+    at: /^[a-z0-9-]+$/.test(q.get('at') ?? '') ? q.get('at') : null,
     compare: vs && /^[A-Za-z]{2}$/.test(vs) ? vs.toUpperCase() : null,
   };
+}
+
+/** A site link written without a state (the tour's text) as the reader's view: their state and settings, the link's page and section, no tour. */
+export function linkInView(link: string, view: View): string {
+  const l = parseHash(link);
+  return buildHash({ ...view, page: l.page, at: l.at, tour: 0 });
 }
 
 /** Scroll to a section, opening the fold it sits in first (the reform page's details): the at= links and the tour. */

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildHash, caseKey, parseHash, reveal, unknownPart, DEFAULT_VIEW } from './route.ts';
+import { buildHash, caseKey, linkInView, parseHash, reveal, unknownPart, DEFAULT_VIEW } from './route.ts';
 
 test('a share link restores the view', () => {
   const v = {
@@ -66,4 +66,10 @@ test('the second state for the side-by-side chart is kept in the link as vs=, in
   assert.deepEqual(v, { ...DEFAULT_VIEW, state: 'WI', compare: 'MA' });
   assert.equal(buildHash(v), '#/explore?st=WI&vs=MA');
   assert.equal(buildHash({ ...v, compare: null }), '#/explore?st=WI');
+});
+
+test("a link in the tour's text keeps the reader's state and settings, and closes the tour", () => {
+  const view = parseHash('#/validation?st=CT&set=fee_cut_share:high&tour=5');
+  assert.equal(linkInView('#/validation?at=austin-adu-2023-2025', view), '#/validation?st=CT&set=fee_cut_share:high&at=austin-adu-2023-2025');
+  assert.equal(linkInView('#/methods', parseHash('#/explore?st=AL&tour=1')), '#/methods?st=AL');
 });

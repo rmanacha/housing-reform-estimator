@@ -206,7 +206,7 @@ function Ledger() {
           </div>
           <h3>What each check shows, and what it does not</h3>
           {l.entries.map((e) => (
-            <details key={e.id} className="ledger-detail">
+            <details key={e.id} id={e.id.replace(/_/g, '-')} className="ledger-detail">
               <summary>{e.title}</summary>
               <p>{e.result_text}</p>
               <p>

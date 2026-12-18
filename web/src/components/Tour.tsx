@@ -5,19 +5,19 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { useView } from '../app/context.tsx';
 import tour from '../content/tour.json';
-import { buildHash, DEFAULT_VIEW, reveal, type Page } from '../lib/route.ts';
+import { buildHash, DEFAULT_VIEW, linkInView, reveal, type Page, type View } from '../lib/route.ts';
 import { Button } from './ds/Button.tsx';
 
 const STOPS = tour.stops;
 /** The link that opens the tour at its first stop on a state: the state page's own, or New Hampshire from the landing. */
 export const tourStart = (state: string | null) => buildHash({ ...DEFAULT_VIEW, state: state ?? 'NH', tour: 1 });
 
-/** A Markdown link in a stop's text becomes a link; it carries no tour=, so following it closes the tour. */
-function withLinks(text: string): ReactNode[] {
+/** A Markdown link in a stop's text becomes a link on the reader's state; it carries no tour=, so following it closes the tour. */
+function withLinks(text: string, view: View): ReactNode[] {
   const out: ReactNode[] = [];
   let last = 0;
   for (const m of text.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)) {
-    out.push(text.slice(last, m.index), <a key={m.index} href={m[2]}>{m[1]}</a>);
+    out.push(text.slice(last, m.index), <a key={m.index} href={linkInView(m[2], view)}>{m[1]}</a>);
     last = m.index + m[0].length;
   }
   out.push(text.slice(last));
@@ -81,7 +81,7 @@ export function Tour() {
         {stop.title}
       </h2>
       <p id="tour-p" className="tour-text">
-        {withLinks(stop.text)}
+        {withLinks(stop.text, view)}
       </p>
       <p className="button-list">
         {next && (
