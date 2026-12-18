@@ -82,10 +82,6 @@ function Landing() {
               </div>
             ))}
           </div>
-          <p className="band-note">
-            Every estimate starts from a real place that passed the reform, moved onto your state's homes and lots, with the part your
-            state already has in law taken out. Each comes with a low, a middle and a high.
-          </p>
         </div>
       </section>
       <section className="band glance" aria-labelledby="glance-h">
@@ -124,9 +120,9 @@ function Landing() {
             <p className="ds-eyebrow">How it's built</p>
             <h2>Where the numbers come from</h2>
             <p>
-              Each estimate starts from a real place that passed the reform: California for backyard homes, Portland for two to six
-              homes on a lot. That activity is moved onto your state's homes and lots. The part your state already has in law is
-              taken out, and what's left is phased in over five years.
+              We use California data to estimate how often homeowners would add a second home. For two to six homes on a lot, we
+              start with what happened in Portland, Oregon. For homes near transit, we start with Los Angeles. For parking and fees, we
+              estimate how builders might respond to lower costs. We adjust each estimate for what state law already allows.
             </p>
             <Button variant="outline" href={href({ page: 'methods' })}>
               Methods & Limits

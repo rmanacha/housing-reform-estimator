@@ -394,7 +394,6 @@ section[id] { scroll-margin-top: var(--space-4); }
 .five > div { border-top: var(--border-heavy) solid var(--cs-sky); padding-top: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
 .five .ds-eyebrow { color: var(--cs-sky-100); font-size: var(--fs-caption); }
 .five p { font-size: var(--fs-small); }
-.band-note { color: var(--cs-sand); font-size: var(--fs-small); }
 .glance p { max-width: var(--glance-max); }
 .glance .data-table { font-size: var(--fs-text); }
 .close .band-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--close-gap); }
