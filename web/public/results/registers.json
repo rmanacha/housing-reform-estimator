@@ -18771,7 +18771,7 @@
     "place": "50 states and DC",
     "years": "forecast origins 2016-2020, outcomes through 2025",
     "outcome": "five-year building permit totals that fell inside the baseline range",
-    "unit": "runs inside, of 255; the range promises at least 80% (204)",
+    "unit": "runs inside, of 255; historical coverage target 80% (204)",
     "prediction": {
      "low": 204,
      "mid": null,
@@ -18780,7 +18780,7 @@
     "actual": 251,
     "actual_text": "251 of 255 (98%)",
     "result": "hit",
-    "result_text": "251 of 255 five-year totals fell inside the range, against the 80% it promises; 3 were above it and 1 below.",
+    "result_text": "Historical coverage target, 80%. Actual five-year totals fell within the range for 251 of the 255 forecasts made in 2016-2020 (98%). Three were above the range and one was below.",
     "source": {
      "title": "Baseline backtest (docs/evidence/baseline_backtest.md)",
      "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md"
@@ -18797,7 +18797,7 @@
     "place": "50 states and DC",
     "years": "forecast origins 2005-2010",
     "outcome": "five-year building permit totals that fell inside the baseline range",
-    "unit": "runs inside, of 306; the range promises at least 80% (245)",
+    "unit": "runs inside, of 306; historical coverage target 80% (245)",
     "prediction": {
      "low": 245,
      "mid": null,
@@ -18823,7 +18823,7 @@
     "place": "50 states and DC",
     "years": "forecast origins 2011-2015",
     "outcome": "five-year building permit totals that fell inside the baseline range",
-    "unit": "runs inside, of 255; the range promises at least 80% (204)",
+    "unit": "runs inside, of 255; historical coverage target 80% (204)",
     "prediction": {
      "low": 204,
      "mid": null,
@@ -18832,7 +18832,7 @@
     "actual": 190,
     "actual_text": "190 of 255 (75%)",
     "result": "miss",
-    "result_text": "75% of the forecasts made in the recovery held the real total, just short of the promise; 63 of the 65 misses were above the range.",
+    "result_text": "75% of the forecasts made in the recovery held the real total, short of the 80% target; 63 of the 65 misses were above the range.",
     "source": {
      "title": "Baseline backtest, coverage by period",
      "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md"
@@ -18849,7 +18849,7 @@
     "place": "50 states and DC",
     "years": "forecast origins 2000-2020",
     "outcome": "five-year building permit totals inside a range refitted each year on closed windows only",
-    "unit": "runs inside, of 1,071; the method promises 80% (857)",
+    "unit": "runs inside, of 1,071; coverage target 80% (857)",
     "prediction": {
      "low": 857,
      "mid": null,
@@ -18948,7 +18948,7 @@
    },
    {
     "id": "austin_adu_2023_2025",
-    "title": "Austin ADU permits, frozen before the count was fetched",
+    "title": "Austin ADU permits, 2023 to 2025",
     "evidence_class": "frozen_holdout",
     "place": "Austin, Texas",
     "years": "2023-2025",
@@ -18962,7 +18962,7 @@
     "actual": 116.7,
     "actual_text": "247, 93 and 10 (117 a year)",
     "result": "miss",
-    "result_text": "A miss on the frozen rule: 117 permits a year against a range of 139 to 1,217. The first year, 2023 (247 permits), was inside the range at 0.63 times the middle; 2024 and 2025 fell far below it. The fall coincides with Austin's 2024 changes to its residential code, so the permit class frozen in advance may have stopped capturing ADUs; that has not been checked, and the score stands as frozen. A corrected outcome definition would be a new check; the frozen score stands.",
+    "result_text": "Austin recorded an average of 117 ADU permits a year in 2023-2025, below our estimated range of 139 to 1,217. We haven't verified whether a 2024 code change affected which permits the city recorded in this category. We count this as a miss.",
     "frozen": {
      "sha256": "a936174a1f8b321806c6fc648d6610a1ac82350c47db9a13e1d29db232fcfce9",
      "protocol": "validation/austin_adu_2023_2025/protocol.json",
