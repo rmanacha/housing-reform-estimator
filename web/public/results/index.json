@@ -1538,9 +1538,9 @@
    "name": "Maine",
    "fips": "23",
    "baseline": {
-    "low": 16841.5152,
-    "mid": 31438.3333,
-    "high": 50062.402
+    "low": 17138.8287,
+    "mid": 31993.3333,
+    "high": 50946.184
    },
    "pep_net_change_since_2020": 32421,
    "scenarios": {
@@ -1611,9 +1611,9 @@
    "name": "Michigan",
    "fips": "26",
    "baseline": {
-    "low": 58115.4145,
-    "mid": 108485.0,
-    "high": 172751.514
+    "low": 58406.4782,
+    "mid": 109028.3333,
+    "high": 173616.718
    },
    "pep_net_change_since_2020": 123975,
    "scenarios": {
@@ -2341,9 +2341,9 @@
    "name": "New Mexico",
    "fips": "35",
    "baseline": {
-    "low": 14071.9462,
-    "mid": 26268.3333,
-    "high": 41829.694
+    "low": 21276.2183,
+    "mid": 39716.6667,
+    "high": 63244.82
    },
    "pep_net_change_since_2020": 40803,
    "scenarios": {
@@ -2706,9 +2706,9 @@
    "name": "Oregon",
    "fips": "41",
    "baseline": {
-    "low": 41692.6382,
-    "mid": 77828.3333,
-    "high": 123933.838
+    "low": 42103.3415,
+    "mid": 78595.0,
+    "high": 125154.678
    },
    "pep_net_change_since_2020": 95470,
    "scenarios": {
