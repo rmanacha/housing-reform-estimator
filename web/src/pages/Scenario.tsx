@@ -203,9 +203,9 @@ function Editors({ s }: { s: Scenario }) {
   return (
     <div className="editors">
       <p className="small muted">
-        Choose low, middle or high for any assumption below, largest effect first. The published low and high{' '}
-        <Term term="assumption-set">assumption sets</Term> move only the ones marked "band". The result under "With your
-        assumptions" says how it was computed; your choices apply on every page and are kept in the link.
+        To see how much one assumption matters, change it and leave the others at their original values. The published low
+        and high <Term term="assumption-set">assumption sets</Term> move only the ones marked "Used for the range". The result
+        under "With your assumptions" says how it was computed; your choices apply on every page and are kept in the link.
       </p>
       <ol className="chain">
         {order.map((id) => {
@@ -215,7 +215,7 @@ function Editors({ s }: { s: Scenario }) {
           return (
             <li key={id} className="chain-item">
               <h3 className="chain-title">
-                {e.label} {band && <PlainTag tone="sky">band</PlainTag>}
+                {e.label} {band && <PlainTag tone="sky">Used for the range</PlainTag>}
               </h3>
               <p className="small">{e.description}</p>
               <LevelControl entry={e} accepts={acceptsValue(s, id)} />
