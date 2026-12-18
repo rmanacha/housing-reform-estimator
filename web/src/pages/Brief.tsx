@@ -37,7 +37,7 @@ function BriefBody({ r }: { r: Results }) {
         </h1>
         <p>Estimates under current law and five proposed changes</p>
         <p className="small">
-          Case: {caseLabel}.{changed.length > 0 && ` Changed assumptions: ${changed.join(', ')}.`}
+          Case: {caseLabel}.{changed.length > 0 && ` Changed assumptions: ${changed.map((id) => registers.assumptions.find((a) => a.id === id)?.label ?? id).join('; ')}.`}
         </p>
       </header>
       <h2>If nothing changes</h2>
@@ -75,7 +75,7 @@ function BriefBody({ r }: { r: Results }) {
               <td className="num-col">
                 {midText(v.increment.mid)}
                 {v.adjusted.exactness !== 'unchanged' && v.adjusted.value !== null && (
-                  <span className="small"> (your assumptions: {fmtCount(v.adjusted.value)}, {v.adjusted.exactness})</span>
+                  <span className="small"> (your assumptions: {fmtCount(v.adjusted.value)}{v.adjusted.exactness === 'interpolated' ? ', interpolated' : ''})</span>
                 )}
               </td>
               <td className="num-col">{fmtCount(v.increment.high)}</td>
