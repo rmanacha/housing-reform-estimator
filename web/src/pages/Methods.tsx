@@ -125,7 +125,6 @@ function Glossary() {
   const sections = [...new Set(GLOSSARY.map((t) => t.section))];
   return (
     <section aria-labelledby="g-h" className="sec">
-      <p className="ds-eyebrow">The terms</p>
       <h2 id="g-h">Glossary</h2>
       {sections.map((sec) => (
         <div key={sec}>

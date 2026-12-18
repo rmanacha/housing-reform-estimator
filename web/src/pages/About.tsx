@@ -17,8 +17,7 @@ export function AboutPage() {
         </p>
       </div>
       <section className="sec" aria-labelledby="team-h">
-      <p className="ds-eyebrow">Who built it</p>
-      <h2 id="team-h">Team</h2>
+      <h2 id="team-h">Who built the estimator</h2>
       <ul>
         {TEAM.map((t) => (
           <li key={t.name}>
@@ -81,8 +80,7 @@ make test    # the automated tests (offline)`}</pre>
       </p>
       </section>
       <section className="sec" aria-labelledby="docs-h">
-      <p className="ds-eyebrow">Read more</p>
-      <h2 id="docs-h">Documents</h2>
+      <h2 id="docs-h">Project documents</h2>
       <ul>
         {DOCS.map((d) => (
           <li key={d.path}>
