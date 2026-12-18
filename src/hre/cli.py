@@ -30,7 +30,6 @@ import datetime as dt
 import json
 import os
 import subprocess
-import sys
 import time
 from pathlib import Path
 from typing import Annotated, Any
@@ -55,8 +54,7 @@ def _data_dir(data_dir: Path | None) -> Path | None:
     load_dotenv()
     if data_dir is not None:
         os.environ["DATA_DIR"] = str(data_dir)
-        return data_dir
-    return None
+    return data_dir
 
 
 @app.command()
@@ -339,7 +337,7 @@ def validate(
             typer.echo(f"wrote baseline_band_ratio into {PARAMETERS_PATH}")
         return
     if processed is not None:
-        problems = validate_schema(json.loads(Path(processed).read_text(encoding="utf-8")))
+        problems = validate_schema(json.loads(processed.read_text(encoding="utf-8")))
         if problems:
             typer.echo(f"{processed}: {len(problems)} problem(s)")
             for p in problems[:50]:
@@ -388,21 +386,18 @@ def validate(
         raise typer.Exit(code=2)
 
 
-UNROUNDED = ("components",)   # the exact-rescale block the web page multiplies (results_schema.md)
-
-
-def _round_floats(obj, digits: int = 4):
+def _round_floats(obj):
     """Round every float for a readable results file (the engine itself never rounds).
 
     ``components`` stays unrounded: the web page rescales from it, and rounding there would turn
     an exact rescale into an approximate one (tod_rate_per_home 0.000117 would read 0.0001).
     """
     if isinstance(obj, float):
-        return round(obj, digits)
+        return round(obj, 4)
     if isinstance(obj, dict):
-        return {k: (v if k in UNROUNDED else _round_floats(v, digits)) for k, v in obj.items()}
+        return {k: (v if k == "components" else _round_floats(v)) for k, v in obj.items()}
     if isinstance(obj, list):
-        return [_round_floats(v, digits) for v in obj]
+        return [_round_floats(v) for v in obj]
     return obj
 
 
@@ -498,8 +493,7 @@ def _parse_overrides(values: list[str], levels: list[str]) -> dict[str, dict[str
 
 
 def _run_one(code: str, wanted: list[str], dest: Path, processed_dir: Path, data_dir: Path | None,
-             quiet: bool = False, overrides: dict[str, dict[str, Any]] | None = None,
-             law_dir: Path | None = None) -> None:
+             quiet: bool, overrides: dict[str, dict[str, Any]], law_dir: Path | None) -> None:
     import hashlib
 
     from hre.assumptions.loader import (
@@ -534,7 +528,7 @@ def _run_one(code: str, wanted: list[str], dest: Path, processed_dir: Path, data
         input_ref = str(src)
     inputs = StateInputs.from_json(text)
     params = with_state_growth(load_params(), inputs)   # so --level ...=high takes the state's own high
-    user = {k: v for k, v in (overrides or {}).items() if v}
+    user = {k: v for k, v in overrides.items() if v}
     if user:
         # A named level becomes that level's register value, so it holds in every assumption set
         # exactly as a --set value does (Params.all_at keeps user values).
@@ -626,9 +620,5 @@ def export(
         typer.echo(f"wrote {out} ({text.count(chr(10)) - 6} parameters)")
 
 
-def main() -> None:  # pragma: no cover
-    sys.exit(app())
-
-
 if __name__ == "__main__":  # pragma: no cover
-    main()
+    app()

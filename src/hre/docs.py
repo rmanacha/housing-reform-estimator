@@ -31,12 +31,13 @@ from typing import Any
 import yaml
 
 from hre.assumptions.loader import load_entries, register_markdown
+from hre.current_law.loader import HERE as LAW_DIR
+from hre.current_law.schema import SCENARIOS as REFORMS
 from hre.current_law.schema import coverage_value, gate_open
 from hre.validation import ledger, results_overview
 
 REPO = Path(__file__).resolve().parents[2]
 BUNDLE = REPO / "web" / "public" / "results"
-LAW_DIR = REPO / "src" / "hre" / "current_law"
 REGISTER_MD = REPO / "docs" / "methods" / "register.md"
 VALIDATION_MD = REPO / "docs" / "evidence" / "validation.md"
 OVERVIEW_MD = REPO / "docs" / "evidence" / "results_overview.md"
@@ -57,7 +58,6 @@ ACTION_LICENCES = {"actions/checkout": "MIT", "actions/setup-python": "MIT", "ac
 PROJECT_NAMES = {"housing-reform-estimator", "com.github.rmanacha/housing-reform-estimator", "rmanacha/housing-reform-estimator"}
 
 SHOWCASE = ("UT", "NH", "AZ")
-REFORMS = ("adu", "missing_middle", "tod", "parking", "fees")
 REFORM_NAMES = {"adu": "ADUs", "missing_middle": "Missing middle", "tod": "Transit-oriented density",
                 "parking": "No parking minimums", "fees": "Fees cut in half"}
 SHORT_NAMES = {"adu": "ADUs", "missing_middle": "missing middle", "tod": "transit density",
@@ -78,8 +78,6 @@ STATUS_WORDS = {"supported_with_limits": "yes", "differs": "no", "not_yet_effect
                 "unknown": "unknown"}
 CONFIDENCE_ORDER = ("low", "moderate", "high", "set_by_rules")
 
-BEGIN = "<!-- BEGIN generated:{name} -->"
-END = "<!-- END generated:{name} -->"
 BLOCK = re.compile(r"<!-- BEGIN generated:(?P<name>[A-Za-z0-9-]+) -->\n(?P<body>.*?)"
                    r"<!-- END generated:(?P=name) -->", re.DOTALL)
 
@@ -387,7 +385,7 @@ def licence_tokens(expr: str) -> set[str]:
 def licence_for(pkg: dict[str, str]) -> tuple[str, str]:
     """(licence shown, note): the SBOM's licence, or the stated one where the SBOM asserts none."""
     if pkg["name"] in PROJECT_NAMES:
-        return "Apache-2.0", "this project"
+        return "Apache-2.0", ""
     if pkg["ecosystem"] == "githubactions":
         return ACTION_LICENCES.get(pkg["name"], "NOASSERTION"), "licence from the action's repository"
     return pkg["licence"], ""
@@ -450,7 +448,7 @@ def dependencies() -> str:
     pkgs = sbom_packages()
     py = uv_packages()
     npm = npm_packages()
-    rows: list[tuple[int, str, str, str, str]] = []
+    rows: list[tuple[int, str, str]] = []
     groups: dict[str, list[dict[str, str]]] = {}
     for pkg in pkgs:
         lic, note = licence_for(pkg)
@@ -470,15 +468,15 @@ def dependencies() -> str:
             role, order = "CI only (GitHub's machines); not shipped", 3
         else:
             role, order = "this repository", 4
-        shown = lic + (f" ({note})" if note and note != "this project" else "")
-        rows.append((order, pkg["name"].lower(), f"| {pkg['name']} | {pkg['version']} | {shown} | {role} |", lic, role))
+        shown = lic + (f" ({note})" if note else "")
+        rows.append((order, pkg["name"].lower(), f"| {pkg['name']} | {pkg['version']} | {shown} | {role} |"))
     for scope, members in sorted(groups.items()):
         lics = sorted({m["licence"] for m in members})
         vers = sorted({m["version"] for m in members})
         builds = f"{len(members)} platform build" + ("s; one is installed per machine" if len(members) > 1 else "")
         row = (f"| {scope}/* ({builds}) | "
                f"{', '.join(vers)} | {', '.join(lics)} | website build only |")
-        rows.append((2, scope, row, ", ".join(lics), "build"))
+        rows.append((2, scope, row))
     lines = ["| Package | Version | Licence (from the SBOM) | Where it is used |", "|---|---|---|---|"]
     lines += [r[2] for r in sorted(rows)]
     eco: dict[str, int] = {}
@@ -518,7 +516,7 @@ def render_text(text: str) -> str:
         name = m.group("name")
         if name not in BLOCKS:
             raise KeyError(f"unknown generated block {name!r}")
-        return f"{BEGIN.format(name=name)}\n{BLOCKS[name]().rstrip()}\n{END.format(name=name)}"
+        return f"<!-- BEGIN generated:{name} -->\n{BLOCKS[name]().rstrip()}\n<!-- END generated:{name} -->"
 
     return BLOCK.sub(fill, text)
 
@@ -528,13 +526,13 @@ def block_names(text: str) -> list[str]:
 
 
 def _validation_now(current: str) -> str:
-    keep = current.split(ledger.MARKER, 1)[1] if ledger.MARKER in current else ""
+    keep = current.partition(ledger.MARKER)[2]
     m = re.search(r"Generated (\S+) by", current)
     return ledger.render_markdown(ledger.load(), m.group(1) if m else dt.date.today().isoformat(), keep)
 
 
 def _overview_now(current: str, date: str | None = None) -> str:
-    keep = current.split(results_overview.MARKER, 1)[1].lstrip("\n") if results_overview.MARKER in current else ""
+    keep = current.partition(results_overview.MARKER)[2].lstrip("\n")
     m = re.search(r" on (\S+) from", current)
     date = date or (m.group(1) if m else dt.date.today().isoformat())
     return results_overview.render(results_overview.load(BUNDLE), date, keep)
