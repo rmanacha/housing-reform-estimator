@@ -2165,8 +2165,8 @@
   },
   {
    "id": "actual_fee_per_unit",
-   "label": "Typical actual impact fee per single-family home (variant)",
-   "description": "National average non-utility impact fee per single-family home, for the \"actual fees\" variant of the fee scenario (the headline uses the challenge's $50,000 premise). State overrides go here.",
+   "label": "Average total impact fee per single-family home (variant)",
+   "description": "National average total impact fee per single-family home (water, sewer and other fees together) in jurisdictions that charge fees, for the \"actual fees\" variant of the fee scenario (the headline uses the challenge's $50,000 premise). State overrides go here.",
    "unit": "dollars per home",
    "low": 13627,
    "mid": 13627,
@@ -2180,13 +2180,19 @@
    "direction": 0,
    "sources": [
     {
+     "title": "Duncan Associates, 2019 National Impact Fee Survey",
+     "url": "https://www.impactfees.com/publications%20pdf/2019survey.pdf",
+     "locator": "page 4 (PDF p. 7), single-family table: \"National Average $13,627 $9,887\" (Total, Non-Util), sample size 270; California $37,471",
+     "accessed": "2026-12-18"
+    },
+    {
      "title": "NAHB, Impact Fee Primer (citing Duncan Associates' 2019 national survey)",
      "url": "https://www.nahb.org/-/media/NAHB/advocacy/docs/industry-issues/land-use-101/infrastructure/impact-fee-primer.pdf",
-     "locator": "2019 average single-family non-utility impact fee $13,627 (California $37,471)",
-     "accessed": "2026-11-02"
+     "locator": "p. 4: \"the average impact fee being charged by jurisdictions in the United States as of 2019 was $13,627\"",
+     "accessed": "2026-12-18"
     }
    ],
-   "citation": "Duncan Associates 2019 survey as quoted in NAHB's primer: average single-family fee $13,627 nationally ($37,471 in California). Secondary source; the original survey was not re-read. The actual-fee variant cuts half of it: 0.5 x 13,627 = $6,814.",
+   "citation": "Duncan Associates' 2019 survey of 270 jurisdictions that charge fees: the average total fee per single-family home is $13,627 nationally ($37,471 in California); the non-utility part of it averages $9,887. The actual-fee variant cuts half of the total: 0.5 x 13,627 = $6,814.",
    "rationale": "Shows how the answer changes when the cut is half of a typical fee rather than half of $50,000.",
    "transferability": "National average of jurisdictions that charge fees; many charge none.",
    "levels": {
