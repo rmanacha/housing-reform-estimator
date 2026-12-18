@@ -38,6 +38,9 @@ export function AboutPage() {
         <li>
           Register fingerprint <code>{meta.parameters_sha256.slice(0, 16)}</code>.
         </li>
+        <li>
+          {TEST_COUNTS.python} Python tests and {TEST_COUNTS.web} website tests check the code on every change.
+        </li>
       </ul>
       {view.state && (
         <StateResults state={view.state}>
@@ -96,9 +99,10 @@ make test    # the automated tests (offline)`}</pre>
       <p className="ds-eyebrow">The terms</p>
       <h2 id="licence-h">Licence, AI use and privacy</h2>
       <p>
-        The code is open source under Apache-2.0; each dataset keeps its own terms (Assumptions & Data page). AI coding assistants
-        helped write the code; {TEST_COUNTS.python} Python tests and {TEST_COUNTS.web} website tests check it on every change, and
-        the <a href={doc('docs/DISCLOSURES.md')}>disclosures</a> list the tools. {meta.no_llm}
+        The code is open source under Apache-2.0; each dataset keeps its own terms (Assumptions & Data page). We used AI tools to
+        help plan the project, write code, draft documentation and research sources. The{' '}
+        <a href={doc('docs/DISCLOSURES.md')}>disclosures</a> list the tools; the team reviewed and tested the code and is responsible
+        for it. When you use the estimator, it fills prepared sentences with the model's results. It makes no calls to an AI service.
       </p>
       <p>This site is static: it sends nothing anywhere, sets no cookies and has no tracking. Downloads are built in your browser.</p>
       </section>

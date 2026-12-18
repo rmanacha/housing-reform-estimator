@@ -298,7 +298,7 @@
   {
    "id": "templates",
    "term": "Fixed templates",
-   "definition": "Every sentence on this site that describes a result is a fixed sentence with the engine's numbers filled in. No language model writes any text.",
+   "definition": "Every sentence on this site that describes a result is a prepared sentence filled with the model's results. The estimator makes no calls to an AI service; AI tools helped the team build it.",
    "section": "Validation and data"
   },
   {

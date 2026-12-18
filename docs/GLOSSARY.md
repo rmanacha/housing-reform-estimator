@@ -63,7 +63,7 @@ ids stable when you edit a definition.
 - **Locator** (`locator`): The page, table or paragraph in a source where a number comes from.
 - **Vintage** (`vintage`): Which release of a dataset was used (for example the 2020-2024 American Community Survey).
 - **Build id** (`build-id`): A code joining the commit of the code with a fingerprint of the inputs and the register, so any number can be traced to exactly what produced it.
-- **Fixed templates** (`templates`): Every sentence on this site that describes a result is a fixed sentence with the engine's numbers filled in. No language model writes any text.
+- **Fixed templates** (`templates`): Every sentence on this site that describes a result is a prepared sentence filled with the model's results. The estimator makes no calls to an AI service; AI tools helped the team build it.
 
 ## The five reforms
 
