@@ -227,7 +227,7 @@ function Chart({ r, views, name, order, lead, max }: { r: Results; views: Scenar
   const byName = new Map(views.map((v) => [v.name, v]));
   const y = r.baseline.forecast_years;
   const nChanged = Object.keys(view.settings).length;
-  const caseOn = views[0]?.caseKey !== 'register_default';
+  const caseOn = views[0].caseKey !== 'register_default';
   const combined = r.combined;
   const second = r.meta.state !== view.state;
   const paired = second || (view.compare !== null && view.compare !== view.state);
@@ -348,7 +348,7 @@ function Actions({ r, views }: { r: Results; views: ScenarioView[] }) {
             <li>
               <Button variant="outline" size="sm" onClick={() => {
                 const out = {
-                  state: st, build_id: r.meta.build_id, link: window.location.href, case: views[0]?.caseKey,
+                  state: st, build_id: r.meta.build_id, link: window.location.href, case: views[0].caseKey,
                   your_assumptions: view.settings,
                   baseline: r.baseline.state,
                   scenarios: Object.fromEntries(views.map((v) => [v.name, {

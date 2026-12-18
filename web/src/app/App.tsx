@@ -11,14 +11,7 @@ import { BriefPage } from '../pages/Brief.tsx';
 import { Select } from '../components/ds/Select.tsx';
 import { Tour } from '../components/Tour.tsx';
 
-const NAV: Array<{ page: Page; label: string }> = [
-  { page: 'explore', label: 'Explore' },
-  { page: 'scenario', label: 'Reform Detail' },
-  { page: 'data', label: 'Assumptions & Data' },
-  { page: 'methods', label: 'Methods & Limits' },
-  { page: 'validation', label: 'Validation' },
-  { page: 'about', label: 'About' },
-];
+const NAV = ['explore', 'scenario', 'data', 'methods', 'validation', 'about'] as const;
 
 const TITLES: Record<Page, string> = {
   explore: 'Explore',
@@ -120,14 +113,14 @@ function Shell() {
                   Home
                 </a>
               </li>
-              {NAV.map((n) => (
-                <li key={n.page}>
+              {NAV.map((page) => (
+                <li key={page}>
                   <a
-                    href={href({ page: n.page })}
-                    aria-current={view.page === n.page && !(n.page === 'explore' && onLanding) ? 'page' : undefined}
-                    onClick={n.page === 'explore' && onLanding ? (e) => { e.preventDefault(); window.dispatchEvent(new Event(CHOOSE_STATE)); } : undefined}
+                    href={href({ page })}
+                    aria-current={view.page === page && !(page === 'explore' && onLanding) ? 'page' : undefined}
+                    onClick={page === 'explore' && onLanding ? (e) => { e.preventDefault(); window.dispatchEvent(new Event(CHOOSE_STATE)); } : undefined}
                   >
-                    {n.label}
+                    {TITLES[page]}
                   </a>
                 </li>
               ))}

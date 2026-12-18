@@ -66,7 +66,7 @@ function OnThisPage() {
 }
 
 function Years({ r, s, v }: { r: Results; s: Scenario; v: ScenarioView }) {
-  const cs = s.cases[v.caseKey] ?? s.cases.register_default;
+  const cs = s.cases[v.caseKey];
   const byYear = v.caseKey === 'register_default' ? s.increment.by_year : cs.by_year;
   const conv = s.increment.conversion.factor;
   const years = s.increment.years;
@@ -87,7 +87,7 @@ function Years({ r, s, v }: { r: Results; s: Scenario; v: ScenarioView }) {
       <ChartTable
         note={yearsNote(yearsPermits.mid)}
         title={`Year by year, permits (${cs.label})`}
-        chart={<YearChart years={years} low={yearsPermits.low} mid={yearsPermits.mid} high={yearsPermits.high} unit="permits" ariaLabel={`Increment by year in permits: ${years.map((y, i) => `${y} ${fmtCount(yearsPermits.mid[i])}`).join(', ')}`} />}
+        chart={<YearChart years={years} low={yearsPermits.low} mid={yearsPermits.mid} high={yearsPermits.high} ariaLabel={`Increment by year in permits: ${years.map((y, i) => `${y} ${fmtCount(yearsPermits.mid[i])}`).join(', ')}`} />}
         table={
           <table className="data-table">
             <thead>
@@ -239,7 +239,7 @@ function Editors({ s }: { s: Scenario }) {
 function Cases({ s }: { s: Scenario }) {
   const { view, update } = useView();
   const key = caseKey(view.caseSel);
-  const sel = s.cases[key] ?? s.cases.register_default;
+  const sel = s.cases[key];
   const pick = (c: CaseSel) => update({ caseSel: c });
   const cell = (share: 25 | 50 | 100, delay: 0 | 1 | 2) => {
     const k = `eligible_${share}_delay_${delay}`;
@@ -370,7 +370,6 @@ function Tornado({ s }: { s: Scenario }) {
           chart={
             <TornadoChart
               rows={s.tornado.map((b) => ({ key: b.id, label: b.label, atLow: b.at_low, atHigh: b.at_high, base: b.base, lowText: b.low_text, highText: b.high_text, note: note(b.id) }))}
-              unit="permits"
               ariaLabel={`Tornado: ${s.tornado.map((b) => `${b.label} ${fmtCount(b.at_low)} to ${fmtCount(b.at_high)} permits`).join('; ')}`}
             />
           }
@@ -564,7 +563,7 @@ function Diagnostics({ r, s, name }: { r: Results; s: Scenario; name: ScenarioNa
     const b = d.boundary_rate_case;
     items.push(
       <ul key="tod">
-        <li>{fmtCount(num(d.homes_within_half_mile as unknown))} homes within half a mile of a major stop; {fmtCount(num(d.homes_within_quarter_mile as unknown))} within a quarter mile.</li>
+        <li>{fmtCount(num(d.homes_within_half_mile))} homes within half a mile of a major stop; {fmtCount(num(d.homes_within_quarter_mile))} within a quarter mile.</li>
         {b && (
           <li>
             Local boundary rate {fmtNumber(num(b.rate) ?? 0)}: {fmtCount(num(b.five_year_stock_change))} homes added to the stock over five

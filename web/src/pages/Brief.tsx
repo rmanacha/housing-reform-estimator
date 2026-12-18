@@ -19,7 +19,7 @@ function BriefBody({ r }: { r: Results }) {
   const views = SCENARIOS.map((n) => scenarioView(r, n, reg, view.settings, view.caseSel));
   const b = r.baseline;
   const changed = Object.keys(view.settings);
-  const caseLabel = views[0]?.caseKey === 'register_default' ? "each reform less what the state's law already does" : (views[0]?.caseLabel ?? '');
+  const caseLabel = views[0].caseKey === 'register_default' ? "each reform less what the state's law already does" : views[0].caseLabel;
   const years = horizonText(b.forecast_years);
   const span = `${b.forecast_years[0]}–${b.forecast_years[b.forecast_years.length - 1]}`;
   const reopen = `${SITE_URL}${href({})}`;
@@ -85,7 +85,7 @@ function BriefBody({ r }: { r: Results }) {
             <tr className="illustration-row">
               <th scope="row">
                 {r.combined.label}
-                {(changed.length > 0 || views[0]?.caseKey !== 'register_default') && <span className="small"> (default assumptions only)</span>}
+                {(changed.length > 0 || views[0].caseKey !== 'register_default') && <span className="small"> (default assumptions only)</span>}
               </th>
               <td className="num-col">{fmtCount(r.combined.increment.estimate.low)}</td>
               <td className="num-col">{fmtCount(r.combined.increment.estimate.mid)}</td>

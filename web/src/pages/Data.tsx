@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useShared, useView } from '../app/context.tsx';
 import { StatePicker } from '../app/App.tsx';
 import { NeedState, StateResults } from '../components/StateResults.tsx';
-import { LevelControl } from '../components/Controls.tsx';
+import { LevelControl, levelText } from '../components/Controls.tsx';
 import { GRADE_TEXT, SourceList } from '../components/Sources.tsx';
 import { Num } from '../components/Num.tsx';
 import { Term } from '../components/Term.tsx';
@@ -11,12 +11,7 @@ import { fmtCount, fmtShare } from '../lib/format.ts';
 import { SHORT, stateName } from '../lib/names.ts';
 import { EXCLUDED_PARCELS } from '../content/site.ts';
 import { Button } from '../components/ds/Button.tsx';
-import { SCENARIOS, type RegisterEntry, type Results, type ScenarioName } from '../types/results.ts';
-
-function levelsText(e: RegisterEntry): string {
-  const t = (lv: 'low' | 'mid' | 'high') => e.levels?.[lv] ?? (Array.isArray(e[lv]) ? (e[lv] as number[]).join('/') : String(e[lv]));
-  return `${t('low')} / ${t('mid')} / ${t('high')}`;
-}
+import { LEVELS, SCENARIOS, type Results, type ScenarioName } from '../types/results.ts';
 
 function Register({ r }: { r: Results }) {
   const { registers, index } = useShared();
@@ -94,10 +89,10 @@ function Register({ r }: { r: Results }) {
                     </div>
                   </th>
                   <td>
-                    {acc ? <LevelControl entry={e} accepts={acc} /> : <span>{levelsText(e)}</span>}
+                    {acc ? <LevelControl entry={e} accepts={acc} /> : <span>{LEVELS.map((lv) => levelText(e, lv)).join(' / ')}</span>}
                   </td>
                   <td className="small">
-                    {GRADE_TEXT[e.grade] ?? e.grade}; {String(e.confidence).replace(/_/g, ' ')}
+                    {GRADE_TEXT[e.grade] ?? e.grade}; {e.confidence.replace(/_/g, ' ')}
                   </td>
                   <td>
                     <SourceList sources={e.sources} />

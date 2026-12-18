@@ -51,7 +51,7 @@ export function useView(): ViewApi {
   return v;
 }
 
-export interface Shared {
+interface Shared {
   index: BundleIndex;
   registers: Registers;
   meta: BundleMeta;
