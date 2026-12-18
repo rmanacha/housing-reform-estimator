@@ -72,13 +72,12 @@ Each dataset keeps its own terms; the code licence doesn't change them. The ones
 | pandas | 3.1.2 | BSD-3-Clause | optional extra `pipeline` |
 | pluggy | 1.7.0 | MIT | development only (tests, lint) |
 | pygments | 2.21.0 | BSD-2-Clause | runtime (engine and command line) |
-| pypdf | 7.3.1 | BSD-3-Clause | optional extra `law` |
-| pyshp | 3.1.14 | MIT | runtime (engine and command line) |
+| pypdf | 7.4.0 | BSD-3-Clause | optional extra `law` |
 | pytest | 9.2.0 | MIT | development only (tests, lint) |
 | python-dateutil | 4.0.0 | BSD-3-Clause | optional extra `pipeline` |
-| pyyaml | 6.0.4 | MIT | runtime (engine and command line) |
+| pyyaml | 6.0.5 | MIT | runtime (engine and command line) |
 | rich | 15.0.0 | MIT | runtime (engine and command line) |
-| ruff | 0.17.6 | MIT | development only (tests, lint) |
+| ruff | 0.17.7 | MIT | development only (tests, lint) |
 | shellingham | 1.5.4 | ISC | runtime (engine and command line) |
 | typer | 0.27.3 | MIT | runtime (engine and command line) |
 | typing-extensions | 4.16.0 | Python-2.0.1 | development only (tests, lint) |
@@ -90,8 +89,8 @@ Each dataset keeps its own terms; the code licence doesn't change them. The ones
 | @napi-rs/* (1 platform build) | 1.5.1 | MIT | website build only |
 | @rollup/* (26 platform builds; one is installed per machine) | 4.67.4 | MIT | website build only |
 | @types/estree | 1.0.10 | MIT | website build only |
-| @types/node | 24.19.4 | MIT | website build only |
-| @types/react | 19.3.3 | MIT | website build only |
+| @types/node | 24.19.5 | MIT | website build only |
+| @types/react | 19.3.4 | MIT | website build only |
 | @types/react-dom | 19.3.0 | MIT | website build only |
 | @typescript/* (20 platform builds; one is installed per machine) | 7.0.2 | Apache-2.0 | website build only |
 | csstype | 3.2.3 | MIT | website build only |
@@ -116,7 +115,7 @@ Each dataset keeps its own terms; the code licence doesn't change them. The ones
 | astral-sh/setup-uv | 36300bab3f61b84e19f32b6bd26b7897f3c7e951 | MIT (licence from the action's repository) | CI only (GitHub's machines); not shipped |
 | com.github.rmanacha/housing-reform-estimator | main | Apache-2.0 | this repository |
 
-127 packages in docs/sbom/sbom.spdx.json (1 github, 6 githubactions, 94 npm, 26 pypi). Licences: MIT 91; Apache-2.0 24; BSD-3-Clause 4; ISC 2; 0BSD AND BSD-3-Clause AND MIT AND Python-2.0 1; Apache-2.0 OR BSD-2-Clause 1; BSD-2-Clause 1; BSD-2-Clause AND BSD-3-Clause 1; BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 1; Python-2.0.1 1. Every licence is permissive.
+126 packages in docs/sbom/sbom.spdx.json (1 github, 6 githubactions, 94 npm, 25 pypi). Licences: MIT 90; Apache-2.0 24; BSD-3-Clause 4; ISC 2; 0BSD AND BSD-3-Clause AND MIT AND Python-2.0 1; Apache-2.0 OR BSD-2-Clause 1; BSD-2-Clause 1; BSD-2-Clause AND BSD-3-Clause 1; BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 1; Python-2.0.1 1. Every licence is permissive.
 <!-- END generated:dependencies -->
 
 **Fonts** (served with the website from `web/public/fonts/`, licence texts beside the files, SHA-256 in `manifest.json`):
