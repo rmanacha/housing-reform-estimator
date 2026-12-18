@@ -94,8 +94,11 @@ export function lawClause(law: LawScenario | undefined, stateName: string): stri
     return `${stateName} already has ${inLaw} of the ${total} parts of this reform; weighted by where and when it applies, ${fmtShare(law.current_strength)} of it is in place, so only the rest counts.`;
   }
   const cov = law.coverage?.share ?? 1;
-  const where = cov < 1 ? ` in the ${fmtShare(cov)} of the state its law reaches` : '';
-  return `${stateName} already has ${inLaw} of the ${total} parts of this reform${where}, so only the rest counts.`;
+  const parts = `${stateName} already has ${inLaw} of the ${total} parts of this reform`;
+  if (cov < 1) {
+    return `${parts} in places holding ${fmtShare(cov)} of its detached homes. After allowing for where and when the rules apply, the estimate treats ${fmtShare(law.current_strength)} of it as already in place.`;
+  }
+  return `${parts}, so only the rest counts.`;
 }
 
 /**

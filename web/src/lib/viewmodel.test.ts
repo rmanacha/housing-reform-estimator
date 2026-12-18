@@ -86,7 +86,8 @@ test('the state page law clause takes one of six branches: no file, nothing in l
   assert.equal(lawClause(cl.UT.scenarios.tod!, 'Utah'), 'Utah has 1 of the 3 parts of this reform but not the main one, so the estimate counts none of it as in place.');
   assert.equal(lawClause(cl.CA.scenarios.adu!, 'California'), 'California already has all 4 parts of this reform, so none of it would be new.');
   assert.equal(lawClause(cl.NH.scenarios.adu!, 'New Hampshire'), 'New Hampshire already has 3 of the 4 parts of this reform, so only the rest counts.');
-  assert.equal(lawClause(cl.WA.scenarios.adu!, 'Washington'), 'Washington already has 3 of the 4 parts of this reform in the 72% of the state its law reaches, so only the rest counts.');
+  assert.equal(lawClause(cl.WA.scenarios.adu!, 'Washington'), 'Washington already has 3 of the 4 parts of this reform in places holding 72% of its detached homes. After allowing for where and when the rules apply, the estimate treats 54% of it as already in place.');
+  assert.equal(lawClause(cl.CT.scenarios.adu!, 'Connecticut'), 'Connecticut already has 3 of the 4 parts of this reform in places holding 29% of its detached homes. After allowing for where and when the rules apply, the estimate treats 21% of it as already in place.');
   // every reform in every state has a register entry; the no-file branch above is kept for a pair without one
   assert.equal(scenarioView(WA, 'parking', REG, {}, { kind: 'register_default' }).lawSource, 'register');
   assert.equal(scenarioView(WA, 'adu', REG, {}, { kind: 'register_default' }).lawSource, 'register');
