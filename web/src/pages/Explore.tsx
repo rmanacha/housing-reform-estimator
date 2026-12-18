@@ -266,10 +266,11 @@ function Chart({ r, views, name, order, lead, max }: { r: Results; views: Scenar
       {lead && <p className="small muted">{lead}</p>}
       {combined && (
         <div className="package-line">
-          <span className="package-n">All five together: about {fmtCount(combined.increment.estimate.mid)}.</span>
+          <span className="package-n">All five together: about {fmtCount(combined.increment.estimate.mid)} (default assumptions).</span>
           <span className="small muted">
-            {overlapShows(combined) ? 'Less than the sum, because the reforms overlap.' : 'The same as the sum, because the reforms barely overlap here.'}
-            {(nChanged > 0 || caseOn) && ' Shown at default assumptions.'}{' '}
+            {overlapShows(combined)
+              ? 'Some lots qualify under more than one reform. For example, a lot near a station counts under transit-oriented density and is left out of the missing middle estimate.'
+              : 'The same as the sum, because the reforms barely overlap here.'}{' '}
             <a href={href({ page: 'methods', at: 'package' })}>Why</a>
           </span>
         </div>
