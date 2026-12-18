@@ -325,13 +325,14 @@ function Joint({ s }: { s: Scenario }) {
   return (
     <section aria-labelledby="joint-h">
       <h3 id="joint-h">
-        <Term term="joint-case">Joint favorable and unfavorable cases</Term>
+        <Term term="joint-case">What if all assumptions change together?</Term>
       </h3>
+      <p className="small muted">These set every assumption to one end at once, so they're more extreme than the published low and high.</p>
       <div className="two-col">
         {(['favorable', 'unfavorable'] as const).map((d) => {
           const j = s.joint[d];
           return (
-            <Card key={d} eyebrow={d === 'favorable' ? 'Joint favorable' : 'Joint unfavorable'} title={`Every assumption at its ${d === 'favorable' ? 'most' : 'least'} favorable end`} titleAs="h4">
+            <Card key={d} title={d === 'favorable' ? 'Most additional homes' : 'Fewest additional homes'} titleAs="h4">
               <p className="headline-number">
                 <Num value={j.value} outcome="permits" years={s.increment.years} />
               </p>

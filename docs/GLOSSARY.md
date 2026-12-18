@@ -36,7 +36,7 @@ ids stable when you edit a definition.
 - **Delay** (`delay`): Years with no activity before the reform starts producing homes; "starts after the horizon" means nothing within the five years.
 - **Phase-in (ramp)** (`ramp`): The share of the full rate reached in each of the five years after a reform takes effect.
 - **Tornado** (`tornado`): A chart that moves one assumption at a time from its low to its high value and shows how far the middle result moves. The longest bar is the assumption that matters most.
-- **Joint favorable or unfavorable case** (`joint-case`): Every assumption at its most (or least) favorable end at once. An extreme, shown for illustration; it is not a likely outcome.
+- **All assumptions changed together** (`joint-case`): Every assumption at the end that gives the most (or the fewest) additional homes, at once. An extreme, shown for illustration; it is not a likely outcome.
 - **Exact rescale** (`exact-rescale`): When an assumption multiplies the result, the page recomputes it from the engine's own numbers with the same arithmetic as the engine. A test checks it against the engine to one part in a billion.
 - **Interpolated** (`interpolated`): A value between two results the engine computed in advance (at the low, middle and high values), drawn on a straight line between them. Close to the engine's value; the command line gives the exact one.
 - **Combined package** (`combined`): If all five reforms passed together: the five increments added after removing the overlaps (lots near rail count once; parking and fee savings are one cost cut). An illustration; no study has measured the five together.
