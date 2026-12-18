@@ -51,8 +51,8 @@ const EXACT_SETS = [
   },
 ];
 const LOOKUP_SET = {
-  name: 'lookups: ADU ramp high (tornado bar), parking share still built low (grid cell)',
-  settings: { ramp_adu: { level: 'high' }, parking_built_share: { level: 'low' } },
+  name: 'lookups: ADU ramp high and missing middle rate per lot high (tornado bars), parking share still built low (grid cell)',
+  settings: { ramp_adu: { level: 'high' }, mm_rate_per_lot: { level: 'high' }, parking_built_share: { level: 'low' } },
 };
 
 function hre(st, out, settings = {}) {

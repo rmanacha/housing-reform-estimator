@@ -44,7 +44,11 @@ class Params:
         return self.entries[pid]
 
     def level_of(self, pid: str) -> str:
-        return "user" if pid in self.values else self.levels.get(pid, "mid")
+        """The selected level. A user value equal to a level's register value reads as that level, as
+        on the site, so a level rule (the gross high rate, the ADU overlays) holds for ``--level``."""
+        if pid in self.values:
+            return next((lv for lv in LEVELS if self.entries[pid][lv] == self.values[pid]), "user")
+        return self.levels.get(pid, "mid")
 
     def at(self, levels: dict[str, str]) -> Params:
         """A copy with some ids moved to ``low``, ``mid`` or ``high``."""

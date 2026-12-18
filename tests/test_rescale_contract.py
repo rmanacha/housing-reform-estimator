@@ -8,6 +8,7 @@ register's low and high values must equal running the engine with that value, wh
 """
 
 import json
+from pathlib import Path
 
 import pytest
 from typer.testing import CliRunner
@@ -92,3 +93,26 @@ def test_hre_run_set_and_level(sample_dir, tmp_path):
         r = runner.invoke(app, ["run", "--state", "ZZ", "--data-dir", str(sample_dir), "--out",
                                 str(tmp_path / "x.json"), "--quiet", *bad])
         assert r.exit_code != 0, bad
+
+
+OH = Path(__file__).resolve().parents[1] / "data" / "processed" / "OH.json"
+
+
+@pytest.mark.parametrize("st", ["ZZ", "OH"])
+def test_a_named_level_on_the_command_line_matches_the_page(st, sample_dir, tmp_path):
+    """--level mm_rate_per_lot=high must give the page's number (the tornado bar's high end): the high
+    rate is gross, so the net-new factor applies. Ohio's page shows 12,534."""
+    if st == "OH" and not OH.exists():
+        pytest.skip("needs data/processed/OH.json (make data STATE=OH)")
+    data = ["--data-dir", str(sample_dir)] if st == "ZZ" else []
+    runner = CliRunner()
+    base, user = tmp_path / "base.json", tmp_path / "user.json"
+    for out, extra in ((base, []), (user, ["--level", "mm_rate_per_lot=high"])):
+        r = runner.invoke(app, ["run", "--state", st, *data, "--out", str(out), "--quiet", *extra])
+        assert r.exit_code == 0, r.output
+    b, u = json.loads(base.read_text()), json.loads(user.read_text())
+    bar = next(x for x in b["scenarios"]["missing_middle"]["tornado"] if x["id"] == "mm_rate_per_lot")
+    got = u["scenarios"]["missing_middle"]["increment"]["estimate"]["mid"]
+    assert bar["at_high"] > 0 and got == pytest.approx(bar["at_high"], abs=1e-3)
+    if st == "OH":
+        assert round(got) == 12534
