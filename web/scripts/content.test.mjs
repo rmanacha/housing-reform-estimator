@@ -169,6 +169,10 @@ test('every reform whose tornado has a top bar, in every state file, has a phras
     }
   }
   assert.deepEqual([...missing].sort(), [], 'assumption ids with no phrase in web/src/content/movers.md');
+  // The engine's "depends most on" sentence reads the register's phrase field: it must match movers.md word for word.
+  const text = new Map(movers.map((m) => [m.id, m.text]));
+  const { assumptions } = JSON.parse(readFileSync(join(dir, 'registers.json'), 'utf8'));
+  for (const a of assumptions.filter((x) => x.phrase)) assert.equal(a.phrase, text.get(a.id), `${a.id}: register phrase differs from movers.md`);
 });
 
 test('every reform has a reading line and a main part (the gate feature, in plain words), with no internal wording', () => {

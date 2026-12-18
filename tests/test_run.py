@@ -7,10 +7,16 @@ import pytest
 import yaml
 from typer.testing import CliRunner
 
+from hre.assumptions.loader import load_entries
 from hre.cli import app
 from hre.current_law.loader import HERE as LAW_DIR
 from hre.data.cache import sha256_of
-from hre.model.drivers import NO_LLM_STATEMENT, baseline_decomposition, round_display
+from hre.model.drivers import (
+    NO_LLM_STATEMENT,
+    baseline_decomposition,
+    round_display,
+    scenario_narrative,
+)
 from hre.model.run import run_state, validate_results
 
 META = {"build_id": "test", "vintages": {"bps": "x"}, "git_sha": "abc", "run_date": "2026-11-03"}
@@ -62,6 +68,7 @@ def test_scenario_sentences_name_what_moves_the_estimate(zz_state, params):
         t = s["tornado"][0]
         head = t["label"].split(", ")[0].split(" (")[0]
         head = head[0].lower() + head[1:] if head[1].islower() else head   # acronyms (ADU) keep their capitals
+        head = load_entries()[t["id"]].get("phrase") or head
         assert (f"The estimate depends most on {head}. Changing that "
                 f"assumption alone gives estimates from {round_display(t['at_low'])} to {round_display(t['at_high'])} "
                 "additional homes permitted.") in s["narrative"]
@@ -73,6 +80,11 @@ def test_scenario_sentences_name_what_moves_the_estimate(zz_state, params):
     assert parking["narrative"][0].startswith("We estimated how builders might respond to no longer having to build")
     assert not any("source policy's activity" in t for t in fees["narrative"] + parking["narrative"])
     assert "/" not in NO_LLM_STATEMENT   # no source path in a sentence the brief prints
+    # A register phrase replaces the label's head: "ADU ramp" never reaches a sentence.
+    adu = r["scenarios"]["adu"]
+    ramp = {**adu, "tornado": [{**adu["tornado"][0], "id": "ramp_adu", "label": "ADU ramp, share of the rate"}]}
+    phrase = load_entries()["ramp_adu"]["phrase"]
+    assert f"The estimate depends most on {phrase}. " in " ".join(scenario_narrative(ramp, "Zetaland", {"ramp_adu": phrase}))
 
 
 def test_engine_is_fast(zz_state, params):

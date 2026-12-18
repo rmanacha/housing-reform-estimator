@@ -162,7 +162,7 @@ labels in `web/src/content/features.md`, the state page's reading line per refor
 `web/src/content/readings.md` and the plain phrase for each assumption that tops a tornado in
 `web/src/content/movers.md`, turned into `web/src/content/*.json` by `cd web && npm run content`
 (`scripts/content.test.mjs` fails when they drift, when a reform has no reading line, or when a
-top-mover id in the bundle has no phrase). The law clause under each bar and the reform page's law headline are templated in
+top-mover id in the bundle has no phrase; an assumption's `phrase` in the register, which the engine's "depends most on" sentence uses in place of its label, must match its line here). The law clause under each bar and the reform page's law headline are templated in
 `web/src/lib/viewmodel.ts` from the register's fields, never written by hand. Team, credits,
 document links and the three limits the state page and the landing share are in
 `web/src/content/site.ts`.

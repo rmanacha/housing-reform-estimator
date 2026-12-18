@@ -79,9 +79,10 @@ def run_state(state: StateInputs, params: Params, scenarios: list[str], meta: di
     b["alternative_band"]["narrative"] = alternative_band_narrative(b["alternative_band"], name)
     ctx = scenario_context(state, params, b, elasticities)
     out_sc: dict[str, Any] = {}
+    phrases = {pid: e["phrase"] for pid, e in params.entries.items() if e.get("phrase")}
     for sc in (s for s in KNOWN_SCENARIOS if s in scenarios and s != "baseline"):
         res = run_scenario(SPECS[sc], state, params, ctx, (law or {}).get(sc, DEFAULT_LAW))
-        res["narrative"] = scenario_narrative(res, name)
+        res["narrative"] = scenario_narrative(res, name, phrases)
         out_sc[sc] = res
     combo = None
     if all(sc in out_sc for sc in SPECS):

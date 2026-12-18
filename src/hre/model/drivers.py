@@ -126,8 +126,9 @@ def _plain_label(label: str) -> str:
     return _lower_first(label.split(", ")[0].split(" (")[0])
 
 
-def scenario_narrative(res: dict[str, Any], state_name: str) -> list[str]:
-    """Four template sentences: benchmark, increment, the assumption that moves it most, one limit."""
+def scenario_narrative(res: dict[str, Any], state_name: str, phrases: dict[str, str] | None = None) -> list[str]:
+    """Four template sentences: benchmark, increment, the assumption that moves it most, one limit.
+    ``phrases`` maps a register id to its ``phrase`` field, used in place of the label's head when present."""
     b, inc = res["benchmark"], res["increment"]
     e = inc["estimate"]
     share = inc["newly_affected_share"]
@@ -154,7 +155,8 @@ def scenario_narrative(res: dict[str, Any], state_name: str) -> list[str]:
         out += [n for n in res["factors"].get("notes", []) if "zero" in n][:1]
     if res["tornado"]:
         t = res["tornado"][0]
-        out.append(f"The estimate depends most on {_plain_label(t['label'])}. Changing that assumption alone gives "
+        name = (phrases or {}).get(t["id"]) or _plain_label(t["label"])
+        out.append(f"The estimate depends most on {name}. Changing that assumption alone gives "
                    f"estimates from {round_display(t['at_low'])} to {round_display(t['at_high'])} additional homes "
                    "permitted.")
     out.append(res["limits"][0])

@@ -650,6 +650,7 @@ parameters:
 
   - id: ramp_adu
     label: ADU ramp, share of the steady-state rate in years 1 to 5
+    phrase: how quickly homeowners start adding ADUs after the law changes
     description: >-
       Activity in each year after a reform takes effect, as a share of the source rate. Low follows
       California's statewide build-up, mid is the team's middle path, high is Seattle's plateau by year 3.
@@ -1366,6 +1367,7 @@ parameters:
 
   - id: crowd_out_floor
     label: Crowd-out, the least share of the ADU and missing-middle increment a slow-building county keeps
+    phrase: how much construction in slow-growing counties would have happened even without the reform
     description: >-
       Each county's ADU and missing-middle increment is scaled by its permits a year per existing home
       against the nation's (us_permits_per_home), capped at 1 and floored here: 0 scales fully, 1 is
