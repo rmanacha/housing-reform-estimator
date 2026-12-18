@@ -17,11 +17,10 @@ from typing import Any
 
 from hre.assumptions.loader import load_params
 from hre.data.fetch_acs import PREFIX_PLACE, load_geo_fields, load_geo_names
+from hre.model.params import LEVELS
 from hre.model.scenarios.adu import SPEC as ADU
 from hre.model.scenarios.common import level_set
 from hre.schema import CountyInputs, StateInputs
-
-LEVELS = ("low", "mid", "high")
 
 
 def place_inputs(state_fips: str, place_geoid: str, county: CountyInputs, data_dir: Path | None = None) -> CountyInputs:

@@ -148,7 +148,7 @@ def coverage_share(state_fips: str, rule: dict[str, Any], data_dir: Path | None 
                                         "county_min_population"))
     if needs_pop and any(p["population"] is None for p in ps.values()):
         raise FileNotFoundError("population thresholds need ACS B01003; run hre validate --law-coverage --fetch")
-    counties = {k[-3:]: v for k, v in county_detached(state_fips, data_dir).items()}   # 3-digit codes
+    counties = {g[-3:]: v for g, v in _detached(PREFIX_COUNTY + state_fips, data_dir).items()}   # 3-digit codes
     wanted = {str(c)[-3:] for c in rule["counties"]} if "counties" in rule else set(counties)
     if rule.get("exclude_tribal") and "counties" in rule:
         raise ValueError("exclude_tribal works statewide only (tribal areas are not split by county here)")
@@ -223,7 +223,6 @@ def coverage_share(state_fips: str, rule: dict[str, Any], data_dir: Path | None 
         "state_detached": state_total,
         "covered_places": len(covered_ids),
         "covered_place_homes": round(place_homes),
-        "incorporated_places": len(inc),
         "homes_outside_incorporated": outside_total,
         "tribal_homes_excluded": tribal,
         "covered_outside_homes": round(outside_covered),
@@ -236,12 +235,6 @@ def coverage_share(state_fips: str, rule: dict[str, Any], data_dir: Path | None 
     }
 
 
-def county_detached(state_fips: str, data_dir: Path | None = None) -> dict[str, int]:
-    """County FIPS -> detached homes."""
-    rows = _detached(PREFIX_COUNTY + state_fips, data_dir)
-    return {g[len(PREFIX_COUNTY):]: v for g, v in rows.items()}
-
-
 def sentence(r: dict[str, Any]) -> str:
     """The arithmetic in one line, for the evidence page."""
     parts = [f"{r['covered_place_homes']:,} detached homes in {r['covered_places']} covered places"]
@@ -250,7 +243,7 @@ def sentence(r: dict[str, Any]) -> str:
     s = " + ".join(parts)
     if r["tribal_homes_excluded"]:
         s += f" (after removing {r['tribal_homes_excluded']:,} on tribal land)"
-    towns = r.get("excluded_subdivisions") or []
+    towns = r["excluded_subdivisions"]
     if towns:
         s += f" - {sum(t['detached'] for t in towns):,} in the {len(towns)} towns the law does not reach"
     return f"{s} = {r['share']:.1%} of {r['state_detached']:,}"

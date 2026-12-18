@@ -139,9 +139,7 @@ def render_markdown(doc: dict[str, Any], today: str, keep: str = "") -> str:
 
 
 def write_markdown(dest: Path, today: str) -> int:
-    keep = ""
-    if dest.exists() and MARKER in dest.read_text(encoding="utf-8"):
-        keep = dest.read_text(encoding="utf-8").split(MARKER, 1)[1]
+    keep = dest.read_text(encoding="utf-8").partition(MARKER)[2] if dest.exists() else ""
     doc = load()
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(render_markdown(doc, today, keep), encoding="utf-8")

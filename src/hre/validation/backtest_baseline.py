@@ -51,11 +51,11 @@ METHOD_HISTORY = 10
 PERCENTILES = (10.0, 90.0)
 # Origin groups for coverage by period: calm 1990s, early 2000s, the bust,
 # the recovery, the out-of-sample test window.
-PERIODS = ((1990, 1999), (2000, 2004), (2005, 2010), (2011, 2015), (2016, 2020))
 PERIOD_LABELS = {(1990, 1999): "1990s", (2000, 2004): "early 2000s", (2005, 2010): "the bust",
                  (2011, 2015): "the recovery", (2016, 2020): "test window, never fitted"}
+PERIODS = tuple(PERIOD_LABELS)
 REALTIME_ORIGINS = tuple(range(2000, 2021))
-REALTIME_GROUPS = ((2000, 2004), (2005, 2010), (2011, 2015), (2016, 2020))
+REALTIME_GROUPS = PERIODS[1:]
 
 Panel = dict[str, dict[int, float]]   # state fips -> year -> total units authorised
 
@@ -105,15 +105,14 @@ METHODS: dict[str, tuple[str, Callable[[list[float]], list[float]]]] = {
 
 def method_table(panel: Panel, origins: tuple[int, ...] = tuple(range(1999, 2021))) -> dict[str, dict[str, float]]:
     """Each method's error on the five-year total (ten years of history)."""
-    history = METHOD_HISTORY
     out: dict[str, dict[str, float]] = {}
     for key, (label, fn) in METHODS.items():
         apes, signed = [], []
         for s in panel.values():
             for t in origins:
-                if not all(y in s for y in range(t - history + 1, t + HORIZON + 1)):
+                if not all(y in s for y in range(t - METHOD_HISTORY + 1, t + HORIZON + 1)):
                     continue
-                hist = [s[y] for y in range(t - history + 1, t + 1)]
+                hist = [s[y] for y in range(t - METHOD_HISTORY + 1, t + 1)]
                 act = sum(s[y] for y in range(t + 1, t + HORIZON + 1))
                 if act <= 0 or sum(hist[-5:]) == 0:
                     continue
@@ -230,7 +229,7 @@ def coverage_by_period(panel: Panel, lo: float, hi: float) -> list[dict]:
     out = []
     for a, b in PERIODS:
         c = coverage([x for x in runs if a <= x.origin <= b])
-        out.append({"origins": [a, b], "label": PERIOD_LABELS.get((a, b), ""), **c})
+        out.append({"origins": [a, b], "label": PERIOD_LABELS[(a, b)], **c})
     return out
 
 
@@ -267,8 +266,7 @@ def run_backtest(panel: Panel) -> dict:
         "ours": {"p10": lo, "p90": hi, "estimation": coverage(est_b), "test": coverage(test),
                  "estimation_by_origin": by_origin(est_b), "test_by_origin": by_origin(test),
                  "by_period": coverage_by_period(panel, lo, hi), "realtime": realtime_test(panel)},
-        "swing": {"runs": coverage(swing), "by_origin": by_origin(swing),
-                 "test": coverage(swing_test), "test_by_origin": by_origin(swing_test)},
+        "swing": {"runs": coverage(swing), "by_origin": by_origin(swing), "test": coverage(swing_test)},
     }
 
 

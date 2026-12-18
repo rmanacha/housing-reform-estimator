@@ -27,18 +27,11 @@ def state_path(state: str, folder: Path = HERE) -> Path:
     return folder / f"{state.upper()}.yaml"
 
 
-def load_state(state: str, folder: Path = HERE) -> dict[str, Any] | None:
-    p = state_path(state, folder)
-    if not p.exists():
-        return None
-    return yaml.safe_load(p.read_text(encoding="utf-8"))
-
-
 def current_strength(state: str, scenario: str, folder: Path = HERE) -> dict[str, Any]:
     if scenario not in SCENARIOS:
         raise ValueError(f"scenario must be one of {SCENARIOS}")
     path = state_path(state, folder)
-    doc = load_state(state, folder)
+    doc = yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else None
     default = {"current_strength": 0.0, "newly_affected_share": 1.0, "source": "default",
                "note": DEFAULT_NOTE, "human_review": None, "record": None, "features": [],
                "file": None, "problems": []}
