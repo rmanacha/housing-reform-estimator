@@ -292,6 +292,7 @@ def validate(
         dest.write_text(cal.render_markdown(cities, fit, with_la, without_la, today), encoding="utf-8")
         typer.echo(f"cities: {len(cities.name)} (LA included in the count, excluded from the fit)")
         typer.echo("bounds: " + ", ".join(f"${b:,.0f}" for b in fit.bounds))
+        typer.echo("value points: " + ", ".join(f"${p:,.0f}" for p in fit.points))
         for k in range(5):
             typer.echo(f"   tier {k + 1}: {fit.n_cities[k]} cities, {100 * fit.low[k]:.3f}% / "
                        f"{100 * fit.mid[k]:.3f}% / {100 * fit.high[k]:.3f}% a year")
@@ -308,7 +309,7 @@ def validate(
             seattle_rate = float(params["adu_overlay_seattle"]) / float(params["adu_permits_per_completion"])
             block = cal.register_block(fit, len(names) - 1, la_rate, today, seattle_value, seattle_rate)
             cal.write_register_tiers(block, PARAMETERS_PATH)
-            typer.echo(f"wrote 4 bounds and 15 rates into {PARAMETERS_PATH}")
+            typer.echo(f"wrote 5 value points and 15 rates into {PARAMETERS_PATH}")
         return
     if baseline:
         from hre.assumptions.loader import PARAMETERS_PATH

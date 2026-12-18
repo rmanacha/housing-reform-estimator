@@ -1,15 +1,15 @@
 """ADU scenario: one accessory dwelling unit by right on every single-family lot.
 
-    ADUs completed = detached homes x tier rate (by county median value) x 5 years;
+    ADUs completed = detached homes x curve rate (by county median value) x 5 years;
     increment = that x crowd-out scale x newly affected share x ramp; permits = increment x HCD permits per completion
 
 Exposure: ACS single-family detached homes by county (a parcel count replaces it
-where an adapter supplies one within tolerance). Rate: the HCD Table A2 completion rate of
-California cities in the county's home-value tier (``tiers.county_adu_rates``). Overlays:
-in the high set a central metropolitan county in Seattle's home-value tier takes the
-larger of its tier high and Seattle's plateau; in the low set every county takes the smaller
-of its tier low and Maine's first year; both overlays are permit rates and are converted to
-completions with the mid HCD permits per completion. No price adjustment (the tiers are already
+where an adapter supplies one within tolerance). Rate: the HCD Table A2 completion rates of
+California cities' five home-value tiers, each at its tier's value point, interpolated in log value
+between points (``tiers.county_adu_rates``). Overlays act on the rate at a value point: in the high set,
+for central metropolitan counties, the point of Seattle's tier takes the larger of the tier high and
+Seattle's plateau; in the low set every point takes the smaller of its tier low and Maine's first year;
+both overlays are permit rates and are converted to completions with the mid HCD permits per completion. No price adjustment (the tiers are already
 price-dependent); the market factor is the crowd-out scale, ``common.crowd_out``. Design modifiers (owner occupancy, ADU fees, discretionary review)
 are not separate factors: the benchmark uses the challenge's terms, and a state's current
 law enters through the newly affected share.
@@ -23,7 +23,14 @@ import numpy as np
 
 from hre.model.params import Params
 from hre.model.scenarios.common import Core, Spec, crowd_out, flat_years
-from hre.model.tiers import TIER_IDS, county_adu_rates, tier_bounds, tier_for
+from hre.model.tiers import (
+    TIER_IDS,
+    county_adu_rates,
+    curve_position,
+    interpolate,
+    tier_rates,
+    value_points,
+)
 from hre.schema import StateInputs
 
 
@@ -32,21 +39,24 @@ def core(state: StateInputs, params: Params, ctx: dict[str, Any]) -> Core:
     exposure = exposure - ctx.get("adu_exposure_removed", 0.0)          # combined package only
     exposure = np.maximum(exposure, 0.0)
     t = county_adu_rates([c.median_value for c in state.counties], params)
-    rate = np.array(t["rate"], dtype=float)
     ppc_mid = float(params.level_value("adu_permits_per_completion", "mid"))
     seattle = float(params["adu_overlay_seattle"]) / ppc_mid
     maine = float(params["adu_overlay_maine"]) / ppc_mid
-    seattle_tier = tier_for(float(params["adu_overlay_seattle_value"]), tier_bounds(params))
+    k, w = curve_position(float(params["adu_overlay_seattle_value"]), value_points(params))
+    seattle_k = k - 1 + round(w)                    # the value point nearest Seattle's value, in logs
+    point, tags = tier_rates(params), [""] * len(TIER_IDS)
+    for i, pid in enumerate(TIER_IDS):
+        if params.level_of(pid) == "low" and maine < point[i]:
+            point[i], tags[i] = maine, "Maine first year"
+    central, ctags = point.copy(), list(tags)
+    if params.level_of(TIER_IDS[seattle_k]) == "high" and seattle > central[seattle_k]:
+        central[seattle_k], ctags[seattle_k] = seattle, "Seattle plateau"
+    is_central = [c.metro_role == "central" for c in state.counties]
+    rate = interpolate(np.array([central if x else point for x in is_central]), t["tier"], t["weight"])
     overlay = []
-    for j, c in enumerate(state.counties):
-        lv = params.level_of(TIER_IDS[int(t["tier"][j]) - 1])
-        if lv == "high" and c.metro_role == "central" and t["tier"][j] == seattle_tier and seattle > rate[j]:
-            rate[j], tag = seattle, "Seattle plateau"
-        elif lv == "low" and maine < rate[j]:
-            rate[j], tag = maine, "Maine first year"
-        else:
-            tag = ""
-        overlay.append(tag)
+    for j, x in enumerate(is_central):
+        used = (ctags if x else tags)[int(t["tier"][j]) - 1: int(t["tier"][j]) + (1 if t["weight"][j] > 0 else 0)]
+        overlay.append(next((g for g in used if g), ""))
     horizon = int(params["horizon_years"])
     notes = [f"{c.fips} {c.name}: {n}" for c, n in zip(state.counties, t["notes"]) if n]
     return Core(
@@ -55,7 +65,8 @@ def core(state: StateInputs, params: Params, ctx: dict[str, Any]) -> Core:
         conversion=float(params["adu_permits_per_completion"]),
         homes_per_permit=1.0 / float(params["adu_permits_per_completion"]),
         factors={"exposure": exposure.tolist(), "exposure_label": "single-family detached homes (ACS B25024)",
-                 "tier": [int(x) for x in t["tier"]], "rate": rate.tolist(), "overlay": overlay,
+                 "tier": [int(x) for x in t["tier"]], "weight": [float(x) for x in t["weight"]],
+                 "rate": rate.tolist(), "overlay": overlay,
                  "rate_unit": "completed ADUs per detached home per year", "notes": notes},
     )
 
@@ -68,7 +79,7 @@ SPEC = Spec(
     band=(*TIER_IDS, "ramp_adu", "crowd_out_floor"),
     ramp_id="ramp_adu",
     core=core,
-    formula=("ADUs completed = detached homes x tier rate x 5 years; increment = that x crowd-out scale x newly "
+    formula=("ADUs completed = detached homes x curve rate x 5 years; increment = that x crowd-out scale x newly "
              "affected share x ramp; permits = increment x HCD permits per completion"),
     interpretation=("What California cities with similar home values completed, transferred to this "
                     "state's detached homes; it does not subtract what current rules already produce."),

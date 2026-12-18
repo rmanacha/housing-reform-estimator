@@ -53,7 +53,7 @@ def test_fee_and_parking_pages_say_why_the_high_end_is_wide():
 
 def test_adu_by_hand(zz_results, params):
     s = zz_results["scenarios"]["adu"]
-    rate = params["adu_rate_tier_1"]                       # both counties are tier 1 (<= $430,100)
+    rate = params["adu_rate_tier_1"]                       # both counties are below tier 1's value point ($352,324)
     assert s["benchmark"]["mid"] == pytest.approx(20000 * rate * 5)
     ramp_sum = sum(params["ramp_adu"])                       # 0.25 + 0.40 + 0.55 + 0.70 + 0.85 = 2.75
     native = s["increment"]["native"]["mid"]                  # the crowd-out scale is by hand in test_crowd_out_by_hand
@@ -72,11 +72,11 @@ def test_seattle_counts_are_the_2024_reports(params):
 
 
 def test_seattle_plateau_only_in_seattles_tier(zz_state, params, ctx):
-    """Alder at $900,000 is in Seattle's tier 4, so its high is the larger of tier 4's high and Seattle's plateau as
-    completions. At 0.00545 / 1.18 = 0.00462 the plateau is below tier 4's high, so the tier's high stands; a plateau
-    above it (the 0.0058 the register held before the 2024 report's counts) takes over."""
+    """Alder at tier 4's value point (the one nearest Seattle's $938,600) takes the larger of tier 4's high and
+    Seattle's plateau as completions. At 0.00545 / 1.18 = 0.00462 the plateau is below tier 4's high, so the tier's
+    high stands; a plateau above it (the 0.0058 the register held before the 2024 report's counts) takes over."""
     s = copy.deepcopy(zz_state)
-    s.counties[0].median_value = 900000
+    s.counties[0].median_value = int(params["adu_value_point_4"])
     high = level_set(params, SPECS["adu"].band, "high")
     c = SPECS["adu"].core(s, high, ctx)
     assert c.factors["overlay"] == ["", ""]
@@ -276,7 +276,7 @@ def test_adu_low_set_takes_maine_where_it_is_lower(zz_state, params):
     """Tier 3's low rate is above Maine's first year (0.00095 permits / 1.18), so the low set takes Maine;
     tier 1's low rate is already below it."""
     s = copy.deepcopy(zz_state)
-    s.counties[0].median_value = int(params["adu_value_bound_3"])
+    s.counties[0].median_value = int(params["adu_value_point_3"])
     f = SPECS["adu"].core(s, level_set(params, SPECS["adu"].band, "low"), {}).factors
     assert f["tier"] == [3, 1] and f["overlay"] == ["Maine first year", ""]
     assert f["rate"] == pytest.approx([0.00095 / 1.18, params.level_value("adu_rate_tier_1", "low")])
