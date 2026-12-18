@@ -1,4 +1,4 @@
-import { useShared, useView } from '../app/context.tsx';
+import { useView } from '../app/context.tsx';
 import { StateResults } from '../components/StateResults.tsx';
 import { Term } from '../components/Term.tsx';
 import { GLOSSARY } from '../content/glossary.ts';
@@ -145,14 +145,17 @@ function Glossary() {
 }
 
 export function MethodsPage() {
-  const { view } = useView();
-  const { meta } = useShared();
+  const { view, href } = useView();
   return (
     <div className="page sections">
       <div className="page-head">
         <h1>Methods & Limits</h1>
-        <p className="note">
-          <Term term="templates">{meta.no_llm}</Term>
+        <p className="lead">
+          We start with the average number of homes permitted each year from 2023 through 2025. We multiply by five to estimate the
+          total for 2026–2030 under current rules. Then we estimate what each proposal would change.
+        </p>
+        <p className="small">
+          <a href={href({ page: 'about', at: 'licence-h' })}>How we used AI tools</a>
         </p>
       </div>
       <StateResults state={view.state ?? 'NH'}>
