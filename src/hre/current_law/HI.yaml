@@ -170,8 +170,12 @@ scenarios:
       it would be newly affected. Densities that counties adopt in their own transit plans are not
       counted.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m, G1); zero by the gate rule, as Utah's station-area entry (geography supported, density differs). Act 159 (2025, H.B. 1409, approved June 3, 2025) amended HRS 201H-202 and 201H-204 (mixed-income subaccount priority for projects meeting transit-supportive density, sections repealed June 30, 2030), 206E-246 and 226-63 (council to delineate TOD areas for each county); Act 252 (2025, H.B. 1007) moved the program to the Hawaii Community Development Authority. Planning and funding only, like Utah's station area plans. The density definition is tied to stations of 'a locally preferred alternative for a mass transit project' (Honolulu rail)."
-
+    notes: New entry 2026-12-12; zero by the gate rule, as Utah's station-area entry (geography supported, density differs).
+      Act 159 (2025, H.B. 1409, approved June 3, 2025) amended HRS 201H-202 and 201H-204 (mixed-income subaccount priority for
+      projects meeting transit-supportive density, sections repealed June 30, 2030), 206E-246 and 226-63 (council to delineate
+      TOD areas for each county); Act 252 (2025, H.B. 1007) moved the program to the Hawaii Community Development Authority.
+      Planning and funding only, like Utah's station area plans. The density definition is tied to stations of 'a locally preferred
+      alternative for a mass transit project' (Honolulu rail).
   parking:
     record:
       law: "No statewide parking-reform law found."
@@ -218,4 +222,6 @@ scenarios:
       Hawaii regulates how county impact fees are set but has not cut them, so none of the 50% fee
       cut is in law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m, G1); zero by the gate rule. HRS 46-142 history: L 1992 c 282, am 1996 and 2001; 46-143 includes square footage and conversion credits. Considered and not counted: fee exemptions for affordable housing projects (affordable only; not read in detail)."
+    notes: 'New entry 2026-12-12; zero by the gate rule. HRS 46-142 history: L 1992 c 282, am 1996 and 2001; 46-143 includes
+      square footage and conversion credits. Considered and not counted: fee exemptions for affordable housing projects (affordable
+      only; not read in detail).'

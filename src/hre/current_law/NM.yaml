@@ -167,4 +167,7 @@ scenarios:
       New Mexico regulates how impact fees are set but has not cut fees on new homes, so none of the
       50% fee cut is in law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m, G2); zero by the gate rule. The Development Fees Act (Laws 1993, ch. 122; 5-8-3(D) waiver for affordable housing added by Laws 2001, ch. 176) is New Mexico's main fee statute, so a full entry at 0 as for Arizona, Utah and New Hampshire. Source: NMSA chapter 5 PDF from NMOneSource (Compilation Commission), 291 pages, read by pypdf. Session laws: 2026 regular session list by title (impact fee, development fee) and 2025 bill status pages; no fee bill passed."
+    notes: 'New entry 2026-12-12; zero by the gate rule. The Development Fees Act (Laws 1993, ch. 122; 5-8-3(D) waiver for affordable
+      housing added by Laws 2001, ch. 176) is New Mexico''s main fee statute, so a full entry at 0 as for Arizona, Utah and
+      New Hampshire. Source: NMSA chapter 5 PDF from NMOneSource (Compilation Commission), 291 pages, read by pypdf. Session
+      laws: 2026 regular session list by title (impact fee, development fee) and 2025 bill status pages; no fee bill passed.'

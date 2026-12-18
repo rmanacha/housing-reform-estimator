@@ -171,8 +171,16 @@ scenarios:
       that fails to adopt its plan must allow it. No city was found to be bound, so none of the
       benchmark is in law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12; zero by the gate (a planning duty with a default rule for cities that miss it, read as Utah's station area plans). Reviewer call: if any city of 20,000 or more (Omaha, Lincoln, Bellevue, Grand Island, Kearney, Fremont, Hastings, Norfolk, Columbus, Papillion, North Platte by the 2020 Census; not checked one by one) failed to adopt its plan, 19-5505(4) has bound it since 2023 or 2024: mm_parcels and mm_units would be supported for that city (duplex on every lot, up to quadplexes and cottage clusters), mm_height differs, mm_envelope supported (19-5506(1)), and coverage would be that city's homes. Plans go to the Legislature's Urban Affairs Committee (19-5505(3)); no list of cities that failed was found. Later bills: 2026 LB 839 (reporting changes, with LB 840 and LB 1041 amended in) was vetoed April 16, 2026, override failed 19-28-2 (Urban Affairs Committee 2026 session summary, nebraskalegislature.gov); 2024 LB 1166, 2025 LB 458 and 2026 LB 1094 (by-right housing) were indefinitely postponed (ADU entry notes). Trackers: Bipartisan Policy Center note on this act (candidate source only); the Parking Reform Network data does not list Nebraska."
-
+    notes: 'New entry 2026-12-12; zero by the gate (a planning duty with a default rule for cities that miss it, read as Utah''s
+      station area plans). Judgment call: if any city of 20,000 or more (Omaha, Lincoln, Bellevue, Grand Island, Kearney, Fremont,
+      Hastings, Norfolk, Columbus, Papillion, North Platte by the 2020 Census; not checked one by one) failed to adopt its plan,
+      19-5505(4) has bound it since 2023 or 2024: mm_parcels and mm_units would be supported for that city (duplex on every
+      lot, up to quadplexes and cottage clusters), mm_height differs, mm_envelope supported (19-5506(1)), and coverage would
+      be that city''s homes. Plans go to the Legislature''s Urban Affairs Committee (19-5505(3)); no list of cities that failed
+      was found. Later bills: 2026 LB 839 (reporting changes, with LB 840 and LB 1041 amended in) was vetoed April 16, 2026,
+      override failed 19-28-2 (Urban Affairs Committee 2026 session summary, nebraskalegislature.gov); 2024 LB 1166, 2025 LB
+      458 and 2026 LB 1094 (by-right housing) were indefinitely postponed (ADU entry notes). Trackers: Bipartisan Policy Center
+      note on this act (candidate source only); the Parking Reform Network data does not list Nebraska.'
   tod:
     record:
       law: "No statewide transit-area density law found."

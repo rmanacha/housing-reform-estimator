@@ -116,13 +116,13 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'One status changed from the earlier prototype''s record: size (earlier prototype: differs) is supported with limits under the method''s
-      size rule, because the protected size of 75% of the house or 1,000 square feet reaches 600 square feet for
-      houses of 800 or more (as for Arizona). Strength before coverage rises from 0.75 to 1.00. Litigation checked
-      (see header): injunction reversed 2024 MT 200; law upheld 2026 MT 53. The official juddocumentservice.mt.gov
-      copy of 2026 MT 53 was not located by script (the Supreme Court docket site is a JavaScript app); the court-stamped
-      copy read was hosted by Montana Free Press. Coverage pending; preliminary probe with the working-tree coverage
-      code (2026-11-03): 0.4864 with places all, unincorporated none.'
+    notes: 'One status changed from the earlier prototype''s record: size (earlier prototype: differs) is supported with limits
+      under the method''s size rule, because the protected size of 75% of the house or 1,000 square feet reaches 600 square
+      feet for houses of 800 or more (as for Arizona). Strength before coverage rises from 0.75 to 1.00. Litigation checked
+      (see header): injunction reversed 2024 MT 200; law upheld 2026 MT 53. The official juddocumentservice.mt.gov copy of 2026
+      MT 53 was not located by script (the Supreme Court docket site is a JavaScript app); the court-stamped copy read was hosted
+      by Montana Free Press. Coverage: a first probe on 2026-11-03 gave 0.4864 with places all, unincorporated none, the share
+      in the coverage block.'
     coverage:
       share: 0.4864
       rule:
@@ -243,28 +243,26 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12. Features: mm_parcels supported (cities of 5,000 or more; in force since the Montana
-      Supreme Court lifted the injunction on 2024-09-03, so no in_effect_from); mm_units supported with a maximum
-      of two (reviewer call: the brief counts two by right as supported); mm_height differs (no height floor; parity
-      with single-family only); mm_envelope supported (reviewer call: parity with single-family rules is the test,
-      with no floor-area floor; a duplex fits any envelope that fits a house). Reviewer call on coverage: MCA 76-25-105(4)
-      frees a city that complies with the Montana Land Use Planning Act (S.B. 382, 2023, chapter 500) from Title 76,
-      chapter 2, which includes 76-2-304(3); 76-25-301(3) makes it carry existing chapter 2 zoning into the new code,
-      and 76-25-302(1)(a) lists a duplex as one of 14 strategies (five required). Compliance was due May 17, 2026
-      (later for cities with a growth policy adopted 2018-2023). If the reviewer drops the land-use-act cities (Billings,
-      Missoula, Great Falls, Bozeman, Helena, Kalispell, Belgrade, Whitefish, Laurel, Columbia Falls; Lewis and Clark
-      County was 70,973 in the 2020 Census), coverage falls to the 9 other places of 5,000 or more (32,385 detached
-      homes, 8.9%) and the strength to about 0.07; which cities have complied, and whether each kept duplexes, was
-      not checked. Chapter numbers: the 76-2-304 history lists Ch. 445 and Ch. 499, L. 2023 for S.B. 245 and S.B.
-      323; which is which was not confirmed, so the record names the bills only. Effective date January 1, 2024 from
-      the Legislature''s 2023 land use legislation summary (Local Government Interim Committee, September 7, 2023).
-      Litigation: Montanans Against Irresponsible Densification v. State; injunction reversed 2024 MT 200; laws upheld
-      2026 MT 53 (news and the court''s case summaries; court PDF not read here). Coverage census: Hamilton (5,101
-      in the ACS) may fall under 5,000 in the 2020 Census; not checked. Second reviewer call: whether the consolidated
-      city-counties Butte-Silver Bow and Anaconda-Deer Lodge are ''a city'' under 76-2-304(3); they are counted (12,289
-      and 4,294 detached homes); leaving them out lowers coverage by 0.046 and the strength to about 0.25. Settled
-      2026-12-13 by the 6m session: quantified on the reform''s own benchmark by county, with the planning window''s
-      agreement (strength_arithmetic); any ''to settle'' above is resolved there.'
+    notes: 'New entry 2026-12-12. Features: mm_parcels supported (cities of 5,000 or more; in force since the Montana Supreme
+      Court lifted the injunction on 2024-09-03, so no in_effect_from); mm_units supported with a maximum of two (judgment call:
+      the team''s rule counts two by right as supported); mm_height differs (no height floor; parity with single-family only);
+      mm_envelope supported (judgment call: parity with single-family rules is the test, with no floor-area floor; a duplex
+      fits any envelope that fits a house). Judgment call on coverage: MCA 76-25-105(4) frees a city that complies with the
+      Montana Land Use Planning Act (S.B. 382, 2023, chapter 500) from Title 76, chapter 2, which includes 76-2-304(3); 76-25-301(3)
+      makes it carry existing chapter 2 zoning into the new code, and 76-25-302(1)(a) lists a duplex as one of 14 strategies
+      (five required). Compliance was due May 17, 2026 (later for cities with a growth policy adopted 2018-2023). If the reviewer
+      drops the land-use-act cities (Billings, Missoula, Great Falls, Bozeman, Helena, Kalispell, Belgrade, Whitefish, Laurel,
+      Columbia Falls; Lewis and Clark County was 70,973 in the 2020 Census), coverage falls to the 9 other places of 5,000 or
+      more (32,385 detached homes, 8.9%) and the strength to about 0.07; which cities have complied, and whether each kept duplexes,
+      was not checked. Chapter numbers: the 76-2-304 history lists Ch. 445 and Ch. 499, L. 2023 for S.B. 245 and S.B. 323; which
+      is which was not confirmed, so the record names the bills only. Effective date January 1, 2024 from the Legislature''s
+      2023 land use legislation summary (Local Government Interim Committee, September 7, 2023). Litigation: Montanans Against
+      Irresponsible Densification v. State; injunction reversed 2024 MT 200; laws upheld 2026 MT 53 (news and the court''s case
+      summaries; court PDF not read here). Coverage census: Hamilton (5,101 in the ACS) may fall under 5,000 in the 2020 Census;
+      not checked. Second judgment call: whether the consolidated city-counties Butte-Silver Bow and Anaconda-Deer Lodge are
+      ''a city'' under 76-2-304(3); they are counted (12,289 and 4,294 detached homes); leaving them out lowers coverage by
+      0.046 and the strength to about 0.25. Settled 2026-12-13: quantified on the reform''s own benchmark by county (strength_arithmetic),
+      which resolves the open questions above.'
   tod:
     record:
       law: "No statewide transit-area density law. Nearest statute: MCA 76-25-302 (Montana Land Use Planning Act, S.B. 382, 2023), which lists zoning for higher density near transit stations as one of 14 housing options."
@@ -391,20 +389,18 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12. Features: parking_minimum supported with limits from 2026-10-01 (H.B. 492, chapter
-      682; effective date in section 3); parking_provision unknown (team rule). Proposed quantified strength: the
-      cap reaches buildings of five or more homes (no size limit on the one-space cap). Most new apartments are under
-      1,200 square feet, so the effective cap for them is half a space (no minimum in land-use-act cities: Billings,
-      Missoula, Great Falls, Bozeman, Helena, Kalispell and other cities of 5,000 or more in counties of 70,000 or
-      more, once they comply). The 6m session should compute 1 - cap/required by county as for New Hampshire, then
-      rewrite strength_rationale to match. Earlier partial cap: S.B. 245 (2023; 76-2-304(4)(b)) limits apartments
-      and mixed use in commercial zones of cities over 5,000 to one space per home since 2023-05-17; not given its
-      own date here because the feature is binary, which errs toward a larger increment for 2026. Coverage: places
-      all (every city and town that zones); the land-use-act parking limit (76-25-303) also binds any county that
-      opts in under 76-25-105(3); none is counted. The quoted 76-25-303 text joins items (i) and (ii); if the checker
-      misses it because of the item marker, use ''residential units under 1,200 square feet''. Settled 2026-12-13
-      by the 6m session: quantified on the reform''s own benchmark by county, with the planning window''s agreement
-      (strength_arithmetic); any ''to settle'' above is resolved there.'
+    notes: 'New entry 2026-12-12. Features: parking_minimum supported with limits from 2026-10-01 (H.B. 492, chapter 682; effective
+      date in section 3); parking_provision unknown (team rule). Proposed quantified strength: the cap reaches buildings of
+      five or more homes (no size limit on the one-space cap). Most new apartments are under 1,200 square feet, so the effective
+      cap for them is half a space (no minimum in land-use-act cities: Billings, Missoula, Great Falls, Bozeman, Helena, Kalispell
+      and other cities of 5,000 or more in counties of 70,000 or more, once they comply). The quantified strength is 1 - cap/required
+      by county, as for New Hampshire (settled below). Earlier partial cap: S.B. 245 (2023; 76-2-304(4)(b)) limits apartments
+      and mixed use in commercial zones of cities over 5,000 to one space per home since 2023-05-17; not given its own date
+      here because the feature is binary, which errs toward a larger increment for 2026. Coverage: places all (every city and
+      town that zones); the land-use-act parking limit (76-25-303) also binds any county that opts in under 76-25-105(3); none
+      is counted. The quoted 76-25-303 text joins items (i) and (ii); if the checker misses it because of the item marker, use
+      ''residential units under 1,200 square feet''. Settled 2026-12-13: quantified on the reform''s own benchmark by county
+      (strength_arithmetic), which resolves the open questions above.'
   fees:
     record:
       law: "MCA 7-6-1601 to 7-6-1604 (impact fees), amended by S.B. 133 (2025, chapter 556)"

@@ -159,8 +159,16 @@ scenarios:
       three-story height, is not in law. So (1 + 0.90 + 0 + 1) / 4 = 0.73 of the benchmark is
       already in law and 0.27 would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m G4). Features: mm_parcels supported (Act 47 sec. 2, 4412(1)(D) effective July 1, 2023); mm_units supported from 2026-07-01 (Act 179 sec. 9 changed duplexes from 'an allowed use' to 'a permitted use'; the 2023 text 'allowed use' includes conditional uses); mm_height differs; mm_envelope supported (Act 47 'same dimensional standards'; Act 181 sec. 52, eff. June 17, 2024, 'no additional land or lot area' and 4412(12)). Arithmetic (1 + 0.9009 + 0 + 1) / 4 = 0.7252. Coverage 1: 4412 applies 'in every municipality'. Call: if four-unit buildings as a permitted use in sewered districts since 2023 are read as enough for mm_units (most homes the missing-middle estimate exposes are in Chittenden County, largely sewered), the date drops and the strength is 0.75. The statute page shows a version of (1)(D) effective January 1, 2028 (Act 179 sec. 9a) that adds back 'unless that district specifically requires multiunit structures to have more than four dwelling units'; no change to the reading. Not counted: 4412(13) affordable housing density bonus (40% and one floor) in sewered areas."
-
+    notes: 'New entry 2026-12-12. Features: mm_parcels supported (Act 47 sec. 2, 4412(1)(D) effective July 1, 2023); mm_units
+      supported from 2026-07-01 (Act 179 sec. 9 changed duplexes from ''an allowed use'' to ''a permitted use''; the 2023 text
+      ''allowed use'' includes conditional uses); mm_height differs; mm_envelope supported (Act 47 ''same dimensional standards'';
+      Act 181 sec. 52, eff. June 17, 2024, ''no additional land or lot area'' and 4412(12)). Arithmetic (1 + 0.9009 + 0 + 1)
+      / 4 = 0.7252. Coverage 1: 4412 applies ''in every municipality''. Call: if four-unit buildings as a permitted use in sewered
+      districts since 2023 are read as enough for mm_units (most homes the missing-middle estimate exposes are in Chittenden
+      County, largely sewered), the date drops and the strength is 0.75. The statute page shows a version of (1)(D) effective
+      January 1, 2028 (Act 179 sec. 9a) that adds back ''unless that district specifically requires multiunit structures to
+      have more than four dwelling units''; no change to the reading. Not counted: 4412(13) affordable housing density bonus
+      (40% and one floor) in sewered areas.'
   tod:
     record:
       law: "No statewide transit-area density law found. Nearest statute: 10 V.S.A. 6081(dd)(2) (state Act 250 permit exemption for housing near transit routes), as amended by H.687 (2024, Act 181)."
@@ -199,8 +207,11 @@ scenarios:
       state Act 250 permit for housing near Burlington-area bus routes leaves local zoning limits
       in place and is not counted.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule. The (dd)(2) exemption was added by Act 181 sec. 31 (until July 1, 2027), and the current text runs until January 1, 2028 (2025 Act 152 or 161, adjourned session; history line of 10 V.S.A. 6081). The only Vermont urbanized area over 50,000 is Burlington. Call: tod_geography could be read as supported (the law defines transit routes and a quarter-mile distance for a housing rule); the gate keeps the strength at 0 either way. Searched: Title 24 chapter 117 and Title 10 chapter 151 for transit, station, density; Acts 47 (2023), 181 (2024), 179 and 163 (2026)."
-
+    notes: 'New entry 2026-12-12; zero by the gate rule. The (dd)(2) exemption was added by Act 181 sec. 31 (until July 1, 2027),
+      and the current text runs until January 1, 2028 (2025 Act 152 or 161, adjourned session; history line of 10 V.S.A. 6081).
+      The only Vermont urbanized area over 50,000 is Burlington. Call: tod_geography could be read as supported (the law defines
+      transit routes and a quarter-mile distance for a housing rule); the gate keeps the strength at 0 either way. Searched:
+      Title 24 chapter 117 and Title 10 chapter 151 for transit, station, density; Acts 47 (2023), 181 (2024), 179 and 163 (2026).'
   parking:
     record:
       law: 24 V.S.A. 4414(4), as amended by S.100 (2023, Act 47) and H.687 (2024, Act 181); 24 V.S.A. 4428 (parking
@@ -283,15 +294,14 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12 (6m G4). parking_minimum supported (Act 47 sec. 1, effective July 1, 2024 after Act
-      181 sec. 56; Act 181 sec. 55 rewrote the 1.5-space sentence); parking_provision unknown. QUANTIFIED TO SETTLE
-      and COVERAGE TO SETTLE. Reading of the 1.5 sentence: it lets towns require 1.5 spaces for duplexes and multiunit
-      buildings (i) in areas without sewer and water and (ii) in areas more than a quarter mile from public parking,
-      which can include sewered districts; within a quarter mile of public parking in sewered districts the cap is
-      1. Act 181 sec. 54 (24 V.S.A. 4428) also caps the size of a required space at 9 by 18 feet and lets existing
-      nonconforming spaces count. The ADU entry reads the same subdivision for ADU parking. Settled 2026-12-13 by
-      the 6m session: quantified on the reform''s own benchmark by county, with the planning window''s agreement (strength_arithmetic);
-      any ''to settle'' above is resolved there.'
+    notes: 'New entry 2026-12-12. parking_minimum supported (Act 47 sec. 1, effective July 1, 2024 after Act 181 sec. 56; Act
+      181 sec. 55 rewrote the 1.5-space sentence); parking_provision unknown. The quantified strength and the coverage were
+      open questions, settled below. Reading of the 1.5 sentence: it lets towns require 1.5 spaces for duplexes and multiunit
+      buildings (i) in areas without sewer and water and (ii) in areas more than a quarter mile from public parking, which can
+      include sewered districts; within a quarter mile of public parking in sewered districts the cap is 1. Act 181 sec. 54
+      (24 V.S.A. 4428) also caps the size of a required space at 9 by 18 feet and lets existing nonconforming spaces count.
+      The ADU entry reads the same subdivision for ADU parking. Settled 2026-12-13: quantified on the reform''s own benchmark
+      by county (strength_arithmetic), which resolves the open questions above.'
   fees:
     record:
       law: "24 V.S.A. 5203 (impact fees), chapter 131"
@@ -328,4 +338,6 @@ scenarios:
       Vermont limits impact fees to the share of capital costs a development causes but has not cut
       fees, so none of the 50% fee cut is in law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule. The $50 state wastewater permit fee for residential development in designated centers (Act 181, Step Two center benefits, under 3 V.S.A. 2822) is a narrow state fee and does not open the gate. Searched Title 24 chapters 117 and 131 and Acts 47 (2023), 181 (2024), 179 and 163 (2026) for fee, impact fee, waiver."
+    notes: New entry 2026-12-12; zero by the gate rule. The $50 state wastewater permit fee for residential development in designated
+      centers (Act 181, Step Two center benefits, under 3 V.S.A. 2822) is a narrow state fee and does not open the gate. Searched
+      Title 24 chapters 117 and 131 and Acts 47 (2023), 181 (2024), 179 and 163 (2026) for fee, impact fee, waiver.

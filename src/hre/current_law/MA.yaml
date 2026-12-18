@@ -105,15 +105,14 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Re-checked 2026-11-03 on malegislature.gov (40A s. 3, s. 1A, Acts 2024 c. 150, which has an emergency
-      preamble, so the act took effect August 6, 2024 and section 8 on February 2, 2025). Change from the earlier prototype''s record:
-      size moved from differs to supported_with_limits under the size rule (min(half the house, 900) reaches
-      600 at 1,200 sq ft of gross floor area, below a typical house; the AZ precedent is 800 sq ft). Basis for treating
-      900/half as a protected floor: 760 CMR 71.00 and the EOHLC ADU FAQ (''A city/town cannot restrict the size
-      of a Protected Use ADU below 900sqft but may allow for larger Protected Use ADUs''), read in a copy printed
-      from mass.gov on 12/15/25 and posted by the Town of Wellesley; mass.gov returned HTTP 403 to scripted requests,
-      so neither is cited as a source. Same FAQ copy confirms detached ADUs must be allowed by right and that Boston
-      is excluded. Coverage pending: Boston removed.'
+    notes: 'Re-checked 2026-11-03 on malegislature.gov (40A s. 3, s. 1A, Acts 2024 c. 150, which has an emergency preamble,
+      so the act took effect August 6, 2024 and section 8 on February 2, 2025). Change from the earlier prototype''s record:
+      size moved from differs to supported_with_limits under the size rule (min(half the house, 900) reaches 600 at 1,200 sq
+      ft of gross floor area, below a typical house; the AZ precedent is 800 sq ft). Basis for treating 900/half as a protected
+      floor: 760 CMR 71.00 and the EOHLC ADU FAQ (''A city/town cannot restrict the size of a Protected Use ADU below 900sqft
+      but may allow for larger Protected Use ADUs''), read in a copy printed from mass.gov on 12/15/25 and posted by the Town
+      of Wellesley; mass.gov returned HTTP 403 to scripted requests, so neither is cited as a source. Same FAQ copy confirms
+      detached ADUs must be allowed by right and that Boston is excluded. Coverage (in the coverage block): Boston removed.'
     coverage:
       share: 0.9762
       rule:
@@ -171,8 +170,12 @@ scenarios:
       use single-family lots, so none of the middle-housing benchmark is in law and all of it
       would be newly affected. That law is read under transit-oriented density.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule (mm_parcels differs). Searched malegislature.gov General Laws (40A sections 1A, 3, 3A) and the session-law lists for 2025 (chapters 1 to 101) and 2026 (chapters 1 to 285), plus the FY2026 and FY2027 budget acts (2025 c.9, 2026 c.137) for 40A amendments: none. Chapter 150 of the Acts of 2024 (Affordable Homes Act) changed only the ADU paragraph of 40A section 3. Section 3A district location is chosen by the town; 760 CMR 72.00 sets size and capacity, not single-family lots. Considered and not counted: 40A section 3A under missing middle (filed under tod), the 2021 Housing Choice law (simple-majority votes for some zoning changes, enabling only). Local reforms not counted."
-
+    notes: 'New entry 2026-12-12; zero by the gate rule (mm_parcels differs). Searched malegislature.gov General Laws (40A sections
+      1A, 3, 3A) and the session-law lists for 2025 (chapters 1 to 101) and 2026 (chapters 1 to 285), plus the FY2026 and FY2027
+      budget acts (2025 c.9, 2026 c.137) for 40A amendments: none. Chapter 150 of the Acts of 2024 (Affordable Homes Act) changed
+      only the ADU paragraph of 40A section 3. Section 3A district location is chosen by the town; 760 CMR 72.00 sets size and
+      capacity, not single-family lots. Considered and not counted: 40A section 3A under missing middle (filed under tod), the
+      2021 Housing Choice law (simple-majority votes for some zoning changes, enabling only). Local reforms not counted.'
   tod:
     record:
       law: General Laws chapter 40A, section 3A (multifamily zoning as of right in MBTA communities), added by section
@@ -552,32 +555,30 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12 (6m group G3). THE CALL (brief: 40A 3A is a judgment call): read as tod_density supported_with_limits,
-      because the statute itself requires each MBTA community''s zoning to allow a stated density (15 units per acre,
-      gross) as of right, located within 0.5 mile of a station where applicable; that is a density requirement near
-      transit, not a planning duty or menu option (contrast Utah 63N-23-104). The ''reasonable size'' limit is read
-      into coverage, not the status. Alternatives for the reviewer: (a) tod_density differs (the town picks one district;
-      no parcel near a station gains rights by statute) -> 0; (b) coverage by whole community with the existing key
-      (places all, unincorporated all, exclude_places Boston city, exclude_subdivisions the 266 towns that are not
-      rapid transit or commuter rail communities; list in drafts/_notes_G3.md) = 0.3740 -> 2/3 x 0.374 = 0.25, which
-      over-counts because only the district is rezoned; (c) coverage by minimum land area only = 0.0193 -> 0.01. Filed:
-      the upper bound of what the statute plus 760 CMR 72 require (0.1005 -> 0.07), following the Arizona middle-housing
-      precedent of an upper-bound area. Features: tod_density S (gate), tod_geography S (stops and 0.5 mile defined;
-      bus stations count, which the engine''s rail and ferry data do not), tod_parking differs (no parking cap for
-      the district; 760 CMR 72.06(2) only requires that parking and dimensional rules allow 15 units/acre; ADU-only
-      exemption within 0.5 mile in 40A s.3). 760 CMR 72.00 is read in the official PDF linked from mass.gov''s regulation
-      page (dated 04/11/2025); curl gets 403 from mass.gov but the project''s quote checker fetched the PDF and found
-      both quotes on 2026-12-12. The table in 760 CMR 72.12 was first parsed from the Cornell LII mirror and cross-checked
-      against the official PDF: the same 84 rapid transit and commuter rail communities with identical figures. Regulation
-      table 760 CMR 72.12 lists 177 MBTA communities: 12 rapid transit, 72 commuter rail, 58 adjacent communities,
-      35 adjacent small towns; Boston not listed (exempt from 40A). Deadlines (760 CMR 72 table 3): rapid transit
-      12/31/2023, commuter rail and adjacent 12/31/2024, adjacent small towns 12/31/2025; late communities given to
-      July 14, 2025. Attorney General v. Town of Milton (SJC, January 2025) upheld the statute and its enforcement
-      by the Attorney General. Station area figures: developable station area 40,762 acres in the 84 towns; minimum
-      district land within it 1,812 acres (4.4%); at 15 units/acre to meet the capacity floor 9,144 acres (22.4%).
-      In-effect: no in_effect_from because every deadline fell before 2026. Coverage PROVISIONAL: listed under coverage
-      to settle. Settled 2026-12-13 by the 6m session: quantified on the reform''s own benchmark by county, with the
-      planning window''s agreement (strength_arithmetic); any ''to settle'' above is resolved there.'
+    notes: 'New entry 2026-12-12. The judgment call (40A section 3A): read as tod_density supported_with_limits, because the
+      statute itself requires each MBTA community''s zoning to allow a stated density (15 units per acre, gross) as of right,
+      located within 0.5 mile of a station where applicable; that is a density requirement near transit, not a planning duty
+      or menu option (contrast Utah 63N-23-104). The ''reasonable size'' limit is read into coverage, not the status. Alternatives
+      considered: (a) tod_density differs (the town picks one district; no parcel near a station gains rights by statute) ->
+      0; (b) coverage by whole community with the existing key (places all, unincorporated all, exclude_places Boston city,
+      exclude_subdivisions the 266 towns that are not rapid transit or commuter rail communities) = 0.3740 -> 2/3 x 0.374 =
+      0.25, which over-counts because only the district is rezoned; (c) coverage by minimum land area only = 0.0193 -> 0.01.
+      Filed: the upper bound of what the statute plus 760 CMR 72 require (0.1005 -> 0.07), following the Arizona middle-housing
+      precedent of an upper-bound area. Features: tod_density S (gate), tod_geography S (stops and 0.5 mile defined; bus stations
+      count, which the engine''s rail and ferry data do not), tod_parking differs (no parking cap for the district; 760 CMR
+      72.06(2) only requires that parking and dimensional rules allow 15 units/acre; ADU-only exemption within 0.5 mile in 40A
+      s.3). 760 CMR 72.00 is read in the official PDF linked from mass.gov''s regulation page (dated 04/11/2025); curl gets
+      403 from mass.gov but the project''s quote checker fetched the PDF and found both quotes on 2026-12-12. The table in 760
+      CMR 72.12 was first parsed from the Cornell LII mirror and cross-checked against the official PDF: the same 84 rapid transit
+      and commuter rail communities with identical figures. Regulation table 760 CMR 72.12 lists 177 MBTA communities: 12 rapid
+      transit, 72 commuter rail, 58 adjacent communities, 35 adjacent small towns; Boston not listed (exempt from 40A). Deadlines
+      (760 CMR 72 table 3): rapid transit 12/31/2023, commuter rail and adjacent 12/31/2024, adjacent small towns 12/31/2025;
+      late communities given to July 14, 2025. Attorney General v. Town of Milton (SJC, January 2025) upheld the statute and
+      its enforcement by the Attorney General. Station area figures: developable station area 40,762 acres in the 84 towns;
+      minimum district land within it 1,812 acres (4.4%); at 15 units/acre to meet the capacity floor 9,144 acres (22.4%). In-effect:
+      no in_effect_from because every deadline fell before 2026. Coverage was provisional when the entry was written; the quantified
+      strength settled below replaces it. Settled 2026-12-13: quantified on the reform''s own benchmark by county (strength_arithmetic),
+      which resolves the open questions above.'
   parking:
     record:
       law: "No statewide cap or repeal of residential parking minimums. Partial rule: General Laws chapter 40A, section 3 (ADUs), as amended by section 8 of Chapter 150 of the Acts of 2024"
@@ -608,8 +609,11 @@ scenarios:
       parking estimate covers, are set by each city and town, so none of the benchmark is in law
       and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule. Searched 40A sections 1A, 3, 3A, the 2025 and 2026 session-law lists and the FY2026/FY2027 budget acts for parking terms: no general parking law. 760 CMR 72.06(2) (MBTA Communities) requires that a district's dimensional and parking rules allow 15 units per acre; it sets no ratio (official PDF of 760 CMR 72.00). Trackers: the Parking Reform Network's July 2026 count (via Stateline/CT Mirror) does not list Massachusetts. Local reforms (Cambridge 2020, Salem 2025, Boston for affordable housing) not counted."
-
+    notes: 'New entry 2026-12-12; zero by the gate rule. Searched 40A sections 1A, 3, 3A, the 2025 and 2026 session-law lists
+      and the FY2026/FY2027 budget acts for parking terms: no general parking law. 760 CMR 72.06(2) (MBTA Communities) requires
+      that a district''s dimensional and parking rules allow 15 units per acre; it sets no ratio (official PDF of 760 CMR 72.00).
+      Trackers: the Parking Reform Network''s July 2026 count (via Stateline/CT Mirror) does not list Massachusetts. Local reforms
+      (Cambridge 2020, Salem 2025, Boston for affordable housing) not counted.'
   fees:
     record:
       law: "General Laws chapter 40, section 22F (municipal fees for licenses, permits and services)"
@@ -646,4 +650,7 @@ scenarios:
       charged on new homes, so none of the 50% fee cut is in law and all of it would be newly
       affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule. Massachusetts has no general impact-fee statute (case law, Emerson College v. Boston, 1984, limits local fees to charges for a particular service); 40 s.22F is the general local-option fee authority. Searched the 2025 and 2026 session-law lists and the FY2026/FY2027 budgets for fee reductions on housing: none. The Affordable Homes Act (2024 c.150) has no general fee cut."
+    notes: 'New entry 2026-12-12; zero by the gate rule. Massachusetts has no general impact-fee statute (case law, Emerson
+      College v. Boston, 1984, limits local fees to charges for a particular service); 40 s.22F is the general local-option
+      fee authority. Searched the 2025 and 2026 session-law lists and the FY2026/FY2027 budgets for fee reductions on housing:
+      none. The Affordable Homes Act (2024 c.150) has no general fee cut.'

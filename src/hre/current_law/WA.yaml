@@ -124,15 +124,15 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'All four statuses unchanged from the earlier prototype''s record. No in_effect_from set: most covered homes are in counties
-      already bound before 2026; the 2026 and 2027 county groups should be handled in the coverage share (proposal
-      in coverage_rule_why). Preliminary probe with the working-tree coverage code (2026-11-03): proposal 0.7499
-      of the state''s detached homes, lower bound 0.5635; by update group with the CDP proxy, King-Kitsap-Pierce-Snohomish
-      0.4675, the 2025 group 0.1387, the 2026 group 0.1288, the 2027 group 0.0150, so horizon weighting would give
-      about 0.72. Parking: 2025 c 204 (E.S.S.B. 5184) sections 2 to 4 bar minimum parking for ''Residences under
-      1,200 square feet'' in cities and counties over 30,000 (by January 27, 2027 for 50,000 or more, July 27, 2028
-      for 30,000 to 50,000); whether that reaches ADUs is an interpretation question for the parking scenario, not
-      counted here. Rural detached ADUs outside urban growth areas (2026 c 231) are a county option and not counted.'
+    notes: 'All four statuses unchanged from the earlier prototype''s record. No in_effect_from set: most covered homes are
+      in counties already bound before 2026; the 2026 and 2027 county groups should be handled in the coverage share (proposal
+      in coverage_rule_why). A first probe on 2026-11-03: proposal 0.7499 of the state''s detached homes, lower bound 0.5635;
+      by update group with the CDP proxy, King-Kitsap-Pierce-Snohomish 0.4675, the 2025 group 0.1387, the 2026 group 0.1288,
+      the 2027 group 0.0150, so horizon weighting would give about 0.72. Parking: 2025 c 204 (E.S.S.B. 5184) sections 2 to 4
+      bar minimum parking for ''Residences under 1,200 square feet'' in cities and counties over 30,000 (by January 27, 2027
+      for 50,000 or more, July 27, 2028 for 30,000 to 50,000); whether that reaches ADUs is an interpretation question for the
+      parking scenario, not counted here. Rural detached ADUs outside urban growth areas (2026 c 231) are a county option and
+      not counted.'
     coverage:
       share: 0.7198
       rule:
@@ -365,22 +365,20 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12 (6m, G1). Features: mm_parcels supported (RCW 36.70A.635(1)); mm_units supported
-      with a maximum of two in cities under 75,000 (reviewer call); mm_height differs (no height rule; (6)(b) lets
-      cities apply house standards); mm_envelope supported on ''no more restrictive than detached single-family''
-      in (6)(b), with no floor area floor (reviewer call: unknown would give 0.22). Compliance dates: (11)(a) ''on
-      the latter of'' the next periodic update (RCW 36.70A.130(5): December 31, 2024 / 2025 / 2026, June 30, 2027)
-      or 12 months after a progress report for cities crossing a threshold; the model ordinance applies directly after
-      that (36.70A.636(2)(b)). Coverage to settle: the contiguous-urban-growth-area small cities have no coverage
-      key; my list (King: Covington, Kenmore, Lake Forest Park, Newcastle, Tukwila, Woodinville, Normandy Park, Pacific,
-      Clyde Hill, Medina, Algona, Yarrow Point, Milton, Hunts Point, Beaux Arts Village; Pierce: Bonney Lake, Edgewood,
-      DuPont, Sumner, Fircrest, Steilacoom, Fife, Milton, Ruston; Snohomish: Mukilteo, Mountlake Terrace, Mill Creek,
-      Brier, Woodway; Spokane: Liberty Lake, Airway Heights, Millwood; Clark: Washougal) is a judgment from county
-      urban growth area maps I did not open; Kitsap (near 275,000) and Thurston were left out. 2025 c 301 (lot splitting)
-      and 2025 c 148 amended the section; no 2026 amendment (RCW page, history note). Considered: 2026 H.B. 2269 (county
-      middle housing in rural areas), a county option, not counted. Settled 2026-12-13 by the 6m session: quantified
-      on the reform''s own benchmark by county, with the planning window''s agreement (strength_arithmetic); any ''to
-      settle'' above is resolved there.'
+    notes: 'New entry 2026-12-12. Features: mm_parcels supported (RCW 36.70A.635(1)); mm_units supported with a maximum of two
+      in cities under 75,000 (judgment call); mm_height differs (no height rule; (6)(b) lets cities apply house standards);
+      mm_envelope supported on ''no more restrictive than detached single-family'' in (6)(b), with no floor area floor (judgment
+      call: unknown would give 0.22). Compliance dates: (11)(a) ''on the latter of'' the next periodic update (RCW 36.70A.130(5):
+      December 31, 2024 / 2025 / 2026, June 30, 2027) or 12 months after a progress report for cities crossing a threshold;
+      the model ordinance applies directly after that (36.70A.636(2)(b)). Coverage, an open question settled below: the contiguous-urban-growth-area
+      small cities have no coverage key; the team''s list (King: Covington, Kenmore, Lake Forest Park, Newcastle, Tukwila, Woodinville,
+      Normandy Park, Pacific, Clyde Hill, Medina, Algona, Yarrow Point, Milton, Hunts Point, Beaux Arts Village; Pierce: Bonney
+      Lake, Edgewood, DuPont, Sumner, Fircrest, Steilacoom, Fife, Milton, Ruston; Snohomish: Mukilteo, Mountlake Terrace, Mill
+      Creek, Brier, Woodway; Spokane: Liberty Lake, Airway Heights, Millwood; Clark: Washougal) is a judgment from county urban
+      growth area maps the team did not open; Kitsap (near 275,000) and Thurston were left out. 2025 c 301 (lot splitting) and
+      2025 c 148 amended the section; no 2026 amendment (RCW page, history note). Considered: 2026 H.B. 2269 (county middle
+      housing in rural areas), a county option, not counted. Settled 2026-12-13: quantified on the reform''s own benchmark by
+      county (strength_arithmetic), which resolves the open questions above.'
   tod:
     record:
       law: RCW 36.70A.840 and 36.70A.842 (transit-oriented development), enacted by 3SHB 1491 (2025, chapter 267);
@@ -514,17 +512,16 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12 (6m, G1). Features: tod_density supported, in_effect_from 2029-12-31 (RCW 36.70A.840(15)(a):
-      King, Kitsap, Pierce, Snohomish cities, where Link, Sounder and the streetcars are; the (b), (c), (d) county
-      groups must comply six months after their 2025, 2026 and 2027 updates, that is June 30, 2026, June 30, 2027
-      and December 31, 2027, but have bus rapid transit only, which the engine does not count); horizon share 0.2004.
-      tod_geography supported (RCW 36.70A.030 rail and bus station areas). tod_parking supported, in force since July
-      27, 2025 (36.70A.842 has no compliance date of its own). Arithmetic: (0.2004 + 1 + 1) / 3 x 0.5635 = 0.4133.
-      Coverage to settle: the method''s denominator (all detached homes) dilutes a law that reaches nearly every rail
-      station; the exposed-stock denominator (homes near rail stops) would give about (0.2004 + 2) / 3 = 0.73. The
-      law counts bus rapid transit stops; the engine counts rail and ferry only. Ferry terminals are not station areas
-      under this law. Settled 2026-12-13 by the 6m session: quantified on the reform''s own benchmark by county, with
-      the planning window''s agreement (strength_arithmetic); any ''to settle'' above is resolved there.'
+    notes: 'New entry 2026-12-12. Features: tod_density supported, in_effect_from 2029-12-31 (RCW 36.70A.840(15)(a): King, Kitsap,
+      Pierce, Snohomish cities, where Link, Sounder and the streetcars are; the (b), (c), (d) county groups must comply six
+      months after their 2025, 2026 and 2027 updates, that is June 30, 2026, June 30, 2027 and December 31, 2027, but have bus
+      rapid transit only, which the engine does not count); horizon share 0.2004. tod_geography supported (RCW 36.70A.030 rail
+      and bus station areas). tod_parking supported, in force since July 27, 2025 (36.70A.842 has no compliance date of its
+      own). Arithmetic: (0.2004 + 1 + 1) / 3 x 0.5635 = 0.4133. Coverage, an open question settled below: the method''s denominator
+      (all detached homes) dilutes a law that reaches nearly every rail station; the exposed-stock denominator (homes near rail
+      stops) would give about (0.2004 + 2) / 3 = 0.73. The law counts bus rapid transit stops; the engine counts rail and ferry
+      only. Ferry terminals are not station areas under this law. Settled 2026-12-13: quantified on the reform''s own benchmark
+      by county (strength_arithmetic), which resolves the open questions above.'
   parking:
     record:
       law: RCW 35.21.994 (cities), 35A.21.445 (code cities) and 36.01.397 (counties), enacted by ESSB 5184 (2025,
@@ -621,17 +618,16 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12 (6m, G1). ESSB 5184 (2025 c 204) sections 2 to 4, codified RCW 35.21.994, 35A.21.445,
-      36.01.397; it repealed RCW 36.70A.620 (the older limits near frequent transit), effective July 27, 2025. Reviewer
-      calls: (1) whether ''residences under 1,200 square feet'' covers apartment units (then nearly every new apartment
-      has no minimum and the quantified strength approaches the full removal); (2) counties under 30,000 (no compliance
-      date) left out of coverage; (3) the 30,000 to 50,000 group''s later date is not weighted (over-count of about
-      0.5 x 0.09 x 0.30 = 0.01). Also in law and counted under transit: RCW 36.70A.842 (no parking in station areas).
-      Considered: RCW 36.70A.817 (2025 c 139, no parking for affordable, passive house, modular and mass timber housing,
-      GMA cities and counties), RCW 36.70A.622 (2024 c 274, parking space rules), RCW 36.70A.635(6)(d) to (f) (middle
-      housing), RCW 36.70A.681 (ADUs). PRN state legislation map lists Washington. Settled 2026-12-13 by the 6m session:
-      quantified on the reform''s own benchmark by county, with the planning window''s agreement (strength_arithmetic);
-      any ''to settle'' above is resolved there.'
+    notes: 'New entry 2026-12-12. ESSB 5184 (2025 c 204) sections 2 to 4, codified RCW 35.21.994, 35A.21.445, 36.01.397; it
+      repealed RCW 36.70A.620 (the older limits near frequent transit), effective July 27, 2025. Judgment calls: (1) whether
+      ''residences under 1,200 square feet'' covers apartment units (then nearly every new apartment has no minimum and the
+      quantified strength approaches the full removal); (2) counties under 30,000 (no compliance date) left out of coverage;
+      (3) the 30,000 to 50,000 group''s later date is not weighted (over-count of about 0.5 x 0.09 x 0.30 = 0.01). Also in law
+      and counted under transit: RCW 36.70A.842 (no parking in station areas). Considered: RCW 36.70A.817 (2025 c 139, no parking
+      for affordable, passive house, modular and mass timber housing, GMA cities and counties), RCW 36.70A.622 (2024 c 274,
+      parking space rules), RCW 36.70A.635(6)(d) to (f) (middle housing), RCW 36.70A.681 (ADUs). PRN state legislation map lists
+      Washington. Settled 2026-12-13: quantified on the reform''s own benchmark by county (strength_arithmetic), which resolves
+      the open questions above.'
   fees:
     record:
       law: "RCW 82.02.050 to 82.02.090 (impact fees under the Growth Management Act), as amended by 3SHB 1491 (2025, chapter 267)"
@@ -670,4 +666,7 @@ scenarios:
       with income-restricted homes, so none of the general 50% fee cut is in law and all of it would
       be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m, G1); zero by the gate rule. RCW 82.02.060 amended by 2025 c 267 s 20 (subsection (10), station areas) and 2023 c 337 (proportionally lower fees for smaller units); ADU impact fees are limited under RCW 36.70A.681 (not counted). 2026 session: H.B. 2418 (permit review; utility districts that miss deadlines refund 20% of a review fee) is not a fee cut on new homes. Impact fees are authorized only for counties and cities planning under RCW 36.70A.040 (82.02.050(2))."
+    notes: 'New entry 2026-12-12; zero by the gate rule. RCW 82.02.060 amended by 2025 c 267 s 20 (subsection (10), station
+      areas) and 2023 c 337 (proportionally lower fees for smaller units); ADU impact fees are limited under RCW 36.70A.681
+      (not counted). 2026 session: H.B. 2418 (permit review; utility districts that miss deadlines refund 20% of a review fee)
+      is not a fee cut on new homes. Impact fees are authorized only for counties and cities planning under RCW 36.70A.040 (82.02.050(2)).'

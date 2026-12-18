@@ -98,8 +98,15 @@ scenarios:
     current_strength: 0.0
     strength_rationale: "No statewide law was found, so the whole reform counts as new."
     human_review: {status: team_only, by: null, date: null}
-    notes: "How searched: the Legislature's Code of Alabama full-text search (alaleg.gov, the new home of alison.legislature.state.al.us), used through its own search box in a browser because the site refuses scripted requests (HTTP 403 on 2026-12-12), for 'impact fee', 'transit-oriented development', 'parking requirements residential', 'single-family duplex zoning' and 'parking'; results are relevance-ranked and the top results were read. Session laws: the AEI 2026 update (Alabama 2026 bills: H.B. 404 community land trusts and H.B. 315 vacant property registration enacted, neither on these reforms) and Furman (no Alabama law, 2017 to 2026); the Legislature's bill search was not run for these terms. No code section on duplexes or middle housing in single-family zones found. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."
-
+    notes: 'How searched: the Legislature''s Code of Alabama full-text search (alaleg.gov, the new home of alison.legislature.state.al.us),
+      used through its own search box in a browser because the site refuses scripted requests (HTTP 403 on 2026-12-12), for
+      ''impact fee'', ''transit-oriented development'', ''parking requirements residential'', ''single-family duplex zoning''
+      and ''parking''; results are relevance-ranked and the top results were read. Session laws: the AEI 2026 update (Alabama
+      2026 bills: H.B. 404 community land trusts and H.B. 315 vacant property registration enacted, neither on these reforms)
+      and Furman (no Alabama law, 2017 to 2026); the Legislature''s bill search was not run for these terms. No code section
+      on duplexes or middle housing in single-family zones found. Trackers consulted (read 2026-12-12): NYU Furman Center Land
+      Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing
+      Supply Legislation Update (October 22, 2026).'
   tod:
     record:
       law: "No statewide transit-area density law found."
@@ -109,8 +116,15 @@ scenarios:
     current_strength: 0.0
     strength_rationale: "No statewide law was found, so the whole reform counts as new."
     human_review: {status: team_only, by: null, date: null}
-    notes: "How searched: the Legislature's Code of Alabama full-text search (alaleg.gov, the new home of alison.legislature.state.al.us), used through its own search box in a browser because the site refuses scripted requests (HTTP 403 on 2026-12-12), for 'impact fee', 'transit-oriented development', 'parking requirements residential', 'single-family duplex zoning' and 'parking'; results are relevance-ranked and the top results were read. Session laws: the AEI 2026 update (Alabama 2026 bills: H.B. 404 community land trusts and H.B. 315 vacant property registration enacted, neither on these reforms) and Furman (no Alabama law, 2017 to 2026); the Legislature's bill search was not run for these terms. 'transit-oriented development' returned only economic-development and planning-district sections. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."
-
+    notes: 'How searched: the Legislature''s Code of Alabama full-text search (alaleg.gov, the new home of alison.legislature.state.al.us),
+      used through its own search box in a browser because the site refuses scripted requests (HTTP 403 on 2026-12-12), for
+      ''impact fee'', ''transit-oriented development'', ''parking requirements residential'', ''single-family duplex zoning''
+      and ''parking''; results are relevance-ranked and the top results were read. Session laws: the AEI 2026 update (Alabama
+      2026 bills: H.B. 404 community land trusts and H.B. 315 vacant property registration enacted, neither on these reforms)
+      and Furman (no Alabama law, 2017 to 2026); the Legislature''s bill search was not run for these terms. ''transit-oriented
+      development'' returned only economic-development and planning-district sections. Trackers consulted (read 2026-12-12):
+      NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2),
+      AEI 2026 State Housing Supply Legislation Update (October 22, 2026).'
   parking:
     record:
       law: "No statewide parking-reform law found."
@@ -120,8 +134,16 @@ scenarios:
     current_strength: 0.0
     strength_rationale: "No statewide law was found, so the whole reform counts as new."
     human_review: {status: team_only, by: null, date: null}
-    notes: "How searched: the Legislature's Code of Alabama full-text search (alaleg.gov, the new home of alison.legislature.state.al.us), used through its own search box in a browser because the site refuses scripted requests (HTTP 403 on 2026-12-12), for 'impact fee', 'transit-oriented development', 'parking requirements residential', 'single-family duplex zoning' and 'parking'; results are relevance-ranked and the top results were read. Session laws: the AEI 2026 update (Alabama 2026 bills: H.B. 404 community land trusts and H.B. 315 vacant property registration enacted, neither on these reforms) and Furman (no Alabama law, 2017 to 2026); the Legislature's bill search was not run for these terms. 'parking' (190 sections) and 'parking requirements residential' returned juror, disability, courthouse and parking-facility sections; none limits local parking requirements for homes. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."
-
+    notes: 'How searched: the Legislature''s Code of Alabama full-text search (alaleg.gov, the new home of alison.legislature.state.al.us),
+      used through its own search box in a browser because the site refuses scripted requests (HTTP 403 on 2026-12-12), for
+      ''impact fee'', ''transit-oriented development'', ''parking requirements residential'', ''single-family duplex zoning''
+      and ''parking''; results are relevance-ranked and the top results were read. Session laws: the AEI 2026 update (Alabama
+      2026 bills: H.B. 404 community land trusts and H.B. 315 vacant property registration enacted, neither on these reforms)
+      and Furman (no Alabama law, 2017 to 2026); the Legislature''s bill search was not run for these terms. ''parking'' (190
+      sections) and ''parking requirements residential'' returned juror, disability, courthouse and parking-facility sections;
+      none limits local parking requirements for homes. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform
+      Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation
+      Update (October 22, 2026).'
   fees:
     record:
       law: "No statewide fee-reduction law found."
@@ -131,4 +153,14 @@ scenarios:
     current_strength: 0.0
     strength_rationale: "No statewide law was found, so the whole reform counts as new."
     human_review: {status: team_only, by: null, date: null}
-    notes: "How searched: the Legislature's Code of Alabama full-text search (alaleg.gov, the new home of alison.legislature.state.al.us), used through its own search box in a browser because the site refuses scripted requests (HTTP 403 on 2026-12-12), for 'impact fee', 'transit-oriented development', 'parking requirements residential', 'single-family duplex zoning' and 'parking'; results are relevance-ranked and the top results were read. Session laws: the AEI 2026 update (Alabama 2026 bills: H.B. 404 community land trusts and H.B. 315 vacant property registration enacted, neither on these reforms) and Furman (no Alabama law, 2017 to 2026); the Legislature's bill search was not run for these terms. Considered and not counted: Code of Alabama 45-2-243.80 to 45-2-243.87 (Act 2006-300), a local law that lets Baldwin County and its municipalities impose impact fees on new development; it is local to one county and cuts no fees. Alabama has no general impact fee enabling act (Mullen, Duncan Associates, 2025). Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."
+    notes: 'How searched: the Legislature''s Code of Alabama full-text search (alaleg.gov, the new home of alison.legislature.state.al.us),
+      used through its own search box in a browser because the site refuses scripted requests (HTTP 403 on 2026-12-12), for
+      ''impact fee'', ''transit-oriented development'', ''parking requirements residential'', ''single-family duplex zoning''
+      and ''parking''; results are relevance-ranked and the top results were read. Session laws: the AEI 2026 update (Alabama
+      2026 bills: H.B. 404 community land trusts and H.B. 315 vacant property registration enacted, neither on these reforms)
+      and Furman (no Alabama law, 2017 to 2026); the Legislature''s bill search was not run for these terms. Considered and
+      not counted: Code of Alabama 45-2-243.80 to 45-2-243.87 (Act 2006-300), a local law that lets Baldwin County and its municipalities
+      impose impact fees on new development; it is local to one county and cuts no fees. Alabama has no general impact fee enabling
+      act (Mullen, Duncan Associates, 2025). Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker
+      (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation
+      Update (October 22, 2026).'

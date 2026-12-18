@@ -152,4 +152,7 @@ scenarios:
       calculated, but it has not cut fees, so none of the 50% fee cut is in law and all of it would
       be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule. MPC Article V-A (sections 501-A to 507-A) is Pennsylvania's main impact-fee statute; read in the palegis.us PDF of Act 247 (current through Act 58 of 2026), whose notes read '(Art. added Dec. 19, 1990, P.L.1343, No.209)'. Plat review fees under MPC section 503(1) must be 'reasonable and in accordance with the ordinary and customary charges for similar service' (a limit, not a cut). No 2019 to 2026 act amends Article V-A."
+    notes: New entry 2026-12-12; zero by the gate rule. MPC Article V-A (sections 501-A to 507-A) is Pennsylvania's main impact-fee
+      statute; read in the palegis.us PDF of Act 247 (current through Act 58 of 2026), whose notes read '(Art. added Dec. 19,
+      1990, P.L.1343, No.209)'. Plat review fees under MPC section 503(1) must be 'reasonable and in accordance with the ordinary
+      and customary charges for similar service' (a limit, not a cut). No 2019 to 2026 act amends Article V-A.

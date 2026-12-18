@@ -95,11 +95,10 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Statuses unchanged from the earlier prototype''s record except size: the earlier prototype had unknown with no source; now differs, because
-      197A.425 contains no size rule and the method counts a feature no statute addresses as differs. Strength unchanged
-      at 0.75 before coverage. Coverage pending: proposal and alternative above; preliminary probe with the working-tree
-      coverage code (2026-11-03): 0.6216 with unincorporated none, 0.7426 with the CDP alternative; the session
-      should compute and write the real block.'
+    notes: 'Statuses unchanged from the earlier prototype''s record except size: the earlier prototype had unknown with no source;
+      now differs, because 197A.425 contains no size rule and the method counts a feature no statute addresses as differs. Strength
+      unchanged at 0.75 before coverage. Coverage: proposal and alternative above; a first probe on 2026-11-03 gave 0.6216 with
+      unincorporated none and 0.7426 with the CDP alternative; the coverage block records the computed share, 0.7441.'
     coverage:
       share: 0.7441
       rule:
@@ -270,22 +269,20 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12 (6m, G1). Features: mm_parcels supported (ORS 197A.420(2),(3)); mm_units supported,
-      maximum two in duplex-only cities (a reviewer call: the brief counts two by right as supported); mm_height differs
-      (OAR 660-046-0220(2)(d): 25 feet or two stories; (3)(e): three stories for townhouses only where covered parking
-      is required); mm_envelope supported on ''no stricter than a detached house'' for setbacks, lot size, coverage
-      and floor area plus no density cap (OAR 660-046-0120, 660-046-0220) and the unreasonable cost or delay test
-      in ORS 197A.420(5)(a); no floor area floor, so a reviewer may prefer unknown (strength would fall to 0.37).
-      OAR division 46 was amended by LCDD 11-2026 (effective 2026-09-14) and LCDD 14-2026 (effective 2026-11-17) to
-      implement H.B. 2138; the quotes are from the current OARD text; the project checker reads the OARD page (a curl
-      with a browser user agent gets a script challenge, the checker does not), so no hand check is needed. Coverage
-      is a union (counties statewide plus cities of 25,000 or more plus Metro cities of 1,000 or more for all types,
-      cities of 2,500 to 25,000 for duplexes), approximated by one rule; see coverage to settle. The lead in the brief
-      said cities of 10,000 to 25,000 for duplexes; the current text says 2,500 (2023 amendment, due June 30, 2025).
-      H.B. 2138 also requires counties outside Metro, which the 2019 text did not name. ORS 197A.420 was not amended
-      in the 2026 session (2026 A&R table). Settled 2026-12-13 by the 6m session: quantified on the reform''s own
-      benchmark by county, with the planning window''s agreement (strength_arithmetic); any ''to settle'' above is
-      resolved there.'
+    notes: 'New entry 2026-12-12. Features: mm_parcels supported (ORS 197A.420(2),(3)); mm_units supported, maximum two in duplex-only
+      cities (a judgment call: the team''s rule counts two by right as supported); mm_height differs (OAR 660-046-0220(2)(d):
+      25 feet or two stories; (3)(e): three stories for townhouses only where covered parking is required); mm_envelope supported
+      on ''no stricter than a detached house'' for setbacks, lot size, coverage and floor area plus no density cap (OAR 660-046-0120,
+      660-046-0220) and the unreasonable cost or delay test in ORS 197A.420(5)(a); no floor area floor, so a reviewer may prefer
+      unknown (strength would fall to 0.37). OAR division 46 was amended by LCDD 11-2026 (effective 2026-09-14) and LCDD 14-2026
+      (effective 2026-11-17) to implement H.B. 2138; the quotes are from the current OARD text; the project checker reads the
+      OARD page (a curl with a browser user agent gets a script challenge, the checker does not), so no hand check is needed.
+      Coverage is a union (counties statewide plus cities of 25,000 or more plus Metro cities of 1,000 or more for all types,
+      cities of 2,500 to 25,000 for duplexes), approximated by one rule; the coverage question is settled by the quantified
+      strength below. An earlier summary said cities of 10,000 to 25,000 for duplexes; the current text says 2,500 (2023 amendment,
+      due June 30, 2025). H.B. 2138 also requires counties outside Metro, which the 2019 text did not name. ORS 197A.420 was
+      not amended in the 2026 session (2026 A&R table). Settled 2026-12-13: quantified on the reform''s own benchmark by county
+      (strength_arithmetic), which resolves the open questions above.'
   tod:
     record:
       law: OAR 660-012-0310 to 660-012-0320 (climate-friendly areas) and OAR 660-012-0440 (parking near transit),
@@ -421,21 +418,20 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12 (6m, G1). Administrative rules with force of law (OAR chapter 660, division 12, current
-      OARD text; parking and climate-friendly rules last amended LCDD 9-2023; only 660-012-0065 amended since). Features:
-      tod_density supported is a reviewer call, like Massachusetts 40A section 3A: the rule requires zoning (not a
-      plan) with stated heights and no density cap in areas that must be transit-served, but chooses no stations and
-      excludes the Portland Metropolitan Area (660-012-0310(1)(a)). If a reviewer reads it as differs, the strength
-      is 0. tod_geography supported on 660-012-0440 (3/4 mile of rail stops, 1/2 mile of frequent transit corridors;
-      walking or straight-line distance), which serves the parking rule rather than the density rule; a reviewer may
-      prefer differs (strength 0.14). tod_parking supported (660-012-0440, 660-012-0435). The law counts bus corridors;
-      the engine counts rail and ferry stops only. Coverage to settle: one coverage per entry, set by the gate''s
-      places (climate-friendly areas); the parking features reach all eight metropolitan areas (0.5339). Engine caveat:
-      the strength is applied statewide, so it would trim the Portland area''s rail-stop increment although the density
-      rule does not apply there; the exposed-stock denominator (homes near rail stops) would give close to 0. Alternative
-      dates under 660-012-0012(3) were approved for some cities (not listed here). OAR quotes found by the project
-      checker on the OARD page. Settled 2026-12-13 by the 6m session: quantified on the reform''s own benchmark by
-      county, with the planning window''s agreement (strength_arithmetic); any ''to settle'' above is resolved there.'
+    notes: 'New entry 2026-12-12. Administrative rules with force of law (OAR chapter 660, division 12, current OARD text; parking
+      and climate-friendly rules last amended LCDD 9-2023; only 660-012-0065 amended since). Features: tod_density supported
+      is a judgment call, like Massachusetts 40A section 3A: the rule requires zoning (not a plan) with stated heights and no
+      density cap in areas that must be transit-served, but chooses no stations and excludes the Portland Metropolitan Area
+      (660-012-0310(1)(a)). If a reviewer reads it as differs, the strength is 0. tod_geography supported on 660-012-0440 (3/4
+      mile of rail stops, 1/2 mile of frequent transit corridors; walking or straight-line distance), which serves the parking
+      rule rather than the density rule; a reviewer may prefer differs (strength 0.14). tod_parking supported (660-012-0440,
+      660-012-0435). The law counts bus corridors; the engine counts rail and ferry stops only. Coverage, an open question settled
+      below: one coverage per entry, set by the gate''s places (climate-friendly areas); the parking features reach all eight
+      metropolitan areas (0.5339). Engine caveat: the strength is applied statewide, so it would trim the Portland area''s rail-stop
+      increment although the density rule does not apply there; the exposed-stock denominator (homes near rail stops) would
+      give close to 0. Alternative dates under 660-012-0012(3) were approved for some cities (not listed here). OAR quotes found
+      by the project checker on the OARD page. Settled 2026-12-13: quantified on the reform''s own benchmark by county (strength_arithmetic),
+      which resolves the open questions above.'
   parking:
     record:
       law: OAR 660-012-0400 to 660-012-0450 (parking management in metropolitan areas), adopted by the Land Conservation
@@ -597,18 +593,17 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12 (6m, G1). Climate-Friendly and Equitable Communities rules (OAR 660-012-0400 to -0450;
-      LCDD 3-2022, amended LCDD 9-2023; no later amendment on OARD 2026-12-12). A city may instead remove all mandates
-      (0420) or choose a fair parking or reduced regulation package (0445, which can cap multi-unit housing at 1/2
-      space per unit). Quantified strength proposed: the 1-space cap removes 1 - 1/spaces of each metropolitan county''s
-      benchmark, and the transit, small-unit and affordable-housing exemptions remove more; the 6m session settles
-      the arithmetic and whether the transit removal needs its own coverage. Considered and not counted: Oregon Laws
-      2024, chapter 110, section 38 (mandatory adjustments, which make cities grant a requested adjustment to parking
-      minimums for qualifying housing inside urban growth boundaries, repealed January 2, 2032): an applicant-by-applicant
-      adjustment, not a statewide cap; ORS 197A.425 (no added ADU parking) and OAR 660-046 middle housing parking
-      caps (two to four units); ORS 197A.445(6)(d) (commercial conversions). OAR quotes found by the project checker
-      on the OARD page. Settled 2026-12-13 by the 6m session: quantified on the reform''s own benchmark by county,
-      with the planning window''s agreement (strength_arithmetic); any ''to settle'' above is resolved there.'
+    notes: 'New entry 2026-12-12. Climate-Friendly and Equitable Communities rules (OAR 660-012-0400 to -0450; LCDD 3-2022,
+      amended LCDD 9-2023; no later amendment on OARD 2026-12-12). A city may instead remove all mandates (0420) or choose a
+      fair parking or reduced regulation package (0445, which can cap multi-unit housing at 1/2 space per unit). Quantified
+      strength proposed: the 1-space cap removes 1 - 1/spaces of each metropolitan county''s benchmark, and the transit, small-unit
+      and affordable-housing exemptions remove more; the arithmetic and whether the transit removal needs its own coverage are
+      settled below. Considered and not counted: Oregon Laws 2024, chapter 110, section 38 (mandatory adjustments, which make
+      cities grant a requested adjustment to parking minimums for qualifying housing inside urban growth boundaries, repealed
+      January 2, 2032): an applicant-by-applicant adjustment, not a statewide cap; ORS 197A.425 (no added ADU parking) and OAR
+      660-046 middle housing parking caps (two to four units); ORS 197A.445(6)(d) (commercial conversions). OAR quotes found
+      by the project checker on the OARD page. Settled 2026-12-13: quantified on the reform''s own benchmark by county (strength_arithmetic),
+      which resolves the open questions above.'
   fees:
     record:
       law: "ORS 223.297 to 223.316 (system development charges)"
@@ -645,4 +640,8 @@ scenarios:
       Oregon regulates how system development charges are set and spent but has not cut them, so
       none of the 50% fee cut is in law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m, G1); zero by the gate rule. ORS 223.297 to 223.316 not amended in the 2026 session (2026 A&R table); 223.299 amended by 2025 c.476 (definition) and 223.301 by 2025 c.83 (fire sprinklers). Considered and not counted: ORS 197A.445(6)(c) (charges on commercial-to-residential conversions), 2026 c.79 (S.B. 1521, local affordable housing requirements, which list fee waivers as an incentive) and 2026 c.108 (H.B. 4037, funding programs that may pay system development charges for eligible affordable projects): affordable-only or conversion-only."
+    notes: 'New entry 2026-12-12; zero by the gate rule. ORS 223.297 to 223.316 not amended in the 2026 session (2026 A&R table);
+      223.299 amended by 2025 c.476 (definition) and 223.301 by 2025 c.83 (fire sprinklers). Considered and not counted: ORS
+      197A.445(6)(c) (charges on commercial-to-residential conversions), 2026 c.79 (S.B. 1521, local affordable housing requirements,
+      which list fee waivers as an incentive) and 2026 c.108 (H.B. 4037, funding programs that may pay system development charges
+      for eligible affordable projects): affordable-only or conversion-only.'

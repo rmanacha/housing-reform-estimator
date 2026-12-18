@@ -137,8 +137,17 @@ scenarios:
       allows apartment buildings with 40% affordable units on commercial and industrial land and
       on large church-owned parcels; it does not open single-family lots generally and is not counted.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (G6). Zero by the gate rule. Call to check: the church-land clause (added by H.B. 1389, ch. 2026-179, effective 2026-07-01) does override single-family zoning on church parcels over 3 acres with a house of worship for 10 years, for 40% affordable rental buildings; read as differs because it is an affordable set-aside rule on a handful of parcels (the fee rule treats affordable-only relief as differs). Read the other way it would be mm_parcels and mm_height supported with limits and a coverage of church parcels over 3 acres, which no key can express and which would round to 0.00, so the strength stays 0. Furman lists 2019 H.B. 447 under middle housing: it is a building-permit law (expired permits, permit search fees) and does not touch zoning. 2026 bills that died: S.B. 948 / H.B. 1143 (starter homes, lot sizes), S.B. 354 / H.B. 299 (large-parcel conservation with missing middle). 2026 H.B. 399 (ch. 2026-7) makes off-site built single-family homes permitted wherever site-built ones are; one home per lot, not counted. Search: flsenate.gov statute pages 166.04151, 125.01055 (2026 editions), bill pages for 2023 S.B. 102, 2024 S.B. 328, 2025 S.B. 1730, 2026 H.B. 1389, S.B. 962, H.B. 399; trackers T1 to T3 and the AEI 2026 update."
-
+    notes: 'New entry 2026-12-12. Zero by the gate rule. Call to check: the church-land clause (added by H.B. 1389, ch. 2026-179,
+      effective 2026-07-01) does override single-family zoning on church parcels over 3 acres with a house of worship for 10
+      years, for 40% affordable rental buildings; read as differs because it is an affordable set-aside rule on a handful of
+      parcels (the fee rule treats affordable-only relief as differs). Read the other way it would be mm_parcels and mm_height
+      supported with limits and a coverage of church parcels over 3 acres, which no key can express and which would round to
+      0.00, so the strength stays 0. Furman lists 2019 H.B. 447 under middle housing: it is a building-permit law (expired permits,
+      permit search fees) and does not touch zoning. 2026 bills that died: S.B. 948 / H.B. 1143 (starter homes, lot sizes),
+      S.B. 354 / H.B. 299 (large-parcel conservation with missing middle). 2026 H.B. 399 (ch. 2026-7) makes off-site built single-family
+      homes permitted wherever site-built ones are; one home per lot, not counted. Search: flsenate.gov statute pages 166.04151,
+      125.01055 (2026 editions), bill pages for 2023 S.B. 102, 2024 S.B. 328, 2025 S.B. 1730, 2026 H.B. 1389, S.B. 962, H.B.
+      399; trackers T1 to T3 and the AEI 2026 update.'
   tod:
     record:
       law: "No statewide transit-area density law found. Nearest statute: Florida Statutes 166.04151(7) and 125.01055(7) (Live Local Act), which raise density and height for qualifying affordable developments wherever they lie and cut their parking near transit"
@@ -184,8 +193,17 @@ scenarios:
       and cuts their parking near transit, but its density rule is not tied to transit, so it is
       not counted.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (G6). Zero by the gate rule: tod_density differs because the Live Local density, floor area and height rules are not tied to transit (they apply on commercial, industrial and mixed-use land anywhere, for 40% affordable rentals). tod_geography and tod_parking are read as supported with limits because the text defines hubs and distances and cuts parking near them for qualifying projects; a reviewer may prefer differs for both since they serve only an affordable set-aside program, which does not change the strength. The law counts bus stations; the engine counts rail and ferry only. History: 2023 S.B. 102 (ch. 2023-17, effective 2023-07-01) made counties and cities consider cutting parking within half a mile of a major transit stop; 2024 S.B. 328 (ch. 2024-188, effective 2024-05-16) added the 20% cut near hubs with parking nearby and the removal in recognized transit-oriented areas; 2025 S.B. 1730 (ch. 2025-172, effective 2025-07-01) made it a 15% cut on request near a stop, a hub, or available parking. 2026 H.B. 1183 / S.B. 1342 (Transit-Oriented Development Act, tiered zones around rail and bus rapid transit stops) died 2026-03-30 (AEI 2026 update; flsenate bill pages). Tracker claims: Furman T3 lists S.B. 102 and S.B. 328 under lands near transit."
-
+    notes: 'New entry 2026-12-12. Zero by the gate rule: tod_density differs because the Live Local density, floor area and
+      height rules are not tied to transit (they apply on commercial, industrial and mixed-use land anywhere, for 40% affordable
+      rentals). tod_geography and tod_parking are read as supported with limits because the text defines hubs and distances
+      and cuts parking near them for qualifying projects; a reviewer may prefer differs for both since they serve only an affordable
+      set-aside program, which does not change the strength. The law counts bus stations; the engine counts rail and ferry only.
+      History: 2023 S.B. 102 (ch. 2023-17, effective 2023-07-01) made counties and cities consider cutting parking within half
+      a mile of a major transit stop; 2024 S.B. 328 (ch. 2024-188, effective 2024-05-16) added the 20% cut near hubs with parking
+      nearby and the removal in recognized transit-oriented areas; 2025 S.B. 1730 (ch. 2025-172, effective 2025-07-01) made
+      it a 15% cut on request near a stop, a hub, or available parking. 2026 H.B. 1183 / S.B. 1342 (Transit-Oriented Development
+      Act, tiered zones around rail and bus rapid transit stops) died 2026-03-30 (AEI 2026 update; flsenate bill pages). Tracker
+      claims: Furman T3 lists S.B. 102 and S.B. 328 under lands near transit.'
   parking:
     record:
       law: "No statewide cap or repeal of residential parking minimums. Partial rule: Florida Statutes 166.04151(7)(f) and 125.01055(7)(f) (Live Local Act developments only)"
@@ -218,8 +236,17 @@ scenarios:
       their units as affordable. Minimums for other apartment buildings, which the parking estimate
       covers, are untouched, so none of the benchmark is in law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (G6). Call to check first: parking_minimum is read as differs because the relief reaches only Live Local qualifying developments (40% of units affordable for 30 years), the same reasoning the fee rule uses for affordable-only waivers. Read the other way (supported with limits), the strength would be 0.5 x a coverage equal to the share of the parking benchmark built as Live Local projects near transit or in recognized transit-oriented areas, with only a 15% cut outside those areas (a quantified reading would be about 0.15 of that share); no coverage key expresses it and it would round to about 0.00 to 0.01. Trackers: PRN state legislation map (T1) lists 2023 S.B. 102 as successful (counties to consider reductions), S.B. 328 as pending and H.B. 943 / S.B. 1730 as unsuccessful; S.B. 328 was enacted 2024 (ch. 2024-188) and S.B. 1730 was enacted 2025 (ch. 2025-172) with the 15% rule. PRN reform map (T2) lists Florida as removing minimums for transit-oriented development and reducing them near transit (S.B. 328, May 2024). Furman (T3) lists S.B. 102, S.B. 328, S.B. 1730. All three are the Live Local rule read here. Search: flsenate.gov statute and bill pages named above; no other statute found that caps or removes residential parking minimums."
-
+    notes: 'New entry 2026-12-12. Call to check first: parking_minimum is read as differs because the relief reaches only Live
+      Local qualifying developments (40% of units affordable for 30 years), the same reasoning the fee rule uses for affordable-only
+      waivers. Read the other way (supported with limits), the strength would be 0.5 x a coverage equal to the share of the
+      parking benchmark built as Live Local projects near transit or in recognized transit-oriented areas, with only a 15% cut
+      outside those areas (a quantified reading would be about 0.15 of that share); no coverage key expresses it and it would
+      round to about 0.00 to 0.01. Trackers: PRN state legislation map (T1) lists 2023 S.B. 102 as successful (counties to consider
+      reductions), S.B. 328 as pending and H.B. 943 / S.B. 1730 as unsuccessful; S.B. 328 was enacted 2024 (ch. 2024-188) and
+      S.B. 1730 was enacted 2025 (ch. 2025-172) with the 15% rule. PRN reform map (T2) lists Florida as removing minimums for
+      transit-oriented development and reducing them near transit (S.B. 328, May 2024). Furman (T3) lists S.B. 102, S.B. 328,
+      S.B. 1730. All three are the Live Local rule read here. Search: flsenate.gov statute and bill pages named above; no other
+      statute found that caps or removes residential parking minimums.'
   fees:
     record:
       law: "Florida Statutes 163.31801 (Florida Impact Fee Act), last amended by chapter 2026-161; application fees for development permits, Florida Statutes 166.033(6) and 125.022, as added by H.B. 399 (2026, chapter 2026-7), from January 1, 2027"
@@ -259,4 +286,10 @@ scenarios:
       application fees to review costs, but it has not cut fees, so none of the 50% fee cut is in
       law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (G6). Zero by the gate rule; the Impact Fee Act is Florida's main fee statute (the Arizona, Utah and New Hampshire pattern). Increase limits: ch. 2021-63 (H.B. 337, effective 2021-06-04). Collection no earlier than the building permit: ch. 2019-106 (H.B. 207). Optional affordable-housing waivers: subsection (11). H.B. 399 (2026, ch. 2026-7) sections 1 and 2 add the cost-based rule for county (125.022) and city (166.033) application fees effective 2027-01-01; the 2026 statute page prints the city rule as 166.033(6) after renumbering by ch. 2026-64. Furman (T3) lists 2019 H.B. 207, 2020 S.B. 1066 and H.B. 1339, 2021 H.B. 337 and 2024 H.B. 479 (mobility fees); all govern how fees are set or when they are paid, none cuts them. Mullen (Duncan Associates, 2025) lists 163.31801 as Florida's enabling act."
+    notes: 'New entry 2026-12-12. Zero by the gate rule; the Impact Fee Act is Florida''s main fee statute (the Arizona, Utah
+      and New Hampshire pattern). Increase limits: ch. 2021-63 (H.B. 337, effective 2021-06-04). Collection no earlier than
+      the building permit: ch. 2019-106 (H.B. 207). Optional affordable-housing waivers: subsection (11). H.B. 399 (2026, ch.
+      2026-7) sections 1 and 2 add the cost-based rule for county (125.022) and city (166.033) application fees effective 2027-01-01;
+      the 2026 statute page prints the city rule as 166.033(6) after renumbering by ch. 2026-64. Furman (T3) lists 2019 H.B.
+      207, 2020 S.B. 1066 and H.B. 1339, 2021 H.B. 337 and 2024 H.B. 479 (mobility fees); all govern how fees are set or when
+      they are paid, none cuts them. Mullen (Duncan Associates, 2025) lists 163.31801 as Florida''s enabling act.'

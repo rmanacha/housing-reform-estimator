@@ -119,17 +119,16 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Re-checked 2026-11-03 on cga.ct.gov: 2026 Supplement chapter 124 (8-2o with Nov. Sp. Sess. PA 25-1 subsection
-      (g); 8-3n effective July 1, 2026), PA 26-7 (signed May 7, 2026, effective October 1, 2026: renames to ''accessory
-      dwelling unit'', extends 8-2o(a) to special-act zoning, keeps the opt-out language), OLR summaries of PA 25-1
-      (sections 18, 19 and 53) and PA 26-7. HB 5507 (2026), which would have voided opt-outs, died on the House
-      calendar (tabled April 15, 2026). Change from the earlier prototype''s record: parking moved from differs to supported_with_limits
-      from 2026-07-01, because 8-3n bars rejecting any residential development of 16 or fewer units solely for parking
-      nonconformity (OLR: ''fewer than 17 units''), which in practice removes the one-space option outside conservation
-      and traffic mitigation districts; this is a judgment call and could be argued as differs (8-2o still says
-      a town may require one space; the health-and-safety finding is discretionary). If the reviewer prefers differs,
-      strength becomes 0.50. Strength shown is the feature share only; coverage pending (town-level, list above).
-      Horizon share for July 1, 2026: 1645/1826 = 0.9009.'
+    notes: 'Re-checked 2026-11-03 on cga.ct.gov: 2026 Supplement chapter 124 (8-2o with Nov. Sp. Sess. PA 25-1 subsection (g);
+      8-3n effective July 1, 2026), PA 26-7 (signed May 7, 2026, effective October 1, 2026: renames to ''accessory dwelling
+      unit'', extends 8-2o(a) to special-act zoning, keeps the opt-out language), OLR summaries of PA 25-1 (sections 18, 19
+      and 53) and PA 26-7. HB 5507 (2026), which would have voided opt-outs, died on the House calendar (tabled April 15, 2026).
+      Change from the earlier prototype''s record: parking moved from differs to supported_with_limits from 2026-07-01, because
+      8-3n bars rejecting any residential development of 16 or fewer units solely for parking nonconformity (OLR: ''fewer than
+      17 units''), which in practice removes the one-space option outside conservation and traffic mitigation districts; this
+      is a judgment call and could be argued as differs (8-2o still says a town may require one space; the health-and-safety
+      finding is discretionary). If the reviewer prefers differs, strength becomes 0.50. The feature share is above; coverage
+      (town-level, list above) is in the coverage block. Horizon share for July 1, 2026: 1645/1826 = 0.9009.'
     coverage:
       share: 0.2899
       rule:
@@ -302,8 +301,16 @@ scenarios:
       on lots zoned for single-family homes, which the benchmark covers. Allowing them there is a
       local option, so none of the benchmark is in law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule (mm_parcels differs). Read on cga.ct.gov 2026 Supplement chapters 124 and 124b (cached by curl: Python's TLS check fails on cga.ct.gov). 8-2s before July 1, 2026 (P.A. 24-143 s.11) was a pure local option ('may allow ... on any lot that allows for residential use, commercial use or mixed-use'). Nov. Sp. Sess. P.A. 25-1 s.16 made commercial and mixed-use lots mandatory from July 1, 2026; 8-3o (s.20) extends it to special-act towns. 8-1a(b)(6) defines middle housing (duplexes, triplexes, quadplexes, cottage clusters, townhouses). 8-2(d)(8) (P.A. 23-142) bars caps on middle-housing unit counts. P.A. 25-1 s.27 also creates a DOH middle-housing grant program (towns up to 50,000 people): funding, not counted. H.B. 5002 (2025) was vetoed June 2025. 2026 session: OLR's 2026 Acts Affecting Housing and Real Estate (2026-R-0090, June 15, 2026) lists no further middle-housing change; S.B. 151 and H.B. 5502 (2026) are not among enacted acts there. Call to check: mm_parcels differs is firm (the mandatory part reaches only commercial and mixed-use lots); if a reviewer counted commercial lots, the benchmark would still not be met on single-family lots."
-
+    notes: 'New entry 2026-12-12; zero by the gate rule (mm_parcels differs). Read on cga.ct.gov 2026 Supplement chapters 124
+      and 124b (cached by curl: Python''s TLS check fails on cga.ct.gov). 8-2s before July 1, 2026 (P.A. 24-143 s.11) was a
+      pure local option (''may allow ... on any lot that allows for residential use, commercial use or mixed-use''). Nov. Sp.
+      Sess. P.A. 25-1 s.16 made commercial and mixed-use lots mandatory from July 1, 2026; 8-3o (s.20) extends it to special-act
+      towns. 8-1a(b)(6) defines middle housing (duplexes, triplexes, quadplexes, cottage clusters, townhouses). 8-2(d)(8) (P.A.
+      23-142) bars caps on middle-housing unit counts. P.A. 25-1 s.27 also creates a DOH middle-housing grant program (towns
+      up to 50,000 people): funding, not counted. H.B. 5002 (2025) was vetoed June 2025. 2026 session: OLR''s 2026 Acts Affecting
+      Housing and Real Estate (2026-R-0090, June 15, 2026) lists no further middle-housing change; S.B. 151 and H.B. 5502 (2026)
+      are not among enacted acts there. Call to check: mm_parcels differs is firm (the mandatory part reaches only commercial
+      and mixed-use lots); if a reviewer counted commercial lots, the benchmark would still not be met on single-family lots.'
   tod:
     record:
       law: "General Statutes 8-13hh (qualifying transit-oriented communities), enacted by November Special Session Public Act 25-1, section 11 (H.B. 8002, 2025)"
@@ -349,8 +356,14 @@ scenarios:
       of it would be newly affected. The statewide parking law applies near transit too, but it
       does not count without the density increase.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule (tod_density differs: opt-in incentive, 8-13hh(h) and (j)(3) let a town decline or opt out and return grants). Features: tod_density differs; tod_geography supported (rail or rapid bus station, or bus stop with service at least every 60 minutes at peak, 0.5 mile radius; counts bus stops, which the engine's rail and ferry data do not); tod_parking supported from 2026-07-01 because 8-2(d)(9) and 8-3n are statewide and reach station areas (a reviewer may prefer differs because the rule is not transit-specific; no effect on strength while the gate is closed). Also considered: 8-13ee to 8-13gg priority housing development zones (opt-in overlay, 10 units/acre multifamily, moratorium incentive), 8-13bb housing growth plans (planning), P.A. 26-21 s.3 (2026 TOD status report): none requires density near transit. Local TOD districts not counted."
-
+    notes: 'New entry 2026-12-12; zero by the gate rule (tod_density differs: opt-in incentive, 8-13hh(h) and (j)(3) let a town
+      decline or opt out and return grants). Features: tod_density differs; tod_geography supported (rail or rapid bus station,
+      or bus stop with service at least every 60 minutes at peak, 0.5 mile radius; counts bus stops, which the engine''s rail
+      and ferry data do not); tod_parking supported from 2026-07-01 because 8-2(d)(9) and 8-3n are statewide and reach station
+      areas (a reviewer may prefer differs because the rule is not transit-specific; no effect on strength while the gate is
+      closed). Also considered: 8-13ee to 8-13gg priority housing development zones (opt-in overlay, 10 units/acre multifamily,
+      moratorium incentive), 8-13bb housing growth plans (planning), P.A. 26-21 s.3 (2026 TOD status report): none requires
+      density near transit. Local TOD districts not counted.'
   parking:
     record:
       law: General Statutes 8-2(d)(9) and 8-3n, as amended and enacted by November Special Session Public Act 25-1,
@@ -436,20 +449,18 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12 (6m group G3). Proposed quantified (cap for 17+ unit developments, removal for 16
-      or fewer): see strength_arithmetic, TO SETTLE by the 6m session; the stored 0.45 is the rule result. Coverage
-      1: 8-2(d)(9) binds every town zoning under chapter 124 and 8-3o every special-act town; conservation and traffic
-      mitigation districts (8-3n(d)) are local, capped at two per town and 4% of land each, not subtracted. P.A. 26-129
-      s.3 (effective October 1, 2026, per OLR 2026-R-0090) aligns 8-3n(d) to developments of fewer than 17 homes;
-      the 2026 Supplement page still reads ''fewer than sixteen'' (published before that act). 8-2c fee in lieu of
-      parking narrowed by P.A. 25-1 s.21 to commercial and 16+ unit developments. Trackers: the Parking Reform Network''s
-      July 2026 count (via Stateline/CT Mirror, 2026-07-08) lists Connecticut among states that restricted parking
-      minimums; confirmed in the official text. Calls to check: (1) the 8-3n(a) ''specific adverse impact'' finding
-      is discretionary; a reviewer could read the small-development rule as a strong presumption rather than a removal,
-      which does not change the rule strength; (2) whether developments of 5 to 16 homes are a large share of 5+ unit
-      permits decides the quantified figure. Settled 2026-12-13 by the 6m session: quantified on the reform''s own
-      benchmark by county, with the planning window''s agreement (strength_arithmetic); any ''to settle'' above is
-      resolved there.'
+    notes: 'New entry 2026-12-12. Proposed quantified (cap for 17+ unit developments, removal for 16 or fewer): see strength_arithmetic,
+      settled below; the rule result was 0.45. Coverage 1: 8-2(d)(9) binds every town zoning under chapter 124 and 8-3o every
+      special-act town; conservation and traffic mitigation districts (8-3n(d)) are local, capped at two per town and 4% of
+      land each, not subtracted. P.A. 26-129 s.3 (effective October 1, 2026, per OLR 2026-R-0090) aligns 8-3n(d) to developments
+      of fewer than 17 homes; the 2026 Supplement page still reads ''fewer than sixteen'' (published before that act). 8-2c
+      fee in lieu of parking narrowed by P.A. 25-1 s.21 to commercial and 16+ unit developments. Trackers: the Parking Reform
+      Network''s July 2026 count (via Stateline/CT Mirror, 2026-07-08) lists Connecticut among states that restricted parking
+      minimums; confirmed in the official text. Calls to check: (1) the 8-3n(a) ''specific adverse impact'' finding is discretionary;
+      a reviewer could read the small-development rule as a strong presumption rather than a removal, which does not change
+      the rule strength; (2) whether developments of 5 to 16 homes are a large share of 5+ unit permits decides the quantified
+      figure. Settled 2026-12-13: quantified on the reform''s own benchmark by county (strength_arithmetic), which resolves
+      the open questions above.'
   fees:
     record:
       law: "General Statutes 8-1c (fees for land use applications), as amended by Public Act 21-29, section 2"
@@ -487,4 +498,8 @@ scenarios:
       buildings or affordable housing more than other homes, but it has not cut fees, so none of
       the 50% fee cut is in law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule. 8-1c is the state's main development-fee statute (Connecticut has no general impact-fee act; sewer connection charges fall under 7-255). P.A. 21-29 s.2 added subsections (b) and (c). Nov. Sp. Sess. P.A. 25-1 has no fee reduction (OLR bill analysis, Nov. 12, 2025: only fees in lieu of parking, s.21). OLR 2026-R-0090 lists no 2026 fee change for development. Read on cga.ct.gov current (revised to January 1, 2025) chapter 124, cached by curl."
+    notes: 'New entry 2026-12-12; zero by the gate rule. 8-1c is the state''s main development-fee statute (Connecticut has
+      no general impact-fee act; sewer connection charges fall under 7-255). P.A. 21-29 s.2 added subsections (b) and (c). Nov.
+      Sp. Sess. P.A. 25-1 has no fee reduction (OLR bill analysis, Nov. 12, 2025: only fees in lieu of parking, s.21). OLR 2026-R-0090
+      lists no 2026 fee change for development. Read on cga.ct.gov current (revised to January 1, 2025) chapter 124, cached
+      by curl.'

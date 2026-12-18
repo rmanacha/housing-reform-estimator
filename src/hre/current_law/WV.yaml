@@ -118,14 +118,14 @@ scenarios:
       by: null
       date: null
     notes: 'Changed from the earlier prototype: section numbers 8-40 to 8-42 (redesignated per the bill history ''Code Affected''
-      list and the code site); size differs to supported_with_limits (75%/1,000 rule, read the same way as Arizona''s);
-      in_effect_from 2027-01-01 by the horizon rule (act effective 2026-06-04, conflicting rules invalid
-      2027-01-01). Feature share 4 x 0.8001 / 4 = 0.80; coverage pending (municipalities only). Doubt worth a reviewer''s
-      eye: 8-42-1(a) defines an ADU as a unit that ''complies with ... any applicable regulatory requirements'',
-      which 8-42-1(d)(2)(C) says include ''Applicable zoning ordinances and conditions'', and 8-42-3(e)(1) says
-      the article does not ''Supersede applicable regulatory requirements''; read literally this could let local
-      zoning narrow the mandate. Chapter 241 and approval date 3/14/2026 from the bill history page: https://www.wvlegislature.gov/Bill_Status/bills_history.cfm?input=659&year=2026&sessiontype=RS&btype=bill
-      ; enrolled text: https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb659+sub1+enr.htm&i=659&sesstype=RS&yr=2026'
+      list and the code site); size differs to supported_with_limits (75%/1,000 rule, read the same way as Arizona''s); in_effect_from
+      2027-01-01 by the horizon rule (act effective 2026-06-04, conflicting rules invalid 2027-01-01). Feature share 4 x 0.8001
+      / 4 = 0.80; coverage (municipalities only) is in the coverage block. An open doubt: 8-42-1(a) defines an ADU as a unit
+      that ''complies with ... any applicable regulatory requirements'', which 8-42-1(d)(2)(C) says include ''Applicable zoning
+      ordinances and conditions'', and 8-42-3(e)(1) says the article does not ''Supersede applicable regulatory requirements'';
+      read literally this could let local zoning narrow the mandate. Chapter 241 and approval date 3/14/2026 from the bill history
+      page: https://www.wvlegislature.gov/Bill_Status/bills_history.cfm?input=659&year=2026&sessiontype=RS&btype=bill ; enrolled
+      text: https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb659+sub1+enr.htm&i=659&sesstype=RS&yr=2026'
     coverage:
       share: 0.3553
       rule:
@@ -186,8 +186,8 @@ scenarios:
       parking estimate covers, are untouched, so none of the benchmark is in law and all of it
       would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule, as in Arizona's ADU-only parking rule. Searched chapters 7, 8 and 8A for parking; no general parking law."
-
+    notes: New entry 2026-12-12; zero by the gate rule, as in Arizona's ADU-only parking rule. Searched chapters 7, 8 and 8A
+      for parking; no general parking law.
   fees:
     record:
       law: "W. Va. Code 7-20-4 (county impact fees), chapter 7, article 20; W. Va. Code 8-42-2(d)(4) caps impact fees on an ADU at $250 in cities, towns and villages"
@@ -226,4 +226,6 @@ scenarios:
       only the impact fee on an ADU, so none of the 50% fee cut is in law and all of it would be
       newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule. Chapter 7, article 20 is the Local Powers Act for counties; S.B. 530 (2024) concerns county comprehensive zoning, not fee levels (found in a search; not read). Searched chapters 7, 8 and 8A and the bill status search 2019 to 2026 for impact fee, permit fee, waiver."
+    notes: New entry 2026-12-12; zero by the gate rule. Chapter 7, article 20 is the Local Powers Act for counties; S.B. 530
+      (2024) concerns county comprehensive zoning, not fee levels (found in a search; not read). Searched chapters 7, 8 and
+      8A and the bill status search 2019 to 2026 for impact fee, permit fee, waiver.

@@ -171,8 +171,21 @@ scenarios:
       (1 + 0.70 + 0 + 0.70) / 4 = 0.60 of the benchmark is already in law and 0.40 would be newly
       affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m G4). Features: mm_parcels supported (2023 text in force since 2024); mm_units supported from 2027-07-01 (permitted use and no planning board approval arrive with c. 385 and c. 733; the 2023 text says 'shall allow' without 'permitted use'); mm_height differs (same height as single-family from 2027, no stated three stories); mm_envelope supported from 2027-07-01 (c. 192's 2023 text let towns require lot area per added unit, which can block the homes). Arithmetic: (1 + 0.7010 + 0 + 0.7010) / 4 = 0.6005. Coverage 1 as in the ADU entry (every municipality; unorganized territory cannot be separated with Census places). Calls: if mm_units is read as by right since 2024 ('shall allow structures with up to 2 dwelling units'), strength (1 + 1 + 0 + 0.701) / 4 = 0.68; if same-as-single-family height is read as fitting three stories, add 0.701 / 4 (0.85 with the 2027 dates). Application dates: c. 385 sec. 23 (as amended by c. 733 sec. 25, retroactive to 2025-09-24) and c. 733 sec. 26 make both chapters apply from July 1, 2027; the PDF text extraction does not show strike-through, so the reading of c. 733 sec. 25 rests on the committee amendment summary cited in the ADU entry's notes. The statute page shows two CONFLICT versions of subsection 1 (Public Law 2025, chapter 655, Part A, section 44, an errors bill, and chapter 733, section 12); both require at least 3 units per lot and 4 in growth or sewered areas; the record quotes the chapter 733 version. Related, not counted here: 4364 (affordable housing density bonus of 2.5 times, plus 14 feet of height from 2027) applies only to developments with 51% affordable units; 4364-E (L.D. 997, Public Law 2025, chapter 364) requires housing in commercial zones from July 1, 2027."
-
+    notes: 'New entry 2026-12-12. Features: mm_parcels supported (2023 text in force since 2024); mm_units supported from 2027-07-01
+      (permitted use and no planning board approval arrive with c. 385 and c. 733; the 2023 text says ''shall allow'' without
+      ''permitted use''); mm_height differs (same height as single-family from 2027, no stated three stories); mm_envelope supported
+      from 2027-07-01 (c. 192''s 2023 text let towns require lot area per added unit, which can block the homes). Arithmetic:
+      (1 + 0.7010 + 0 + 0.7010) / 4 = 0.6005. Coverage 1 as in the ADU entry (every municipality; unorganized territory cannot
+      be separated with Census places). Calls: if mm_units is read as by right since 2024 (''shall allow structures with up
+      to 2 dwelling units''), strength (1 + 1 + 0 + 0.701) / 4 = 0.68; if same-as-single-family height is read as fitting three
+      stories, add 0.701 / 4 (0.85 with the 2027 dates). Application dates: c. 385 sec. 23 (as amended by c. 733 sec. 25, retroactive
+      to 2025-09-24) and c. 733 sec. 26 make both chapters apply from July 1, 2027; the PDF text extraction does not show strike-through,
+      so the reading of c. 733 sec. 25 rests on the committee amendment summary cited in the ADU entry''s notes. The statute
+      page shows two CONFLICT versions of subsection 1 (Public Law 2025, chapter 655, Part A, section 44, an errors bill, and
+      chapter 733, section 12); both require at least 3 units per lot and 4 in growth or sewered areas; the record quotes the
+      chapter 733 version. Related, not counted here: 4364 (affordable housing density bonus of 2.5 times, plus 14 feet of height
+      from 2027) applies only to developments with 51% affordable units; 4364-E (L.D. 997, Public Law 2025, chapter 364) requires
+      housing in commercial zones from July 1, 2027.'
   tod:
     record:
       law: "No statewide transit-area density law found."
@@ -268,14 +281,13 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12 (6m G4). parking_minimum supported from 2027-07-01 (cap of one space per home in
-      designated growth areas, P.L. 2025 c. 374 = L.D. 427, applied from July 1, 2027 by c. 733 sec. 24); parking_provision
-      unknown. QUANTIFIED TO SETTLE (cap of 1 per home) and COVERAGE TO SETTLE (designated growth areas; proxy places
-      all + CDPs = 0.3495). The definition of designated growth area is 30-A M.R.S. 4301(6-C). Also in law and not
-      counted toward the gate: 4364 subsection 2 (affordable housing developments, at most 2 spaces per 3 units, since
-      2024) and 4364-B (no added parking for ADUs). Off-site parking agreements within 0.25 mile must be allowed (4364-F
-      subsection 3). Settled 2026-12-13 by the 6m session: quantified on the reform''s own benchmark by county, with
-      the planning window''s agreement (strength_arithmetic); any ''to settle'' above is resolved there.'
+    notes: 'New entry 2026-12-12. parking_minimum supported from 2027-07-01 (cap of one space per home in designated growth
+      areas, P.L. 2025 c. 374 = L.D. 427, applied from July 1, 2027 by c. 733 sec. 24); parking_provision unknown. The quantified
+      strength (cap of 1 per home) and the coverage (designated growth areas; proxy places all + CDPs = 0.3495) were open questions,
+      settled below. The definition of designated growth area is 30-A M.R.S. 4301(6-C). Also in law and not counted toward the
+      gate: 4364 subsection 2 (affordable housing developments, at most 2 spaces per 3 units, since 2024) and 4364-B (no added
+      parking for ADUs). Off-site parking agreements within 0.25 mile must be allowed (4364-F subsection 3). Settled 2026-12-13:
+      quantified on the reform''s own benchmark by county (strength_arithmetic), which resolves the open questions above.'
   fees:
     record:
       law: "30-A M.R.S. 4354 (impact fees), as amended by Public Law 2025, chapter 480"
@@ -311,4 +323,6 @@ scenarios:
       Maine requires impact fees to match a development's share of new infrastructure costs but
       has not cut fees, so none of the 50% fee cut is in law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule. Public Law 2025, chapter 480 added the policy document and the 360-day encumbrance schedule; no fee cut. Search terms: impact fee, permit fee, fee waiver, fee reduction (Title 30-A; 2023 to 2026 chaptered laws on the legislature's bill pages)."
+    notes: 'New entry 2026-12-12; zero by the gate rule. Public Law 2025, chapter 480 added the policy document and the 360-day
+      encumbrance schedule; no fee cut. Search terms: impact fee, permit fee, fee waiver, fee reduction (Title 30-A; 2023 to
+      2026 chaptered laws on the legislature''s bill pages).'

@@ -215,24 +215,22 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12. COVERAGE TO SETTLE: the rule-based strength without coverage is 1/2 x 0.9173 (share
-      of 2026-2030 from June 1, 2026) = 0.4587, stored 0.46; it must be multiplied by the share of the parking benchmark
-      (new buildings of five or more homes) within one-half mile of a public transportation hub (rail transit station;
-      boat or ferry terminal served by a bus stop or rail station; intersection of 2 or more bus routes with combined
-      peak headways of 15 minutes or less) or one-eighth mile of a public transportation corridor (a street with combined
-      peak bus headways of 15 minutes or less), statewide, every unit of local government including home rule units
-      (Section 5-90). The engine maps rail and ferry stops only; the bus hubs and corridors (CTA, Pace, and frequent
-      routes in other cities) would add to the share. No coverage key expresses this; no PROVISIONAL share is proposed
-      because the engine''s stop data, not the census, is the right base. Features: parking_minimum supported with
-      limits from 2026-06-01; parking_provision unknown (team rule). The act covers ''development project'' including
-      housing development projects (residential only, or mixed use at least two-thirds residential); exceptions: pre-June-1-2026
-      contracts and approved site plans (5-15(b)); cities may still require car-share, shared or paid spaces when
-      parking is built voluntarily (5-15(a)) and may set maximums (5-15(e)). Trackers: the Parking Reform Network
-      statewide data (GitHub reform-map core.json, read 2026-12-12) lists Illinois ''rm_min'' adopted 2025-10-30 (passage
-      date), regional scope; this entry confirms it in the official text with the June 1, 2026 effective date. Chicago''s
-      2026 local removal is not counted. Settled 2026-12-13 by the 6m session: quantified on the reform''s own benchmark
-      by county, with the planning window''s agreement (strength_arithmetic); any ''to settle'' above is resolved
-      there.'
+    notes: 'New entry 2026-12-12. Coverage, an open question settled below: the rule-based strength without coverage is 1/2
+      x 0.9173 (share of 2026-2030 from June 1, 2026) = 0.4587, stored 0.46; it must be multiplied by the share of the parking
+      benchmark (new buildings of five or more homes) within one-half mile of a public transportation hub (rail transit station;
+      boat or ferry terminal served by a bus stop or rail station; intersection of 2 or more bus routes with combined peak headways
+      of 15 minutes or less) or one-eighth mile of a public transportation corridor (a street with combined peak bus headways
+      of 15 minutes or less), statewide, every unit of local government including home rule units (Section 5-90). The engine
+      maps rail and ferry stops only; the bus hubs and corridors (CTA, Pace, and frequent routes in other cities) would add
+      to the share. No coverage key expresses this; no PROVISIONAL share is proposed because the engine''s stop data, not the
+      census, is the right base. Features: parking_minimum supported with limits from 2026-06-01; parking_provision unknown
+      (team rule). The act covers ''development project'' including housing development projects (residential only, or mixed
+      use at least two-thirds residential); exceptions: pre-June-1-2026 contracts and approved site plans (5-15(b)); cities
+      may still require car-share, shared or paid spaces when parking is built voluntarily (5-15(a)) and may set maximums (5-15(e)).
+      Trackers: the Parking Reform Network statewide data (GitHub reform-map core.json, read 2026-12-12) lists Illinois ''rm_min''
+      adopted 2025-10-30 (passage date), regional scope; this entry confirms it in the official text with the June 1, 2026 effective
+      date. Chicago''s 2026 local removal is not counted. Settled 2026-12-13: quantified on the reform''s own benchmark by county
+      (strength_arithmetic), which resolves the open questions above.'
   fees:
     record:
       law: "No statewide fee-reduction law found."

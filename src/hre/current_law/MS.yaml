@@ -106,8 +106,15 @@ scenarios:
     current_strength: 0.0
     strength_rationale: "No statewide law was found, so the whole reform counts as new."
     human_review: {status: team_only, by: null, date: null}
-    notes: "How searched: the Legislature's Report of All Measures for 2019 to 2026 (billstatus.ls.state.ms.us/{year}/pdf/all_measures/allmsrs.xml, 2,969 to 4,116 measures a year), short titles matched against parking, impact fee, development fee, transit, duplex, multifamily, single-family, zoning, accessory dwelling, middle housing. The Mississippi Code is published by LexisNexis (linked from legislature.ms.gov over http), so the Code itself was not keyword-searched and bill text was not searched. Hits were zoning enforcement and procedure (2019 H.B. 345, 2020 S.B. 2411, 2023 H.B. 894 and S.B. 2308, 2026 H.B. 984 and S.B. 2893), 2024 H.B. 827 (zoning updates every 10 years, died) and 2021 S.B. 2497 / 2022 S.B. 2523 (authorize inclusionary zoning plans); none lets single-family lots hold more homes. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md. No tracker lists Mississippi."
-
+    notes: 'How searched: the Legislature''s Report of All Measures for 2019 to 2026 (billstatus.ls.state.ms.us/{year}/pdf/all_measures/allmsrs.xml,
+      2,969 to 4,116 measures a year), short titles matched against parking, impact fee, development fee, transit, duplex, multifamily,
+      single-family, zoning, accessory dwelling, middle housing. The Mississippi Code is published by LexisNexis (linked from
+      legislature.ms.gov over http), so the Code itself was not keyword-searched and bill text was not searched. Hits were zoning
+      enforcement and procedure (2019 H.B. 345, 2020 S.B. 2411, 2023 H.B. 894 and S.B. 2308, 2026 H.B. 984 and S.B. 2893), 2024
+      H.B. 827 (zoning updates every 10 years, died) and 2021 S.B. 2497 / 2022 S.B. 2523 (authorize inclusionary zoning plans);
+      none lets single-family lots hold more homes. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform
+      Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation
+      Update (October 22, 2026). No tracker lists Mississippi.'
   tod:
     record:
       law: "No statewide transit-area density law found."
@@ -117,8 +124,14 @@ scenarios:
     current_strength: 0.0
     strength_rationale: "No statewide law was found, so the whole reform counts as new."
     human_review: {status: team_only, by: null, date: null}
-    notes: "How searched: the Legislature's Report of All Measures for 2019 to 2026 (billstatus.ls.state.ms.us/{year}/pdf/all_measures/allmsrs.xml, 2,969 to 4,116 measures a year), short titles matched against parking, impact fee, development fee, transit, duplex, multifamily, single-family, zoning, accessory dwelling, middle housing. The Mississippi Code is published by LexisNexis (linked from legislature.ms.gov over http), so the Code itself was not keyword-searched and bill text was not searched. Transit hits were the Mississippi Transit Corporation bills (2021 to 2026, not enacted as far as the titles show) and local contributions to Philadelphia Transit; none touches housing density. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."
-
+    notes: 'How searched: the Legislature''s Report of All Measures for 2019 to 2026 (billstatus.ls.state.ms.us/{year}/pdf/all_measures/allmsrs.xml,
+      2,969 to 4,116 measures a year), short titles matched against parking, impact fee, development fee, transit, duplex, multifamily,
+      single-family, zoning, accessory dwelling, middle housing. The Mississippi Code is published by LexisNexis (linked from
+      legislature.ms.gov over http), so the Code itself was not keyword-searched and bill text was not searched. Transit hits
+      were the Mississippi Transit Corporation bills (2021 to 2026, not enacted as far as the titles show) and local contributions
+      to Philadelphia Transit; none touches housing density. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use
+      Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply
+      Legislation Update (October 22, 2026).'
   parking:
     record:
       law: "No statewide parking-reform law found."
@@ -128,8 +141,14 @@ scenarios:
     current_strength: 0.0
     strength_rationale: "No statewide law was found, so the whole reform counts as new."
     human_review: {status: team_only, by: null, date: null}
-    notes: "How searched: the Legislature's Report of All Measures for 2019 to 2026 (billstatus.ls.state.ms.us/{year}/pdf/all_measures/allmsrs.xml, 2,969 to 4,116 measures a year), short titles matched against parking, impact fee, development fee, transit, duplex, multifamily, single-family, zoning, accessory dwelling, middle housing. The Mississippi Code is published by LexisNexis (linked from legislature.ms.gov over http), so the Code itself was not keyword-searched and bill text was not searched. Parking hits were disabled parking, parking lots in bond and appropriation bills, parking and business improvement areas, and 2025-2026 bills on parking charges on public streets; none touches required parking for homes. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."
-
+    notes: 'How searched: the Legislature''s Report of All Measures for 2019 to 2026 (billstatus.ls.state.ms.us/{year}/pdf/all_measures/allmsrs.xml,
+      2,969 to 4,116 measures a year), short titles matched against parking, impact fee, development fee, transit, duplex, multifamily,
+      single-family, zoning, accessory dwelling, middle housing. The Mississippi Code is published by LexisNexis (linked from
+      legislature.ms.gov over http), so the Code itself was not keyword-searched and bill text was not searched. Parking hits
+      were disabled parking, parking lots in bond and appropriation bills, parking and business improvement areas, and 2025-2026
+      bills on parking charges on public streets; none touches required parking for homes. Trackers consulted (read 2026-12-12):
+      NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2),
+      AEI 2026 State Housing Supply Legislation Update (October 22, 2026).'
   fees:
     record:
       law: "No statewide fee-reduction law found."
@@ -139,4 +158,11 @@ scenarios:
     current_strength: 0.0
     strength_rationale: "No statewide law was found, so the whole reform counts as new."
     human_review: {status: team_only, by: null, date: null}
-    notes: "How searched: the Legislature's Report of All Measures for 2019 to 2026 (billstatus.ls.state.ms.us/{year}/pdf/all_measures/allmsrs.xml, 2,969 to 4,116 measures a year), short titles matched against parking, impact fee, development fee, transit, duplex, multifamily, single-family, zoning, accessory dwelling, middle housing. The Mississippi Code is published by LexisNexis (linked from legislature.ms.gov over http), so the Code itself was not keyword-searched and bill text was not searched. No title mentions impact or development fees. Mississippi has no impact fee enabling act (Mullen, Duncan Associates, 2025, notes a 2000 draft act that died in committee). Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."
+    notes: 'How searched: the Legislature''s Report of All Measures for 2019 to 2026 (billstatus.ls.state.ms.us/{year}/pdf/all_measures/allmsrs.xml,
+      2,969 to 4,116 measures a year), short titles matched against parking, impact fee, development fee, transit, duplex, multifamily,
+      single-family, zoning, accessory dwelling, middle housing. The Mississippi Code is published by LexisNexis (linked from
+      legislature.ms.gov over http), so the Code itself was not keyword-searched and bill text was not searched. No title mentions
+      impact or development fees. Mississippi has no impact fee enabling act (Mullen, Duncan Associates, 2025, notes a 2000
+      draft act that died in committee). Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3),
+      Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update
+      (October 22, 2026).'

@@ -150,8 +150,12 @@ scenarios:
       right to two to six homes. None of the benchmark is in law and all of it would be newly
       affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule (mm_parcels differs: the right is limited to nonprofit-owned or former State or military land with 25% affordable units, the kind of affordable-only rule the team does not count). 7-502 (former State land, former military reservation) has the same single-family clause. 7-503 (near rail stations) excludes areas zoned single-family. Land Use 4-104(d) (manufactured and modular homes in single-family zones) does not add homes per lot. 2026 session: H.B. 1538 (Generational Housing Act) had a hearing only. Title 7 Subtitle 5 applies to charter counties through 1-401(b)(29)."
-
+    notes: 'New entry 2026-12-12; zero by the gate rule (mm_parcels differs: the right is limited to nonprofit-owned or former
+      State or military land with 25% affordable units, the kind of affordable-only rule the team does not count). 7-502 (former
+      State land, former military reservation) has the same single-family clause. 7-503 (near rail stations) excludes areas
+      zoned single-family. Land Use 4-104(d) (manufactured and modular homes in single-family zones) does not add homes per
+      lot. 2026 session: H.B. 1538 (Generational Housing Act) had a hearing only. Title 7 Subtitle 5 applies to charter counties
+      through 1-401(b)(29).'
   tod:
     record:
       law: "Maryland Land Use Article 7-503 (density near rail stations), added by H.B. 538 (2024, chapter 122); Land Use 4-104(c) and (e) (parking and mixed use near rail stations), added by H.B. 894 (2026, chapter 592, the Maryland Transit and Housing Opportunity Act); both applied to charter counties by Land Use 1-401(b)"
@@ -200,8 +204,18 @@ scenarios:
       open only to projects with affordable homes, and land zoned for single-family homes near
       stations is excluded.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m G4). FIRST CALL FOR A POLICY REVIEWER: tod_density is read as supported because 7-503 requires local governments to allow a stated density (30% above the zone) near every rail station, for any developer who sets aside 15% (or 20%) affordable units for 40 years; the gate rule then gives 0.95. If the reviewer treats an affordability-conditioned bonus like an affordable-only fee waiver (differs), the gate closes and the strength is 0. Middle ground not available under the rule. Features: tod_density supported (7-503, in force January 1, 2025, chapter 122 section 3); tod_geography supported (7-503(a)(3) rail stations, 0.75 mile; 4-104(b)(2) and (c)(2) 0.25 and 0.5 mile, hourly service); tod_parking supported from 2026-10-01 (4-104(c)(2), chapter 592, approved May 26, 2026). Arithmetic (1 + 1 + 0.8505) / 3 = 0.9502. Coverage 1: 7-503 and 4-104(c), (e), (f) bind every county (charter counties through 1-401(b)(9), (11), (12) and (29), with 1-401(c) superseding Division II for Montgomery and Prince George's) and Baltimore City (10-103(b)). Also in chapter 592: 4-104(e) mixed use must be allowed within half a mile of frequent stations (prospective, for rezonings after October 1, 2026); 4-104(f) no height or setback limits on State, Baltimore City or WMATA transportation land with an approved transit-oriented development plan. The engine counts rail stops; the law counts only rail, so no bus-stop caveat."
-
+    notes: 'New entry 2026-12-12. The main judgment call: tod_density is read as supported because 7-503 requires local governments
+      to allow a stated density (30% above the zone) near every rail station, for any developer who sets aside 15% (or 20%)
+      affordable units for 40 years; the gate rule then gives 0.95. If the reviewer treats an affordability-conditioned bonus
+      like an affordable-only fee waiver (differs), the gate closes and the strength is 0. Middle ground not available under
+      the rule. Features: tod_density supported (7-503, in force January 1, 2025, chapter 122 section 3); tod_geography supported
+      (7-503(a)(3) rail stations, 0.75 mile; 4-104(b)(2) and (c)(2) 0.25 and 0.5 mile, hourly service); tod_parking supported
+      from 2026-10-01 (4-104(c)(2), chapter 592, approved May 26, 2026). Arithmetic (1 + 1 + 0.8505) / 3 = 0.9502. Coverage
+      1: 7-503 and 4-104(c), (e), (f) bind every county (charter counties through 1-401(b)(9), (11), (12) and (29), with 1-401(c)
+      superseding Division II for Montgomery and Prince George''s) and Baltimore City (10-103(b)). Also in chapter 592: 4-104(e)
+      mixed use must be allowed within half a mile of frequent stations (prospective, for rezonings after October 1, 2026);
+      4-104(f) no height or setback limits on State, Baltimore City or WMATA transportation land with an approved transit-oriented
+      development plan. The engine counts rail stops; the law counts only rail, so no bus-stop caveat.'
   parking:
     record:
       law: Maryland Land Use Article 4-104(c)(2) and (3), added by H.B. 894 (2026, chapter 592, the Maryland Transit
@@ -274,17 +288,16 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12 (6m G4). COVERAGE TO SETTLE: the stored 0.43 is the rule-based strength without coverage
-      (0.5 x 0.8505 = 0.4252). Rule in words: residential or mixed-use development within 0.25 mile of a rail transit
-      station (MARC, Metro SubwayLink, Light RailLink, Metrorail, other passenger rail) with at least hourly service
-      8 a.m. to 6 p.m. weekdays; excludes campus stations, parcels partly outside 0.25 mile and areas zoned single-family
-      on 2026-01-01; minimums return where a local parking study is concurred in by MDOT (deemed concurrence after
-      45 days). Applies statewide (charter counties via 1-401(b)(9), Baltimore City via 10-103(b)). Coverage should
-      be the share of the parking benchmark (5+ unit permits) within 0.25 mile of such stations; no coverage key exists.
-      Register medians: Baltimore 2.17, Washington 2.34 spaces per home. Not counted: 7-505 bars only ''unreasonable''
-      parking requirements for qualified projects; the ADU law lets local laws add ADU parking. Settled 2026-12-13
-      by the 6m session: quantified on the reform''s own benchmark by county, with the planning window''s agreement
-      (strength_arithmetic); any ''to settle'' above is resolved there.'
+    notes: 'New entry 2026-12-12. Coverage, an open question settled below: the stored 0.43 is the rule-based strength without
+      coverage (0.5 x 0.8505 = 0.4252). Rule in words: residential or mixed-use development within 0.25 mile of a rail transit
+      station (MARC, Metro SubwayLink, Light RailLink, Metrorail, other passenger rail) with at least hourly service 8 a.m.
+      to 6 p.m. weekdays; excludes campus stations, parcels partly outside 0.25 mile and areas zoned single-family on 2026-01-01;
+      minimums return where a local parking study is concurred in by MDOT (deemed concurrence after 45 days). Applies statewide
+      (charter counties via 1-401(b)(9), Baltimore City via 10-103(b)). Coverage should be the share of the parking benchmark
+      (5+ unit permits) within 0.25 mile of such stations; no coverage key exists. Register medians: Baltimore 2.17, Washington
+      2.34 spaces per home. Not counted: 7-505 bars only ''unreasonable'' parking requirements for qualified projects; the ADU
+      law lets local laws add ADU parking. Settled 2026-12-13: quantified on the reform''s own benchmark by county (strength_arithmetic),
+      which resolves the open questions above.'
   fees:
     record:
       law: "Maryland Local Government Article 20-128 (collection of development impact fees and excise taxes), added by S.B. 325 and H.B. 548 (2026, chapters 590 and 591, the Maryland Housing Certainty Act)"
@@ -322,4 +335,8 @@ scenarios:
       construction is complete, but it has not cut them, so none of the 50% fee cut is in law and
       all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule (a deferral is differs under the team's rule). Chapters 590 (S.B. 325) and 591 (H.B. 548), approved May 26, 2026, effective October 1, 2026; chapter 592 section 3 (a narrower transit-area deferral) was contingent on their failure and is void. Maryland has no general state impact fee statute; county fees rest on public local laws. Not counted: the 2026 ADU law's limits; H.B. 538's 2024 bill text on impact fee limits for ADUs was struck before passage (see the ADU entry notes)."
+    notes: 'New entry 2026-12-12; zero by the gate rule (a deferral is differs under the team''s rule). Chapters 590 (S.B. 325)
+      and 591 (H.B. 548), approved May 26, 2026, effective October 1, 2026; chapter 592 section 3 (a narrower transit-area deferral)
+      was contingent on their failure and is void. Maryland has no general state impact fee statute; county fees rest on public
+      local laws. Not counted: the 2026 ADU law''s limits; H.B. 538''s 2024 bill text on impact fee limits for ADUs was struck
+      before passage (see the ADU entry notes).'

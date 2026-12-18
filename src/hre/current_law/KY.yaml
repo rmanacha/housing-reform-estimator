@@ -72,20 +72,17 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Checked 2026-11-03. The earlier prototype''s KY file is empty, so nothing was ported. The url serves the section as a
-      PDF. The General Assembly''s own subject indexes (apps.legislature.ky.gov/record/{23RS,24RS,25RS,26RS}/4600.html,
-      5100.html and 6480.html: Housing, Land Use, Planning and Zoning) list one bill under ''Local regulation of
-      accessory dwelling units'' in each of 2025 and 2026 and none in 2023 or 2024: 2025 HB 576 (N. Kulkarni), last
-      action 2025-02-25 ''to Local Government (H)''; 2026 HB 203 (same sponsor), last action 2026-01-14 ''to Local
-      Government (H)'', page updated 2026-08-19. Neither got a hearing vote; both died with the session. Companion
-      bills 2026 HB 204 (duplexes) and HB 205 (multi-unit and mixed-use) also stopped in House Local Government.
-      2026 SB 321 (affordable housing loan funds) is not an ADU bill. 2026 SB 9 (housing and infrastructure districts,
-      plus a short-term-rental preemption) passed the Senate 35-2 and the House 71-21 but the Senate refused to
-      concur and the last action is a conference committee report filed 2026-04-15 (the last day of the session),
-      so it did not become law; it mentions ''accessory dwelling unit'' only in its short-term-rental provisions.
-      No 2025-2026 bill passed that enables or studies ADUs. I did not run a keyword search of the Kentucky Revised
-      Statutes.'
-
+    notes: 'Checked 2026-11-03. The earlier prototype''s KY file is empty, so nothing was ported. The url serves the section
+      as a PDF. The General Assembly''s own subject indexes (apps.legislature.ky.gov/record/{23RS,24RS,25RS,26RS}/4600.html,
+      5100.html and 6480.html: Housing, Land Use, Planning and Zoning) list one bill under ''Local regulation of accessory dwelling
+      units'' in each of 2025 and 2026 and none in 2023 or 2024: 2025 HB 576 (N. Kulkarni), last action 2025-02-25 ''to Local
+      Government (H)''; 2026 HB 203 (same sponsor), last action 2026-01-14 ''to Local Government (H)'', page updated 2026-08-19.
+      Neither got a hearing vote; both died with the session. Companion bills 2026 HB 204 (duplexes) and HB 205 (multi-unit
+      and mixed-use) also stopped in House Local Government. 2026 SB 321 (affordable housing loan funds) is not an ADU bill.
+      2026 SB 9 (housing and infrastructure districts, plus a short-term-rental preemption) passed the Senate 35-2 and the House
+      71-21 but the Senate refused to concur and the last action is a conference committee report filed 2026-04-15 (the last
+      day of the session), so it did not become law; it mentions ''accessory dwelling unit'' only in its short-term-rental provisions.
+      No 2025-2026 bill passed that enables or studies ADUs. The team did not run a keyword search of the Kentucky Revised Statutes.'
   missing_middle:
     record:
       law: "No statewide middle-housing law found. Nearest statute: a new section of KRS Chapter 100 (affordable housing developed by religious institutions), created by H.B. 333 (2026 Acts chapter 37)"
@@ -132,8 +129,16 @@ scenarios:
       affordable housing on some church-owned parcels; it does not open single-family lots generally
       and is not counted.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (G6). Zero by the gate rule. Call to check: H.B. 333 does override residential zoning on church-owned parcels next to state primary roads and commercial zones, but only for 100% affordable buildings (80% of area median income, 15 years) on land owned before 2026; read as differs for the same reason as Florida's church-land rule (affordable set-aside, very few parcels). Read the other way, coverage would round to 0.00 and no key can express it. The codified section number was not read on the KRS site (a news report gives KRS 100.322); the effective date is the general date for 2026 acts without an emergency clause (90 days after the April 15, 2026 adjournment), per news reports, not printed in the act. Bills that died: 2025 H.B. 578 (duplexes) and H.B. 577 (multi-unit), 2026 H.B. 204 (duplexes by right), H.B. 205 (multi-unit in commercial zones), H.B. 617 (lot sizes), 2025 H.B. 18 (passed House, died in Senate committee), 2026 S.B. 9 (conference report not adopted). Search: the General Assembly's subject indexes (apps.legislature.ky.gov/record/{19RS..26RS}/4600, 5100, 6480.html: Housing, Land Use, Planning and Zoning) and bill status pages; AEI 2026 update; Governing (2026)."
-
+    notes: 'New entry 2026-12-12. Zero by the gate rule. Call to check: H.B. 333 does override residential zoning on church-owned
+      parcels next to state primary roads and commercial zones, but only for 100% affordable buildings (80% of area median income,
+      15 years) on land owned before 2026; read as differs for the same reason as Florida''s church-land rule (affordable set-aside,
+      very few parcels). Read the other way, coverage would round to 0.00 and no key can express it. The codified section number
+      was not read on the KRS site (a news report gives KRS 100.322); the effective date is the general date for 2026 acts without
+      an emergency clause (90 days after the April 15, 2026 adjournment), per news reports, not printed in the act. Bills that
+      died: 2025 H.B. 578 (duplexes) and H.B. 577 (multi-unit), 2026 H.B. 204 (duplexes by right), H.B. 205 (multi-unit in commercial
+      zones), H.B. 617 (lot sizes), 2025 H.B. 18 (passed House, died in Senate committee), 2026 S.B. 9 (conference report not
+      adopted). Search: the General Assembly''s subject indexes (apps.legislature.ky.gov/record/{19RS..26RS}/4600, 5100, 6480.html:
+      Housing, Land Use, Planning and Zoning) and bill status pages; AEI 2026 update; Governing (2026).'
   tod:
     record:
       law: "No statewide transit-area density law found."
@@ -143,8 +148,12 @@ scenarios:
     current_strength: 0.0
     strength_rationale: "No statewide law was found, so the whole reform counts as new."
     human_review: {status: team_only, by: null, date: null}
-    notes: "How searched: the Kentucky General Assembly's subject indexes for the 2019 to 2026 regular sessions (apps.legislature.ky.gov/record/{19RS..26RS}/4600.html, 5100.html, 6480.html: Housing, Land Use, Planning and Zoning), entries matched against parking, impact fee, development fee, transit, duplex, middle housing, multi-unit, single-family, then each bill's status page. The Kentucky Revised Statutes were not keyword-searched. No index entry on transit-area density in any session. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md. No tracker lists Kentucky."
-
+    notes: 'How searched: the Kentucky General Assembly''s subject indexes for the 2019 to 2026 regular sessions (apps.legislature.ky.gov/record/{19RS..26RS}/4600.html,
+      5100.html, 6480.html: Housing, Land Use, Planning and Zoning), entries matched against parking, impact fee, development
+      fee, transit, duplex, middle housing, multi-unit, single-family, then each bill''s status page. The Kentucky Revised Statutes
+      were not keyword-searched. No index entry on transit-area density in any session. Trackers consulted (read 2026-12-12):
+      NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2),
+      AEI 2026 State Housing Supply Legislation Update (October 22, 2026). No tracker lists Kentucky.'
   parking:
     record:
       law: "No statewide parking-reform law found."
@@ -154,8 +163,15 @@ scenarios:
     current_strength: 0.0
     strength_rationale: "No statewide law was found, so the whole reform counts as new."
     human_review: {status: team_only, by: null, date: null}
-    notes: "How searched: the Kentucky General Assembly's subject indexes for the 2019 to 2026 regular sessions (apps.legislature.ky.gov/record/{19RS..26RS}/4600.html, 5100.html, 6480.html: Housing, Land Use, Planning and Zoning), entries matched against parking, impact fee, development fee, transit, duplex, middle housing, multi-unit, single-family, then each bill's status page. The Kentucky Revised Statutes were not keyword-searched. Index entries: 2026 'Planning unit, parking, regulations, prohibition' is the House committee substitute to S.B. 9, which did not pass (conference report filed on the last day, 2026-04-15, not adopted); 2026 'Multi-family dwellings, commercial property and parking allowances' is a floor amendment to H.B. 603, which became an appropriations bill and did not pass. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."
-
+    notes: 'How searched: the Kentucky General Assembly''s subject indexes for the 2019 to 2026 regular sessions (apps.legislature.ky.gov/record/{19RS..26RS}/4600.html,
+      5100.html, 6480.html: Housing, Land Use, Planning and Zoning), entries matched against parking, impact fee, development
+      fee, transit, duplex, middle housing, multi-unit, single-family, then each bill''s status page. The Kentucky Revised Statutes
+      were not keyword-searched. Index entries: 2026 ''Planning unit, parking, regulations, prohibition'' is the House committee
+      substitute to S.B. 9, which did not pass (conference report filed on the last day, 2026-04-15, not adopted); 2026 ''Multi-family
+      dwellings, commercial property and parking allowances'' is a floor amendment to H.B. 603, which became an appropriations
+      bill and did not pass. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform
+      Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22,
+      2026).'
   fees:
     record:
       law: "No statewide fee-reduction law found."
@@ -165,4 +181,10 @@ scenarios:
     current_strength: 0.0
     strength_rationale: "No statewide law was found, so the whole reform counts as new."
     human_review: {status: team_only, by: null, date: null}
-    notes: "How searched: the Kentucky General Assembly's subject indexes for the 2019 to 2026 regular sessions (apps.legislature.ky.gov/record/{19RS..26RS}/4600.html, 5100.html, 6480.html: Housing, Land Use, Planning and Zoning), entries matched against parking, impact fee, development fee, transit, duplex, middle housing, multi-unit, single-family, then each bill's status page. The Kentucky Revised Statutes were not keyword-searched. No index entry on impact or development fees 2019 to 2026. Kentucky has no impact fee enabling act (Mullen, Duncan Associates, 2025). Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."
+    notes: 'How searched: the Kentucky General Assembly''s subject indexes for the 2019 to 2026 regular sessions (apps.legislature.ky.gov/record/{19RS..26RS}/4600.html,
+      5100.html, 6480.html: Housing, Land Use, Planning and Zoning), entries matched against parking, impact fee, development
+      fee, transit, duplex, middle housing, multi-unit, single-family, then each bill''s status page. The Kentucky Revised Statutes
+      were not keyword-searched. No index entry on impact or development fees 2019 to 2026. Kentucky has no impact fee enabling
+      act (Mullen, Duncan Associates, 2025). Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker
+      (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation
+      Update (October 22, 2026).'

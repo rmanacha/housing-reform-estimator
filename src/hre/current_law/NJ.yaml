@@ -145,8 +145,15 @@ scenarios:
       limited to single homes with a preference for state grants, but it requires no town to do so,
       so none of the benchmark is in law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule (incentive only). P.L.2026, c.78 (A3877 1R, approved August 27, 2026) adds 40:55D-89.2 (special reexamination; strategies (a) to (j): ADU beside a single-unit dwelling, two-unit and three-unit dwellings on single-unit lots, parking cuts, lot size cuts, manufactured homes, multi-unit or mixed use on commercial lots, multi-unit on 10% of developable land, higher density near transit, smaller minimum unit sizes) and preferences in Department of Community Affairs and other state competitive grants (52:27D-9a, 9b) and transportation funding (27:1B-25.1a). Found in the statutes full-text file (pub.njleg.gov/statutes/STATUTES-TEXT.zip, through P.L.2026, c.90) by searching 'accessory dwelling'; the 2026-11-03 ADU record searched the online database then updated only through c.50 and did not list it (it does not change the ADU reading: an optional strategy). Other searches: duplex, two-family, triplex, middle housing. Fair Housing Act amendments (P.L.2024, c.2) set affordable housing obligations, not single-family lot rules."
-
+    notes: 'New entry 2026-12-12; zero by the gate rule (incentive only). P.L.2026, c.78 (A3877 1R, approved August 27, 2026)
+      adds 40:55D-89.2 (special reexamination; strategies (a) to (j): ADU beside a single-unit dwelling, two-unit and three-unit
+      dwellings on single-unit lots, parking cuts, lot size cuts, manufactured homes, multi-unit or mixed use on commercial
+      lots, multi-unit on 10% of developable land, higher density near transit, smaller minimum unit sizes) and preferences
+      in Department of Community Affairs and other state competitive grants (52:27D-9a, 9b) and transportation funding (27:1B-25.1a).
+      Found in the statutes full-text file (pub.njleg.gov/statutes/STATUTES-TEXT.zip, through P.L.2026, c.90) by searching ''accessory
+      dwelling''; the 2026-11-03 ADU record searched the online database then updated only through c.50 and did not list it
+      (it does not change the ADU reading: an optional strategy). Other searches: duplex, two-family, triplex, middle housing.
+      Fair Housing Act amendments (P.L.2024, c.2) set affordable housing obligations, not single-family lot rules.'
   tod:
     record:
       law: "N.J.S.A. 40:55D-89.2(b)(2)(i) (higher density near transit as an optional strategy), enacted by P.L.2026, c.78 (A3877, approved August 27, 2026)"
@@ -185,8 +192,11 @@ scenarios:
       for state grants, but it requires none to do so, so none of the benchmark is in law and all
       of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule (menu option for a funding preference). Other statutes searched (full-text file through P.L.2026, c.90): transit-oriented, transit village, transit hub, station: only tax credit and grant programs near transit (34:1B-271, 34:1B-323 and following; 52:27D-489c and following) and regional planning (13:20-11). The Transit Village Initiative is a Department of Transportation designation program. Not enacted: S3605 (2022-2023, parking cuts near transit; Senate only)."
-
+    notes: 'New entry 2026-12-12; zero by the gate rule (menu option for a funding preference). Other statutes searched (full-text
+      file through P.L.2026, c.90): transit-oriented, transit village, transit hub, station: only tax credit and grant programs
+      near transit (34:1B-271, 34:1B-323 and following; 52:27D-489c and following) and regional planning (13:20-11). The Transit
+      Village Initiative is a Department of Transportation designation program. Not enacted: S3605 (2022-2023, parking cuts
+      near transit; Senate only).'
   parking:
     record:
       law: Residential Site Improvement Standards, N.J.A.C. 5:21-4.14 (parking), as rewritten effective September
@@ -245,20 +255,18 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12 (6m group G3). QUANTIFIED TO SETTLE; if the 6m session prefers, read parking_minimum
-      as differs (the cap sits at or above most local requirements, so it removes little; before 2023 the same table
-      was the required number) -> 0. Source: the Department of Community Affairs'' posting of N.J.A.C. 5:21 (pdf_regs/njac_5_21.pdf,
-      ''includes all Regulations adopted and published through the New Jersey Register, Vol. 55 No. 21, November 6,
-      2023''); R.2023 d.112 ''Rewrote the section'' effective September 18, 2023. Authority and preemption: N.J.S.A.
-      40:55D-40.4 and 40:55D-40.5 (the standards supersede municipal site improvement standards; read in the statutes
-      full-text file). Statutes search for residential parking minimums (full text through P.L.2026, c.90): only electric
-      vehicle parking (40:55D-66.20, P.L.2021, c.171, amended 2026, c.51: EV spaces count toward minimums) and disability
-      parking. P.L.2026, c.78 (40:55D-89.2) lists ''eliminate or reduce off-street parking requirements'' as an optional
-      strategy for a state funding preference (not counted). Not enacted: S3605 (2022-2023, parking cuts of 20% to
-      50% near transit; Senate only), A4964 (2026, introduced). Trackers: the Parking Reform Network''s July 2026
-      count (via Stateline/CT Mirror) does not list New Jersey. Settled 2026-12-13 by the 6m session: read as differs,
-      as the group suggested; the quantified share (cap 1.9 against the engine''s 1.25 to 1.74 required spaces) is
-      0.'
+    notes: 'New entry 2026-12-12. The quantified strength was an open question; the alternative was to read parking_minimum
+      as differs (the cap sits at or above most local requirements, so it removes little; before 2023 the same table was the
+      required number) -> 0. Source: the Department of Community Affairs'' posting of N.J.A.C. 5:21 (pdf_regs/njac_5_21.pdf,
+      ''includes all Regulations adopted and published through the New Jersey Register, Vol. 55 No. 21, November 6, 2023'');
+      R.2023 d.112 ''Rewrote the section'' effective September 18, 2023. Authority and preemption: N.J.S.A. 40:55D-40.4 and
+      40:55D-40.5 (the standards supersede municipal site improvement standards; read in the statutes full-text file). Statutes
+      search for residential parking minimums (full text through P.L.2026, c.90): only electric vehicle parking (40:55D-66.20,
+      P.L.2021, c.171, amended 2026, c.51: EV spaces count toward minimums) and disability parking. P.L.2026, c.78 (40:55D-89.2)
+      lists ''eliminate or reduce off-street parking requirements'' as an optional strategy for a state funding preference (not
+      counted). Not enacted: S3605 (2022-2023, parking cuts of 20% to 50% near transit; Senate only), A4964 (2026, introduced).
+      Trackers: the Parking Reform Network''s July 2026 count (via Stateline/CT Mirror) does not list New Jersey. Settled 2026-12-13:
+      read as differs; the quantified share (cap 1.9 against the engine''s 1.25 to 1.74 required spaces) is 0.'
   fees:
     record:
       law: No statewide fee-reduction law found.

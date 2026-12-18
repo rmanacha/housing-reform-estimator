@@ -129,8 +129,16 @@ scenarios:
       single-family lots in new subdivisions in the largest cities is not counted, because each lot
       still holds one home.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m, G2); zero by the gate rule. SB 15 (2025, ch. 1127, LGC 211.051 to 211.058, the second Subchapter D of chapter 211; SB 1567, ch. 841, added another Subchapter D on occupancy limits with the same numbers) is neither a missing-middle law (one home per lot, new unplatted tracts of 5+ acres only), a transit law, nor a parking law under the brief's rules (its one-space cap reaches single-family small lots only). SB 840 (2025, ch. 778) opens commercial land to apartments, not single-family lots. How searched: codified Local Government Code chapters 211, 218 and 395 on the Legislature's file server (current through the 89th Legislature, 2nd called session, 2025); enrolled texts of SB 15, SB 840, SB 2477 and HB 24 (89R); a web search of capitol.texas.gov bill texts for 89R zoning and density bills; news and tracker roundups of the 2025 session (Pew, July 2025; Reason, September 2025; Strong Towns, June 2025), which list no Texas middle-housing law. Earlier sessions (2019 to 2023) were covered through the current codified text, not a bill-by-bill search. Texas held no regular session in 2026."
-
+    notes: 'New entry 2026-12-12; zero by the gate rule. SB 15 (2025, ch. 1127, LGC 211.051 to 211.058, the second Subchapter
+      D of chapter 211; SB 1567, ch. 841, added another Subchapter D on occupancy limits with the same numbers) is neither a
+      missing-middle law (one home per lot, new unplatted tracts of 5+ acres only), a transit law, nor a parking law under the
+      team''s rules (its one-space cap reaches single-family small lots only). SB 840 (2025, ch. 778) opens commercial land
+      to apartments, not single-family lots. How searched: codified Local Government Code chapters 211, 218 and 395 on the Legislature''s
+      file server (current through the 89th Legislature, 2nd called session, 2025); enrolled texts of SB 15, SB 840, SB 2477
+      and HB 24 (89R); a web search of capitol.texas.gov bill texts for 89R zoning and density bills; news and tracker roundups
+      of the 2025 session (Pew, July 2025; Reason, September 2025; Strong Towns, June 2025), which list no Texas middle-housing
+      law. Earlier sessions (2019 to 2023) were covered through the current codified text, not a bill-by-bill search. Texas
+      held no regular session in 2026.'
   tod:
     record:
       law: "No statewide transit-area density law found."
@@ -248,23 +256,21 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12 (6m, G2). FIRST CALL FOR A REVIEWER: scope of 218.102. Read literally, (a)(2) bars
-      more than one space per unit for any ''multifamily residential development'' (3+ units) in a covered city; the
-      bill''s intent and Senate Research Center analysis describe a law opening commercial land to housing, which
-      suggests the cap applies to projects under 218.101. Either way the gate opens (a cap that reaches buildings
-      of five or more homes); the reading changes only the quantified share. If a reviewer reads SB 840 as a conversion
-      and commercial-land law outside the parking reform (as Arizona''s 9-462.10 was read), parking_minimum becomes
-      differs and the strength 0. QUANTIFIED STRENGTH TO SETTLE (see strength_arithmetic). Houston has no zoning but
-      has parking rules (''other regulation'' in 218.102(a)). Considered and not counted: SB 15 (2025, ch. 1127) one-space
-      cap on single-family small lots only; 218.203 no added parking for commercial-to-residential conversions (narrow).
-      How searched: codified LGC chapters 211, 218 and 395; enrolled SB 15, SB 840 and SB 2477; 2025 session roundups
-      (Pew July 2025 counts three 2025 laws limiting parking mandates: read here as SB 15, SB 840 and SB 2477, the
-      last for office conversions only). SB 2477 (2025, ch. 1026) adds another chapter 218 for office-to-residential
-      conversions (no added parking, no new impact fee) and is not counted. Texas held no regular session in 2026.
-      Tracker: the Parking Reform Network state legislation story map (revised February 11, 2026) shows Texas among
-      states that introduced parking bills. Settled 2026-12-13 by the 6m session: quantified on the reform''s own
-      benchmark by county, with the planning window''s agreement (strength_arithmetic); any ''to settle'' above is
-      resolved there.'
+    notes: 'New entry 2026-12-12. The main judgment call: scope of 218.102. Read literally, (a)(2) bars more than one space
+      per unit for any ''multifamily residential development'' (3+ units) in a covered city; the bill''s intent and Senate Research
+      Center analysis describe a law opening commercial land to housing, which suggests the cap applies to projects under 218.101.
+      Either way the gate opens (a cap that reaches buildings of five or more homes); the reading changes only the quantified
+      share. If a reviewer reads SB 840 as a conversion and commercial-land law outside the parking reform (as Arizona''s 9-462.10
+      was read), parking_minimum becomes differs and the strength 0. The quantified strength was an open question, settled below
+      (see strength_arithmetic). Houston has no zoning but has parking rules (''other regulation'' in 218.102(a)). Considered
+      and not counted: SB 15 (2025, ch. 1127) one-space cap on single-family small lots only; 218.203 no added parking for commercial-to-residential
+      conversions (narrow). How searched: codified LGC chapters 211, 218 and 395; enrolled SB 15, SB 840 and SB 2477; 2025 session
+      roundups (Pew July 2025 counts three 2025 laws limiting parking mandates: read here as SB 15, SB 840 and SB 2477, the
+      last for office conversions only). SB 2477 (2025, ch. 1026) adds another chapter 218 for office-to-residential conversions
+      (no added parking, no new impact fee) and is not counted. Texas held no regular session in 2026. Tracker: the Parking
+      Reform Network state legislation story map (revised February 11, 2026) shows Texas among states that introduced parking
+      bills. Settled 2026-12-13: quantified on the reform''s own benchmark by county (strength_arithmetic), which resolves the
+      open questions above.'
   fees:
     record:
       law: "Texas Local Government Code chapter 395 (impact fees)"
@@ -302,4 +308,8 @@ scenarios:
       Texas regulates how impact fees are set but has not cut fees on new homes, so none of the 50% fee
       cut is in law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m, G2); zero by the gate rule. Chapter 395 is Texas's main fee statute (water, wastewater, drainage and roadway impact fees under a capital improvements plan). 395.011 was amended in 2025 by SB 840 (ch. 778, conversion exemption, roadway fees barred in the ETJ) and SB 2477 (ch. 1026). Not counted: SB 840 conversion exemption (218.204, narrow); SB 15 permits fees for small lots equal to single-family lots (211.055(b)). How searched: codified LGC chapter 395 and its 2025 source notes; enrolled SB 840 and SB 2477; 2025 session roundups. No general fee cut found."
+    notes: 'New entry 2026-12-12; zero by the gate rule. Chapter 395 is Texas''s main fee statute (water, wastewater, drainage
+      and roadway impact fees under a capital improvements plan). 395.011 was amended in 2025 by SB 840 (ch. 778, conversion
+      exemption, roadway fees barred in the ETJ) and SB 2477 (ch. 1026). Not counted: SB 840 conversion exemption (218.204,
+      narrow); SB 15 permits fees for small lots equal to single-family lots (211.055(b)). How searched: codified LGC chapter
+      395 and its 2025 source notes; enrolled SB 840 and SB 2477; 2025 session roundups. No general fee cut found.'

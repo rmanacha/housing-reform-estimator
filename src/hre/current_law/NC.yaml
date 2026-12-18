@@ -125,11 +125,11 @@ scenarios:
       by: null
       date: null
     notes: 'The earlier prototype''s record marked all four not yet effective; the horizon rule gives each its substantive status
-      with in_effect_from 2027-01-15 (feature share 4 x 0.7924 / 4 = 0.79). current_strength is the feature share
-      only; coverage pending (cities of 50,000+ outside the 20 CAMA counties). Ratified 2026-08-06, approved 2026-08-11
-      (PDF signature page). Checked S.L. 2026-61 (H268, technical changes): it does not touch 160D-917. Codified
-      page GS_160D-917 shows ''Reserved for future codification purposes'' as of 2026-11-03. Quotes are from the
-      pypdf text of the PDF; whitespace differs from the PDF line breaks.'
+      with in_effect_from 2027-01-15 (feature share 4 x 0.7924 / 4 = 0.79). The feature share is 0.79; coverage (cities of 50,000+
+      outside the 20 CAMA counties) is in the coverage block. Ratified 2026-08-06, approved 2026-08-11 (PDF signature page).
+      Checked S.L. 2026-61 (H268, technical changes): it does not touch 160D-917. Codified page GS_160D-917 shows ''Reserved
+      for future codification purposes'' as of 2026-11-03. Quotes are from the pypdf text of the PDF; whitespace differs from
+      the PDF line breaks.'
     coverage:
       share: 0.2722
       rule:
@@ -323,14 +323,13 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12 (6m G4). parking_minimum supported from 2027-01-01 (S.L. 2026-39 section 1(b)); parking_provision
-      unknown. Arithmetic 0.5 x 0.8001 x 0.8748 = 0.3500. A full removal, so the rule (not a quantified cap) applies.
-      The UNC School of Government blog (used only to find the law) notes the text bars a minimum number of spaces
-      but says nothing of parking maximums. Ratified July 1, 2026; approved July 6, 2026 (session law page). S.L.
-      2026-65 (became law November 30, 2026) does not change 160D-702. Also in law and not counted toward the gate:
-      G.S. 160D-917(b)(3) (no ADU parking requirements in large inland cities, from January 15, 2027). Settled 2026-12-13
-      by the 6m session: quantified on the reform''s own benchmark by county, with the planning window''s agreement
-      (strength_arithmetic); any ''to settle'' above is resolved there.'
+    notes: 'New entry 2026-12-12. parking_minimum supported from 2027-01-01 (S.L. 2026-39 section 1(b)); parking_provision unknown.
+      Arithmetic 0.5 x 0.8001 x 0.8748 = 0.3500. A full removal, so the rule (not a quantified cap) applies. The UNC School
+      of Government blog (used only to find the law) notes the text bars a minimum number of spaces but says nothing of parking
+      maximums. Ratified July 1, 2026; approved July 6, 2026 (session law page). S.L. 2026-65 (became law November 30, 2026)
+      does not change 160D-702. Also in law and not counted toward the gate: G.S. 160D-917(b)(3) (no ADU parking requirements
+      in large inland cities, from January 15, 2027). Settled 2026-12-13: quantified on the reform''s own benchmark by county
+      (strength_arithmetic), which resolves the open questions above.'
   fees:
     record:
       law: "G.S. 162A-200 to 162A-215 (Public Water and Sewer System Development Fee Act, Session Law 2017-138); G.S. 160D-402.1 (development fee transparency), added by S.B. 445 (Session Law 2026-59, section 49)"
@@ -367,4 +366,7 @@ scenarios:
       requires fee schedules and binding estimates, but it has not cut fees, so none of the 50% fee
       cut is in law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule. G.S. 160D-402.1 is not yet on the codified-statutes site (404 on 2026-12-12), so the session law is cited; S.L. 2026-65 section 1.24 later changed only its reporting subsection. North Carolina has no general impact fee authority; impact fees rest on local acts. Searched Chapters 160D and 162A and session laws 2019 to 2026 for fee, impact fee, system development fee, waiver."
+    notes: New entry 2026-12-12; zero by the gate rule. G.S. 160D-402.1 is not yet on the codified-statutes site (404 on 2026-12-12),
+      so the session law is cited; S.L. 2026-65 section 1.24 later changed only its reporting subsection. North Carolina has
+      no general impact fee authority; impact fees rest on local acts. Searched Chapters 160D and 162A and session laws 2019
+      to 2026 for fee, impact fee, system development fee, waiver.

@@ -155,8 +155,11 @@ scenarios:
       require two or more homes on lots zoned for a single house, so none of the benchmark is in law
       and all of it would be newly affected. Zoning that towns adopt under their plans is not counted.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule (a planning duty, as for the ADU entry). Codified text on delcode.delaware.gov (29 Del. C. ch. 92, subch. III, 85 Del. Laws c. 343 s.7). Delaware legislation database (153rd General Assembly, all 1,964 items listed through the site's JSON feed on 2026-12-12): SS 2 for SB 23 Signed; no other signed bill on middle housing, parking minimums or transit zoning. SJR 8 (signed) directs a State Housing Authority pilot on zoning reform (study, not counted). SB 87 (ADUs) stayed out of committee."
-
+    notes: 'New entry 2026-12-12; zero by the gate rule (a planning duty, as for the ADU entry). Codified text on delcode.delaware.gov
+      (29 Del. C. ch. 92, subch. III, 85 Del. Laws c. 343 s.7). Delaware legislation database (153rd General Assembly, all 1,964
+      items listed through the site''s JSON feed on 2026-12-12): SS 2 for SB 23 Signed; no other signed bill on middle housing,
+      parking minimums or transit zoning. SJR 8 (signed) directs a State Housing Authority pilot on zoning reform (study, not
+      counted). SB 87 (ADUs) stayed out of committee.'
   tod:
     record:
       law: "29 Del. C. 9222(c)(2) (optional transit-oriented zoning element of affordable housing plans), added by Senate Substitute 2 for Senate Bill 23 (2026), 85 Del. Laws chapter 343"
@@ -194,8 +197,8 @@ scenarios:
       plans; no county or town must raise density near transit, so none of the benchmark is in law
       and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule (menu option, as for Utah's plans). Searched the 153rd General Assembly list (1,964 items) for transit, zoning and density bills: only SS 2 for SB 23 signed."
-
+    notes: 'New entry 2026-12-12; zero by the gate rule (menu option, as for Utah''s plans). Searched the 153rd General Assembly
+      list (1,964 items) for transit, zoning and density bills: only SS 2 for SB 23 signed.'
   parking:
     record:
       law: "No statewide parking-reform law found."

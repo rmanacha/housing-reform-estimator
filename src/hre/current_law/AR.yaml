@@ -115,17 +115,16 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Re-verified 2026-11-03 against the Act 313 PDF on arkleg.state.ar.us (approved March 18, 2025; no emergency
-      clause). Effective date August 5, 2025 is the general date for 2025 acts without an emergency clause (Attorney
-      General Opinion 2025-032: sine die May 5, 2025), not printed in the act. The act PDF prints a line number
-      at the end of each line, so every quote is kept within one printed line. Codified Arkansas Code (LexisNexis)
-      not checked; no 2025 or 2026 amendment found. Changes from the earlier prototype''s record: size changed from differs to supported
-      with limits (75% of the house or 1,000 square feet, whichever is less, reaches 600 square feet for houses
-      of 800 or more, the rule used for Arizona); in_effect_from 2026-01-01 added (the date conflicting local rules
-      become invalid; horizon share 1.0). Note subsection (h) says the section does not supersede applicable regulatory
-      requirements, which the act defines to include local zoning and design standards; read with (b)(1) and (c)(8)
-      it does not undo the by-right rule, but a reviewer may wish to note it. current_strength 1.0 is the feature
-      share; coverage pending.'
+    notes: 'Re-verified 2026-11-03 against the Act 313 PDF on arkleg.state.ar.us (approved March 18, 2025; no emergency clause).
+      Effective date August 5, 2025 is the general date for 2025 acts without an emergency clause (Attorney General Opinion
+      2025-032: sine die May 5, 2025), not printed in the act. The act PDF prints a line number at the end of each line, so
+      every quote is kept within one printed line. Codified Arkansas Code (LexisNexis) not checked; no 2025 or 2026 amendment
+      found. Changes from the earlier prototype''s record: size changed from differs to supported with limits (75% of the house
+      or 1,000 square feet, whichever is less, reaches 600 square feet for houses of 800 or more, the rule used for Arizona);
+      in_effect_from 2026-01-01 added (the date conflicting local rules become invalid; horizon share 1.0). Note subsection
+      (h) says the section does not supersede applicable regulatory requirements, which the act defines to include local zoning
+      and design standards; read with (b)(1) and (c)(8) it does not undo the by-right rule, but a reviewer may wish to note
+      it. The feature share is 1.0; coverage is in the coverage block.'
     coverage:
       share: 0.6515
       rule:
@@ -143,8 +142,15 @@ scenarios:
     current_strength: 0.0
     strength_rationale: "No statewide law was found, so the whole reform counts as new."
     human_review: {status: team_only, by: null, date: null}
-    notes: "How searched: the Arkansas Legislature's bill search (www.arkleg.state.ar.us/Bills/Search, exact phrase, every regular, fiscal and extraordinary session 2019 to 2026, run 2026-12-12); control: 'accessory dwelling' returned H.B. 1503 (Act 313) and 2025 H.B. 1775 (ADU tax valuation). The Arkansas Code is published only on LexisNexis's terms-gated site, so the Code itself was not keyword-searched. 'duplex' returned only 2025 S.B. 456 (Home Opportunities Made Easier Act), which died at sine die; 'multifamily' returned acts on community homes (Act 850 of 2025), the Fair Housing Commission (Act 562), third-party plan review (Act 591), energy financing (Act 579), fast-track permits (Act 497 of 2023) and others, none opening single-family lots. Act 313 (2025) allows one ADU per lot and is the ADU entry. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md. Furman lists only H.B. 1503 for Arkansas."
-
+    notes: 'How searched: the Arkansas Legislature''s bill search (www.arkleg.state.ar.us/Bills/Search, exact phrase, every
+      regular, fiscal and extraordinary session 2019 to 2026, run 2026-12-12); control: ''accessory dwelling'' returned H.B.
+      1503 (Act 313) and 2025 H.B. 1775 (ADU tax valuation). The Arkansas Code is published only on LexisNexis''s terms-gated
+      site, so the Code itself was not keyword-searched. ''duplex'' returned only 2025 S.B. 456 (Home Opportunities Made Easier
+      Act), which died at sine die; ''multifamily'' returned acts on community homes (Act 850 of 2025), the Fair Housing Commission
+      (Act 562), third-party plan review (Act 591), energy financing (Act 579), fast-track permits (Act 497 of 2023) and others,
+      none opening single-family lots. Act 313 (2025) allows one ADU per lot and is the ADU entry. Trackers consulted (read
+      2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform
+      map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026). Furman lists only H.B. 1503 for Arkansas.'
   tod:
     record:
       law: "No statewide transit-area density law found."
@@ -154,8 +160,12 @@ scenarios:
     current_strength: 0.0
     strength_rationale: "No statewide law was found, so the whole reform counts as new."
     human_review: {status: team_only, by: null, date: null}
-    notes: "How searched: the Arkansas Legislature's bill search (www.arkleg.state.ar.us/Bills/Search, exact phrase, every regular, fiscal and extraordinary session 2019 to 2026, run 2026-12-12); control: 'accessory dwelling' returned H.B. 1503 (Act 313) and 2025 H.B. 1775 (ADU tax valuation). The Arkansas Code is published only on LexisNexis's terms-gated site, so the Code itself was not keyword-searched. 'transit-oriented' returned no bill. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."
-
+    notes: 'How searched: the Arkansas Legislature''s bill search (www.arkleg.state.ar.us/Bills/Search, exact phrase, every
+      regular, fiscal and extraordinary session 2019 to 2026, run 2026-12-12); control: ''accessory dwelling'' returned H.B.
+      1503 (Act 313) and 2025 H.B. 1775 (ADU tax valuation). The Arkansas Code is published only on LexisNexis''s terms-gated
+      site, so the Code itself was not keyword-searched. ''transit-oriented'' returned no bill. Trackers consulted (read 2026-12-12):
+      NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2),
+      AEI 2026 State Housing Supply Legislation Update (October 22, 2026).'
   parking:
     record:
       law: "No statewide cap or repeal of residential parking minimums. Partial rule: Arkansas Code 14-56-205(c)(1), added by H.B. 1503 (2025, Act 313), no added parking for accessory dwelling units"
@@ -187,8 +197,13 @@ scenarios:
       buildings, which the parking estimate covers, are untouched, so none of the benchmark is in
       law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (G6). Zero by the gate rule (ADU-only, the Arizona pattern). Furman (T3) lists H.B. 1503 under parking; neither Parking Reform Network map lists Arkansas. Arkansas Legislature bill-text search (all bills and acts of the 2019 to 2026 sessions, exact phrases, run 2026-12-12): 'off-street parking' found only 2019 S.B. 362 (Act 383, technical corrections to Title 14); 'parking spaces' found no zoning bill; 'parking requirement' found none. The act PDF prints a line number at the end of each line, so every quote is kept within one printed line, as in the ADU entry. arkleg.state.ar.us (without www) refused TLS connections from scripts on 2026-12-12; the same PDF was fetched from www.arkleg.state.ar.us and cached under this URL's file name (see notes file)."
-
+    notes: 'New entry 2026-12-12. Zero by the gate rule (ADU-only, the Arizona pattern). Furman (T3) lists H.B. 1503 under parking;
+      neither Parking Reform Network map lists Arkansas. Arkansas Legislature bill-text search (all bills and acts of the 2019
+      to 2026 sessions, exact phrases, run 2026-12-12): ''off-street parking'' found only 2019 S.B. 362 (Act 383, technical
+      corrections to Title 14); ''parking spaces'' found no zoning bill; ''parking requirement'' found none. The act PDF prints
+      a line number at the end of each line, so every quote is kept within one printed line, as in the ADU entry. arkleg.state.ar.us
+      (without www) refused TLS connections from scripts on 2026-12-12; the same PDF was fetched from www.arkleg.state.ar.us
+      and cached under this URL''s file name (see notes file).'
   fees:
     record:
       law: "No general fee cut. Partial rule: Arkansas Code 14-56-205(c)(5) and (e), added by H.B. 1503 (2025, Act 313), which caps impact fees and application fees for accessory dwelling units at $250 each"
@@ -226,4 +241,9 @@ scenarios:
       Arkansas caps fees only for accessory dwelling units. The fees charged on other new homes are
       not cut, so none of the 50% fee cut is in law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (G6). Zero by the gate rule: the caps reach only ADUs (the brief's rule for ADU-only waivers). Arkansas's general impact fee statute is Arkansas Code 14-56-103 (cities only, 2003, per Mullen, Duncan Associates, State Impact Fee Enabling Acts, 2025); it governs how city impact fees are set and cuts none. It is not quoted: the Arkansas Code is published only on LexisNexis's public access site, which requires accepting its terms, and no act amending 14-56-103 was found. Arkansas Legislature bill-text search (2019 to 2026 sessions, run 2026-12-12): 'impact fees' found only H.B. 1503 (Act 313); 'impact fee' found none (the search matches whole words). Furman (T3) lists H.B. 1503 under impact fees."
+    notes: 'New entry 2026-12-12. Zero by the gate rule: the caps reach only ADUs (the team''s rule for ADU-only waivers). Arkansas''s
+      general impact fee statute is Arkansas Code 14-56-103 (cities only, 2003, per Mullen, Duncan Associates, State Impact
+      Fee Enabling Acts, 2025); it governs how city impact fees are set and cuts none. It is not quoted: the Arkansas Code is
+      published only on LexisNexis''s public access site, which requires accepting its terms, and no act amending 14-56-103
+      was found. Arkansas Legislature bill-text search (2019 to 2026 sessions, run 2026-12-12): ''impact fees'' found only H.B.
+      1503 (Act 313); ''impact fee'' found none (the search matches whole words). Furman (T3) lists H.B. 1503 under impact fees.'

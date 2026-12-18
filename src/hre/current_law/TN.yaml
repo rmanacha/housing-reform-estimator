@@ -83,16 +83,15 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'The official Tennessee Code is published only on LexisNexis''s free public access site behind an I Agree
-      terms page, which was not accepted, so the zoning enabling sections are cited but not quoted; the official
-      bill history is the source. 2024 HB 2292 / SB 2124 stalled; Public Chapter 1044 (2026, local review deadlines,
-      effective 2027-01-01) has no ADU text. Agent notes: UNVERIFIED QUOTE AND URL. The only official host of the
-      Tennessee Code is LexisNexis''s free public access site, which requires clicking I Agree to its terms; not
-      clicked. Quote is from a Justia copy seen in a search result, not from an official page: a person must open
-      https://www.lexisnexis.com/hottopics/tncode, find 13-7-201, and confirm. 13-7-101 (counties) not read. Bills
-      (wapp.capitol.tn.gov, official): 2026 HB 2031 / SB 2131 (ADU regulation, Titles 5, 6, 7, 13, 66, 68) - House:
-      taken off notice in Cities and Counties Subcommittee 2026-03-11, no further action; Senate: assigned to General'
-
+    notes: 'The official Tennessee Code is published only on LexisNexis''s free public access site behind an I Agree terms page,
+      which was not accepted, so the zoning enabling sections are cited but not quoted; the official bill history is the source.
+      2024 HB 2292 / SB 2124 stalled; Public Chapter 1044 (2026, local review deadlines, effective 2027-01-01) has no ADU text.
+      The quote and URL are not verified against an official page. The only official host of the Tennessee Code is LexisNexis''s
+      free public access site, which requires clicking I Agree to its terms; not clicked. Quote is from a Justia copy seen in
+      a search result, not from an official page: to confirm it, open https://www.lexisnexis.com/hottopics/tncode and find 13-7-201.
+      13-7-101 (counties) not read. Bills (wapp.capitol.tn.gov, official): 2026 HB 2031 / SB 2131 (ADU regulation, Titles 5,
+      6, 7, 13, 66, 68) - House: taken off notice in Cities and Counties Subcommittee 2026-03-11, no further action; Senate:
+      assigned to General'
   missing_middle:
     record:
       law: "No statewide middle-housing law found."
@@ -102,8 +101,18 @@ scenarios:
     current_strength: 0.0
     strength_rationale: "No statewide law was found, so the whole reform counts as new."
     human_review: {status: team_only, by: null, date: null}
-    notes: "How searched: Furman (T3) and the AEI 2026 update for candidates, then each candidate's bill page on wapp.capitol.tn.gov and its public chapter PDF from the Secretary of State; web searches of University of Tennessee MTAS, CTAS and IPS policy guides on 2025-2026 public chapters. The Tennessee Code is published only on LexisNexis's public access site behind an I Agree page, which was not accepted, so the Code itself was not keyword-searched; the General Assembly's own keyword bill search was not run. Considered and not counted: Public Chapter 946 (2024, S.B. 2635; Furman lists it as 2023 under middle housing) lets local governments waive fire sprinklers in some three- and four-unit buildings under 5,000 square feet and under three stories; it is a building-code rule and requires no local zoning change. Bills that died: 2026 H.B. 2031 / S.B. 2131 (ADUs), 2026 S.B. 2516 / H.B. 2340 (voluntary pattern books for missing middle), 2024 H.B. 2292 / S.B. 2124. Enacted but not one of these reforms: Public Chapter 1044 (2026, review deadlines from 2027-01-01), Public Chapter 1090 (2026, extraterritorial zoning), 2026 S.B. 2410 / H.B. 2509 (workforce housing loans). Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."
-
+    notes: 'How searched: Furman (T3) and the AEI 2026 update for candidates, then each candidate''s bill page on wapp.capitol.tn.gov
+      and its public chapter PDF from the Secretary of State; web searches of University of Tennessee MTAS, CTAS and IPS policy
+      guides on 2025-2026 public chapters. The Tennessee Code is published only on LexisNexis''s public access site behind an
+      I Agree page, which was not accepted, so the Code itself was not keyword-searched; the General Assembly''s own keyword
+      bill search was not run. Considered and not counted: Public Chapter 946 (2024, S.B. 2635; Furman lists it as 2023 under
+      middle housing) lets local governments waive fire sprinklers in some three- and four-unit buildings under 5,000 square
+      feet and under three stories; it is a building-code rule and requires no local zoning change. Bills that died: 2026 H.B.
+      2031 / S.B. 2131 (ADUs), 2026 S.B. 2516 / H.B. 2340 (voluntary pattern books for missing middle), 2024 H.B. 2292 / S.B.
+      2124. Enacted but not one of these reforms: Public Chapter 1044 (2026, review deadlines from 2027-01-01), Public Chapter
+      1090 (2026, extraterritorial zoning), 2026 S.B. 2410 / H.B. 2509 (workforce housing loans). Trackers consulted (read 2026-12-12):
+      NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2),
+      AEI 2026 State Housing Supply Legislation Update (October 22, 2026).'
   tod:
     record:
       law: "No statewide transit-area density law found. Nearest statute: Tenn. Code Ann. 13-20-701 to 13-20-706 (transit-oriented redevelopment by housing authorities), enacted by Public Chapter 254 (2017) and amended by Public Chapter 317 (2019)"
@@ -141,8 +150,13 @@ scenarios:
       the benchmark is in law and all of it would be newly affected. A 2017 law lets housing
       authorities redevelop land near planned transit, but it sets no density rule and is not counted.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (G6). Zero by the gate rule. Furman (T3) lists 2017 H.B. 1384 (Public Chapter 254) and 2019 H.B. 74 (Public Chapter 317, appeals of transit-oriented redevelopment decisions to a legislative appeal board, effective 2019-07-01) under lands near transit; both are redevelopment-authority laws. The Public Chapter PDFs are scans with a text layer; quotes were picked from clean lines (the text layer misreads some letters, e.g. 'prolect' for 'project'). The Tennessee Code itself is published only on LexisNexis's public access site behind an I Agree page, which was not accepted, so the codified sections were not read. Bill pages (wapp.capitol.tn.gov) give the public chapter numbers. No 2025 or 2026 transit-area density bill was enacted (AEI 2026 update lists none for Tennessee)."
-
+    notes: New entry 2026-12-12. Zero by the gate rule. Furman (T3) lists 2017 H.B. 1384 (Public Chapter 254) and 2019 H.B.
+      74 (Public Chapter 317, appeals of transit-oriented redevelopment decisions to a legislative appeal board, effective 2019-07-01)
+      under lands near transit; both are redevelopment-authority laws. The Public Chapter PDFs are scans with a text layer;
+      quotes were picked from clean lines (the text layer misreads some letters, e.g. 'prolect' for 'project'). The Tennessee
+      Code itself is published only on LexisNexis's public access site behind an I Agree page, which was not accepted, so the
+      codified sections were not read. Bill pages (wapp.capitol.tn.gov) give the public chapter numbers. No 2025 or 2026 transit-area
+      density bill was enacted (AEI 2026 update lists none for Tennessee).
   parking:
     record:
       law: "No statewide parking-reform law found."
@@ -152,8 +166,14 @@ scenarios:
     current_strength: 0.0
     strength_rationale: "No statewide law was found, so the whole reform counts as new."
     human_review: {status: team_only, by: null, date: null}
-    notes: "How searched: Furman (T3) and the AEI 2026 update for candidates, then each candidate's bill page on wapp.capitol.tn.gov and its public chapter PDF from the Secretary of State; web searches of University of Tennessee MTAS, CTAS and IPS policy guides on 2025-2026 public chapters. The Tennessee Code is published only on LexisNexis's public access site behind an I Agree page, which was not accepted, so the Code itself was not keyword-searched; the General Assembly's own keyword bill search was not run. Search terms: parking minimum, off-street parking, parking requirement. No enacted bill found; the 2026 ADU bill that died would have barred parking rules for ADUs only. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md. Neither Parking Reform Network map lists Tennessee."
-
+    notes: 'How searched: Furman (T3) and the AEI 2026 update for candidates, then each candidate''s bill page on wapp.capitol.tn.gov
+      and its public chapter PDF from the Secretary of State; web searches of University of Tennessee MTAS, CTAS and IPS policy
+      guides on 2025-2026 public chapters. The Tennessee Code is published only on LexisNexis''s public access site behind an
+      I Agree page, which was not accepted, so the Code itself was not keyword-searched; the General Assembly''s own keyword
+      bill search was not run. Search terms: parking minimum, off-street parking, parking requirement. No enacted bill found;
+      the 2026 ADU bill that died would have barred parking rules for ADUs only. Trackers consulted (read 2026-12-12): NYU Furman
+      Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State
+      Housing Supply Legislation Update (October 22, 2026). Neither Parking Reform Network map lists Tennessee.'
   fees:
     record:
       law: "Tennessee Public Chapter 140 (2025, H.B. 375), new sections in Tenn. Code Ann. Title 5, Chapter 1, Part 1 (counties), Title 6, Chapter 54, Part 1 (cities) and Title 7, Chapter 1 (metropolitan governments)"
@@ -189,4 +209,10 @@ scenarios:
       Tennessee now requires local governments to justify development fees over $250 but has not
       cut them, so none of the 50% fee cut is in law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (G6). Zero by the gate rule; Public Chapter 140 is Tennessee's only general statute on development fees (the Arizona, Utah and New Hampshire pattern: it governs how fees are justified, not their level). Tennessee has no general impact fee enabling act (Mullen, Duncan Associates, 2025): impact fees and development taxes come from private acts, mayor-aldermanic charters and the County Powers Relief Act (Tenn. Code Ann. 67-4-2901 et seq., a school facilities tax); none cuts fees. Found through the University of Tennessee MTAS and CTAS policy guides on Public Chapter 140 (web search), then read in the Secretary of State's public chapter PDF (approved April 2025, a scan with a clean text layer). Not on any tracker (Furman T3 lists no Tennessee fee law)."
+    notes: 'New entry 2026-12-12. Zero by the gate rule; Public Chapter 140 is Tennessee''s only general statute on development
+      fees (the Arizona, Utah and New Hampshire pattern: it governs how fees are justified, not their level). Tennessee has
+      no general impact fee enabling act (Mullen, Duncan Associates, 2025): impact fees and development taxes come from private
+      acts, mayor-aldermanic charters and the County Powers Relief Act (Tenn. Code Ann. 67-4-2901 et seq., a school facilities
+      tax); none cuts fees. Found through the University of Tennessee MTAS and CTAS policy guides on Public Chapter 140 (web
+      search), then read in the Secretary of State''s public chapter PDF (approved April 2025, a scan with a clean text layer).
+      Not on any tracker (Furman T3 lists no Tennessee fee law).'

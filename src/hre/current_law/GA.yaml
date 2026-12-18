@@ -112,8 +112,20 @@ scenarios:
     current_strength: 0.0
     strength_rationale: "No statewide law was found, so the whole reform counts as new."
     human_review: {status: team_only, by: null, date: null}
-    notes: "How searched: Governor's signed-legislation lists for 2024 and 2025 (gov.georgia.gov, captions scanned for zoning, parking, impact fee, transit, housing, land use); the 2026 list gives bill numbers only, so 2026 rests on the AEI 2026 update and news; the Governor's lists for 2019 to 2023 were not scanned (2019 to 2023 rest on Furman, which covers enacted laws 2017 to 2026, and the 2023 Legislative Counsel summary); Office of Legislative Counsel summary of general statutes enacted in 2023 (legis.ga.gov; the 2024 to 2026 editions were not found at the same address); bill documents served by legis.ga.gov's document service. The official Code of Georgia is published only on LexisNexis's terms-gated site, so the Code itself was not keyword-searched; the url is the General Assembly's home page. Search terms: duplex, triplex, fourplex, middle housing, single-family zoning, lot size, accessory dwelling. Considered and not counted: 2026 H.B. 1166 (dwellings of 400 square feet or less on residential lots) passed the House on 2026-03-06 and died in the Senate; 2026 H.B. 400 (CHOICE Act, a voluntary certification menu including duplexes and lot-size caps) died; 2026 S.B. 437 (inspection procedures) died; 2026 S.B. 447 (permit decision deadline, signed May 2026) is procedural. 2025 Act 128 (H.B. 155) changes zoning appeal procedures only. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md. No tracker lists Georgia for any of the four reforms."
-
+    notes: 'How searched: Governor''s signed-legislation lists for 2024 and 2025 (gov.georgia.gov, captions scanned for zoning,
+      parking, impact fee, transit, housing, land use); the 2026 list gives bill numbers only, so 2026 rests on the AEI 2026
+      update and news; the Governor''s lists for 2019 to 2023 were not scanned (2019 to 2023 rest on Furman, which covers enacted
+      laws 2017 to 2026, and the 2023 Legislative Counsel summary); Office of Legislative Counsel summary of general statutes
+      enacted in 2023 (legis.ga.gov; the 2024 to 2026 editions were not found at the same address); bill documents served by
+      legis.ga.gov''s document service. The official Code of Georgia is published only on LexisNexis''s terms-gated site, so
+      the Code itself was not keyword-searched; the url is the General Assembly''s home page. Search terms: duplex, triplex,
+      fourplex, middle housing, single-family zoning, lot size, accessory dwelling. Considered and not counted: 2026 H.B. 1166
+      (dwellings of 400 square feet or less on residential lots) passed the House on 2026-03-06 and died in the Senate; 2026
+      H.B. 400 (CHOICE Act, a voluntary certification menu including duplexes and lot-size caps) died; 2026 S.B. 437 (inspection
+      procedures) died; 2026 S.B. 447 (permit decision deadline, signed May 2026) is procedural. 2025 Act 128 (H.B. 155) changes
+      zoning appeal procedures only. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking
+      Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October
+      22, 2026). No tracker lists Georgia for any of the four reforms.'
   tod:
     record:
       law: "No statewide transit-area density law found."
@@ -123,8 +135,18 @@ scenarios:
     current_strength: 0.0
     strength_rationale: "No statewide law was found, so the whole reform counts as new."
     human_review: {status: team_only, by: null, date: null}
-    notes: "How searched: Governor's signed-legislation lists for 2024 and 2025 (gov.georgia.gov, captions scanned for zoning, parking, impact fee, transit, housing, land use); the 2026 list gives bill numbers only, so 2026 rests on the AEI 2026 update and news; the Governor's lists for 2019 to 2023 were not scanned (2019 to 2023 rest on Furman, which covers enacted laws 2017 to 2026, and the 2023 Legislative Counsel summary); Office of Legislative Counsel summary of general statutes enacted in 2023 (legis.ga.gov; the 2024 to 2026 editions were not found at the same address); bill documents served by legis.ga.gov's document service. The official Code of Georgia is published only on LexisNexis's terms-gated site, so the Code itself was not keyword-searched; the url is the General Assembly's home page. Search terms: transit-oriented, transit station, major transit stop, station area, density. 2025 signed list: only transit-authority governance acts (Chatham Area Transit Authority board). Considered and not counted: H.B. 400 (2026, died) listed transit-oriented density as one optional menu item. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."
-
+    notes: 'How searched: Governor''s signed-legislation lists for 2024 and 2025 (gov.georgia.gov, captions scanned for zoning,
+      parking, impact fee, transit, housing, land use); the 2026 list gives bill numbers only, so 2026 rests on the AEI 2026
+      update and news; the Governor''s lists for 2019 to 2023 were not scanned (2019 to 2023 rest on Furman, which covers enacted
+      laws 2017 to 2026, and the 2023 Legislative Counsel summary); Office of Legislative Counsel summary of general statutes
+      enacted in 2023 (legis.ga.gov; the 2024 to 2026 editions were not found at the same address); bill documents served by
+      legis.ga.gov''s document service. The official Code of Georgia is published only on LexisNexis''s terms-gated site, so
+      the Code itself was not keyword-searched; the url is the General Assembly''s home page. Search terms: transit-oriented,
+      transit station, major transit stop, station area, density. 2025 signed list: only transit-authority governance acts (Chatham
+      Area Transit Authority board). Considered and not counted: H.B. 400 (2026, died) listed transit-oriented density as one
+      optional menu item. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform
+      Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22,
+      2026).'
   parking:
     record:
       law: "No statewide parking-reform law found."
@@ -134,8 +156,17 @@ scenarios:
     current_strength: 0.0
     strength_rationale: "No statewide law was found, so the whole reform counts as new."
     human_review: {status: team_only, by: null, date: null}
-    notes: "How searched: Governor's signed-legislation lists for 2024 and 2025 (gov.georgia.gov, captions scanned for zoning, parking, impact fee, transit, housing, land use); the 2026 list gives bill numbers only, so 2026 rests on the AEI 2026 update and news; the Governor's lists for 2019 to 2023 were not scanned (2019 to 2023 rest on Furman, which covers enacted laws 2017 to 2026, and the 2023 Legislative Counsel summary); Office of Legislative Counsel summary of general statutes enacted in 2023 (legis.ga.gov; the 2024 to 2026 editions were not found at the same address); bill documents served by legis.ga.gov's document service. The official Code of Georgia is published only on LexisNexis's terms-gated site, so the Code itself was not keyword-searched; the url is the General Assembly's home page. Search terms: parking minimum, off-street parking, parking requirement. No enacted bill found; H.B. 400 (2026, died) listed parking reductions as an optional menu item. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md. Neither Parking Reform Network map lists Georgia."
-
+    notes: 'How searched: Governor''s signed-legislation lists for 2024 and 2025 (gov.georgia.gov, captions scanned for zoning,
+      parking, impact fee, transit, housing, land use); the 2026 list gives bill numbers only, so 2026 rests on the AEI 2026
+      update and news; the Governor''s lists for 2019 to 2023 were not scanned (2019 to 2023 rest on Furman, which covers enacted
+      laws 2017 to 2026, and the 2023 Legislative Counsel summary); Office of Legislative Counsel summary of general statutes
+      enacted in 2023 (legis.ga.gov; the 2024 to 2026 editions were not found at the same address); bill documents served by
+      legis.ga.gov''s document service. The official Code of Georgia is published only on LexisNexis''s terms-gated site, so
+      the Code itself was not keyword-searched; the url is the General Assembly''s home page. Search terms: parking minimum,
+      off-street parking, parking requirement. No enacted bill found; H.B. 400 (2026, died) listed parking reductions as an
+      optional menu item. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform
+      Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22,
+      2026). Neither Parking Reform Network map lists Georgia.'
   fees:
     record:
       law: "No statewide fee-reduction law found."
@@ -145,4 +176,20 @@ scenarios:
     current_strength: 0.0
     strength_rationale: "No statewide law was found, so the whole reform counts as new."
     human_review: {status: team_only, by: null, date: null}
-    notes: "How searched: Governor's signed-legislation lists for 2024 and 2025 (gov.georgia.gov, captions scanned for zoning, parking, impact fee, transit, housing, land use); the 2026 list gives bill numbers only, so 2026 rests on the AEI 2026 update and news; the Governor's lists for 2019 to 2023 were not scanned (2019 to 2023 rest on Furman, which covers enacted laws 2017 to 2026, and the 2023 Legislative Counsel summary); Office of Legislative Counsel summary of general statutes enacted in 2023 (legis.ga.gov; the 2024 to 2026 editions were not found at the same address); bill documents served by legis.ga.gov's document service. The official Code of Georgia is published only on LexisNexis's terms-gated site, so the Code itself was not keyword-searched; the url is the General Assembly's home page. Search terms: impact fee, development impact fee, permit fee, waiver. Considered and not counted: the Georgia Development Impact Fee Act (O.C.G.A. 36-71-1 et seq., 1990), Georgia's main fee statute (Mullen, Duncan Associates, State Impact Fee Enabling Acts, 2025), governs how impact fees are set and lets local governments exempt affordable or economic-development projects only if other revenue pays their share; it cuts no fees. It was not given a full entry because no official text could be quoted (Lexis-only code; no act amending chapter 71 was enacted 2019 to 2026 that would print it: 2023 S.B. 208 educational impact fees passed the Senate only; the 2023 H.B. 514 floor amendment to 36-71-4(l) went to a conference that did not report; 2025 H.B. 656 and 2026 H.B. 1233 and S.B. 593 were not enacted as far as found). The 6m session may prefer a full entry at 0 (the Arizona, Utah and New Hampshire pattern) if it can quote 36-71 by hand. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation Update (October 22, 2026); see trackers.md."
+    notes: 'How searched: Governor''s signed-legislation lists for 2024 and 2025 (gov.georgia.gov, captions scanned for zoning,
+      parking, impact fee, transit, housing, land use); the 2026 list gives bill numbers only, so 2026 rests on the AEI 2026
+      update and news; the Governor''s lists for 2019 to 2023 were not scanned (2019 to 2023 rest on Furman, which covers enacted
+      laws 2017 to 2026, and the 2023 Legislative Counsel summary); Office of Legislative Counsel summary of general statutes
+      enacted in 2023 (legis.ga.gov; the 2024 to 2026 editions were not found at the same address); bill documents served by
+      legis.ga.gov''s document service. The official Code of Georgia is published only on LexisNexis''s terms-gated site, so
+      the Code itself was not keyword-searched; the url is the General Assembly''s home page. Search terms: impact fee, development
+      impact fee, permit fee, waiver. Considered and not counted: the Georgia Development Impact Fee Act (O.C.G.A. 36-71-1 et
+      seq., 1990), Georgia''s main fee statute (Mullen, Duncan Associates, State Impact Fee Enabling Acts, 2025), governs how
+      impact fees are set and lets local governments exempt affordable or economic-development projects only if other revenue
+      pays their share; it cuts no fees. It was not given a full entry because no official text could be quoted (Lexis-only
+      code; no act amending chapter 71 was enacted 2019 to 2026 that would print it: 2023 S.B. 208 educational impact fees passed
+      the Senate only; the 2023 H.B. 514 floor amendment to 36-71-4(l) went to a conference that did not report; 2025 H.B. 656
+      and 2026 H.B. 1233 and S.B. 593 were not enacted as far as found). A full entry at 0 (the Arizona, Utah and New Hampshire
+      pattern) would need 36-71 quoted by hand. Trackers consulted (read 2026-12-12): NYU Furman Center Land Use Reform Tracker
+      (T3), Parking Reform Network state legislation map (T1) and reform map (T2), AEI 2026 State Housing Supply Legislation
+      Update (October 22, 2026).'

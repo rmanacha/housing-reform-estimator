@@ -106,20 +106,19 @@ scenarios:
       by: null
       date: null
     notes: 'The earlier prototype''s record marked all four not yet effective; the horizon rule gives per lot and forms supported_with_limits
-      with in_effect_from 2027-07-01 (0.7010 each), size and parking differs: 2 x 0.7010 / 4 = 0.3505, stored 0.35.
-      Coverage pending and hard: subsection I exempts every locality with a pre-2026 ADU ordinance; needs a list.
-      Bill number S.B. 531 confirmed only through the official code page''s history link (lis.virginia.gov/bill-details/20261/SB531/text/CHAP0895);
-      the LIS app and legacylis did not return the chapter text to a script, so the approval date (earlier prototype: April 13,
-      2026) is unverified. Related but not counted: Va. Code 15.2-2292.1 requires localities to allow one temporary
-      family health care structure for a caregiver as a permitted accessory use. Coverage: subsection I exempts
-      localities with an ADU ordinance adopted before 2026; no inventory of them was made, so coverage is left at
-      1 (an upper bound). Va. Code 15.2-2292.4 binds every locality (county, city and town) with single-family zoning,
-      subsection B, except, under subsection I, ''a locality that adopted an ADU ordinance prior to January 1, 2026.''
-      No population threshold, so no census year. The exemption cannot be written with the population keys: the
-      rule above is an upper bound, and the true share needs an inventory of Virginia localities with an ADU ordinance
-      adopted before 2026 (many large counties and cities have one), removed from both places and unincorporated
-      county areas. Until that inventory exists, treat coverage as unknown and possibly small.'
-
+      with in_effect_from 2027-07-01 (0.7010 each), size and parking differs: 2 x 0.7010 / 4 = 0.3505, stored 0.35. Coverage
+      is not computed, and it is hard: subsection I exempts every locality with a pre-2026 ADU ordinance; needs a list. Bill
+      number S.B. 531 confirmed only through the official code page''s history link (lis.virginia.gov/bill-details/20261/SB531/text/CHAP0895);
+      the LIS app and legacylis did not return the chapter text to a script, so the approval date (earlier prototype: April
+      13, 2026) is unverified. Related but not counted: Va. Code 15.2-2292.1 requires localities to allow one temporary family
+      health care structure for a caregiver as a permitted accessory use. Coverage: subsection I exempts localities with an
+      ADU ordinance adopted before 2026; no inventory of them was made, so coverage is left at 1 (an upper bound). Va. Code
+      15.2-2292.4 binds every locality (county, city and town) with single-family zoning, subsection B, except, under subsection
+      I, ''a locality that adopted an ADU ordinance prior to January 1, 2026.'' No population threshold, so no census year.
+      The exemption cannot be written with the population keys: the rule above is an upper bound, and the true share needs an
+      inventory of Virginia localities with an ADU ordinance adopted before 2026 (many large counties and cities have one),
+      removed from both places and unincorporated county areas. Until that inventory exists, treat coverage as unknown and possibly
+      small.'
   missing_middle:
     record:
       law: "No statewide middle-housing requirement found. Nearest: Va. Code 15.2-2288.9 (affordable housing on land of religious and nonprofit organizations), enacted by S.B. 388 and H.B. 1279 (2026, chapters 1009 and 1096)"
@@ -165,8 +164,11 @@ scenarios:
       land from 2027 to 2031, but it does not reach other lots. So none of the benchmark is in law
       and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule (affordable-only, land-owner-specific law). 15.2-2288.9 also excludes land zoned for or next to industrial use and military air zones, and covers 2026 chapters 1009 and 1096 (S.B. 388 and H.B. 1279). 2026 session: H.B. 816 and S.B. 454 (housing on commercial land near jobs) failed; no duplex or small-lot bill enacted (YIMBY Action session summary used only to find candidates; LIS code pages read). The 2026 ADU law (15.2-2292.4) is counted under ADU."
-
+    notes: 'New entry 2026-12-12; zero by the gate rule (affordable-only, land-owner-specific law). 15.2-2288.9 also excludes
+      land zoned for or next to industrial use and military air zones, and covers 2026 chapters 1009 and 1096 (S.B. 388 and
+      H.B. 1279). 2026 session: H.B. 816 and S.B. 454 (housing on commercial land near jobs) failed; no duplex or small-lot
+      bill enacted (YIMBY Action session summary used only to find candidates; LIS code pages read). The 2026 ADU law (15.2-2292.4)
+      is counted under ADU.'
   tod:
     record:
       law: "No statewide transit-area density law found. Nearest statutes: Va. Code 15.2-2209.4 (parking near transit stations), enacted by H.B. 888 (2026, chapter 1075), and Va. Code 15.2-2223.1 (optional urban development areas)"
@@ -207,8 +209,9 @@ scenarios:
       the benchmark is in law and all of it would be newly affected. A 2026 law caps parking near
       transit stations, but that does not count without added density.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule. 15.2-2209.4 counts bus stations and bus rapid transit (the engine counts rail and ferry stops only). 15.2-2223.1 urban development areas: 'any locality may' (a menu option, differs). Searched Title 15.2 chapter 22 and 2024 to 2026 chapters for transit-oriented, station, density bonus."
-
+    notes: 'New entry 2026-12-12; zero by the gate rule. 15.2-2209.4 counts bus stations and bus rapid transit (the engine counts
+      rail and ferry stops only). 15.2-2223.1 urban development areas: ''any locality may'' (a menu option, differs). Searched
+      Title 15.2 chapter 22 and 2024 to 2026 chapters for transit-oriented, station, density bonus.'
   parking:
     record:
       law: Va. Code 15.2-2209.4 (minimum off-street parking requirements; designated areas; administrative reductions),
@@ -279,17 +282,16 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12 (6m G4). QUANTIFIED TO SETTLE and COVERAGE TO SETTLE. Rule in words: localities with
-      zoning; parcels within 0.5 mile of the entrance to a station or facility (a building or enhanced structure where
-      the public boards fixed-route transit, including bus and BRT; excludes microtransit, school and charter buses);
-      cap 0.5 spaces per unit for multifamily or mixed-use, 1 per unit for one- and two-family homes and town houses;
-      localities over 600,000 (Fairfax County) may exceed it near locality-managed bus stops with an administrative
-      25% reduction; localities over 20,000 must offer an administrative reduction of at least 20% outside designated
-      areas (subsection E, not counted toward coverage because it depends on local criteria). The code page cites
-      2026, c. 1075; the approval date (April 22, 2026) comes from a tracker search and was not read on LIS. Not counted:
-      the 2026 ADU law lets localities require ADU parking. Settled 2026-12-13 by the 6m session: quantified on the
-      reform''s own benchmark by county, with the planning window''s agreement (strength_arithmetic); any ''to settle''
-      above is resolved there.'
+    notes: 'New entry 2026-12-12. The quantified strength and the coverage were open questions, settled below. Rule in words:
+      localities with zoning; parcels within 0.5 mile of the entrance to a station or facility (a building or enhanced structure
+      where the public boards fixed-route transit, including bus and BRT; excludes microtransit, school and charter buses);
+      cap 0.5 spaces per unit for multifamily or mixed-use, 1 per unit for one- and two-family homes and town houses; localities
+      over 600,000 (Fairfax County) may exceed it near locality-managed bus stops with an administrative 25% reduction; localities
+      over 20,000 must offer an administrative reduction of at least 20% outside designated areas (subsection E, not counted
+      toward coverage because it depends on local criteria). The code page cites 2026, c. 1075; the approval date (April 22,
+      2026) comes from a tracker search and was not read on LIS. Not counted: the 2026 ADU law lets localities require ADU parking.
+      Settled 2026-12-13: quantified on the reform''s own benchmark by county (strength_arithmetic), which resolves the open
+      questions above.'
   fees:
     record:
       law: "Va. Code 15.2-2317 to 15.2-2327 (road impact fees); Va. Code 15.2-2292.4 caps the ADU permit fee at $500 from July 1, 2027"
@@ -327,4 +329,7 @@ scenarios:
       Virginia lets fast-growing localities charge road impact fees and caps only the ADU permit
       fee, so none of the 50% fee cut is in law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule. Cash proffers (15.2-2303.4) also govern charges on residential rezonings; not a cut. H.B. 594 (2026, an administrative approval process for income-restricted housing, found in a tracker and not read) was not counted. Searched Title 15.2 chapter 22 articles 7 and 8 and the 2024 to 2026 chapters for impact fee, permit fee, waiver."
+    notes: New entry 2026-12-12; zero by the gate rule. Cash proffers (15.2-2303.4) also govern charges on residential rezonings;
+      not a cut. H.B. 594 (2026, an administrative approval process for income-restricted housing, found in a tracker and not
+      read) was not counted. Searched Title 15.2 chapter 22 articles 7 and 8 and the 2024 to 2026 chapters for impact fee, permit
+      fee, waiver.

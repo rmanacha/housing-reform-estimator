@@ -159,8 +159,18 @@ scenarios:
       home on lots zoned for a single house, so none of the benchmark is in law and all of it would
       be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule. Read on webserver.rilegislature.gov (45-24-33, 45-24-37; P.L. 2025 c.259-262, 369-370; P.L. 2026 c.329-330). CALL TO CHECK: 45-24-33(a)(27) (2025-H 5796, 2025-S 1092, effective January 1, 2026) is read as differs because 45-24-33(a) only requires zoning to 'address' the listed provisions 'through reasonable objective standards', and (27) asks for 'residential use options' in serviced areas, not on each single-family lot; the sponsors' release says it ensures 'some multi-family housing development is allowed' there. If a reviewer reads it as barring single-family-only zoning in serviced areas inside the urban services boundary, mm_parcels becomes supported with limits, mm_units unknown, mm_height differs, mm_envelope unknown: 1/4 x coverage of the serviced urban services boundary (no key; roughly the sewered urban core) -> perhaps 0.1 to 0.2. Also 2025 laws: 45-24-33(a)(25) residential use in commercial zones (towns over 40,000: at least 30% of commercial zone area), 45-24-37(i) manufactured homes on single-family lots (one home, not more). Searched all 902 posted 2025 and 2026 public laws (law25001 to law25480, law26001 to law26460) by title for zoning, subdivision, land development, low and moderate income housing and impact fee acts. Housing Champion program (2025) is an incentive, not counted."
-
+    notes: 'New entry 2026-12-12; zero by the gate rule. Read on webserver.rilegislature.gov (45-24-33, 45-24-37; P.L. 2025
+      c.259-262, 369-370; P.L. 2026 c.329-330). CALL TO CHECK: 45-24-33(a)(27) (2025-H 5796, 2025-S 1092, effective January
+      1, 2026) is read as differs because 45-24-33(a) only requires zoning to ''address'' the listed provisions ''through reasonable
+      objective standards'', and (27) asks for ''residential use options'' in serviced areas, not on each single-family lot;
+      the sponsors'' release says it ensures ''some multi-family housing development is allowed'' there. If a reviewer reads
+      it as barring single-family-only zoning in serviced areas inside the urban services boundary, mm_parcels becomes supported
+      with limits, mm_units unknown, mm_height differs, mm_envelope unknown: 1/4 x coverage of the serviced urban services boundary
+      (no key; roughly the sewered urban core) -> perhaps 0.1 to 0.2. Also 2025 laws: 45-24-33(a)(25) residential use in commercial
+      zones (towns over 40,000: at least 30% of commercial zone area), 45-24-37(i) manufactured homes on single-family lots
+      (one home, not more). Searched all 902 posted 2025 and 2026 public laws (law25001 to law25480, law26001 to law26460) by
+      title for zoning, subdivision, land development, low and moderate income housing and impact fee acts. Housing Champion
+      program (2025) is an incentive, not counted.'
   tod:
     record:
       law: "R.I. Gen. Laws 45-24-77 (transit-oriented development pilot program), added by Public Laws 2023, chapters 323 and 324; parking near transit in 45-24-33(a)(28), added by Public Laws 2026, chapters 329 and 330"
@@ -201,8 +211,11 @@ scenarios:
       not require higher density near transit, so none of the benchmark is in law and all of it
       would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule (tod_density differs: the pilot program is funding, with rules by the Department of Housing). tod_geography supported (hub 0.25 mile, frequent stop 0.125 mile, from the 2020 Transit Master Plan; mostly bus, which the engine's rail and ferry data do not count); tod_parking supported from 2026-06-23 (P.L. 2026 c.329, S 3303, and c.330, H 8005 Sub A, enacted 06/23/2026, effective on passage). Adaptive reuse (45-24-37(h)) allows unlimited density for conversions with 10% affordable homes anywhere, not tied to transit: not counted."
-
+    notes: 'New entry 2026-12-12; zero by the gate rule (tod_density differs: the pilot program is funding, with rules by the
+      Department of Housing). tod_geography supported (hub 0.25 mile, frequent stop 0.125 mile, from the 2020 Transit Master
+      Plan; mostly bus, which the engine''s rail and ferry data do not count); tod_parking supported from 2026-06-23 (P.L. 2026
+      c.329, S 3303, and c.330, H 8005 Sub A, enacted 06/23/2026, effective on passage). Adaptive reuse (45-24-37(h)) allows
+      unlimited density for conversions with 10% affordable homes anywhere, not tied to transit: not counted.'
   parking:
     record:
       law: R.I. Gen. Laws 45-24-33(a)(28), added by Public Laws 2026, chapters 329 and 330 (S 3303 and H 8005 Substitute
@@ -272,18 +285,17 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12 (6m group G3). COVERAGE TO SETTLE and QUANTIFIED TO SETTLE: the stored 0.45 omits
-      coverage, as the brief directs for transit-only rules; with coverage (land within 1/4 mile of hubs and 1/8 mile
-      of frequent stops, a few percent of the state) and the cap (removes 1 - 1/spaces), the settled figure will be
-      far lower, likely under 0.05. Enacted: 2026-S 3303 (P.L. 2026 c.329) and 2026-H 8005 Sub A (P.L. 2026 c.330),
-      both ''Enacted 06/23/2026'', effective upon passage. Other caps not counted toward the gate: 45-24-37(h)(3)(ii)
-      adaptive reuse (1 space for the first two bedrooms; conversions only, 2023), 45-53-4 low and moderate income
-      housing applications (1 space per unit up to two bedrooms; affordable only), 45-24-33(a)(26)(iv) attached single-family
-      homes (1 space up to two bedrooms, 2 up to three; P.L. 2026 c.330), 45-24-73 ADUs. Trackers: the Parking Reform
-      Network''s July 2026 count (via Stateline/CT Mirror) does not list Rhode Island; the 2026 law post-dates or
-      is missing from it. The strength_rationale wording must be revised once coverage is settled. Settled 2026-12-13
-      by the 6m session: quantified on the reform''s own benchmark by county, with the planning window''s agreement
-      (strength_arithmetic); any ''to settle'' above is resolved there.'
+    notes: 'New entry 2026-12-12. Coverage and the quantified strength, open questions settled below: the stored 0.45 omits
+      coverage, as the team''s rule directs for transit-only rules; with coverage (land within 1/4 mile of hubs and 1/8 mile
+      of frequent stops, a few percent of the state) and the cap (removes 1 - 1/spaces), the settled figure will be far lower,
+      likely under 0.05. Enacted: 2026-S 3303 (P.L. 2026 c.329) and 2026-H 8005 Sub A (P.L. 2026 c.330), both ''Enacted 06/23/2026'',
+      effective upon passage. Other caps not counted toward the gate: 45-24-37(h)(3)(ii) adaptive reuse (1 space for the first
+      two bedrooms; conversions only, 2023), 45-53-4 low and moderate income housing applications (1 space per unit up to two
+      bedrooms; affordable only), 45-24-33(a)(26)(iv) attached single-family homes (1 space up to two bedrooms, 2 up to three;
+      P.L. 2026 c.330), 45-24-73 ADUs. Trackers: the Parking Reform Network''s July 2026 count (via Stateline/CT Mirror) does
+      not list Rhode Island; the 2026 law post-dates or is missing from it. The strength_rationale wording must be revised once
+      coverage is settled. Settled 2026-12-13: quantified on the reform''s own benchmark by county (strength_arithmetic), which
+      resolves the open questions above.'
   fees:
     record:
       law: "R.I. Gen. Laws chapter 45-22.4 (Rhode Island Development Impact Fee Act)"
@@ -319,4 +331,6 @@ scenarios:
       Rhode Island regulates how impact fees are set but has not cut them, so none of the 50% fee
       cut is in law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m group G3); zero by the gate rule. Chapter 45-22.4 (2000) is the state's main development-fee statute. Searched the 2025 and 2026 public-law titles (902 acts) for impact fee and fee acts on housing: none cuts fees generally. Inclusionary zoning fees in lieu (45-24-46.1) and low and moderate income housing rules concern affordable units only."
+    notes: 'New entry 2026-12-12; zero by the gate rule. Chapter 45-22.4 (2000) is the state''s main development-fee statute.
+      Searched the 2025 and 2026 public-law titles (902 acts) for impact fee and fee acts on housing: none cuts fees generally.
+      Inclusionary zoning fees in lieu (45-24-46.1) and low and moderate income housing rules concern affordable units only.'

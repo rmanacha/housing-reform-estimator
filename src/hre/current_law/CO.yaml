@@ -142,15 +142,15 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'Re-verified 2026-11-03 against the signed act PDF (leg.colorado.gov); the bill page (blocked to curl,
-      read by a web fetch) shows Session Laws chapter 167, approved and effective May 13, 2024, and no later amendment;
-      no 2025 or 2026 amending bill found. The act prints new law in capitals, so quotes are in capitals exactly
-      as printed. Codified numbering (part 4: 29-35-402 definitions, 29-35-403 requirements) comes from the Department
-      of Local Affairs page and FindLaw, not from official codified text (LexisNexis only). Changes from the earlier prototype''s
-      record: county coverage is census places of 40,000 or more (the earlier prototype was right; the 1,000 threshold first noted was
-      for municipalities); parking changed from differs to supported with limits because the exception requires
-      all three narrow conditions and designating an existing space adds no parking; reviewer may prefer differs.
-      current_strength 1.0 is the feature share; coverage pending.'
+    notes: 'Re-verified 2026-11-03 against the signed act PDF (leg.colorado.gov); the bill page (blocked to curl, read by a
+      web fetch) shows Session Laws chapter 167, approved and effective May 13, 2024, and no later amendment; no 2025 or 2026
+      amending bill found. The act prints new law in capitals, so quotes are in capitals exactly as printed. Codified numbering
+      (part 4: 29-35-402 definitions, 29-35-403 requirements) comes from the Department of Local Affairs page and FindLaw, not
+      from official codified text (LexisNexis only). Changes from the earlier prototype''s record: county coverage is census
+      places of 40,000 or more (the earlier prototype was right; the 1,000 threshold first noted was for municipalities); parking
+      changed from differs to supported with limits because the exception requires all three narrow conditions and designating
+      an existing space adds no parking; reviewer may prefer differs. The feature share is 1.0; coverage is in the coverage
+      block.'
     coverage:
       share: 0.6255
       rule:
@@ -224,8 +224,18 @@ scenarios:
       land from the end of 2027 is not counted, because it reaches property by owner rather than
       single-family lots.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m, G2); zero by the gate rule. Current codified text confirmed in the Office of Legislative Legal Services' 2026 C.R.S. title 29 (olls.info/crs/crs2026-title-29.htm, current through the 2026 session): part 5 of article 35 added by HB 26-1001, ch. 8, effective March 25, 2026; subject jurisdiction = local government over 2,000 people (last census); qualifying property must lie in a municipality or a CDP of 5,000+ within three miles of one. The act says 'by June 31, 2028' (sic) for places updating codes. Reviewer call: reading the gate as supported with limits (lots on qualifying property zoned single-family) would still give about 0.00 because qualifying property holds almost no detached homes. How searched: the 2025 and 2026 source notes in the OLLS 2026 C.R.S. titles 24, 29, 30 and 31 (zoning, land use, housing, parking, fees, transit); the only 2025-2026 changes to article 35 of title 29 are HB 26-1001 and technical amendments by SB 25-300 and SB 25-317; other hits (HB 25-1093 growth caps, HB 26-1065 transit investment areas, HB 26-1239 zoning penalties, HB 25-1184 group homes) are not middle housing. Also 2026 session coverage (Colorado Sun, CPR, Colorado Politics, DRCOG wrap-up) found by web search. Not counted: HB 24-1007 (occupancy limits), SB 23-213 (died), HB 24-1152 (ADUs, in the ADU entry)."
-
+    notes: 'New entry 2026-12-12; zero by the gate rule. Current codified text confirmed in the Office of Legislative Legal
+      Services'' 2026 C.R.S. title 29 (olls.info/crs/crs2026-title-29.htm, current through the 2026 session): part 5 of article
+      35 added by HB 26-1001, ch. 8, effective March 25, 2026; subject jurisdiction = local government over 2,000 people (last
+      census); qualifying property must lie in a municipality or a CDP of 5,000+ within three miles of one. The act says ''by
+      June 31, 2028'' (sic) for places updating codes. Judgment call: reading the gate as supported with limits (lots on qualifying
+      property zoned single-family) would still give about 0.00 because qualifying property holds almost no detached homes.
+      How searched: the 2025 and 2026 source notes in the OLLS 2026 C.R.S. titles 24, 29, 30 and 31 (zoning, land use, housing,
+      parking, fees, transit); the only 2025-2026 changes to article 35 of title 29 are HB 26-1001 and technical amendments
+      by SB 25-300 and SB 25-317; other hits (HB 25-1093 growth caps, HB 26-1065 transit investment areas, HB 26-1239 zoning
+      penalties, HB 25-1184 group homes) are not middle housing. Also 2026 session coverage (Colorado Sun, CPR, Colorado Politics,
+      DRCOG wrap-up) found by web search. Not counted: HB 24-1007 (occupancy limits), SB 23-213 (died), HB 24-1152 (ADUs, in
+      the ADU entry).'
   tod:
     record:
       law: C.R.S. 29-35-201 to 29-35-210 (transit-oriented communities), added by H.B. 24-1313 (2024, Session Laws
@@ -360,26 +370,24 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12 (6m, G2). FIRST CALL FOR A REVIEWER: tod_density. HB 24-1313 is a ''shall'' duty
-      with a stated consequence of losing certification (grant and tax credit eligibility, 29-35-204(8)(d)); the signed
-      act has no injunction or highway-fund penalty (those were in earlier versions). It sets a capacity goal (transit
-      area acres x 40 units per acre) met in transit centers that uniformly allow 15+ units per acre with administrative
-      approval of multifamily on parcels of 5 acres or less, which may lie up to a quarter mile beyond transit areas.
-      Read like Massachusetts 40A s.3A (a required district with multifamily by right), so supported with limits;
-      if read as an incentive (differs), the gate closes and the strength is 0. in_effect_from 2027-12-31 = compliance
-      date in 29-35-204(4) (unchanged in the 2026 C.R.S.; SB 25-317 only amended (8)(a)(I) and added (8)(a)(IV));
-      horizon share 1,097 / 1,826 = 0.60077; feature share (0.60077 + 1 + 1) / 3 = 0.86692. COVERAGE TO SETTLE: no
-      key lists named jurisdictions (DOLA list: Adams County, Arapahoe County, Arvada, Aurora, Boulder, Boulder County,
-      Broomfield, Centennial, Cherry Hills Village, Colorado Springs, Commerce City, Denver, Douglas County, Edgewater,
-      Englewood, Fort Collins, Glendale, Golden, Greenwood Village, Jefferson County, Lafayette, Lakewood, Littleton,
-      Lone Tree, Longmont, Louisville, Northglenn, Sheridan, Superior, Thornton, Westminster, Wheat Ridge). Exposure
-      share from data/processed/CO.json (near_transit_half_mile block groups: Denver 47.9%, Arapahoe 20.6%, Jefferson
-      14.8%, Adams 12.3%, Douglas 4.4%); detached-home share of the 27 municipalities 703,974 / 1,590,419 = 0.4426
-      (strength would be 0.38). Bus: transit corridor areas and the parking law''s service areas are bus-based; the
-      engine counts rail only. Codified numbering (29-35-2xx, 29-35-3xx) from the 2026 C.R.S. (OLLS); the signed acts
-      print 29-37 and 29-36. HB 26-1065 (2026, transit and housing investment zones, tax credits) is financing and
-      not counted. Settled 2026-12-13 by the 6m session: quantified on the reform''s own benchmark by county, with
-      the planning window''s agreement (strength_arithmetic); any ''to settle'' above is resolved there.'
+    notes: 'New entry 2026-12-12. The main judgment call: tod_density. HB 24-1313 is a ''shall'' duty with a stated consequence
+      of losing certification (grant and tax credit eligibility, 29-35-204(8)(d)); the signed act has no injunction or highway-fund
+      penalty (those were in earlier versions). It sets a capacity goal (transit area acres x 40 units per acre) met in transit
+      centers that uniformly allow 15+ units per acre with administrative approval of multifamily on parcels of 5 acres or less,
+      which may lie up to a quarter mile beyond transit areas. Read like Massachusetts 40A s.3A (a required district with multifamily
+      by right), so supported with limits; if read as an incentive (differs), the gate closes and the strength is 0. in_effect_from
+      2027-12-31 = compliance date in 29-35-204(4) (unchanged in the 2026 C.R.S.; SB 25-317 only amended (8)(a)(I) and added
+      (8)(a)(IV)); horizon share 1,097 / 1,826 = 0.60077; feature share (0.60077 + 1 + 1) / 3 = 0.86692. Coverage, an open question
+      settled below: no key lists named jurisdictions (DOLA list: Adams County, Arapahoe County, Arvada, Aurora, Boulder, Boulder
+      County, Broomfield, Centennial, Cherry Hills Village, Colorado Springs, Commerce City, Denver, Douglas County, Edgewater,
+      Englewood, Fort Collins, Glendale, Golden, Greenwood Village, Jefferson County, Lafayette, Lakewood, Littleton, Lone Tree,
+      Longmont, Louisville, Northglenn, Sheridan, Superior, Thornton, Westminster, Wheat Ridge). Exposure share from data/processed/CO.json
+      (near_transit_half_mile block groups: Denver 47.9%, Arapahoe 20.6%, Jefferson 14.8%, Adams 12.3%, Douglas 4.4%); detached-home
+      share of the 27 municipalities 703,974 / 1,590,419 = 0.4426 (strength would be 0.38). Bus: transit corridor areas and
+      the parking law''s service areas are bus-based; the engine counts rail only. Codified numbering (29-35-2xx, 29-35-3xx)
+      from the 2026 C.R.S. (OLLS); the signed acts print 29-37 and 29-36. HB 26-1065 (2026, transit and housing investment zones,
+      tax credits) is financing and not counted. Settled 2026-12-13: quantified on the reform''s own benchmark by county (strength_arithmetic),
+      which resolves the open questions above.'
   parking:
     record:
       law: C.R.S. 29-35-301 to 29-35-306 (limits on minimum parking requirements), added by H.B. 24-1304 (2024, Session
@@ -453,18 +461,17 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12 (6m, G2). COVERAGE TO SETTLE: rule in words: municipalities within an MPO and unincorporated
-      county land within an MPO (Denver region, Colorado Springs, North Front Range, Pueblo, Grand Valley), multifamily
-      residential and residential or mostly-residential adaptive reuse, at least partially within an ''applicable
-      transit service area'' on DOLA''s map: within a quarter mile of stations on commuter BRT, or commuter or light
-      rail at 30-minute peak frequency, and of bus routes at 30-minute frequency for 4+ weekday hours (existing, or
-      planned before 2030 in a transit plan). Bus-based, so far wider than rail stops. Exception: projects of 20+
-      units or with regulated affordable housing may get a minimum of at most 1 space per unit if a PE-reviewed finding
-      is published within 90 days. ''Multifamily residential development'' is not defined in the act; read as reaching
-      buildings of five or more homes. Rule-based strength without coverage 0.5 (parking_provision unknown by rule).
-      No 2025-2026 amendment to 29-35-301 to 306 (2026 C.R.S. source notes). Settled 2026-12-13 by the 6m session:
-      quantified on the reform''s own benchmark by county, with the planning window''s agreement (strength_arithmetic);
-      any ''to settle'' above is resolved there.'
+    notes: 'New entry 2026-12-12. Coverage, an open question settled below: rule in words: municipalities within an MPO and
+      unincorporated county land within an MPO (Denver region, Colorado Springs, North Front Range, Pueblo, Grand Valley), multifamily
+      residential and residential or mostly-residential adaptive reuse, at least partially within an ''applicable transit service
+      area'' on DOLA''s map: within a quarter mile of stations on commuter BRT, or commuter or light rail at 30-minute peak
+      frequency, and of bus routes at 30-minute frequency for 4+ weekday hours (existing, or planned before 2030 in a transit
+      plan). Bus-based, so far wider than rail stops. Exception: projects of 20+ units or with regulated affordable housing
+      may get a minimum of at most 1 space per unit if a PE-reviewed finding is published within 90 days. ''Multifamily residential
+      development'' is not defined in the act; read as reaching buildings of five or more homes. Rule-based strength without
+      coverage 0.5 (parking_provision unknown by rule). No 2025-2026 amendment to 29-35-301 to 306 (2026 C.R.S. source notes).
+      Settled 2026-12-13: quantified on the reform''s own benchmark by county (strength_arithmetic), which resolves the open
+      questions above.'
   fees:
     record:
       law: "C.R.S. 29-20-104.5 (impact fees)"
@@ -502,4 +509,9 @@ scenarios:
       Colorado limits impact fees to the capital costs new development causes but has not cut fees,
       so none of the 50% fee cut is in law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m, G2); zero by the gate rule. Source is the Office of Legislative Legal Services' 2026 C.R.S. title 29 (HTML, Windows-1252; linked from content.leg.colorado.gov '2026 crs titles download'), the codified text current through the 2026 session; the section's source note shows amendments in 2016 (HB 16-1088) and 2024 (SB 24-194, (2)(b) to (2)(d) repealed). The page is 3.6 MB. Considered, not counted: 29-35-405 ADU fee reduction and encouragement grant program (HB 24-1152, ADU only); 29-35-208 affordability strategies menu in the transit law (fee waivers as one option); 2025-2026 bills found in news roundups did not cut fees generally."
+    notes: 'New entry 2026-12-12; zero by the gate rule. Source is the Office of Legislative Legal Services'' 2026 C.R.S. title
+      29 (HTML, Windows-1252; linked from content.leg.colorado.gov ''2026 crs titles download''), the codified text current
+      through the 2026 session; the section''s source note shows amendments in 2016 (HB 16-1088) and 2024 (SB 24-194, (2)(b)
+      to (2)(d) repealed). The page is 3.6 MB. Considered, not counted: 29-35-405 ADU fee reduction and encouragement grant
+      program (HB 24-1152, ADU only); 29-35-208 affordability strategies menu in the transit law (fee waivers as one option);
+      2025-2026 bills found in news roundups did not cut fees generally.'

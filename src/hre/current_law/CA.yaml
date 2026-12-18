@@ -290,20 +290,18 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12 (6m, G2). Statute text read on leginfo in the built-in browser (Cloudflare blocks
-      curl); every quote is a hand check. Reviewer calls: mm_units counted with a maximum of two homes per lot (four
-      across a lot split); if a reviewer requires three or more per lot, mm_units becomes differs and the strength
-      0.25 x 0.9083 = 0.23. mm_height differs (silence; SB 450 ties height to the zone). Coverage rule: places all
-      + CDPs of 2,500+ (the urban cluster threshold) for ''wholly within an urbanized area or urban cluster'' (65852.21(a)(1),
-      66411.7(a)(3)(B)); plain CDPs give 0.9327, cities alone 0.7843. Considered, not counted: SB 684 (2023, ch. 783)
-      and SB 1123 (2024, ch. 294), Gov. Code 65852.28 and 66499.41, up to 10 homes on vacant single-family lots of
-      1.5 acres or less (amended by SB 1090, 2026, ch. 1006: Altadena ZIP 91001/91003 pause, version repealed January
-      1, 2030 with a successor section); AB 1751 (2026, ch. 781, effective January 1, 2027), Missing Middle Townhome
-      Ownership Act, townhomes up to three stories on vacant (''underutilized'') single-family lots, not San Francisco.
-      Both reach vacant lots only, so they add nothing to the share of detached homes. SB 1426 (2026, ch. 56) is a
-      nonsubstantive annual-report cleanup of both sections. Settled 2026-12-13 by the 6m session: quantified on the
-      reform''s own benchmark by county, with the planning window''s agreement (strength_arithmetic); any ''to settle''
-      above is resolved there.'
+    notes: 'New entry 2026-12-12. Statute text read on leginfo in a web browser (Cloudflare blocks curl); every quote is a hand
+      check. Judgment calls: mm_units counted with a maximum of two homes per lot (four across a lot split); if a reviewer requires
+      three or more per lot, mm_units becomes differs and the strength 0.25 x 0.9083 = 0.23. mm_height differs (silence; SB
+      450 ties height to the zone). Coverage rule: places all + CDPs of 2,500+ (the urban cluster threshold) for ''wholly within
+      an urbanized area or urban cluster'' (65852.21(a)(1), 66411.7(a)(3)(B)); plain CDPs give 0.9327, cities alone 0.7843.
+      Considered, not counted: SB 684 (2023, ch. 783) and SB 1123 (2024, ch. 294), Gov. Code 65852.28 and 66499.41, up to 10
+      homes on vacant single-family lots of 1.5 acres or less (amended by SB 1090, 2026, ch. 1006: Altadena ZIP 91001/91003
+      pause, version repealed January 1, 2030 with a successor section); AB 1751 (2026, ch. 781, effective January 1, 2027),
+      Missing Middle Townhome Ownership Act, townhomes up to three stories on vacant (''underutilized'') single-family lots,
+      not San Francisco. Both reach vacant lots only, so they add nothing to the share of detached homes. SB 1426 (2026, ch.
+      56) is a nonsubstantive annual-report cleanup of both sections. Settled 2026-12-13: quantified on the reform''s own benchmark
+      by county (strength_arithmetic), which resolves the open questions above.'
   tod:
     record:
       law: California Government Code 65912.155 to 65912.162 (transit-oriented development), enacted by S.B. 79 (2025,
@@ -449,25 +447,23 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12 (6m, G2). Statute text read on leginfo in the built-in browser; leginfo quotes are
-      hand checks; the HCD advisory PDF quote is machine-checked. Feature share (0.90088 + 1 + 1) / 3 = 0.96696 (tod_density
-      from 2026-07-01: 1,645 of 1,826 days); x 0.928 = 0.8973. COVERAGE TO SETTLE: no coverage key expresses ''cities
-      in urban transit counties near Tier 1/2 stops, outer band only in cities >= 35,000, unincorporated excluded
-      until the 7th RHNA cycle''. Provisional share is the engine''s own exposure (data/processed/CA.json block groups
-      with near_transit_half_mile) in counties 001, 037, 067, 073, 075, 081, 085; the register''s detached-home measure
-      (rule counties [those 7], places all, unincorporated none) gives 0.3721, which would make the strength 0.36.
-      The 6m session should decide which denominator a transit law uses (methods doc: ''use the scenario''s exposed
-      stock'' when material). SB 79 counts bus rapid transit with dedicated lanes (Tier 2) and AB 2097''s major transit
-      stops include crossings of two bus routes at 20-minute peak service (PRC 21064.3(c), AB 2553, 2024, ch. 275);
-      the engine counts rail and ferry only. tod_geography has no in_effect_from: the definitions took effect January
-      1, 2026 (statute effective date), the start of the horizon. Later laws not changing the reading: SB 722 (2026,
-      ch. 100, urgency, July 16, 2026) excludes mobilehome parks; AB 2576 (2026, ch. 214) widens the historic-site
-      exclusion; AB 2074 (2026, ch. 797, Gov. Code 65913.13) requires cities of 400,000+ with two TOD stops to designate
-      regional transit hub districts by July 1, 2027 (heights of 150 feet or more, FAR 6, 200 homes per acre). Density
-      Bonus Law height bonuses near transit (65915) are for affordable projects and not counted. Reviewer call: none
-      on the gate; the coverage denominator is the open question. Settled 2026-12-13 by the 6m session: quantified
-      on the reform''s own benchmark by county, with the planning window''s agreement (strength_arithmetic); any ''to
-      settle'' above is resolved there.'
+    notes: 'New entry 2026-12-12. Statute text read on leginfo in a web browser; leginfo quotes are hand checks; the HCD advisory
+      PDF quote is machine-checked. Feature share (0.90088 + 1 + 1) / 3 = 0.96696 (tod_density from 2026-07-01: 1,645 of 1,826
+      days); x 0.928 = 0.8973. Coverage, an open question settled below: no coverage key expresses ''cities in urban transit
+      counties near Tier 1/2 stops, outer band only in cities >= 35,000, unincorporated excluded until the 7th RHNA cycle''.
+      Provisional share is the engine''s own exposure (data/processed/CA.json block groups with near_transit_half_mile) in counties
+      001, 037, 067, 073, 075, 081, 085; the register''s detached-home measure (rule counties [those 7], places all, unincorporated
+      none) gives 0.3721, which would make the strength 0.36. Which denominator a transit law uses was the open question (methods
+      doc: ''use the scenario''s exposed stock'' when material); the quantified strength settled below answers it. SB 79 counts
+      bus rapid transit with dedicated lanes (Tier 2) and AB 2097''s major transit stops include crossings of two bus routes
+      at 20-minute peak service (PRC 21064.3(c), AB 2553, 2024, ch. 275); the engine counts rail and ferry only. tod_geography
+      has no in_effect_from: the definitions took effect January 1, 2026 (statute effective date), the start of the horizon.
+      Later laws not changing the reading: SB 722 (2026, ch. 100, urgency, July 16, 2026) excludes mobilehome parks; AB 2576
+      (2026, ch. 214) widens the historic-site exclusion; AB 2074 (2026, ch. 797, Gov. Code 65913.13) requires cities of 400,000+
+      with two TOD stops to designate regional transit hub districts by July 1, 2027 (heights of 150 feet or more, FAR 6, 200
+      homes per acre). Density Bonus Law height bonuses near transit (65915) are for affordable projects and not counted. Judgment
+      call: none on the gate; the coverage denominator is the open question. Settled 2026-12-13: quantified on the reform''s
+      own benchmark by county (strength_arithmetic), which resolves the open questions above.'
   parking:
     record:
       law: California Government Code 65863.2, enacted by A.B. 2097 (2022, chapter 459); major transit stop defined
@@ -540,18 +536,17 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12 (6m, G2). Statute text read on leginfo in the built-in browser; all quotes are hand
-      checks. COVERAGE TO SETTLE: rule in words: within 0.5 mile (straight-line, project parcels) of a major transit
-      stop per PRC 21155(b) / 21064.3: existing rail or bus rapid transit station, ferry terminal served by bus or
-      rail, intersection of two or more major bus routes at 20-minute peak headways (15 minutes before 2025), plus
-      such stops in the regional transportation plan; all cities and counties including charter cities; exception
-      by findings for projects of 20+ homes without a 20% affordable/student/senior/disabled set-aside. No key exists;
-      the rule-based strength without coverage is 0.5 (gate 1 of 2 features; parking_provision unknown by rule). Bus
-      intersections make the reach much wider than rail stops. Also partial: ADU parking (66322), SB 9 homes near
-      transit (65852.21(c)), SB 79 projects use density bonus parking ratios. No 2025-2026 law extends the parking
-      rule beyond transit (CT Mirror/Stateline July 2026 lists California''s 2022 law only). Settled 2026-12-13 by
-      the 6m session: quantified on the reform''s own benchmark by county, with the planning window''s agreement (strength_arithmetic);
-      any ''to settle'' above is resolved there.'
+    notes: 'New entry 2026-12-12. Statute text read on leginfo in a web browser; all quotes are hand checks. Coverage, an open
+      question settled below: rule in words: within 0.5 mile (straight-line, project parcels) of a major transit stop per PRC
+      21155(b) / 21064.3: existing rail or bus rapid transit station, ferry terminal served by bus or rail, intersection of
+      two or more major bus routes at 20-minute peak headways (15 minutes before 2025), plus such stops in the regional transportation
+      plan; all cities and counties including charter cities; exception by findings for projects of 20+ homes without a 20%
+      affordable/student/senior/disabled set-aside. No key exists; the rule-based strength without coverage is 0.5 (gate 1 of
+      2 features; parking_provision unknown by rule). Bus intersections make the reach much wider than rail stops. Also partial:
+      ADU parking (66322), SB 9 homes near transit (65852.21(c)), SB 79 projects use density bonus parking ratios. No 2025-2026
+      law extends the parking rule beyond transit (CT Mirror/Stateline July 2026 lists California''s 2022 law only). Settled
+      2026-12-13: quantified on the reform''s own benchmark by county (strength_arithmetic), which resolves the open questions
+      above.'
   fees:
     record:
       law: "California Government Code 66000 and following (Mitigation Fee Act), mainly 66001 (reasonable relationship), 66016.5 (impact fee nexus studies, added by A.B. 602, 2021, chapter 347) and 66007 (payment at final inspection, amended by S.B. 937, 2024, chapter 290)"
@@ -591,4 +586,12 @@ scenarios:
       so none of the 50% fee cut is in law and all of it would be newly affected. Fee limits for ADUs
       and waivers for affordable housing are not counted.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m, G2); zero by the gate rule. Statute text read on leginfo in the built-in browser; all quotes are hand checks. Considered and not counted (deferral, ADU-only, affordable-only or nexus rules): SB 937 (2024, ch. 290) and SB 499 (2025, ch. 543) on 66007 payment timing; AB 602 (2021, ch. 347) nexus studies; SB 358 (2025, ch. 515, 66005) limits on traffic impact fees for some transit-area projects; AB 2553 (2024, ch. 275) traffic fees near transit; SB 1036 (2026, ch. 54, amends 66001 and 66013) fee offsets for prior site use; SB 1117 (2026, ch. 809) no impact fees on the first 750 square feet of an ADU; SB 543 (2025, ch. 520) school fees on small ADUs; AB 179 (2026, ch. 68, budget trailer) ties some state affordable housing funds to county fee waivers from July 1, 2027 (read only in secondary summaries: Holland & Knight, October 2026). SB 79 (65912.157(c)) bars fees charged only because a project uses SB 79. ADU fee waivers do not count for the fee reform (brief)."
+    notes: 'New entry 2026-12-12; zero by the gate rule. Statute text read on leginfo in a web browser; all quotes are hand
+      checks. Considered and not counted (deferral, ADU-only, affordable-only or nexus rules): SB 937 (2024, ch. 290) and SB
+      499 (2025, ch. 543) on 66007 payment timing; AB 602 (2021, ch. 347) nexus studies; SB 358 (2025, ch. 515, 66005) limits
+      on traffic impact fees for some transit-area projects; AB 2553 (2024, ch. 275) traffic fees near transit; SB 1036 (2026,
+      ch. 54, amends 66001 and 66013) fee offsets for prior site use; SB 1117 (2026, ch. 809) no impact fees on the first 750
+      square feet of an ADU; SB 543 (2025, ch. 520) school fees on small ADUs; AB 179 (2026, ch. 68, budget trailer) ties some
+      state affordable housing funds to county fee waivers from July 1, 2027 (read only in secondary summaries: Holland & Knight,
+      October 2026). SB 79 (65912.157(c)) bars fees charged only because a project uses SB 79. ADU fee waivers do not count
+      for the fee reform (the team''s rule).'

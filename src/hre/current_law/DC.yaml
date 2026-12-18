@@ -123,22 +123,19 @@ scenarios:
       by: null
       date: null
     notes: 'Changed from the earlier prototype: size differs to supported_with_limits and parking unknown to supported_with_limits,
-      raising DC from 0.50 (the earlier prototype record''s two supported) to 1.0. The size call is a judgment worth a reviewer''s eye:
-      the internal route (35% of the house, R-2/R-3 house minimum 1,200 square feet, so as little as 420) falls
-      short of 600 for houses under about 1,715 square feet, while the detached route (D 5003.1 footprint of 450
-      square feet or 30% of the required rear yard, D 5002.1 two stories) allows 600+ as a matter of right where
-      the 253.8 access conditions are met. If the reviewer reads the typical home as an internal-apartment rowhouse,
-      size should be differs and the strength 0.75. Parking: C 701.5 ''Residential, single dwelling unit: 1 per
-      principal dwelling'' (C 701.2: minimums apply when a new building is constructed). Official text check: dcregs.dc.gov
-      SectionList 11-U253 lists adopted rule R0052760 (effective 8/25/2023; source 63 DCR 2447, 3338; 70 DCR 011297);
-      its View Text download matches the dcoz PDF; the PDF prints the hyphen in ''R-3/GT'' in 253.2 as a non-breaking
-      hyphen, so quotes avoid the zone names. One discrepancy: Table U 253.7(a) in the dcregs adopted-rule download
-      lists ''R-1 2,000 sq. ft.'' and ''R-2 1,200 sq. ft.'', while the dcoz compilation lists ''R-2, R-3 1,200 sq.
-      ft.''; the limitation names only R-1 and R-2. N146931 (Z.C. Order 08-06R, 10/16/2026) changes only DCRA to
-      Department of Buildings in 253.13. The dcoz PDF is labelled an unofficial compilation on the Office of Zoning
-      site; if the session requires dcregs URLs, the official section page is https://www.dcregs.dc.gov/Common/DCMR/SectionList.aspx?SectionNumber=11-U253
-      (text in the download only).'
-
+      raising DC from 0.50 (the earlier prototype record''s two supported) to 1.0. The size call is a judgment worth a reviewer''s
+      eye: the internal route (35% of the house, R-2/R-3 house minimum 1,200 square feet, so as little as 420) falls short of
+      600 for houses under about 1,715 square feet, while the detached route (D 5003.1 footprint of 450 square feet or 30% of
+      the required rear yard, D 5002.1 two stories) allows 600+ as a matter of right where the 253.8 access conditions are met.
+      If the reviewer reads the typical home as an internal-apartment rowhouse, size should be differs and the strength 0.75.
+      Parking: C 701.5 ''Residential, single dwelling unit: 1 per principal dwelling'' (C 701.2: minimums apply when a new building
+      is constructed). Official text check: dcregs.dc.gov SectionList 11-U253 lists adopted rule R0052760 (effective 8/25/2023;
+      source 63 DCR 2447, 3338; 70 DCR 011297); its View Text download matches the dcoz PDF; the PDF prints the hyphen in ''R-3/GT''
+      in 253.2 as a non-breaking hyphen, so quotes avoid the zone names. One discrepancy: Table U 253.7(a) in the dcregs adopted-rule
+      download lists ''R-1 2,000 sq. ft.'' and ''R-2 1,200 sq. ft.'', while the dcoz compilation lists ''R-2, R-3 1,200 sq.
+      ft.''; the limitation names only R-1 and R-2. N146931 (Z.C. Order 08-06R, 10/16/2026) changes only DCRA to Department
+      of Buildings in 253.13. The dcoz PDF is labelled an unofficial compilation on the Office of Zoning site; the official
+      section page is https://www.dcregs.dc.gov/Common/DCMR/SectionList.aspx?SectionNumber=11-U253 (text in the download only).'
   missing_middle:
     record:
       law: "Zoning Regulations of 2016, 11-D DCMR 201.1 (residential house zones) and 11-E DCMR 201 (residential flat zones), adopted by Z.C. Order No. 08-06A (63 DCR 2447, March 4, 2016)"
@@ -186,8 +183,14 @@ scenarios:
       six homes. So none of the benchmark is in law and all of it would be newly affected. The
       rowhouse flat zones already allow two to four homes per lot and are not single-family zones.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule. The District's zoning regulations (11 DCMR) have force of law and are the District's 'state' law here. R zones (R-1 to R-3 and the special R zones) allow one principal dwelling plus one accessory apartment (D 201.1); RF-1 allows two principal units (E 201.1, more by special exception via Subtitle U chapter 3), RF-4 three and RF-5 four. mm_height is marked supported only to show the height is not the obstacle (D 203.2: 40 feet, 3 stories); the gate keeps the strength at 0. Searched the October 1, 2025 compilation and the Office of Zoning's text-amendment list for 2025 to 2026 orders that change R-zone density; none found (Z.C. Case 25-12, an omnibus text amendment heard in November 2025, concerns parking and other items; adopted as Z.C. Order No. 25-12, effective July 10, 2026, it changed parking, accessory buildings and IZ lot sizes, not the number of homes in R zones)."
-
+    notes: 'New entry 2026-12-12; zero by the gate rule. The District''s zoning regulations (11 DCMR) have force of law and
+      are the District''s ''state'' law here. R zones (R-1 to R-3 and the special R zones) allow one principal dwelling plus
+      one accessory apartment (D 201.1); RF-1 allows two principal units (E 201.1, more by special exception via Subtitle U
+      chapter 3), RF-4 three and RF-5 four. mm_height is marked supported only to show the height is not the obstacle (D 203.2:
+      40 feet, 3 stories); the gate keeps the strength at 0. Searched the October 1, 2025 compilation and the Office of Zoning''s
+      text-amendment list for 2025 to 2026 orders that change R-zone density; none found (Z.C. Case 25-12, an omnibus text amendment
+      heard in November 2025, concerns parking and other items; adopted as Z.C. Order No. 25-12, effective July 10, 2026, it
+      changed parking, accessory buildings and IZ lot sizes, not the number of homes in R zones).'
   tod:
     record:
       law: "No transit-area density rule found in the District's zoning regulations. Nearest rule: 11-C DCMR 702.1 (required parking cut in half near Metrorail stations, streetcar lines and high-frequency Metrobus corridors), adopted by Z.C. Order No. 08-06A (63 DCR 2447, March 4, 2016) and amended by Z.C. Order No. 25-12 (effective July 10, 2026)."
@@ -228,8 +231,10 @@ scenarios:
       cut required parking in half near Metrorail, streetcar and high-frequency Metrobus corridors, but that
       does not count without added density.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12 (6m G4); zero by the gate rule. tod_geography marked supported (stations and distances are defined, for parking); tod_parking supported (C 702.1, C 702.4(b) downtown zones). The engine counts rail stops; 702.1(c) also counts 12 listed Metrobus corridors served by high-frequency routes (Z.C. Order No. 25-12, effective July 10, 2026). Planned unit developments and inclusionary zoning bonuses are not tied to transit and are not counted."
-
+    notes: New entry 2026-12-12; zero by the gate rule. tod_geography marked supported (stations and distances are defined,
+      for parking); tod_parking supported (C 702.1, C 702.4(b) downtown zones). The engine counts rail stops; 702.1(c) also
+      counts 12 listed Metrobus corridors served by high-frequency routes (Z.C. Order No. 25-12, effective July 10, 2026). Planned
+      unit developments and inclusionary zoning bonuses are not tied to transit and are not counted.
   parking:
     record:
       law: Zoning Regulations of 2016, 11-C DCMR 701.5 and 702 (vehicle parking), adopted by Z.C. Order No. 08-06A
@@ -295,17 +300,16 @@ scenarios:
       status: team_only
       by: null
       date: null
-    notes: 'New entry 2026-12-12 (6m G4). QUANTIFIED TO SETTLE: see strength_arithmetic; a quantified strength near
-      0.86 or higher is likely the better measure, because the engine''s required spaces for the District come from
-      the metro median (NZLUD 47900, 2.34), not the District''s own table. Z.C. Order No. 23-17 (72 DCR 1514, February
-      14, 2025) amended the 701.5 affordable-unit line. Z.C. Order No. 25-12 (D.C. Register notice N145750, effective
-      July 10, 2026; text read from the Register''s Word download, which a script cannot fetch) rewrote 702.1: streetcar
-      lines no longer need to be in operation, and 702.1(c) now lists 12 Metrobus corridors served by high-frequency
-      routes without the residential parking permit condition; it also deleted 701.10 and 701.14 (ZR-58 parking retention).
-      The quotes used here read the same in the October 1, 2025 compilation and in the order. Case 25-06 (alley lots,
-      effective July 17, 2026) also touched C 702. Special exceptions for further reductions: C 703. Settled 2026-12-13
-      by the 6m session: quantified on the reform''s own benchmark by county, with the planning window''s agreement
-      (strength_arithmetic); any ''to settle'' above is resolved there.'
+    notes: 'New entry 2026-12-12. The quantified strength, an open question settled below: see strength_arithmetic; a quantified
+      strength near 0.86 or higher is likely the better measure, because the engine''s required spaces for the District come
+      from the metro median (NZLUD 47900, 2.34), not the District''s own table. Z.C. Order No. 23-17 (72 DCR 1514, February
+      14, 2025) amended the 701.5 affordable-unit line. Z.C. Order No. 25-12 (D.C. Register notice N145750, effective July 10,
+      2026; text read from the Register''s Word download, which a script cannot fetch) rewrote 702.1: streetcar lines no longer
+      need to be in operation, and 702.1(c) now lists 12 Metrobus corridors served by high-frequency routes without the residential
+      parking permit condition; it also deleted 701.10 and 701.14 (ZR-58 parking retention). The quotes used here read the same
+      in the October 1, 2025 compilation and in the order. Case 25-06 (alley lots, effective July 17, 2026) also touched C 702.
+      Special exceptions for further reductions: C 703. Settled 2026-12-13: quantified on the reform''s own benchmark by county
+      (strength_arithmetic), which resolves the open questions above.'
   fees:
     record:
       law: "No statewide fee-reduction law found."
@@ -315,4 +319,7 @@ scenarios:
     current_strength: 0.0
     strength_rationale: "No statewide law was found, so the whole reform counts as new."
     human_review: {status: team_only, by: null, date: null}
-    notes: "Search terms: impact fee, development fee, permit fee, fee waiver, fee reduction (D.C. Code titles 6 and 42; 11 DCMR). Laws: the Council's code site and enacted-law lists, 2019 to 2026. Considered and not counted: building permit fees set by the Department of Buildings (not reduced by law); the District imposes no development impact fees on housing. Wording kept as 'statewide' to match the other short entries; the 6m session may prefer 'District-wide'."
+    notes: 'Search terms: impact fee, development fee, permit fee, fee waiver, fee reduction (D.C. Code titles 6 and 42; 11
+      DCMR). Laws: the Council''s code site and enacted-law lists, 2019 to 2026. Considered and not counted: building permit
+      fees set by the Department of Buildings (not reduced by law); the District imposes no development impact fees on housing.
+      Wording kept as ''statewide'' to match the other short entries.'

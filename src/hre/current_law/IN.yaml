@@ -219,8 +219,13 @@ scenarios:
       increases, but it does not cut fees on new homes by a set share, so none of the 50% fee cut is
       in law and all of it would be newly affected.
     human_review: {status: team_only, by: null, date: null}
-    notes: "New entry 2026-12-12; zero by the gate. Reviewer call: IC 36-7-2.3-3 (after 2026-12-31) caps processing, permit, inspection and similar fees at cost with CPI increases once every five years; a reviewer could read this as a partial cut for planning and building fees set above cost, but the size of any cut is unknown and impact fees (usually the largest part) are untouched, so fees_cut differs. Impact fees: IC 36-7-4-1311(e) (from 2026-07-01) lets fees be collected only under an ordinance meeting the new impact-zone rules in 36-7-4-1316.5 (zone contiguous to the development or within 5 miles of the facility; 45-day notice before increases); 36-7-4-1312 adds builders and a realtor to the advisory committee. 2025 H.E.A. 1005 (P.L. 223-2025) changed permit timelines; not read in full. Trackers: none lists Indiana for fees."
-
+    notes: 'New entry 2026-12-12; zero by the gate. Judgment call: IC 36-7-2.3-3 (after 2026-12-31) caps processing, permit,
+      inspection and similar fees at cost with CPI increases once every five years; a reviewer could read this as a partial
+      cut for planning and building fees set above cost, but the size of any cut is unknown and impact fees (usually the largest
+      part) are untouched, so fees_cut differs. Impact fees: IC 36-7-4-1311(e) (from 2026-07-01) lets fees be collected only
+      under an ordinance meeting the new impact-zone rules in 36-7-4-1316.5 (zone contiguous to the development or within 5
+      miles of the facility; 45-day notice before increases); 36-7-4-1312 adds builders and a realtor to the advisory committee.
+      2025 H.E.A. 1005 (P.L. 223-2025) changed permit timelines; not read in full. Trackers: none lists Indiana for fees.'
   tod:
     record:
       law: "No statewide transit-area density law found."
