@@ -4,7 +4,7 @@
 
 Permits: units authorized in permit-issuing places. Completions: two series, in
 permit-issuing areas (like for like with our BPS baseline) and in all areas (what the
-research session used). Cumulative sums over 30 and 15 years absorb the one-to-two-year
+team's earlier research used). Cumulative sums over 30 and 15 years absorb the one-to-two-year
 lag from permit to completion except at the ends of the window.
 
 Register rule: mid and high = the permit-area ratio for 1995-2024; low =
@@ -165,7 +165,7 @@ def render_markdown(table: dict, last_year: int, run_date: str) -> str:
         ("- **Like for like.** The baseline counts permits in permit-issuing places, so the conversion "
          "uses completions in the same places. All-area completions add homes built where no permit is "
          "needed (about 2.5% of all homes, nearly all single-family, per Census), which is why the "
-         "research session's one-unit ratio was above 1."),
+         "team's earlier research had a one-unit ratio above 1."),
         ("- **Two to four units.** Census publishes 2-4 unit completions, but they are not a completion "
          "rate: permit offices often file townhouses as multifamily, and the Survey of Construction "
          f"reclassifies them as one-unit structures ({RELATIONSHIPS_URL}, p. 1). The 2-4 entry therefore "

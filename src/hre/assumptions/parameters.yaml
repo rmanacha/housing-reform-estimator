@@ -20,7 +20,7 @@
 #   rationale, transferability
 #   levels{low,mid,high} display text for each end
 #   ported_from         v2.0 where the entry (locator and arithmetic) is carried from this tool's
-#                       earlier build (Housing Reform Estimator v2.0, October 2026); spot-checks in the Phase 2 report
+#                       earlier build (Housing Reform Estimator v2.0, October 2026)
 #   direction           +1 if a higher value raises the estimate it feeds, -1 if it lowers it, 0 if it
 #                       is not swung in sensitivity (fixed values, bounds); used by the joint cases
 #
@@ -1019,7 +1019,7 @@ parameters:
     levels: {low: "0.132% (Maine's rate where lower)", mid: "0.271%", high: "0.379%"}
   # ---- end ADU value tiers
 
-  # ---------------------------------------------------------------- Phase 3: scenario entries
+  # ---------------------------------------------------------------- scenario entries
 
   - id: adu_permits_per_completion
     label: ADU permits per completed ADU (converts the ADU benchmark to permits)

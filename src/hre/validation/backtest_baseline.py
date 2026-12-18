@@ -12,10 +12,8 @@ Rule B, the earlier build's (Housing Reform Estimator v2.0, the alternative to r
     point = the last five years' total; band = point x (slowest, fastest) / average,
     where slowest, fastest and average are taken over the rolling five-year totals of
     the prior 20 years. The earlier build's run: 181 of 255 inside, 37 above, 37 below, worst origin
-    2005 with 20 of 51 inside. The earlier build's ``src/estimator/backtest.py`` has not arrived,
-    so the rule was re-derived from its payload text and the
-    variant that reproduces its counts exactly was kept (docs/evidence/baseline_backtest.md);
-    the reproduction notes the design.
+    2005 with 20 of 51 inside. The rule is re-derived from the earlier build's payload text;
+    the variant that reproduces its counts exactly is kept (docs/evidence/baseline_backtest.md).
 
 Vocabulary. A forecast *origin* T is the last year of data the forecast uses; the
 five-year window is T+1..T+5. The earlier build calls T the "start year"; this module says

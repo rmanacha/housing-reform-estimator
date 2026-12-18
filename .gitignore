@@ -67,7 +67,7 @@ __pycache__/
 .mypy_cache/
 *.egg-info/
 
-# --- Node (web front-end under web/, from Phase 4) ----------------------------
+# --- Node (web front-end under web/) ------------------------------------------
 node_modules/
 web/dist/
 .vite/

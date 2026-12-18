@@ -11,7 +11,7 @@
 # a feature in force from a date inside 2026-2030 sets in_effect_from and counts that share of
 # the horizon. strength_method: quantified (with strength_arithmetic) replaces the rule only
 # with a stated reason. Text the website shows (record, features, strength_rationale) is plain
-# language: no decision numbers or ids; put those in notes or in comments.
+# language: no ids. Working notes go in notes or in comments.
 
 state: XX
 scenarios:

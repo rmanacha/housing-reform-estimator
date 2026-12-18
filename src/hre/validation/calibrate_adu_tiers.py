@@ -1,9 +1,8 @@
 """Calibrate the ADU home-value tiers from HCD Table A2 and ACS place values.
 
 Ports the logic of the earlier build's ``download_data.py --california-adu`` (Housing
-Reform Estimator v2.0) as its register describes it; that source archive has not
-arrived, so the steps below are re-derived and every difference
-from its published numbers is reported in docs/evidence/adu_tiers.md.
+Reform Estimator v2.0) as its register describes it: the steps below are re-derived, and
+every difference from its published numbers is reported in docs/evidence/adu_tiers.md.
 
 1. Cities: every incorporated California city that appears in the de-duplicated
    HCD ADU table (``data/processed/CA_hcd_adu.json``) and has an ACS

@@ -1,4 +1,4 @@
-// Equality test (Phase 4 step 6): the page's TypeScript rescale (src/engine/rescale.ts) against
+// Equality test: the page's TypeScript rescale (src/engine/rescale.ts) against
 // the engine itself. For each state it runs `hre run` once at the register default, applies
 // three sets of multiplicative changes in TypeScript, then runs `hre run --set/--level` with the
 // same changes and compares every scenario's middle increment to a relative 1e-9. A fourth set

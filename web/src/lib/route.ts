@@ -1,4 +1,4 @@
-// The view lives in the URL hash, so a link restores it exactly (share links, step 5):
+// The view lives in the URL hash, so a link restores it exactly (share links):
 //   #/<page>?st=NH&sc=adu&case=50-1&set=builder_response_override:high,fee_cut_share:0.3
 // `tour=N` opens the site tour at stop N (the tour keeps its place here, never in browser storage);
 // `at=<section id>` scrolls to a section once the page has rendered and is then dropped from the link;

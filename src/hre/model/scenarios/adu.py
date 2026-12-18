@@ -3,7 +3,7 @@
     ADUs completed = detached homes x tier rate (by county median value) x 5 years;
     increment = that x crowd-out scale x newly affected share x ramp; permits = increment x HCD permits per completion
 
-Exposure: ACS single-family detached homes by county (a parcel count replaces it in Phase 5
+Exposure: ACS single-family detached homes by county (a parcel count replaces it
 where an adapter supplies one within tolerance). Rate: the HCD Table A2 completion rate of
 California cities in the county's home-value tier (``tiers.county_adu_rates``). Overlays:
 in the high set a central metropolitan county in Seattle's home-value tier takes the

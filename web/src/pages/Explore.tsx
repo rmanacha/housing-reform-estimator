@@ -1,4 +1,4 @@
-// The state page, the simple tier (decision: two tiers): a navy banner with the baseline, one ranked
+// The state page, the simple tier: a navy banner with the baseline, one ranked
 // chart of the five reforms in permits with a plain reading line under each bar and a chip to the
 // reform page, one line for all five together, two columns (what moves the numbers, what the tool
 // can't say), four buttons and a footer line. A second state picked above the chart puts that state's

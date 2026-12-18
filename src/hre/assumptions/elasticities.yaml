@@ -8,7 +8,7 @@
 # price, 1970-2000). They feed only the composite builder-response diagnostic
 # (docs/methods/builder_response.md); the primary route is builder_response_override.
 #
-# Mapping to today's counties (OMB 2023 delineation, Phase 1 `metro_role` data):
+# Mapping to today's counties (OMB 2023 delineation, the input file's `metro_role`):
 #   1. `counties` (explicit county FIPS) wins: used where OMB 2023 merged several
 #      1999 metros into one CBSA (Fort Lauderdale and West Palm Beach inside Miami,
 #      Oakland inside San Francisco, Newark and Jersey City inside New York, Tacoma

@@ -1,4 +1,4 @@
-"""The five benchmark scenarios, one module each (Phase 3).
+"""The five benchmark scenarios, one module each.
 
 Every module exposes ``SPEC`` (its register ids, outcome label, ramp, one-line formula and
 ``core`` function); :func:`hre.model.scenarios.common.run_scenario` turns a ``Spec`` into the

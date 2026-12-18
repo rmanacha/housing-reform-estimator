@@ -1,9 +1,9 @@
 # Dependabot keeps dependencies patched and flags known vulnerabilities.
 # Docs: https://docs.github.com/code-security/dependabot/dependabot-version-updates
 #
-# Three ecosystems: the GitHub Actions used in .github/workflows, the Python
-# packages pinned in uv.lock, and (from Phase 4) the npm packages of the web
-# front-end under /web.
+# Four ecosystems: the GitHub Actions used in .github/workflows, the Python
+# packages pinned in uv.lock, the npm packages of the web front-end under /web,
+# and the Docker base images.
 
 version: 2
 updates:
@@ -24,7 +24,7 @@ updates:
       - dependency-name: "mypy"
         versions: [">=1.16"]
 
-  # Web front-end (Vite + React + TypeScript) under /web, from Phase 4.
+  # Web front-end (Vite + React + TypeScript) under /web.
   - package-ecosystem: "npm"
     directory: "/web"
     schedule:

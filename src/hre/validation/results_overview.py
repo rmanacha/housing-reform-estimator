@@ -1,4 +1,4 @@
-"""Sanity review of the all-state results (Phase 3 step 10): docs/evidence/results_overview.md.
+"""Sanity review of the all-state results: docs/evidence/results_overview.md.
 
 Reads every results/{ST}.json and writes the tables; the observations under the marker
 are written by hand and kept when the tables are regenerated. ``make docs`` writes the same page

@@ -1,4 +1,4 @@
-"""The web bundle: what the front-end reads (Phase 4's only interface; docs/methods/results_schema.md).
+"""The web bundle: all the front-end reads (docs/methods/results_schema.md).
 
     hre export --out web/public/results/
 

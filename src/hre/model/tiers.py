@@ -12,7 +12,7 @@ above bound 4. A county with no ACS median value gets tier 3 and a note.
 The method follows the earlier build's ``download_data.py --california-adu`` as described
 in its v2.0 register (inclusive quintiles of city median values, Los Angeles left
 out, home-weighted tier rate, low and high from the first- to third-quartile city
-spread around the median city); re-derived here because that source has not arrived.
+spread around the median city), re-derived here.
 """
 
 from __future__ import annotations

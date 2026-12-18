@@ -1,7 +1,7 @@
 """Canonical input schema for Housing Reform Estimator.
 
 One state = one ``StateInputs`` = one file ``data/processed/{ST}.json``. The
-pipeline (``hre build``) writes it; the engine (Phase 2) reads it. Plain
+pipeline (``hre build``) writes it; the engine reads it. Plain
 dataclasses, no third-party dependency, so both sides share one definition.
 
 Conventions
