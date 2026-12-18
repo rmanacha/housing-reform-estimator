@@ -56,7 +56,7 @@
      "accessed": "2026-11-03"
     }
    ],
-   "citation": "Method comparison in docs/evidence/baseline_backtest.md, all 50 states and DC, forecast origins 1999-2020: median absolute error of the five-year total is 19.7% for the last year x 5, 22.8% for the 3-year mean x 5, 26.0% for the 5-year mean x 5. The 3-year mean is kept: it is within 3 points of the best method and one bad year moves it a third as much.",
+   "citation": "Method comparison in docs/evidence/baseline_backtest.md, all 50 states and DC, forecast origins 1999-2020: median absolute error of the five-year total is 19.7% for the last year x 5, 22.7% for the 3-year mean x 5, 25.9% for the 5-year mean x 5. The 3-year mean is kept: it is within 3 points of the best method and one bad year moves it a third as much.",
    "rationale": "A short window tracks the current pace; three years dampens a single unusual year (a large apartment project, a storm rebuild).",
    "transferability": "Same series and method for every state.",
    "levels": {
@@ -19025,7 +19025,7 @@
     "independence": "Used to set a register value.",
     "supports": "A high case that a strong program has actually reached.",
     "does_not_support": "That other cities will reach it.",
-    "next_check": "The frozen holdout below."
+    "next_check": "The Austin frozen holdout."
    },
    {
     "id": "adu_maine_overlay",
