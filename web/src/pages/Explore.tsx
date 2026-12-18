@@ -197,6 +197,9 @@ function Row({ r, v, name, max }: { r: Results; v: ScenarioView; name: string; m
   const { view, href } = useView();
   const law = v.lawSource === 'register' ? registers.current_law[r.meta.state]?.scenarios?.[v.name] : undefined;
   const note = readingNote(r, v.name, name);
+  const fees = feeLine(v, registerLookup(registers.assumptions), view.settings);
+  // the fees row drops the law clause where nothing of the reform is in law
+  const clause = fees && !law?.current_strength ? '' : ` ${lawClause(law, name, mainPart(v.name))}`;
   const second = r.meta.state !== view.state; // the row sits in the second state's chart
   const a = v.adjusted;
   const computed = a.exactness !== 'unchanged' && a.value !== null;
@@ -216,7 +219,8 @@ function Row({ r, v, name, max }: { r: Results; v: ScenarioView; name: string; m
         </a>
       </div>
       <p className="bar-reading">
-        {feeLine(v, registerLookup(registers.assumptions), view.settings) ?? readingText(v.name)} {lawClause(law, name, mainPart(v.name))}
+        {fees ?? readingText(v.name)}
+        {clause}
         {note && ` ${note}`}
       </p>
     </li>

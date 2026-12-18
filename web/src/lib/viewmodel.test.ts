@@ -61,12 +61,14 @@ test('once a setting moves a bar, its range is labeled as the published one', ()
   assert.match(rangeText(scenarioView(OH, 'adu', REG, { total_fee_per_unit: { value: 13627 } }, { kind: 'register_default' })), /^\d[\d,]* to /);
 });
 
-test("the fee line under the bar takes the reader's fee and cut, when the bar shows them", () => {
+test("the fees row names the fee and cut the bar shows (the reader's when it shows theirs) and the NAHB average from the register", () => {
   const line = (settings: Settings) => feeLine(scenarioView(OH, 'fees', REG, settings, { kind: 'register_default' }), REG, settings);
-  assert.equal(line({ total_fee_per_unit: { value: 13627 } }), 'Builder fees cut from $13,627 to $6,814 per home.');
-  assert.equal(line({ fee_cut_share: { value: 0.25 } }), 'Builder fees cut from $50,000 to $37,500 per home.');
-  assert.equal(line({}), null);
-  assert.equal(line({ total_fee_per_unit: { value: -5000 } }), null); // not computed, so the bar and its line stay published
+  const rest = ' We use that starting fee for every state. The estimate depends most on how many more homes builders would plan at the lower cost. For comparison, impact fees alone averaged $13,627 per home where towns charged them in 2019 (NAHB).';
+  assert.equal(line({ total_fee_per_unit: { value: 13627 } }), `Suppose fees fell from $13,627 to $6,814 per home.${rest}`);
+  assert.equal(line({ fee_cut_share: { value: 0.25 } }), `Suppose fees fell from $50,000 to $37,500 per home.${rest}`);
+  assert.equal(line({}), `Suppose fees fell from $50,000 to $25,000 per home.${rest}`);
+  assert.equal(line({ total_fee_per_unit: { value: -5000 } }), `Suppose fees fell from $50,000 to $25,000 per home.${rest}`); // not computed, so the bar and its line stay published
+  assert.equal(feeLine(scenarioView(OH, 'adu', REG, {}, { kind: 'register_default' }), REG, {}), null);
 });
 
 test('order flips are reported only for strict reversals', () => {
@@ -131,13 +133,12 @@ test('a quantified strength is measured where the reform would build: the senten
 });
 
 test('the reading notes fire only where a bundle field supports them', () => {
-  // the fee line always carries the engine's one fee sentence (the bundle's limit that names $50,000)
+  // the brief prints the engine's one fee sentence (the bundle's limit that names $50,000)
   assert.ok(feeNote(NH).includes('$50,000') && NH.scenarios.fees.limits.includes(feeNote(NH)));
-  assert.equal(readingNote(NH, 'fees', 'New Hampshire'), `${feeNote(NH)} The widest range of the five: it depends on how strongly builders respond to lower costs.`);
+  assert.equal(readingNote(NH, 'fees', 'New Hampshire'), null); // the fees row says it all (feeLine)
   assert.equal(readingNote(NH, 'tod', 'New Hampshire'), "Fewer than 2% of New Hampshire's detached homes are within half a mile of a rail, streetcar or ferry stop, so this estimate is small.");
   assert.equal(readingNote(AL, 'tod', 'Alabama'), "In Alabama, the model counts no homes within half a mile of a rail, streetcar or ferry stop. That's why this estimate is zero. Bus routes aren't counted.");
   assert.equal(readingNote(WA, 'tod', 'Washington'), null); // 10% of its detached homes are near a stop
-  assert.equal(readingNote(WA, 'fees', 'Washington'), feeNote(WA)); // ADUs have the wider range there
   assert.equal(readingNote(NH, 'adu', 'New Hampshire'), null);
 });
 

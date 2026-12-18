@@ -7,7 +7,6 @@ import { fmtCount, fmtShare, horizonText, joinWords, midText } from './format.ts
 import { SHORT } from './names.ts';
 import { caseKey, type CaseSel, type Settings } from './route.ts';
 import {
-  SCENARIOS,
   type Combined,
   type HumanReview,
   type LawFeature,
@@ -132,16 +131,10 @@ export function lawHeadline(law: LawScenario | undefined, stateName: string): st
 }
 
 /**
- * One more sentence under a bar where a bundle field supports it: fees always (the engine's fee sentence),
- * plus a note when its low-to-high range is the widest of the five; transit when the state has no stop in
- * the data, or under 2% of its detached homes within half a mile of one.
+ * One more sentence under a transit bar where a bundle field supports it: the state has no stop in the
+ * data, or under 2% of its detached homes within half a mile of one. (The fees row is feeLine.)
  */
 export function readingNote(r: Results, name: ScenarioName, stateName: string): string | null {
-  if (name === 'fees') {
-    const width = (n: ScenarioName) => r.scenarios[n].increment.estimate.high - r.scenarios[n].increment.estimate.low;
-    const widest = SCENARIOS.every((n) => width(n) <= width('fees'));
-    return widest ? `${feeNote(r)} The widest range of the five: it depends on how strongly builders respond to lower costs.` : feeNote(r);
-  }
   if (name === 'tod') {
     const detached = (r.scenarios.adu.factors.exposure ?? []).reduce((a, b) => a + b, 0);
     const near = Number(r.scenarios.tod.diagnostics.homes_within_half_mile ?? 0);
@@ -152,7 +145,7 @@ export function readingNote(r: Results, name: ScenarioName, stateName: string): 
   return null;
 }
 
-/** The engine's one fee sentence (the fee limit that names the challenge's $50,000), for every page that ranks fees. */
+/** The engine's one fee sentence (the fee limit that names the challenge's $50,000), for the printed brief. */
 export function feeNote(r: Results): string {
   return r.scenarios.fees.limits.find((l) => l.includes('$50,000')) ?? '';
 }
@@ -287,15 +280,23 @@ export function rangeText(v: ScenarioView): string {
   return `${v.adjusted.exactness === 'unchanged' ? '' : 'published range '}${fmtCount(v.increment.low)} to ${fmtCount(v.increment.high)}`;
 }
 
-/** The fee reform's line under its bar with the reader's fee and cut, or null unless the bar shows a value computed from them. */
+/**
+ * The fee reform's row under its bar (null for any other reform): the fee and cut the bar shows (the
+ * reader's when the bar shows a value computed from them, else the register's), what the estimate rests
+ * on, and the NAHB average impact fee from the register for comparison.
+ */
 export function feeLine(v: ScenarioView, register: Record<string, RegisterValues>, settings: Settings): string | null {
-  const ids = ['total_fee_per_unit', 'fee_cut_share'];
-  if (v.name !== 'fees' || shownMid(v) === v.increment.mid || !ids.some((id) => settings[id])) return null;
-  const [fee, cut] = ids.map((id) => {
-    const c = settings[id];
+  if (v.name !== 'fees') return null;
+  const yours = shownMid(v) !== v.increment.mid;
+  const [fee, cut] = ['total_fee_per_unit', 'fee_cut_share'].map((id) => {
+    const c = yours ? settings[id] : undefined;
     return Number(c === undefined ? register[id].mid : 'level' in c ? register[id][c.level] : c.value);
   });
-  return `Builder fees cut from $${fmtCount(fee)} to $${fmtCount(fee * (1 - cut))} per home.`;
+  return (
+    `Suppose fees fell from $${fmtCount(fee)} to $${fmtCount(fee * (1 - cut))} per home. We use that starting fee for every state. ` +
+    'The estimate depends most on how many more homes builders would plan at the lower cost. ' +
+    `For comparison, impact fees alone averaged $${fmtCount(Number(register.actual_fee_per_unit.mid))} per home where towns charged them in 2019 (NAHB).`
+  );
 }
 
 /**
