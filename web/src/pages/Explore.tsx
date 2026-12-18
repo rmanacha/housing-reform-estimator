@@ -436,8 +436,8 @@ function ExploreState({ r }: { r: Results }) {
         <Columns r={r} order={order} />
         <Actions r={r} views={views} />
         <p className="small muted page-foot">
-          The sources, arithmetic and law check behind each number are on its reform page. The team read each law; no lawyer has
-          checked the reading. The site sets no cookies and tracks nothing.
+          The sources, arithmetic and law check behind each number are on its reform page. Our team checked the quotations against
+          the statutes. A lawyer has not reviewed our interpretation.
         </p>
       </div>
     </>
