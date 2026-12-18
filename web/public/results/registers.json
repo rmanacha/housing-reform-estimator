@@ -970,13 +970,13 @@
    "ported_from": "v2.0"
   },
   {
-   "id": "adu_value_bound_1",
-   "label": "Home value tier 1 upper bound",
-   "description": "Counties with a median home value up to this amount (and above the previous bound) get tier 1's ADU rate.",
+   "id": "adu_value_point_1",
+   "label": "Home value where tier 1's ADU rate applies",
+   "description": "A county with this median home value gets tier 1's ADU rate. Between two points the rate is interpolated in the log of the county's value; below the first point a county gets tier 1's rate, above the last tier 5's.",
    "unit": "dollars, median value of owner-occupied homes",
-   "low": 430100,
-   "mid": 430100,
-   "high": 430100,
+   "low": 352324,
+   "mid": 352324,
+   "high": 352324,
    "scope": "county",
    "scenarios": [
     "adu"
@@ -989,38 +989,38 @@
      "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only",
      "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
      "locator": "report years 2023-2025, UNIT_CAT == ADU, certificates of occupancy; data/processed/CA_hcd_adu.json",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     },
     {
      "title": "ACS 2020-2024 five-year, tables B25077 (median value) and B25024 (units in structure), California places",
      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/",
      "locator": "place summary level 160, B25077_E001 and B25024_E002",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     },
     {
      "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
      "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     }
    ],
-   "citation": "Inclusive quintiles (numpy linear interpolation) of the median home values of 457 California cities, Los Angeles left out: the 20th percentile is $430,100. Computed by `hre validate --adu-tiers` on 2026-11-03.",
-   "rationale": "Five groups of about 91 cities by home value.",
-   "transferability": "A county's median value places it beside California cities of similar value.",
+   "citation": "The average of the median home values of tier 1's 92 cities (up to $430,100), taken in logs and weighted by detached homes: $352,324. The tiers are inclusive quintiles (numpy linear interpolation) of the median values of 457 California cities, Los Angeles left out. Computed by `hre validate --adu-tiers` on 2026-12-18.",
+   "rationale": "The tier's rate is home-weighted, so it sits at the value of the tier's typical detached home.",
+   "transferability": "A county's median value places it on the curve beside California cities of similar value.",
    "levels": {
-    "low": "$430,100",
-    "mid": "$430,100",
-    "high": "$430,100"
+    "low": "$352,324",
+    "mid": "$352,324",
+    "high": "$352,324"
    }
   },
   {
-   "id": "adu_value_bound_2",
-   "label": "Home value tier 2 upper bound",
-   "description": "Counties with a median home value up to this amount (and above the previous bound) get tier 2's ADU rate.",
+   "id": "adu_value_point_2",
+   "label": "Home value where tier 2's ADU rate applies",
+   "description": "A county with this median home value gets tier 2's ADU rate. Between two points the rate is interpolated in the log of the county's value; below the first point a county gets tier 1's rate, above the last tier 5's.",
    "unit": "dollars, median value of owner-occupied homes",
-   "low": 618840,
-   "mid": 618840,
-   "high": 618840,
+   "low": 514035,
+   "mid": 514035,
+   "high": 514035,
    "scope": "county",
    "scenarios": [
     "adu"
@@ -1033,38 +1033,38 @@
      "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only",
      "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
      "locator": "report years 2023-2025, UNIT_CAT == ADU, certificates of occupancy; data/processed/CA_hcd_adu.json",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     },
     {
      "title": "ACS 2020-2024 five-year, tables B25077 (median value) and B25024 (units in structure), California places",
      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/",
      "locator": "place summary level 160, B25077_E001 and B25024_E002",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     },
     {
      "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
      "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     }
    ],
-   "citation": "Inclusive quintiles (numpy linear interpolation) of the median home values of 457 California cities, Los Angeles left out: the 40th percentile is $618,840. Computed by `hre validate --adu-tiers` on 2026-11-03.",
-   "rationale": "Five groups of about 91 cities by home value.",
-   "transferability": "A county's median value places it beside California cities of similar value.",
+   "citation": "The average of the median home values of tier 2's 91 cities ($430,100 to $618,840), taken in logs and weighted by detached homes: $514,035. The tiers are inclusive quintiles (numpy linear interpolation) of the median values of 457 California cities, Los Angeles left out. Computed by `hre validate --adu-tiers` on 2026-12-18.",
+   "rationale": "The tier's rate is home-weighted, so it sits at the value of the tier's typical detached home.",
+   "transferability": "A county's median value places it on the curve beside California cities of similar value.",
    "levels": {
-    "low": "$618,840",
-    "mid": "$618,840",
-    "high": "$618,840"
+    "low": "$514,035",
+    "mid": "$514,035",
+    "high": "$514,035"
    }
   },
   {
-   "id": "adu_value_bound_3",
-   "label": "Home value tier 3 upper bound",
-   "description": "Counties with a median home value up to this amount (and above the previous bound) get tier 3's ADU rate.",
+   "id": "adu_value_point_3",
+   "label": "Home value where tier 3's ADU rate applies",
+   "description": "A county with this median home value gets tier 3's ADU rate. Between two points the rate is interpolated in the log of the county's value; below the first point a county gets tier 1's rate, above the last tier 5's.",
    "unit": "dollars, median value of owner-occupied homes",
-   "low": 825060,
-   "mid": 825060,
-   "high": 825060,
+   "low": 714972,
+   "mid": 714972,
+   "high": 714972,
    "scope": "county",
    "scenarios": [
     "adu"
@@ -1077,38 +1077,38 @@
      "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only",
      "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
      "locator": "report years 2023-2025, UNIT_CAT == ADU, certificates of occupancy; data/processed/CA_hcd_adu.json",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     },
     {
      "title": "ACS 2020-2024 five-year, tables B25077 (median value) and B25024 (units in structure), California places",
      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/",
      "locator": "place summary level 160, B25077_E001 and B25024_E002",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     },
     {
      "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
      "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     }
    ],
-   "citation": "Inclusive quintiles (numpy linear interpolation) of the median home values of 457 California cities, Los Angeles left out: the 60th percentile is $825,060. Computed by `hre validate --adu-tiers` on 2026-11-03.",
-   "rationale": "Five groups of about 91 cities by home value.",
-   "transferability": "A county's median value places it beside California cities of similar value.",
+   "citation": "The average of the median home values of tier 3's 91 cities ($618,840 to $825,060), taken in logs and weighted by detached homes: $714,972. The tiers are inclusive quintiles (numpy linear interpolation) of the median values of 457 California cities, Los Angeles left out. Computed by `hre validate --adu-tiers` on 2026-12-18.",
+   "rationale": "The tier's rate is home-weighted, so it sits at the value of the tier's typical detached home.",
+   "transferability": "A county's median value places it on the curve beside California cities of similar value.",
    "levels": {
-    "low": "$825,060",
-    "mid": "$825,060",
-    "high": "$825,060"
+    "low": "$714,972",
+    "mid": "$714,972",
+    "high": "$714,972"
    }
   },
   {
-   "id": "adu_value_bound_4",
-   "label": "Home value tier 4 upper bound",
-   "description": "Counties with a median home value up to this amount (and above the previous bound) get tier 4's ADU rate.",
+   "id": "adu_value_point_4",
+   "label": "Home value where tier 4's ADU rate applies",
+   "description": "A county with this median home value gets tier 4's ADU rate. Between two points the rate is interpolated in the log of the county's value; below the first point a county gets tier 1's rate, above the last tier 5's.",
    "unit": "dollars, median value of owner-occupied homes",
-   "low": 1160300,
-   "mid": 1160300,
-   "high": 1160300,
+   "low": 944900,
+   "mid": 944900,
+   "high": 944900,
    "scope": "county",
    "scenarios": [
     "adu"
@@ -1121,34 +1121,78 @@
      "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only",
      "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
      "locator": "report years 2023-2025, UNIT_CAT == ADU, certificates of occupancy; data/processed/CA_hcd_adu.json",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     },
     {
      "title": "ACS 2020-2024 five-year, tables B25077 (median value) and B25024 (units in structure), California places",
      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/",
      "locator": "place summary level 160, B25077_E001 and B25024_E002",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     },
     {
      "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
      "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     }
    ],
-   "citation": "Inclusive quintiles (numpy linear interpolation) of the median home values of 457 California cities, Los Angeles left out: the 80th percentile is $1,160,300. Computed by `hre validate --adu-tiers` on 2026-11-03.",
-   "rationale": "Five groups of about 91 cities by home value.",
-   "transferability": "A county's median value places it beside California cities of similar value.",
+   "citation": "The average of the median home values of tier 4's 91 cities ($825,060 to $1,160,300), taken in logs and weighted by detached homes: $944,900. The tiers are inclusive quintiles (numpy linear interpolation) of the median values of 457 California cities, Los Angeles left out. Computed by `hre validate --adu-tiers` on 2026-12-18.",
+   "rationale": "The tier's rate is home-weighted, so it sits at the value of the tier's typical detached home.",
+   "transferability": "A county's median value places it on the curve beside California cities of similar value.",
    "levels": {
-    "low": "$1,160,300",
-    "mid": "$1,160,300",
-    "high": "$1,160,300"
+    "low": "$944,900",
+    "mid": "$944,900",
+    "high": "$944,900"
+   }
+  },
+  {
+   "id": "adu_value_point_5",
+   "label": "Home value where tier 5's ADU rate applies",
+   "description": "A county with this median home value gets tier 5's ADU rate. Between two points the rate is interpolated in the log of the county's value; below the first point a county gets tier 1's rate, above the last tier 5's.",
+   "unit": "dollars, median value of owner-occupied homes",
+   "low": 1491385,
+   "mid": 1491385,
+   "high": 1491385,
+   "scope": "county",
+   "scenarios": [
+    "adu"
+   ],
+   "grade": "R",
+   "confidence": "high",
+   "direction": 0,
+   "sources": [
+    {
+     "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only",
+     "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
+     "locator": "report years 2023-2025, UNIT_CAT == ADU, certificates of occupancy; data/processed/CA_hcd_adu.json",
+     "accessed": "2026-12-18"
+    },
+    {
+     "title": "ACS 2020-2024 five-year, tables B25077 (median value) and B25024 (units in structure), California places",
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/",
+     "locator": "place summary level 160, B25077_E001 and B25024_E002",
+     "accessed": "2026-12-18"
+    },
+    {
+     "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
+     "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md",
+     "locator": "tier table and city-split check",
+     "accessed": "2026-12-18"
+    }
+   ],
+   "citation": "The average of the median home values of tier 5's 92 cities (above $1,160,300), taken in logs and weighted by detached homes: $1,491,385. The tiers are inclusive quintiles (numpy linear interpolation) of the median values of 457 California cities, Los Angeles left out. Computed by `hre validate --adu-tiers` on 2026-12-18.",
+   "rationale": "The tier's rate is home-weighted, so it sits at the value of the tier's typical detached home.",
+   "transferability": "A county's median value places it on the curve beside California cities of similar value.",
+   "levels": {
+    "low": "$1,491,385",
+    "mid": "$1,491,385",
+    "high": "$1,491,385"
    }
   },
   {
    "id": "adu_rate_tier_1",
-   "label": "ADU completions per detached home per year, tier 1 (median value 0 to $430,100)",
-   "description": "Home-weighted ADU completion rate of the tier's California cities, 2023-2025; applied to a county's detached homes.",
+   "label": "ADU completions per detached home per year, tier 1 (cities up to $430,100; applies at $352,324)",
+   "description": "Home-weighted ADU completion rate of the tier's California cities, 2023-2025; applied to a county's detached homes at the tier's value point, and mixed with the next tier's rate between points.",
    "unit": "ADUs completed per single-family detached home per year",
    "low": 0.000105,
    "mid": 0.000619,
@@ -1165,19 +1209,19 @@
      "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only",
      "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
      "locator": "report years 2023-2025, UNIT_CAT == ADU, certificates of occupancy; data/processed/CA_hcd_adu.json",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     },
     {
      "title": "ACS 2020-2024 five-year, tables B25077 (median value) and B25024 (units in structure), California places",
      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/",
      "locator": "place summary level 160, B25077_E001 and B25024_E002",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     },
     {
      "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
      "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     }
    ],
    "citation": "92 cities, 1,424 ADU completions 2023-2025 over 767,389 detached homes: 1,424 / (3 x 767,389) = 0.000619 per year (mid). City rates: first quartile 0.000054, median 0.000319, third quartile 0.000683; low = 0.000619 x 0.000054 / 0.000319 = 0.000105; high = 0.000619 x 0.000683 / 0.000319 = 0.001324. Los Angeles (0.914% a year) is left out because it alone would set its tier's rate. The value in the team's earlier prototype for this tier: 0.000828 (raw completions, 403 cities).",
@@ -1191,8 +1235,8 @@
   },
   {
    "id": "adu_rate_tier_2",
-   "label": "ADU completions per detached home per year, tier 2 (median value $430,100 to $618,840)",
-   "description": "Home-weighted ADU completion rate of the tier's California cities, 2023-2025; applied to a county's detached homes.",
+   "label": "ADU completions per detached home per year, tier 2 (cities $430,100 to $618,840; applies at $514,035)",
+   "description": "Home-weighted ADU completion rate of the tier's California cities, 2023-2025; applied to a county's detached homes at the tier's value point, and mixed with the next tier's rate between points.",
    "unit": "ADUs completed per single-family detached home per year",
    "low": 0.00056,
    "mid": 0.001591,
@@ -1209,19 +1253,19 @@
      "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only",
      "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
      "locator": "report years 2023-2025, UNIT_CAT == ADU, certificates of occupancy; data/processed/CA_hcd_adu.json",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     },
     {
      "title": "ACS 2020-2024 five-year, tables B25077 (median value) and B25024 (units in structure), California places",
      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/",
      "locator": "place summary level 160, B25077_E001 and B25024_E002",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     },
     {
      "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
      "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     }
    ],
    "citation": "91 cities, 6,126 ADU completions 2023-2025 over 1,283,516 detached homes: 6,126 / (3 x 1,283,516) = 0.001591 per year (mid). City rates: first quartile 0.000310, median 0.000882, third quartile 0.002525; low = 0.001591 x 0.000310 / 0.000882 = 0.000560; high = 0.001591 x 0.002525 / 0.000882 = 0.004554. Los Angeles (0.914% a year) is left out because it alone would set its tier's rate. The value in the team's earlier prototype for this tier: 0.001601 (raw completions, 403 cities).",
@@ -1235,8 +1279,8 @@
   },
   {
    "id": "adu_rate_tier_3",
-   "label": "ADU completions per detached home per year, tier 3 (median value $618,840 to $825,060)",
-   "description": "Home-weighted ADU completion rate of the tier's California cities, 2023-2025; applied to a county's detached homes.",
+   "label": "ADU completions per detached home per year, tier 3 (cities $618,840 to $825,060; applies at $714,972)",
+   "description": "Home-weighted ADU completion rate of the tier's California cities, 2023-2025; applied to a county's detached homes at the tier's value point, and mixed with the next tier's rate between points.",
    "unit": "ADUs completed per single-family detached home per year",
    "low": 0.001193,
    "mid": 0.002442,
@@ -1253,19 +1297,19 @@
      "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only",
      "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
      "locator": "report years 2023-2025, UNIT_CAT == ADU, certificates of occupancy; data/processed/CA_hcd_adu.json",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     },
     {
      "title": "ACS 2020-2024 five-year, tables B25077 (median value) and B25024 (units in structure), California places",
      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/",
      "locator": "place summary level 160, B25077_E001 and B25024_E002",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     },
     {
      "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
      "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     }
    ],
    "citation": "91 cities, 10,548 ADU completions 2023-2025 over 1,439,836 detached homes: 10,548 / (3 x 1,439,836) = 0.002442 per year (mid). City rates: first quartile 0.000879, median 0.001798, third quartile 0.003100; low = 0.002442 x 0.000879 / 0.001798 = 0.001193; high = 0.002442 x 0.003100 / 0.001798 = 0.004211. Los Angeles (0.914% a year) is left out because it alone would set its tier's rate. The value in the team's earlier prototype for this tier: 0.002773 (raw completions, 403 cities).",
@@ -1279,8 +1323,8 @@
   },
   {
    "id": "adu_rate_tier_4",
-   "label": "ADU completions per detached home per year, tier 4 (median value $825,060 to $1,160,300)",
-   "description": "Home-weighted ADU completion rate of the tier's California cities, 2023-2025; applied to a county's detached homes.",
+   "label": "ADU completions per detached home per year, tier 4 (cities $825,060 to $1,160,300; applies at $944,900)",
+   "description": "Home-weighted ADU completion rate of the tier's California cities, 2023-2025; applied to a county's detached homes at the tier's value point, and mixed with the next tier's rate between points.",
    "unit": "ADUs completed per single-family detached home per year",
    "low": 0.001565,
    "mid": 0.002558,
@@ -1297,19 +1341,19 @@
      "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only",
      "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
      "locator": "report years 2023-2025, UNIT_CAT == ADU, certificates of occupancy; data/processed/CA_hcd_adu.json",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     },
     {
      "title": "ACS 2020-2024 five-year, tables B25077 (median value) and B25024 (units in structure), California places",
      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/",
      "locator": "place summary level 160, B25077_E001 and B25024_E002",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     },
     {
      "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
      "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     }
    ],
    "citation": "91 cities, 10,739 ADU completions 2023-2025 over 1,399,267 detached homes: 10,739 / (3 x 1,399,267) = 0.002558 per year (mid). City rates: first quartile 0.001096, median 0.001792, third quartile 0.003379; low = 0.002558 x 0.001096 / 0.001792 = 0.001565; high = 0.002558 x 0.003379 / 0.001792 = 0.004825. Los Angeles (0.914% a year) is left out because it alone would set its tier's rate. The value in the team's earlier prototype for this tier: 0.002492 (raw completions, 403 cities).",
@@ -1323,8 +1367,8 @@
   },
   {
    "id": "adu_rate_tier_5",
-   "label": "ADU completions per detached home per year, tier 5 (median value $1,160,300 and above)",
-   "description": "Home-weighted ADU completion rate of the tier's California cities, 2023-2025; applied to a county's detached homes.",
+   "label": "ADU completions per detached home per year, tier 5 (cities above $1,160,300; applies at $1,491,385)",
+   "description": "Home-weighted ADU completion rate of the tier's California cities, 2023-2025; applied to a county's detached homes at the tier's value point, and mixed with the next tier's rate between points.",
    "unit": "ADUs completed per single-family detached home per year",
    "low": 0.001316,
    "mid": 0.002714,
@@ -1341,19 +1385,19 @@
      "title": "California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only",
      "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
      "locator": "report years 2023-2025, UNIT_CAT == ADU, certificates of occupancy; data/processed/CA_hcd_adu.json",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     },
     {
      "title": "ACS 2020-2024 five-year, tables B25077 (median value) and B25024 (units in structure), California places",
      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/",
      "locator": "place summary level 160, B25077_E001 and B25024_E002",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     },
     {
      "title": "Housing Reform Estimator ADU tier calibration (docs/evidence/adu_tiers.md)",
      "url": "https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/adu_tiers.md",
      "locator": "tier table and city-split check",
-     "accessed": "2026-11-03"
+     "accessed": "2026-12-18"
     }
    ],
    "citation": "92 cities, 8,437 ADU completions 2023-2025 over 1,036,236 detached homes: 8,437 / (3 x 1,036,236) = 0.002714 per year (mid). City rates: first quartile 0.001530, median 0.003156, third quartile 0.004403; low = 0.002714 x 0.001530 / 0.003156 = 0.001316; high = 0.002714 x 0.004403 / 0.003156 = 0.003786. Los Angeles (0.914% a year) is left out because it alone would set its tier's rate. The value in the team's earlier prototype for this tier: 0.002905 (raw completions, 403 cities).",
