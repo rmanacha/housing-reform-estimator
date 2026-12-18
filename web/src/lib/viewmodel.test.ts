@@ -82,7 +82,7 @@ test('order flips are reported only for strict reversals', () => {
 test('the state page law clause takes one of six branches: no file, nothing in law, parts without the main one, every part statewide, parts statewide, parts in a share of the state', () => {
   const cl = REGISTERS.current_law;
   assert.equal(lawClause(undefined, 'Washington'), 'Not checked: the estimate assumes none of this is law yet.');
-  assert.equal(lawClause(cl.IN.scenarios.adu!, 'Indiana'), 'None of this is Indiana law today.');
+  assert.equal(lawClause(cl.IN.scenarios.adu!, 'Indiana'), "Indiana law doesn't require this statewide today.");
   assert.equal(lawClause(cl.UT.scenarios.tod!, 'Utah'), 'Utah has 1 of the 3 parts of this reform but not the main one, so the estimate counts none of it as in place.');
   assert.equal(lawClause(cl.CA.scenarios.adu!, 'California'), 'California already has all 4 parts of this reform, so none of it would be new.');
   assert.equal(lawClause(cl.NH.scenarios.adu!, 'New Hampshire'), 'New Hampshire already has 3 of the 4 parts of this reform, so only the rest counts.');
@@ -97,7 +97,7 @@ test('the reform page law headline takes the same branches on the same five case
   assert.equal(lawHeadline(cl.WA.scenarios.adu!, 'Washington'), '3 of 4 parts are Washington law');
   assert.equal(lawHeadline(cl.NH.scenarios.adu!, 'New Hampshire'), '3 of 4 parts are New Hampshire law');
   assert.equal(lawHeadline(cl.UT.scenarios.tod!, 'Utah'), '1 of 3 parts is Utah law, but not the main one');
-  assert.equal(lawHeadline(cl.IN.scenarios.adu!, 'Indiana'), 'None of this is Indiana law today');
+  assert.equal(lawHeadline(cl.IN.scenarios.adu!, 'Indiana'), "Indiana law doesn't require this statewide");
   assert.equal(lawHeadline(undefined, 'Washington'), 'Not checked');
   // a headline never ends in a period (the plain-words rule)
   for (const h of [lawHeadline(cl.WA.scenarios.adu!, 'Washington'), lawHeadline(cl.UT.scenarios.tod!, 'Utah'), lawHeadline(cl.IN.scenarios.adu!, 'Indiana'), lawHeadline(undefined, 'Washington')]) assert.doesNotMatch(h, /\.$/);
@@ -109,8 +109,8 @@ test('a "none found" entry has no features: the clause and headline say none of 
     current_strength: 0,
     strength_rationale: 'No statewide law was found, so all of the reform would be new.',
   } as LawScenario;
-  assert.equal(lawClause(short, 'Alabama'), 'None of this is Alabama law today.');
-  assert.equal(lawHeadline(short, 'Alabama'), 'None of this is Alabama law today');
+  assert.equal(lawClause(short, 'Alabama'), "Alabama law doesn't require this statewide today.");
+  assert.equal(lawHeadline(short, 'Alabama'), "Alabama law doesn't require this statewide");
 });
 
 test('a quantified strength is measured where the reform would build: the sentences never state a reach that contradicts it', () => {

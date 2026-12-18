@@ -87,7 +87,7 @@ export function lawClause(law: LawScenario | undefined, stateName: string): stri
     }
     return inLaw > 0
       ? `${stateName} has ${inLaw} of the ${total} parts of this reform but not the main one, so the estimate counts none of it as in place.`
-      : `None of this is ${stateName} law today.`;
+      : `${stateName} law doesn't require this statewide today.`;
   }
   if (inLaw === total && law.current_strength >= 1) return `${stateName} already has all ${total} parts of this reform, so none of it would be new.`;
   if (law.strength_method === 'quantified') {
@@ -122,7 +122,7 @@ export function lawHeadline(law: LawScenario | undefined, stateName: string): st
   const count = `${inLaw} of ${total} parts ${inLaw === 1 ? 'is' : 'are'} ${stateName} law`;
   if (law.current_strength === 0) {
     if (inLaw > 0 && law.strength_method === 'quantified') return `${count}, but not where the homes would be built`;
-    return inLaw > 0 ? `${count}, but not the main one` : `None of this is ${stateName} law today`;
+    return inLaw > 0 ? `${count}, but not the main one` : `${stateName} law doesn't require this statewide`;
   }
   return count;
 }
