@@ -4,7 +4,7 @@ import { Num } from '../components/Num.tsx';
 import { Term } from '../components/Term.tsx';
 import { StatCallout } from '../components/ds/StatCallout.tsx';
 import { doc } from '../content/site.ts';
-import { fmtCount, fmtShare, joinWords } from '../lib/format.ts';
+import { fmtCount, fmtShare } from '../lib/format.ts';
 import { stateName } from '../lib/names.ts';
 import { Tag, type TagProps } from '../components/ds/Tag.tsx';
 import type { LedgerEntry, Results } from '../types/results.ts';
@@ -15,10 +15,17 @@ function Backtest({ r }: { r: Results }) {
   return (
     <section aria-labelledby="bt-h" className="sec">
       <p className="ds-eyebrow">The baseline range</p>
-      <h2 id="bt-h">
-        How the baseline range did on history (<Term term="backtest">backtest</Term>)
-      </h2>
-      <p>{b.reading}</p>
+      <h2 id="bt-h">How often did the actual total fall within the range?</h2>
+      <p>
+        We set the range to cover 80% of historical five-year totals. We then repeated the forecasts using only data available at
+        the time (the <Term term="real-time-test">real-time test</Term>). Across all 50 states and D.C., {fmtCount(rt.inside)} of{' '}
+        {fmtCount(rt.runs)} totals fell within the range ({fmtShare(rt.share_inside)}).
+      </p>
+      <p className="small muted">
+        The 80% target is set on forecasts made in 1990–2015; the real-time test covers forecasts made in {rt.origins[0]}–
+        {rt.origins[1]}. Neither percentage is the odds for one state. How we tested it: the{' '}
+        <Term term="backtest">backtest</Term>, by the year each forecast was made, below.
+      </p>
       <div className="table-wrap">
         <table className="data-table">
           <caption>
@@ -51,14 +58,6 @@ function Backtest({ r }: { r: Results }) {
           </tbody>
         </table>
       </div>
-      <p>
-        <strong>
-          <Term term="real-time-test">Real-time test</Term>:
-        </strong>{' '}
-        redrawing the range each year from {rt.origins[0]} to {rt.origins[1]} with only the years known then, the actual total fell
-        inside in {fmtCount(rt.inside)} of {fmtCount(rt.runs)} forecasts ({fmtShare(rt.share_inside)}), and in under 5% of forecasts made
-        in {joinWords(rt.origins_under_5pct.map(String))}.
-      </p>
       <p>{b.reading_history}</p>
       <p className="small muted">
         {r.baseline.method} The range is the point times {b.low_ratio} and {b.high_ratio}. {b.applied_to_counties} Evidence:{' '}
