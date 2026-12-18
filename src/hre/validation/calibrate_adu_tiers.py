@@ -275,6 +275,10 @@ def render_markdown(c: Cities, fit: TierFit, with_la: dict, without_la: dict, ru
         "report years 2023-2025, de-duplicated as `hre build --hcd` does. Rate = completions ÷ "
         "(3 × detached homes), per detached home per year."),
         "",
+        ("Missing reports: a city that never appears in the HCD ADU table is left out, and a city with no ADU "
+        "row in a year counts zero for that year. The table can't tell a year with no ADUs from a report that "
+        "was never filed, so the first rule can push the rates up and the second can pull them down."),
+        "",
         "## Tiers (written into the register)",
         "",
         "| Tier | Median value | Cities | Detached homes | ADU completions 2023-25 | Low | Mid | High | Earlier prototype mid (low-high) |",
