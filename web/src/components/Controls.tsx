@@ -1,17 +1,11 @@
-// The control for one assumption's level or value (the reform page's editors and the register table).
+// The control for one assumption's level or value (the reform page's editors).
 import { useId, useState } from 'react';
 import { useView } from '../app/context.tsx';
 import type { Choice } from '../engine/rescale.ts';
+import { levelText } from '../lib/format.ts';
 import type { Level, RegisterEntry } from '../types/results.ts';
 import { Button } from './ds/Button.tsx';
 import { Input } from './ds/Input.tsx';
-
-export function levelText(e: RegisterEntry, lv: Level): string {
-  const t = e.levels?.[lv];
-  if (t) return t;
-  const v = e[lv];
-  return Array.isArray(v) ? v.join(' / ') : String(v);
-}
 
 /** Low / middle / high for one register entry, plus a number box when any value is allowed. */
 export function LevelControl({ entry, accepts }: { entry: RegisterEntry; accepts: 'exact' | 'interpolated' | 'levels_only' }) {

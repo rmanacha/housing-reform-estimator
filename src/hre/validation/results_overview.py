@@ -17,9 +17,10 @@ import statistics
 from pathlib import Path
 from typing import Any
 
-from hre.current_law.schema import SCENARIOS
 from hre.data.states import lookup
+from hre.model.scenarios import SPECS
 
+SCENARIOS = tuple(SPECS)
 MIN_MEDIAN_PCT = 0.1
 MARKER = "<!-- observations below are written by hand; hre validate --overview keeps them -->"
 # the earlier build's (v2.0) New Hampshire results, for comparison only
@@ -139,14 +140,14 @@ def render(results: list[dict[str, Any]], run_date: str, keep: str = "") -> str:
             L.append(f"| {s} | {_f(a[0])} / {_f(a[1])} / {_f(a[2])} ({a[3]}) | {_f(b['mid'])} ({b['outcome']}; "
                      f"{_f(b['low'])} to {_f(b['high'])}) | {_f(e['low'])} / {_f(e['mid'])} / {_f(e['high'])} |")
     L += ["", MARKER, ""]
-    return "\n".join(L) + keep
+    return "\n".join(L) + keep.lstrip("\n")
 
 
 def write(results_dir: Path, dest: Path, run_date: str) -> int:
     results = load(results_dir)
     if not results:
         raise FileNotFoundError(f"no results files in {results_dir}; run 'hre run --all' first")
-    keep = dest.read_text(encoding="utf-8").partition(MARKER)[2].lstrip("\n") if dest.exists() else ""
+    keep = dest.read_text(encoding="utf-8").partition(MARKER)[2] if dest.exists() else ""
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(render(results, run_date, keep), encoding="utf-8")
     return len(results)

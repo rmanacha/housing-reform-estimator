@@ -1,7 +1,7 @@
 // Number formatting and outcome labels. On the reform page every result carries its outcome
 // label: use outcomeLabel() beside every number from the bundle there; the state
 // page shows permits only, so its numbers carry no label.
-import type { Outcome } from '../types/results.ts';
+import type { Level, Outcome, RegisterEntry } from '../types/results.ts';
 
 const whole = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
 
@@ -63,4 +63,12 @@ export function horizonText(years: number[]): string {
 export function joinWords(items: string[]): string {
   if (items.length <= 1) return items.join('');
   return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+}
+
+/** One register entry's low, middle or high as the register words it, else its value. */
+export function levelText(e: RegisterEntry, lv: Level): string {
+  const t = e.levels?.[lv];
+  if (t) return t;
+  const v = e[lv];
+  return Array.isArray(v) ? v.join(' / ') : String(v);
 }

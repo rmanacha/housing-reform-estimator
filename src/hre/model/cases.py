@@ -89,14 +89,14 @@ def named_cases(benchmark_by_year: dict[str, Any], params: Params, current_stren
     ``benchmark_by_year`` maps low/mid/high to arrays [years] (or [years, counties]).
     """
     horizon = int(params["horizon_years"])
+    sets = {lv: params.all_at(lv) for lv in LEVELS}   # a user value for the ramp holds in every set
     out: dict[str, Any] = {}
     for case in _case_list(scenario_ramp_id):
         share = (1.0 - float(current_strength)) if case["share"] is None else float(case["share"])
         delay = horizon if case["delay"] is None else int(case["delay"])
         est, by_year = {}, {}
         for lv in LEVELS:
-            ramp = params.all_at(lv)[case["ramp"]]   # a user value for the ramp holds in every set
-            inc = increment(benchmark_by_year[lv], share, delay, ramp)
+            inc = increment(benchmark_by_year[lv], share, delay, sets[lv][case["ramp"]])
             yearly = inc if inc.ndim == 1 else inc.sum(axis=1)
             est[lv] = float(yearly.sum())
             by_year[lv] = [float(x) for x in yearly]

@@ -44,7 +44,7 @@ def baseline_narrative(b: dict[str, Any], state_name: str) -> list[str]:
     w0, w1 = b["window_years"][0], b["window_years"][-1]
     s = b["state"]
     rule = b["band_rule"]
-    out = [
+    return [
         (f"If current rules continue, {state_name} would permit about {round_display(s['mid'])} homes "
         f"over {y0}-{y1}: the {w0}-{w1} average carried forward {b['horizon_years']} years."),
         (f"The range is drawn so 80% of past five-year totals fall between {rule['low_ratio']:.2f} and "
@@ -55,7 +55,6 @@ def baseline_narrative(b: dict[str, Any], state_name: str) -> list[str]:
         (f"{d['top_county']} accounts for {d['top_county_share']:.0%} of the total, and "
          f"{TYPE_WORDS[d['lead_type']]} make up {d['lead_type_share']:.0%} of it."),
     ]
-    return out
 
 
 def alternative_band_narrative(alt: dict[str, Any], state_name: str) -> list[str]:

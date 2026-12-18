@@ -35,7 +35,7 @@ export interface RegisterValues {
 
 export type Choice = { level: Level } | { value: number };
 
-export interface Change {
+interface Change {
   id: string;
   value: ParamValue;
   /** The named level when the value is one; null for a typed value. */

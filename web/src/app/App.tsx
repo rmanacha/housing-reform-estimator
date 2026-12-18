@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { ViewProvider, SharedProvider, useShared, useView } from './context.tsx';
-import { reveal, unknownPart, type Page } from '../lib/route.ts';
+import { PAGES, reveal, unknownPart, type Page } from '../lib/route.ts';
 import { ExplorePage } from '../pages/Explore.tsx';
 import { ScenarioPage } from '../pages/Scenario.tsx';
 import { DataPage } from '../pages/Data.tsx';
@@ -11,7 +11,7 @@ import { BriefPage } from '../pages/Brief.tsx';
 import { Select } from '../components/ds/Select.tsx';
 import { Tour } from '../components/Tour.tsx';
 
-const NAV = ['explore', 'scenario', 'data', 'methods', 'validation', 'about'] as const;
+const NAV = PAGES.filter((p) => p !== 'brief');
 
 const TITLES: Record<Page, string> = {
   explore: 'Explore',

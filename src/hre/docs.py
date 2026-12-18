@@ -32,8 +32,8 @@ import yaml
 
 from hre.assumptions.loader import load_entries, register_markdown
 from hre.current_law.loader import HERE as LAW_DIR
-from hre.current_law.schema import SCENARIOS as REFORMS
 from hre.current_law.schema import coverage_value, gate_open
+from hre.model.scenarios import SPECS
 from hre.validation import ledger, results_overview
 
 REPO = Path(__file__).resolve().parents[2]
@@ -58,6 +58,7 @@ ACTION_LICENCES = {"actions/checkout": "MIT", "actions/setup-python": "MIT", "ac
 PROJECT_NAMES = {"housing-reform-estimator", "com.github.rmanacha/housing-reform-estimator", "rmanacha/housing-reform-estimator"}
 
 SHOWCASE = ("UT", "NH", "AZ")
+REFORMS = tuple(SPECS)
 REFORM_NAMES = {"adu": "ADUs", "missing_middle": "Missing middle", "tod": "Transit-oriented density",
                 "parking": "No parking minimums", "fees": "Fees cut in half"}
 SHORT_NAMES = {"adu": "ADUs", "missing_middle": "missing middle", "tod": "transit density",
@@ -532,7 +533,7 @@ def _validation_now(current: str) -> str:
 
 
 def _overview_now(current: str, date: str | None = None) -> str:
-    keep = current.partition(results_overview.MARKER)[2].lstrip("\n")
+    keep = current.partition(results_overview.MARKER)[2]
     m = re.search(r" on (\S+) from", current)
     date = date or (m.group(1) if m else dt.date.today().isoformat())
     return results_overview.render(results_overview.load(BUNDLE), date, keep)
