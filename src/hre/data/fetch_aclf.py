@@ -74,16 +74,14 @@ def aclf_url(state: StateRef, folder: str, mmyyyy: str) -> str:
     return f"{ACLF_BASE}/{folder}/{aclf_filename(state, mmyyyy)}"
 
 
-def fetch_aclf(state: StateRef, data_dir: Path | None = None, force: bool = False) -> list[Path]:
+def fetch_aclf(state: StateRef, data_dir: Path | None = None, force: bool = False) -> None:
     notes = ("Block-level housing-unit counts from the Master Address File. From July 2023 on the "
              "published TOTAL HOUSING UNITS column sums to about twice the housing stock; see "
              "docs/DATA_PROVENANCE.md and hre validate --aclf. The July 2023 and 2024 files exclude "
              "transitory units.")
-    out = []
     for folder, mm in VINTAGES:
-        out.append(fetch(aclf_url(state, folder, mm), aclf_path(state, mm, data_dir), source="aclf",
-                         license=LICENSE, vintage=vintage_key(mm), notes=notes, force=force))
-    return out
+        fetch(aclf_url(state, folder, mm), aclf_path(state, mm, data_dir), source="aclf",
+              license=LICENSE, vintage=vintage_key(mm), notes=notes, force=force)
 
 
 def county_totals(path: Path) -> dict[str, int]:

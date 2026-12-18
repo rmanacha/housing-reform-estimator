@@ -235,7 +235,6 @@ def write_state(code: str, data_dir: Path | None = None, out_dir: Path = Path("d
     out_dir.mkdir(parents=True, exist_ok=True)
     dest = out_dir / f"{si.state}.json"
     dest.write_text(si.to_json() + "\n", encoding="utf-8")
-    summary["path"] = str(dest)
     summary["bytes"] = dest.stat().st_size
     return dest, summary
 

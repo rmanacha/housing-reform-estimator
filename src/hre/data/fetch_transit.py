@@ -73,10 +73,11 @@ def bbox_for_counties(counties: list[dict]) -> tuple[float, float, float, float]
     return (min(lons) - margin, min(lats) - margin, max(lons) + margin, max(lats) + margin)
 
 
-def _stops_page(base: dict, offset: int, tries: int = 4, pause: float = 5.0) -> dict:
+def _stops_page(base: dict, offset: int, pause: float = 5.0) -> dict:
     """One page of stops. The service sometimes answers a valid page with HTTP-200 JSON carrying
-    {"error": {"code": 400, ...}} (seen once each for LA and NY in Phase 3, on pages that then
+    {"error": {"code": 400, ...}} (seen once each for LA and NY, on pages that then
     worked); retry the same page a few times before giving up."""
+    tries = 4
     for attempt in range(tries):
         data = get_json(STOPS_URL, params={**base, "resultOffset": str(offset)})
         if "error" not in data:

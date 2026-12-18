@@ -59,12 +59,9 @@ class Adapter:
     def summary_path(self, processed_dir: Path) -> Path:
         return processed_dir / f"{self.state.lower()}_parcels_summary.json"
 
-    def read_counts(self, processed_dir: Path) -> dict[str, Any]:
-        return json.loads(self.summary_path(processed_dir).read_text(encoding="utf-8"))
-
     def enrich(self, si: StateInputs, processed_dir: Path) -> StateInputs:
         """Replace sf_detached by the parcel count where within tolerance; record everything."""
-        summary = self.read_counts(processed_dir)
+        summary = json.loads(self.summary_path(processed_dir).read_text(encoding="utf-8"))
         by_name = {normalize_name(c.name.removesuffix(" County")): c for c in si.counties}
         parcels: dict[str, int] = {}
         for county_name, n in summary["counts"].items():
@@ -73,7 +70,8 @@ class Adapter:
                 raise ValueError(f"{self.state} adapter: county {county_name!r} not in the state file")
             parcels[c.fips] = int(n)
         acs = {c.fips: c.sf_detached for c in si.counties}
-        used, excluded = apply_tolerance(acs, parcels, float(self.rules.get("tolerance", TOLERANCE)))
+        tolerance = float(self.rules.get("tolerance", TOLERANCE))
+        used, excluded = apply_tolerance(acs, parcels, tolerance)
         for c in si.counties:
             if c.fips in parcels:
                 c.parcel_sf_count = parcels[c.fips]
@@ -83,7 +81,7 @@ class Adapter:
                 c.sf_detached = parcels[c.fips]
         si.adapter = {
             "state": self.state,
-            "tolerance": float(self.rules.get("tolerance", TOLERANCE)),
+            "tolerance": tolerance,
             "sources": [s.__dict__ for s in self.sources],
             "summary_file": self.summary_path(processed_dir).name,
             "fetched_at": summary.get("fetched_at"),
@@ -119,10 +117,9 @@ def apply_tolerance(acs: dict[str, int | None], parcels: dict[str, int],
     return used, excluded
 
 
-def write_summary(path: Path, counts: dict[str, int], query: str, source: str) -> dict[str, Any]:
+def write_summary(path: Path, counts: dict[str, int], query: str, source: str) -> None:
     out = {"counts": dict(sorted(counts.items())), "query": query, "source": source,
            "fetched_at": dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "note": "Counts only: no parcel rows, owner names or addresses were requested or stored."}
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    return out

@@ -2,7 +2,6 @@
 
 County: https://www2.census.gov/econ/bps/County/co{YYYY}a.txt (1990 to 2025)
 State:  https://www2.census.gov/econ/bps/State/st{YYYY}a.txt  (1980 to 2025)
-Place:  https://www2.census.gov/econ/bps/Place/{Region} Region/{xx}{YYYY}a.txt (on demand)
 
 Layout (same since 1990): two header rows and a blank row, then CSV rows.
 County columns: survey date, state FIPS, county FIPS, region, division, county
@@ -62,20 +61,18 @@ def fetch_bps(
     county_years: tuple[int, ...] = COUNTY_YEARS,
     state_years: tuple[int, ...] = STATE_YEARS,
     force: bool = False,
-) -> list[Path]:
+) -> None:
     notes = (
         "Annual county and state files, 'estimates with imputation' block. Permits are "
         "authorisations, not completions; counties with no permit-issuing place are absent, "
         "not zero; Connecticut switches from counties to planning regions in 2023."
     )
-    out = []
     for y in county_years:
-        out.append(fetch(f"{BPS_BASE}/County/co{y}a.txt", county_file(y, data_dir), source="bps",
-                         license=LICENSE, vintage=VINTAGE, notes=notes, force=force))
+        fetch(f"{BPS_BASE}/County/co{y}a.txt", county_file(y, data_dir), source="bps",
+              license=LICENSE, vintage=VINTAGE, notes=notes, force=force)
     for y in state_years:
-        out.append(fetch(f"{BPS_BASE}/State/st{y}a.txt", state_file(y, data_dir), source="bps",
-                         license=LICENSE, vintage=VINTAGE, notes=notes, force=force))
-    return out
+        fetch(f"{BPS_BASE}/State/st{y}a.txt", state_file(y, data_dir), source="bps",
+              license=LICENSE, vintage=VINTAGE, notes=notes, force=force)
 
 
 def _rows(text: str) -> list[list[str]]:
@@ -90,8 +87,7 @@ def survey_year(code: str) -> str:
 
     Three forms occur: ``202599`` (state files from 1999 on), ``2016`` (county
     files), and ``9099`` (state files 1980 to 1998: two-digit year then ``99``).
-    Reading the first four characters of the last form gave ``"9099"`` for 1990,
-    which Phase 2 caught when the backtest needed 1990 to 1998.
+    Reading the first four characters of the last form would give ``"9099"`` for 1990.
     """
     code = code.strip()
     if len(code) == 4 and code.isdigit() and code.endswith("99") and code[:2] not in ("19", "20"):
@@ -130,7 +126,7 @@ def parse_state_file(path: Path) -> list[dict]:
 
 
 def load_county_permits(
-    state_fips: str, data_dir: Path | None = None, years: tuple[int, ...] = COUNTY_YEARS
+    state_fips: str, data_dir: Path | None = None
 ) -> tuple[dict[str, dict[str, dict[str, int]]], dict[str, list[str]]]:
     """fips -> {year -> {u1,u2,u34,u5}} for one state, plus notes per fips.
 
@@ -138,7 +134,7 @@ def load_county_permits(
     only counties with at least one permit-issuing place that year).
     """
     permits: dict[str, dict[str, dict[str, int]]] = {}
-    for y in years:
+    for y in COUNTY_YEARS:
         p = county_file(y, data_dir)
         if not p.exists():
             continue

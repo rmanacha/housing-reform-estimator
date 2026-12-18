@@ -39,9 +39,6 @@ from typing import Any
 from hre import __version__
 from hre.data import net
 
-_PART_SUFFIX = ".part"
-
-
 # -- environment -----------------------------------------------------------------
 
 
@@ -101,14 +98,11 @@ def read_manifest(source: str) -> dict[str, Any]:
     return {"source": source, "files": {}}
 
 
-def write_manifest(source: str, manifest: dict[str, Any]) -> Path:
+def write_manifest(source: str, manifest: dict[str, Any]) -> None:
     p = manifest_path(source)
     p.parent.mkdir(parents=True, exist_ok=True)
-    manifest["source"] = source
-    manifest.setdefault("files", {})
     text = json.dumps(manifest, sort_keys=True, indent=2) + "\n"
     p.write_text(text, encoding="utf-8")
-    return p
 
 
 def record(
@@ -120,7 +114,7 @@ def record(
     license: str,
     vintage: str,
     notes: str | None = None,
-) -> dict[str, Any]:
+) -> None:
     """Add or replace the manifest entry for ``path`` (keyed by ``rel_path``).
 
     A file whose hash is unchanged keeps its ``fetched_at``, so a rebuild that downloads the same
@@ -145,7 +139,6 @@ def record(
     if notes is not None:
         manifest["notes"] = notes
     write_manifest(source, manifest)
-    return entry
 
 
 # -- checking the files a build reads ---------------------------------------------------
@@ -213,7 +206,6 @@ def fetch(
     Idempotent: when ``dest`` exists and its SHA-256 matches the manifest entry
     for the same URL, nothing is downloaded. Returns ``dest``.
     """
-    dest = Path(dest)
     rel = _rel(dest)
     manifest = read_manifest(source)
     prior = manifest["files"].get(rel)
@@ -226,7 +218,7 @@ def fetch(
             return dest
 
     dest.parent.mkdir(parents=True, exist_ok=True)
-    part = dest.with_name(dest.name + _PART_SUFFIX)
+    part = dest.with_name(dest.name + ".part")
     headers = {"User-Agent": user_agent()}
 
     def attempt() -> None:

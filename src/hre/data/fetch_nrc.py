@@ -43,17 +43,15 @@ def nrc_path(key: str, data_dir: Path | None = None) -> Path:
     return (data_dir or raw_dir()) / "nrc" / FILES[key]
 
 
-def fetch_nrc(data_dir: Path | None = None, force: bool = False) -> dict[str, Path]:
-    out = {}
+def fetch_nrc(data_dir: Path | None = None, force: bool = False) -> None:
     for key, name in FILES.items():
-        out[key] = fetch(
+        fetch(
             f"{NRC_BASE}/{name}", nrc_path(key, data_dir), source="nrc", license=LICENSE,
             vintage=VINTAGE, force=force,
             notes="Annual sheet, United States columns. Permits cover permit-issuing places; "
                   "completions come from the Survey of Construction, which reclassifies townhouses "
                   f"that permit offices filed as multifamily into one-unit structures ({RELATIONSHIPS_URL}).",
         )
-    return out
 
 
 def _num(x: object) -> float | None:

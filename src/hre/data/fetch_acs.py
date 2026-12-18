@@ -48,22 +48,17 @@ def geos_path(data_dir: Path | None = None) -> Path:
     return acs_dir(data_dir) / GEOS_FILE
 
 
-def fetch_acs(data_dir: Path | None = None, tables: tuple[str, ...] = ACS_TABLES, force: bool = False) -> list[Path]:
+def fetch_acs(data_dir: Path | None = None, tables: tuple[str, ...] = ACS_TABLES, force: bool = False) -> None:
     notes = ("Table-based 5-year summary files; block-group margins of error are large and are "
              "not stored; tracts and block groups are 2020 vintage; Connecticut in planning regions.")
-    out = []
     for t in tables:
-        out.append(fetch(f"{ACS_BASE}/data/5YRData/acsdt5y{ACS_YEAR}-{t}.dat", table_path(t, data_dir),
-                         source="acs", license=LICENSE, vintage=VINTAGE, notes=notes, force=force))
-    out.append(fetch(f"{ACS_BASE}/documentation/{GEOS_FILE}", geos_path(data_dir), source="acs",
-                     license=LICENSE, vintage=VINTAGE, notes=notes, force=force))
-    return out
+        fetch(f"{ACS_BASE}/data/5YRData/acsdt5y{ACS_YEAR}-{t}.dat", table_path(t, data_dir),
+              source="acs", license=LICENSE, vintage=VINTAGE, notes=notes, force=force)
+    fetch(f"{ACS_BASE}/documentation/{GEOS_FILE}", geos_path(data_dir), source="acs",
+          license=LICENSE, vintage=VINTAGE, notes=notes, force=force)
 
 
 def _cell(s: str) -> int | None:
-    s = s.strip()
-    if s in ("", ".", "null", "NULL"):
-        return None
     try:
         v = int(float(s))
     except ValueError:

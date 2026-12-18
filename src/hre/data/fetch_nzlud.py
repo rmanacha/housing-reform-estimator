@@ -24,14 +24,12 @@ def nzlud_dir(data_dir: Path | None = None) -> Path:
     return (data_dir or raw_dir()) / "nzlud"
 
 
-def fetch_nzlud(data_dir: Path | None = None, force: bool = False) -> list[Path]:
+def fetch_nzlud(data_dir: Path | None = None, force: bool = False) -> None:
     notes = ("Zoning-code extraction, 2019; MSA file keyed by 2010 CBSA codes, municipal file by "
              "place GEOID (leading zeros restored). No multifamily-share column at MSA level.")
-    out = []
     for name in ("nzlud_msa.csv", "nzlud_muni.csv"):
-        out.append(fetch(f"{NZLUD_BASE}/{name}", nzlud_dir(data_dir) / name, source="nzlud",
-                         license=LICENSE, vintage=VINTAGE, notes=notes, force=force))
-    return out
+        fetch(f"{NZLUD_BASE}/{name}", nzlud_dir(data_dir) / name, source="nzlud",
+              license=LICENSE, vintage=VINTAGE, notes=notes, force=force)
 
 
 def _num(s: str) -> float | None:

@@ -47,7 +47,6 @@ class HTTPError(OSError):
     def __init__(self, status: int, url: str) -> None:
         super().__init__(f"{status} for {url}")
         self.status = status
-        self.url = url
 
 
 # Network failures worth retrying (a refused or reset connection, DNS, TLS, a timeout).

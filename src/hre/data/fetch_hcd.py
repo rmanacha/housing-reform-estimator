@@ -9,7 +9,7 @@ BP_ISSUE_DT1, NO_BUILDING_PERMITS, CO_ISSUE_DT1, NO_OTHER_FORMS_OF_READINESS
 Occupancy"), plus income splits and addresses. Only the aggregate columns are
 read; addresses never leave the raw cache.
 
-The trap (evidence base, trap 1): a project is reported again in every year it
+The trap: a project is reported again in every year it
 has activity, and often re-reported with the same stage, so summing a stage
 column by report year double-counts 9 to 23 percent of ADU rows.
 
@@ -110,7 +110,7 @@ def dedupe_adu(df):
     # multiply rows) and sum again; absent stage columns are zero.
     out = pd.concat(parts, ignore_index=True)
     for stage in stages:
-        out[stage] = out[stage].fillna(0).astype(int) if stage in out else 0
+        out[stage] = out[stage].fillna(0).astype(int)
     dedup = out.groupby(group, as_index=False)[stages].sum()
     return dedup, raw
 
