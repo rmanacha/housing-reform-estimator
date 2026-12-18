@@ -101,18 +101,24 @@ export function lawClause(law: LawScenario | undefined, stateName: string, main 
   return `${parts}, so only the rest counts.`;
 }
 
+/** A middle as a sentence says it: "845", or below 50 permits "about 0" (the page's rounding, without the plus). */
+const midWords = (mid: number) => midText(mid).replace(/^\+/, '');
+
 /**
- * The reform page's one sentence a reader can repeat in a hearing: the middle the page shows and its range.
- * With the reader's own assumptions the middle is theirs and can fall outside the range, so the range is
- * named as the published one. Where part of the reform is already law (`partly`), the number is what the rest adds.
+ * The reform page's one summary under the big number: the reform, the published middle and its years, and
+ * the published range unless the reader's own estimate follows (yoursText). Where part of the reform is
+ * already law (`partly`), the number is what the rest adds.
  */
-export function safeToSay(stateName: string, years: number[], mid: number, range: LMH, yours: boolean, partly = false): string {
-  const n = midText(mid).replace(/^\+/, '');
-  const span = `${fmtCount(range.low)} to ${fmtCount(range.high)}`;
-  const passed = `If ${stateName} passed ${partly ? 'the rest of ' : ''}this reform`;
-  return yours
-    ? `${passed}, the middle estimate with your assumptions is ${n} more homes permitted ${horizonText(years)}; the published range is ${span}.`
-    : `${passed}, the middle estimate is ${n} more homes permitted ${horizonText(years)}, in a range of ${span}.`;
+export function plainSummary(stateName: string, rules: string, years: number[], published: LMH, partly: boolean, yours: boolean): string {
+  const under = partly ? `Beyond what ${stateName} law already allows, under` : 'Under';
+  const est = `${under} ${rules}, we estimate ${stateName} could permit ${midWords(published.mid)} more homes from ${years[0]} through ${years[years.length - 1]}.`;
+  return yours ? est : `${est} Estimates range from ${fmtCount(published.low)} to ${fmtCount(published.high)}.`;
+}
+
+/** The reader's own estimate beside the published one, naming the case they chose (null for the default). */
+export function yoursText(published: LMH, yours: number, caseLabel: string | null): string {
+  const how = caseLabel ? `With your assumptions and the case "${caseLabel}"` : 'With your assumptions';
+  return `${how}, the estimate changes from ${midWords(published.mid)} to ${midWords(yours)}. The published range is ${fmtCount(published.low)} to ${fmtCount(published.high)}.`;
 }
 
 /**

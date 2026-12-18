@@ -1,12 +1,13 @@
-// The reform page's plain top, above the "For analysts" fold: what a reader with no training needs to
-// repeat the number, each part from fields the page already has. The reform in one sentence (the state
-// page's), the number with its range and years (the reader's own where they changed an assumption and the
-// page can compute it), the law in the state page's words, and one sentence that is safe to repeat. The
-// plain-words test keeps the model's words out of this file.
+// The reform page's plain top, above the fold of details: what a reader with no training needs to repeat
+// the number, each part from fields the page already has. The number with its years (the reader's own where
+// they changed an assumption and the page can compute it) and one summary that names the reform with the
+// published middle and range, the reader's own estimate labeled apart; the reform in one sentence (the state
+// page's); the law in the state page's words. The plain-words test keeps the model's words out of this file.
 import { useShared } from '../app/context.tsx';
 import { mainPart, readingText } from '../content/readings.ts';
-import { fmtCount, horizonText, midText } from '../lib/format.ts';
-import { lawClause, safeToSay, type ScenarioView } from '../lib/viewmodel.ts';
+import { horizonText, midText } from '../lib/format.ts';
+import { RULES } from '../lib/names.ts';
+import { lawClause, plainSummary, yoursText, type ScenarioView } from '../lib/viewmodel.ts';
 import type { Results } from '../types/results.ts';
 
 export function PlainTop({ r, v, stateLabel }: { r: Results; v: ScenarioView; stateLabel: string }) {
@@ -15,7 +16,9 @@ export function PlainTop({ r, v, stateLabel }: { r: Results; v: ScenarioView; st
   const a = v.adjusted;
   const computed = a.exactness !== 'unchanged' && a.value !== null;
   const mid = computed ? (a.value as number) : v.increment.mid;
-  const yours = computed || v.caseKey !== 'register_default';
+  const caseOn = v.caseKey !== 'register_default';
+  const yours = computed || caseOn;
+  const published = r.scenarios[v.name].increment.estimate;
   return (
     <section id="number" aria-labelledby="number-h" className="sec number">
       <div className="number-block">
@@ -32,8 +35,13 @@ export function PlainTop({ r, v, stateLabel }: { r: Results; v: ScenarioView; st
             {yours && ` with your assumptions${a.exactness === 'interpolated' ? ' (interpolated)' : ''}`}
           </span>
         </p>
+        {a.exactness !== 'unchanged' && !computed && (
+          <p className="small">This page can't compute your change, so the number leaves it out; For analysts gives the command that runs it.</p>
+        )}
         <p className="small">
-          Range {fmtCount(v.increment.low)} to {fmtCount(v.increment.high)}. Each home counted is one a town approved with a building permit.
+          {plainSummary(stateLabel, RULES[v.name], v.years, published, (law?.current_strength ?? 0) > 0, yours)}
+          {yours && ` ${yoursText(published, mid, caseOn ? v.caseLabel : null)}`} Each home counted is one a town approved with a building
+          permit.
         </p>
       </div>
       <div className="plain-top">
@@ -41,11 +49,6 @@ export function PlainTop({ r, v, stateLabel }: { r: Results; v: ScenarioView; st
         <p>{readingText(v.name)}</p>
         <p className="ds-eyebrow">Current law</p>
         <p>{lawClause(law, stateLabel, mainPart(v.name))}</p>
-        <p className="ds-eyebrow">What you can safely say</p>
-        <p>{safeToSay(stateLabel, v.years, mid, v.increment, yours, (law?.current_strength ?? 0) > 0)}</p>
-        {a.exactness !== 'unchanged' && !computed && (
-          <p className="small muted">This page can't compute your change, so the number leaves it out; For analysts gives the command that runs it.</p>
-        )}
       </div>
     </section>
   );

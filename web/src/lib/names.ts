@@ -9,6 +9,15 @@ export const SHORT: Record<ScenarioName, string> = {
   fees: 'Fees cut in half',
 };
 
+/** Each reform as a summary sentence names it ("Under the proposed statewide rules for ..."). */
+export const RULES: Record<ScenarioName, string> = {
+  adu: 'the proposed statewide rules for accessory dwelling units (ADUs)',
+  missing_middle: 'the proposed statewide rules for two to six homes on lots zoned for one',
+  tod: 'the proposed statewide rules for taller buildings near train and ferry stops',
+  parking: 'the proposed statewide end to parking minimums',
+  fees: 'the proposed statewide cut in builder fees',
+};
+
 /** The state's display name from index.json, or its code when the index has no row for it. */
 export function stateName(index: BundleIndex, st: string): string {
   return index.states.find((s) => s.state === st)?.name ?? st;

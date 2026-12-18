@@ -103,7 +103,7 @@ test('the scan covers the pages, the components, the content files, the glossary
 });
 
 const PLAIN_TOP = join(REPO, 'web/src/components/PlainTop.tsx');
-const PLAIN_TOP_FUNCTIONS = ['lawClause', 'safeToSay'];
+const PLAIN_TOP_FUNCTIONS = ['lawClause', 'plainSummary', 'yoursText'];
 const MODEL_WORDS = /\b(register default|benchmark|increment|newly affected share|current strength|cost-response proxy|tornado|grade [abr]|band)\b/gi;
 
 /** What a reader can see in source code: JSX text and string literals (comments, identifiers and ${...} left out). */

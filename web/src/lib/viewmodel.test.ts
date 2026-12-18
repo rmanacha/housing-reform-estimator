@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { cardLimitations, chartMax, equalWeightsText, FEATURE_STATUS, featureStatusText, feeLine, humanReviewText, lawCheckLead, lawClause, lawHeadline, feeNote, overlapShows, rangeText, rankIncrements, rankViews, readingNote, registerLookup, safeToSay, scenarioView, yearsNote } from './viewmodel.ts';
+import { cardLimitations, chartMax, equalWeightsText, FEATURE_STATUS, featureStatusText, feeLine, humanReviewText, lawCheckLead, lawClause, lawHeadline, feeNote, overlapShows, rangeText, rankIncrements, rankViews, readingNote, registerLookup, plainSummary, yoursText, scenarioView, yearsNote } from './viewmodel.ts';
 import { SCENARIOS, type LawScenario, type Registers, type Results } from '../types/results.ts';
 import type { Settings } from './route.ts';
 
@@ -210,25 +210,28 @@ test('the year chart says the years are unequal only when the years shown differ
   assert.match(yearsNote([336, 537, 739, 941, 1142]) ?? '', /^The years are unequal because activity builds up/);
 });
 
-test('what you can safely say: the number shown and its range, naming the reader\'s own assumptions when they changed any', () => {
-  const range = { low: 0, mid: 6386.96, high: 24185.28 };
+test('the reform page summary names the reform, the published middle and range; the reader\'s own estimate is labeled apart', () => {
+  const rules = 'the proposed statewide cut in builder fees';
+  const range = { low: 0, mid: 845.4, high: 9680.2 };
   assert.equal(
-    safeToSay('Wisconsin', YEARS, 6386.96, range, false),
-    'If Wisconsin passed this reform, the middle estimate is 6,387 more homes permitted over 2026-2030, in a range of 0 to 24,185.',
-  );
-  // the reader's result can fall outside the published range, so the range is named as the published one
-  assert.equal(
-    safeToSay('Wisconsin', YEARS, 9674.2, range, true),
-    'If Wisconsin passed this reform, the middle estimate with your assumptions is 9,674 more homes permitted over 2026-2030; the published range is 0 to 24,185.',
-  );
-  // below 50 permits the page says "about 0", and so does the sentence
-  assert.equal(
-    safeToSay('Wisconsin', YEARS, 1.61, { low: 0, mid: 1.61, high: 18.29 }, false),
-    'If Wisconsin passed this reform, the middle estimate is about 0 more homes permitted over 2026-2030, in a range of 0 to 18.',
+    plainSummary('Connecticut', rules, YEARS, range, false, false),
+    'Under the proposed statewide cut in builder fees, we estimate Connecticut could permit 845 more homes from 2026 through 2030. Estimates range from 0 to 9,680.',
   );
   // where part of the reform is already law, the number is what the rest would add
   assert.equal(
-    safeToSay('Washington', YEARS, 7096.6, { low: 0, mid: 7096.6, high: 12655.4 }, false, true),
-    'If Washington passed the rest of this reform, the middle estimate is 7,097 more homes permitted over 2026-2030, in a range of 0 to 12,655.',
+    plainSummary('Washington', 'the proposed statewide rules for accessory dwelling units (ADUs)', YEARS, { low: 0, mid: 7096.6, high: 12655.4 }, true, false),
+    'Beyond what Washington law already allows, under the proposed statewide rules for accessory dwelling units (ADUs), we estimate Washington could permit 7,097 more homes from 2026 through 2030. Estimates range from 0 to 12,655.',
+  );
+  // below 50 permits the page says "about 0", and so does the sentence
+  assert.match(plainSummary('Wisconsin', rules, YEARS, { low: 0, mid: 1.61, high: 18.29 }, false, false), /could permit about 0 more homes/);
+  // with the reader's assumptions the summary keeps the published middle, and the next sentence gives theirs and the published range
+  assert.equal(
+    plainSummary('Connecticut', rules, YEARS, range, false, true),
+    'Under the proposed statewide cut in builder fees, we estimate Connecticut could permit 845 more homes from 2026 through 2030.',
+  );
+  assert.equal(yoursText(range, 9680.2, null), 'With your assumptions, the estimate changes from 845 to 9,680. The published range is 0 to 9,680.');
+  assert.equal(
+    yoursText(range, 422.7, 'Half the eligible places, one year late'),
+    'With your assumptions and the case "Half the eligible places, one year late", the estimate changes from 845 to 423. The published range is 0 to 9,680.',
   );
 });
