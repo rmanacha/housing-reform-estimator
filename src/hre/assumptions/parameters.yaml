@@ -79,7 +79,7 @@ parameters:
     citation: >-
       Method comparison in docs/evidence/baseline_backtest.md, all 50 states and DC, forecast
       origins 1999-2020: median absolute error of the five-year total is 19.7% for the last year x 5,
-      22.8% for the 3-year mean x 5, 26.0% for the 5-year mean x 5. The 3-year mean is kept: it is
+      22.7% for the 3-year mean x 5, 25.9% for the 5-year mean x 5. The 3-year mean is kept: it is
       within 3 points of the best method and one bad year moves it a third as much.
     rationale: >-
       A short window tracks the current pace; three years dampens a single unusual year (a large

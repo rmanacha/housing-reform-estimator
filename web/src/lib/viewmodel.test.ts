@@ -80,13 +80,14 @@ test('the ranking orders the reforms by their middle, largest first', () => {
   assert.deepEqual(order, ['fees', 'adu', 'parking']);
 });
 
-test('the state page law clause takes one of six branches: no file, nothing in law, parts without the main one, every part statewide, parts statewide, parts in a share of the state', () => {
+test('the state page law clause takes one of seven branches: no file, nothing in law, parts without the main one, every part statewide, every part but not all in force, parts statewide, parts in a share of the state', () => {
   const cl = REGISTERS.current_law;
   assert.equal(lawClause(undefined, 'Washington'), 'Not checked: the estimate assumes none of this is law yet.');
   assert.equal(lawClause(cl.IN.scenarios.adu!, 'Indiana'), "Indiana law doesn't require this statewide today.");
   assert.equal(lawClause(cl.UT.scenarios.tod!, 'Utah', 'requiring towns to allow more homes near stations'), 'Utah has 1 of the 3 parts of this reform, but not the main one: requiring towns to allow more homes near stations. So the estimate counts none of it as in place.');
   assert.equal(lawClause(cl.CA.scenarios.adu!, 'California'), 'California already has all 4 parts of this reform, so none of it would be new.');
   assert.equal(lawClause(cl.NH.scenarios.adu!, 'New Hampshire'), 'New Hampshire already has 3 of the 4 parts of this reform, so only the rest counts.');
+  assert.equal(lawClause(cl.MD.scenarios.tod!, 'Maryland'), 'Maryland already has all 3 parts of this reform. After allowing for where and when the rules apply, the estimate treats 95% of it as already in place.');
   assert.equal(lawClause(cl.WA.scenarios.adu!, 'Washington'), 'Washington already has 3 of the 4 parts of this reform in places holding 72% of its detached homes. After allowing for where and when the rules apply, the estimate treats 54% of it as already in place.');
   assert.equal(lawClause(cl.CT.scenarios.adu!, 'Connecticut'), 'Connecticut already has 3 of the 4 parts of this reform in places holding 29% of its detached homes. After allowing for where and when the rules apply, the estimate treats 21% of it as already in place.');
   // every reform in every state has a register entry; the no-file branch above is kept for a pair without one

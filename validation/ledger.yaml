@@ -189,7 +189,7 @@ entries:
     independence: "Used to set a register value."
     supports: "A high case that a strong program has actually reached."
     does_not_support: "That other cities will reach it."
-    next_check: "The frozen holdout below."
+    next_check: "The Austin frozen holdout."
 
   - id: adu_maine_overlay
     title: "Maine's first statewide year as the ADU low case"

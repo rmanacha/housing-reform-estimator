@@ -92,6 +92,9 @@ export function lawClause(law: LawScenario | undefined, stateName: string, main 
   if (cov < 1) {
     return `${parts} in places holding ${fmtShare(cov)} of its detached homes. After allowing for where and when the rules apply, the estimate treats ${fmtShare(law.current_strength)} of it as already in place.`;
   }
+  if (inLaw === total) {
+    return `${stateName} already has all ${total} parts of this reform. After allowing for where and when the rules apply, the estimate treats ${fmtShare(law.current_strength)} of it as already in place.`;
+  }
   return `${parts}, so only the rest counts.`;
 }
 

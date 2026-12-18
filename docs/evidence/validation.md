@@ -124,7 +124,7 @@ The high set uses this rate in central metropolitan counties where it exceeds th
 - Independence: Used to set a register value.
 - Supports: A high case that a strong program has actually reached.
 - Does not support: That other cities will reach it.
-- Next check: The frozen holdout below.
+- Next check: The Austin frozen holdout.
 - Source: [Seattle OPCD ADU annual report, 2024](https://www.seattle.gov/documents/Departments/OPCD/OngoingInitiatives/EncouragingBackyardCottages/OPCD-ADUAnnualReport2024.pdf)
 
 ### Maine's first statewide year as the ADU low case
