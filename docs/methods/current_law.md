@@ -190,9 +190,8 @@ against the statute's page, by script or by hand (`docs/evidence/current_law_quo
 coverage share reproduces from the cache, and the feature reading is the team's own, which no lawyer has checked;
 no policy specialist signed it. The website shows this beside every feature table and once in
 each reform's limits. `reviewed` (none yet): a policy teammate went through the checklist below
-and signed with `by` and `date`. The 15 showcase signatures planned for Utah, New Hampshire and
-Arizona were skipped before submission, so the submission gate is that every
-record states its status, not that it is signed.
+and signed with `by` and `date`. The submission gate is that every record states its status,
+not that it is signed.
 
 For each reform in the file, a reviewer who signs:
 

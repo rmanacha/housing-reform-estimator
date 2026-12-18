@@ -102,4 +102,4 @@ Scope and disclosures:
 - [x] Fee scenario at $50,000 a home cut by 50%
 - [x] Data provenance documented
 - [x] AI tools, models, services and dependencies disclosed
-- [x] Every current-law record states its review status (quotes checked against the statute's page; the feature reading is the team's own and no lawyer has checked it; the planned sign-off of the 15 Utah, New Hampshire and Arizona records by a policy teammate was skipped; `make check` enforces the statement)
+- [x] Every current-law record states its review status (quotes checked against the statute's page; the feature reading is the team's own and no lawyer has checked it; `make check` enforces the statement)

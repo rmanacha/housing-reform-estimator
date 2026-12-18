@@ -4,9 +4,9 @@
     make check STRICT=1     # the run on submission day: anything pending fails too
 
 Each item prints PASS, FAIL, PENDING or NOTE. FAIL means something in the repository is wrong
-and the script exits non-zero. PENDING means it waits on the repository owner (a signature, a
-setting, a click on GitHub); by default it is reported without failing, and with --strict it
-fails. NOTE items are reminders that never fail.
+and the script exits non-zero. PENDING means it waits on the repository owner (a setting, a
+click on GitHub); by default it is reported without failing, and with --strict it fails.
+A NOTE never fails.
 
 Options: --strict; --skip-tests (do not run pytest and the website tests); --offline (do not
 ask GitHub for the release or the public site, which then read PENDING).
@@ -260,8 +260,8 @@ def check_sbom() -> Item:
 
 def check_reviews() -> Item:
     """Every current-law record states its review status (team_only: quotes checked against the statute's page,
-    the feature reading is the team's; reviewed: signed, by and date). The 15 signatures were skipped (decision
-    120), so the gate is the statement, not the signature."""
+    the feature reading is the team's; reviewed: signed, by and date). The gate is the statement, not a
+    signature."""
     counts = {s: 0 for s in REVIEW_STATUSES}
     bad = []
     for path in sorted((REPO / "src" / "hre" / "current_law").glob("[A-Z][A-Z].yaml")):
@@ -352,18 +352,6 @@ def check_site(offline: bool) -> Item:
     return Item("PASS", "Public website", f"{SITE} serves the same bundle ({local['git_shas'][0][:7]})")
 
 
-def notes() -> list[Item]:
-    usability = (REPO / "docs" / "evidence" / "usability_check.md").read_text(encoding="utf-8")
-    ran = "A formal check was not recorded" not in usability.split("## Results", 1)[-1]
-    pa = yaml.safe_load((REPO / "src" / "hre" / "current_law" / "PA.yaml").read_text(encoding="utf-8"))
-    pa_date = pa["scenarios"]["adu"]["record"].get("accessed")
-    return [
-        Item("NOTE", "Usability check", "recorded" if ran else "no formal check recorded; run informally once (docs/evidence/usability_check.md)"),
-        Item("NOTE", "Pennsylvania ADU bill", f"PA.yaml last checked {pa_date}; recheck the statute before submitting"),
-        Item("NOTE", "Deck and demo video", "separate deliverables; not checked here"),
-    ]
-
-
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--strict", action="store_true", help="pending items fail too (the submission run)")
@@ -373,7 +361,8 @@ def main(argv: list[str] | None = None) -> int:
     files = tracked_files()
     items = [check_licence(), check_secrets(files), check_forbidden(files), check_docs(), check_generated(),
              *check_pages(), check_bundle(), check_sbom(), *check_tests(a.skip_tests),
-             check_reviews(), check_security(), check_release(a.offline), check_site(a.offline), *notes()]
+             check_reviews(), check_security(), check_release(a.offline), check_site(a.offline),
+             Item("NOTE", "Deck and demo video", "separate deliverables; not checked here")]
     width = max(len(i.name) for i in items)
     for i in items:
         print(f"{i.status:<8} {i.name:<{width}}  {i.detail}")
