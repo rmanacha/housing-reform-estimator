@@ -167,7 +167,7 @@ fetch.
 The state page puts one sentence from the entry under each reform's bar ("Washington already has 3 of
 the 4 parts of this reform; weighted by where and when it applies, 35% of it is in place, so only the
 rest counts"), and the reform page repeats it in its plain top under "Current law". Inside the
-reform page's "For analysts" fold, "What's already law" gives a headline ("3 of 4 parts are Washington
+reform page's fold ("See the law, calculations and assumptions"), "What's already law" gives a headline ("3 of 4 parts are Washington
 law"), a lead sentence (the features in law, the reach and the share already in law), one line per
 feature with its status in words (in law, not in law, not yet in force, unknown; labels in
 `web/src/content/features.md`), the limitation lines of the features not in law, the review status,

@@ -3,7 +3,7 @@
 // they changed an assumption and the page can compute it) and one summary that names the reform with the
 // published middle and range, the reader's own estimate labeled apart; the reform in one sentence (the state
 // page's); the law in the state page's words. The plain-words test keeps the model's words out of this file.
-import { useShared } from '../app/context.tsx';
+import { useShared, useView } from '../app/context.tsx';
 import { mainPart, readingText } from '../content/readings.ts';
 import { horizonText, midText } from '../lib/format.ts';
 import { RULES } from '../lib/names.ts';
@@ -12,6 +12,7 @@ import type { Results } from '../types/results.ts';
 
 export function PlainTop({ r, v, stateLabel }: { r: Results; v: ScenarioView; stateLabel: string }) {
   const { registers } = useShared();
+  const { href } = useView();
   const law = v.lawSource === 'register' ? registers.current_law[r.meta.state]?.scenarios?.[v.name] : undefined;
   const a = v.adjusted;
   const computed = a.exactness !== 'unchanged' && a.value !== null;
@@ -36,7 +37,7 @@ export function PlainTop({ r, v, stateLabel }: { r: Results; v: ScenarioView; st
           </span>
         </p>
         {a.exactness !== 'unchanged' && !computed && (
-          <p className="small">This page can't compute your change, so the number leaves it out; For analysts gives the command that runs it.</p>
+          <p className="small">This page can't compute your change, so the number leaves it out; the section below gives the command that runs it.</p>
         )}
         <p className="small">
           {plainSummary(stateLabel, RULES[v.name], v.years, published, (law?.current_strength ?? 0) > 0, yours)}
@@ -48,7 +49,9 @@ export function PlainTop({ r, v, stateLabel }: { r: Results; v: ScenarioView; st
         <p className="ds-eyebrow">The reform</p>
         <p>{readingText(v.name)}</p>
         <p className="ds-eyebrow">Current law</p>
-        <p>{lawClause(law, stateLabel, mainPart(v.name))}</p>
+        <p>
+          {lawClause(law, stateLabel, mainPart(v.name))} <a href={href({ at: 'law' })}>The law and our reading</a>
+        </p>
       </div>
     </section>
   );

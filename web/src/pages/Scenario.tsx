@@ -1,5 +1,5 @@
 // One reform for one state, the detail tier: a breadcrumb back to the state page, an "On this page"
-// list, the plain top (PlainTop.tsx), then one "For analysts" fold, closed until opened or linked into:
+// list, the plain top (PlainTop.tsx), then one fold ("See the law, calculations and assumptions"), closed until opened or linked into:
 // the years, the engine's sentences, how it's built (formula and the three layers), what's already law
 // (the checklist, the statute and every quote), what matters most (the tornado), the reader's own
 // assumptions (editors, cases, joint cases, the adjusted result), the reform's limits and any diagnostics.
@@ -624,7 +624,7 @@ function ScenarioBody({ r, name }: { r: Results; name: ScenarioName }) {
       </div>
       <PlainTop r={r} v={v} stateLabel={stateLabel} />
       <details className="analysts">
-      <summary>For analysts: the years, the arithmetic, the law in detail, what moves it most and your own assumptions</summary>
+      <summary>See the law, calculations and assumptions</summary>
       <div className="sections">
       <Years r={r} s={s} v={v} />
       <section id="words" aria-labelledby="words-h" className="sec">

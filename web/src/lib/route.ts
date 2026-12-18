@@ -125,7 +125,7 @@ export function parseHash(hash: string): View {
   };
 }
 
-/** Scroll to a section, opening the fold it sits in first (the reform page's "For analysts"): the at= links and the tour. */
+/** Scroll to a section, opening the fold it sits in first (the reform page's details): the at= links and the tour. */
 export function reveal(el: Element): void {
   const fold = el.closest('details');
   if (fold) fold.open = true;

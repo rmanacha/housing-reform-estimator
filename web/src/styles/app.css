@@ -222,7 +222,7 @@ main { padding: var(--space-0); }
 .number-block .term-def { color: var(--color-text); }
 .number-chart { border: var(--border-thin) solid var(--border-subtle); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
 .number-chart .chart-figure { margin: var(--space-0); }
-/* the plain top's right column, and the "For analysts" fold under it (closed until opened or linked into) */
+/* the plain top's right column, and the fold under it (closed until opened or linked into) */
 .plain-top { display: flex; flex-direction: column; gap: var(--space-1); }
 .plain-top p { margin: var(--space-0); }
 .plain-top .ds-eyebrow:not(:first-child) { margin-top: var(--space-3); }

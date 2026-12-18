@@ -9,7 +9,7 @@
 //   3. None of these phrases: "one click down", "said out loud", "at a glance", "in plain words",
 //      "with every assumption showing".
 //   4. The reform page's plain top (components/PlainTop.tsx, and the viewmodel functions that write its
-//      sentences) uses none of the model's words, which stay in the "For analysts" fold below it:
+//      sentences) uses none of the model's words, which stay in the fold below it:
 //      register default, benchmark, increment, newly affected share, current strength, cost-response
 //      proxy, tornado, Grade A/B/R, band. Only what a reader sees is scanned (JSX text and strings).
 // The rest of the rule cannot be checked by a machine and is in the writing: no heading that counts what
