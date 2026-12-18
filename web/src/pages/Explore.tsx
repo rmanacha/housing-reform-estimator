@@ -42,11 +42,10 @@ function Landing() {
       <section className="band band--sand hero" aria-labelledby="hero-h">
         <div className="band-inner">
           <h1 id="hero-h" className="hero-title">
-            How many more homes would a reform add in your state?
+            How many more homes could get building permits in your state?
           </h1>
           <p className="hero-lead">
-            Pick a state. For five housing reforms, the estimator shows how many more homes would get permitted over 2026 to 2030
-            than if nothing changes. The assumptions behind each number are on the page.
+            Choose a state to compare five proposed changes to housing rules for 2026–2030.
           </p>
           <div className="hero-actions">
             <div id="choose-state" className="choose-state">
