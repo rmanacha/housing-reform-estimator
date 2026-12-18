@@ -7,7 +7,7 @@
   },
   {
    "title": "How likely each number is",
-   "text": "Low, middle and high are named assumption sets; they are not probabilities. Nobody can say that the middle is twice as likely as the low."
+   "text": "For each reform, the low, middle and high estimates show what happens under different assumptions. The model doesn't assign a probability to any of them. The baseline's range is separate: it comes from past forecast errors."
   },
   {
    "title": "A turn in the market",
