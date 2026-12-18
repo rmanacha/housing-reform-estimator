@@ -33,12 +33,11 @@ def pep_cross_check(state: StateInputs) -> dict[str, Any]:
         if APRIL_2020_KEY not in pep or end_year not in pep:
             notes.append(f"{c.fips} {c.name}: no April 2020 base or July estimate in the input")
             continue
-        last = end_year
-        base, end = pep[APRIL_2020_KEY], pep[last]
+        base, end = pep[APRIL_2020_KEY], pep[end_year]
         tot_base += base
         tot_end += end
-        counties.append({"fips": c.fips, "name": c.name, "april_2020": base, f"july_{last}": end,
-                         "end_year": int(last), "net_change": end - base,
+        counties.append({"fips": c.fips, "name": c.name, "april_2020": base, f"july_{end_year}": end,
+                         "end_year": int(end_year), "net_change": end - base,
                          "change_share": (end - base) / base if base else None})
     available = bool(counties)
     return {

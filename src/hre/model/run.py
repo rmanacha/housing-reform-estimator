@@ -42,9 +42,8 @@ KNOWN_SCENARIOS = ("baseline", *SPECS)
 SCENARIO_KEYS = ("benchmark", "increment", "total", "cases", "tornado", "joint", "narrative")
 
 
-DEFAULT_NOTE = "Not checked: the estimate assumes none of this is law yet."
-DEFAULT_LAW = {"current_strength": 0.0, "newly_affected_share": 1.0, "source": "default",
-               "note": DEFAULT_NOTE, "human_review": None, "file": None}
+DEFAULT_LAW = {"current_strength": 0.0, "source": "default", "human_review": None, "file": None,
+               "note": "Not checked: the estimate assumes none of this is law yet."}
 
 
 def scenario_context(state: StateInputs, params: Params, b: dict[str, Any],
@@ -106,10 +105,10 @@ def _finite(x: Any) -> bool:
 
 
 def _band(where: str, d: Any, p: list[str]) -> None:
-    if not isinstance(d, dict) or not all(k in d for k in ("low", "mid", "high")):
+    if not isinstance(d, dict) or not all(k in d for k in LEVELS):
         p.append(f"{where}: needs low, mid, high")
         return
-    if not all(_finite(d[k]) for k in ("low", "mid", "high")):
+    if not all(_finite(d[k]) for k in LEVELS):
         p.append(f"{where}: low/mid/high must be finite numbers")
     elif not d["low"] <= d["mid"] <= d["high"]:
         p.append(f"{where}: low <= mid <= high violated")
@@ -168,7 +167,7 @@ def validate_results(r: Any) -> list[str]:
     if "combined" in r:
         c = r["combined"]
         _band("combined.increment.estimate", c.get("increment", {}).get("estimate"), p)
-        for lv in ("low", "mid", "high"):
+        for lv in LEVELS:
             if c["increment"]["estimate"][lv] > c["sum_of_parts"][lv] + 1e-6:
                 p.append(f"combined {lv} exceeds the sum of the parts")
     for name, s in r["scenarios"].items():

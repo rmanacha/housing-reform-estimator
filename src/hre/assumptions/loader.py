@@ -85,7 +85,7 @@ def load_entries(path: Path = PARAMETERS_PATH) -> dict[str, dict[str, Any]]:
         problems.extend(check_entry(e))
         if e.get("id") in entries:
             problems.append(f"{e['id']}: duplicate id")
-        entries[e["id"]] = e
+        entries[e.get("id")] = e
     if problems:
         raise ValueError("assumption register problems:\n  " + "\n  ".join(problems))
     return entries

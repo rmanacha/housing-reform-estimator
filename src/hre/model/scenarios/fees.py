@@ -24,7 +24,7 @@ from typing import Any
 
 import numpy as np
 
-from hre.model.params import Params
+from hre.model.params import LEVELS, Params
 from hre.model.response import geography_check, kept_share, quantity_change, resolve_response
 from hre.model.scenarios.common import Core, Spec, flat_years, new_home_price, no_price_notes
 from hre.schema import StateInputs
@@ -72,7 +72,7 @@ def diagnostics(state: StateInputs, params: Params, ctx: dict[str, Any]) -> dict
     flow = float(core(state, pm, ctx).benchmark_by_year.sum())
     actual_cut = float(pm["actual_fee_per_unit"]) * float(pm["fee_cut_share"])
     actual = {lv: float(core(state, pm.at({"builder_response_override": lv}), ctx, cut=actual_cut)
-                        .benchmark_by_year.sum()) for lv in ("low", "mid", "high")}
+                        .benchmark_by_year.sum()) for lv in LEVELS}
     stock = np.array([ctx["stock"].get(s.fips, 0) for s in state.counties], dtype=float)
     p = new_home_price(state, pm)
     share = np.divide(fee_cut(pm) * kept_share(pm), p, out=np.zeros_like(p), where=p > 0)

@@ -238,7 +238,7 @@ def validate(d: dict[str, Any]) -> list[str]:
                 for k, v in cell.items():
                     if not (_is_int(v) and v >= 0):
                         p.append(f"{where}: permits[{year}][{k}] must be a non-negative int")
-        for dict_field, want_int in (("housing_units_pep", True), ("address_units", True)):
+        for dict_field in ("housing_units_pep", "address_units"):
             val = c.get(dict_field, {})
             if not isinstance(val, dict):
                 p.append(f"{where}: {dict_field} must be an object")
@@ -246,10 +246,8 @@ def validate(d: dict[str, Any]) -> list[str]:
             for k, v in val.items():
                 if not isinstance(k, str):
                     p.append(f"{where}: {dict_field} key {k!r} must be a string")
-                if want_int and not (_is_int(v) and v >= 0):
+                if not (_is_int(v) and v >= 0):
                     p.append(f"{where}: {dict_field}[{k}] must be a non-negative int")
-                if not want_int and not _is_num(v):
-                    p.append(f"{where}: {dict_field}[{k}] must be a number")
         for int_field in (
             "housing_units", "sf_detached", "sf_attached", "units_2_4", "units_5plus",
             "mobile", "owner_occupied", "renter_occupied", "vacant", "median_value",
@@ -263,7 +261,7 @@ def validate(d: dict[str, Any]) -> list[str]:
             if not _opt(_is_num, v):
                 p.append(f"{where}: {num_field} must be a number or null, got {v!r}")
         share = c.get("permits_5plus_share_5yr")
-        if share is not None and not (0.0 <= share <= 1.0):
+        if _is_num(share) and not (0.0 <= share <= 1.0):
             p.append(f"{where}: permits_5plus_share_5yr must be within [0, 1]")
         if not isinstance(c.get("notes", []), list):
             p.append(f"{where}: notes must be a list")

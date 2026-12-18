@@ -27,14 +27,14 @@ def round_display(x: float) -> str:
 def baseline_decomposition(b: dict[str, Any]) -> dict[str, Any]:
     """Factor shares behind the baseline: by county and by structure type."""
     total = b["state"]["mid"]
-    top = max(b["county"], key=lambda c: c["mid"], default=None)
+    top = max(b["county"], key=lambda c: c["mid"])
     by_type = b["state"]["by_type"]
-    lead_type = max(by_type, key=by_type.get) if by_type else None
+    lead_type = max(by_type, key=by_type.get)
     return {
-        "top_county": top["name"] if top else None,
-        "top_county_share": (top["mid"] / total) if top and total else 0.0,
+        "top_county": top["name"],
+        "top_county_share": (top["mid"] / total) if total else 0.0,
         "lead_type": lead_type,
-        "lead_type_share": (by_type[lead_type] / total) if lead_type and total else 0.0,
+        "lead_type_share": (by_type[lead_type] / total) if total else 0.0,
     }
 
 
@@ -52,11 +52,9 @@ def baseline_narrative(b: dict[str, Any], state_name: str) -> list[str]:
         f"{round_display(s['low'])} to {round_display(s['high'])}; redrawn each year with only what was "
         f"known then, it caught {rule['coverage_realtime']['share_inside']:.0%}. It comes from history and "
         f"carries no probability."),
+        (f"{d['top_county']} accounts for {d['top_county_share']:.0%} of the total, and "
+         f"{TYPE_WORDS[d['lead_type']]} make up {d['lead_type_share']:.0%} of it."),
     ]
-    if d["top_county"]:
-        out.append(
-            f"{d['top_county']} accounts for {d['top_county_share']:.0%} of the total, and "
-            f"{TYPE_WORDS[d['lead_type']]} make up {d['lead_type_share']:.0%} of it.")
     return out
 
 
@@ -126,7 +124,7 @@ def _plain_label(label: str) -> str:
     return _lower_first(label.split(", ")[0].split(" (")[0])
 
 
-def scenario_narrative(res: dict[str, Any], state_name: str, phrases: dict[str, str] | None = None) -> list[str]:
+def scenario_narrative(res: dict[str, Any], state_name: str, phrases: dict[str, str]) -> list[str]:
     """Four template sentences: benchmark, increment, the assumption that moves it most, one limit.
     ``phrases`` maps a register id to its ``phrase`` field, used in place of the label's head when present."""
     b, inc = res["benchmark"], res["increment"]
@@ -152,10 +150,10 @@ def scenario_narrative(res: dict[str, Any], state_name: str, phrases: dict[str, 
          "they carry no probability."),
     ]
     if e["high"] == 0 and share > 0:   # nothing to build on: the result's own notes say why
-        out += [n for n in res["factors"].get("notes", []) if "zero" in n][:1]
+        out += [n for n in res["factors"]["notes"] if "zero" in n][:1]
     if res["tornado"]:
         t = res["tornado"][0]
-        name = (phrases or {}).get(t["id"]) or _plain_label(t["label"])
+        name = phrases.get(t["id"]) or _plain_label(t["label"])
         out.append(f"The estimate depends most on {name}. Changing that assumption alone gives "
                    f"estimates from {round_display(t['at_low'])} to {round_display(t['at_high'])} additional homes "
                    "permitted.")

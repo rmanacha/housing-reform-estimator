@@ -44,7 +44,7 @@ LIMITS = (
 
 
 def combined(state: StateInputs, params: Params, ctx: dict[str, Any], law: dict[str, dict[str, Any]]) -> dict[str, Any]:
-    shares = {n: 1.0 - float(law.get(n, {}).get("current_strength", 0.0)) for n in SPECS}
+    shares = {n: 1.0 - float(law[n]["current_strength"]) for n in SPECS}
     est, parts, solo, adj = {}, {}, {}, {}
     for lv in LEVELS:
         p = {n: level_set(params, s.band, lv) for n, s in SPECS.items()}

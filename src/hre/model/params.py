@@ -73,4 +73,4 @@ class Params:
 
     def display(self, pid: str, level: str) -> str:
         """The register's display text for one end (``levels`` field)."""
-        return str(self.entries[pid].get("levels", {}).get(level, self.entries[pid][level]))
+        return str(self.entries[pid]["levels"][level])

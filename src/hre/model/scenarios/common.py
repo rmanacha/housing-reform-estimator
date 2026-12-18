@@ -140,7 +140,7 @@ def _lv(d: dict[str, Any]) -> dict[str, float]:
 def run_scenario(spec: Spec, state: StateInputs, params: Params, ctx: dict[str, Any],
                  law: dict[str, Any]) -> dict[str, Any]:
     """One scenario's block of the results file (docs/methods/results_schema.md)."""
-    strength = float(law.get("current_strength", 0.0))
+    strength = float(law["current_strength"])
     share = 1.0 - strength
     sets = {lv: level_set(params, spec.band, lv) for lv in LEVELS}
     ev = {lv: evaluate(spec, state, sets[lv], ctx, share) for lv in LEVELS}
@@ -159,7 +159,7 @@ def run_scenario(spec: Spec, state: StateInputs, params: Params, ctx: dict[str, 
     homes = {lv: permits[lv] * ev[lv]["core"].homes_per_permit for lv in LEVELS}
 
     cases = named_cases({lv: ev[lv]["core"].benchmark_by_year * ev[lv]["core"].market[None, :]
-                         for lv in LEVELS}, params, strength, law.get("note", ""), spec.outcome,
+                         for lv in LEVELS}, params, strength, law["note"], spec.outcome,
                         spec.ramp_id)
     for cs in cases.values():
         cs["estimate_permits"] = {lv: cs["estimate"][lv] * conv[lv] for lv in LEVELS}
@@ -202,7 +202,7 @@ def run_scenario(spec: Spec, state: StateInputs, params: Params, ctx: dict[str, 
         "grid": grid(spec, state, params, ctx, share) if spec.grid else None,
         "diagnostics": spec.diagnostics(state, params, ctx) if spec.diagnostics else {},
         "limits": list(spec.limits),
-        "notes": list(mid["core"].factors.get("notes", [])),
+        "notes": list(mid["core"].factors["notes"]),
         "band_ids": list(spec.band),
         "levels_used": {lv: {pid: sets[lv].level_of(pid) for pid in spec.ids} for lv in LEVELS},
     }
