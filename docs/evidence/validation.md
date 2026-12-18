@@ -1,17 +1,17 @@
 # Validation: every check of the model, hits and misses
 
-Generated 2026-12-14 by `uv run hre validate --ledger` from `validation/ledger.yaml` (the same entries the website's Validation page shows). Frozen checks keep their protocol and hash in `validation/<check>/`; `tests/test_ledger.py` recomputes every hit and miss and re-hashes every protocol.
+Generated 2026-12-17 by `uv run hre validate --ledger` from `validation/ledger.yaml` (the same entries the website's Validation page shows). Frozen checks keep their protocol and hash in `validation/<check>/`; `tests/test_ledger.py` recomputes every hit and miss and re-hashes every protocol.
 
 | Check | Evidence class | Place and years | Outcome | Model low / mid / high | Actual | Result |
 |---|---|---|---|---|---|---|
-| Baseline range, forecasts made in 2016 to 2020 | Historical check | 50 states and DC, forecast origins 2016-2020, outcomes through 2025 | five-year building permit totals that fell inside the baseline range (runs inside, of 255; the range promises at least 80% (204)) | 204 to 255 | 251 of 255 (98%) | hit |
-| Baseline range, forecasts made in the 2005 to 2010 bust | Historical check | 50 states and DC, forecast origins 2005-2010 | five-year building permit totals that fell inside the baseline range (runs inside, of 306; the range promises at least 80% (245)) | 245 to 306 | 172 of 306 (56%) | miss |
-| Baseline range, forecasts made in the 2011 to 2015 recovery | Historical check | 50 states and DC, forecast origins 2011-2015 | five-year building permit totals that fell inside the baseline range (runs inside, of 255; the range promises at least 80% (204)) | 204 to 255 | 190 of 255 (75%) | miss |
-| Baseline range refitted each year with only the data available then | Historical check | 50 states and DC, forecast origins 2000-2020 | five-year building permit totals inside a range refitted each year on closed windows only (runs inside, of 1,071; the method promises 80% (857)) | 857 to 1,071 | 656 of 1,071 (61%) | miss |
+| Baseline range, forecasts made in 2016 to 2020 | Historical check | 50 states and DC, forecast origins 2016-2020, outcomes through 2025 | five-year building permit totals that fell inside the baseline range (runs inside, of 255; historical coverage target 80% (204)) | 204 to 255 | 251 of 255 (98%) | hit |
+| Baseline range, forecasts made in the 2005 to 2010 bust | Historical check | 50 states and DC, forecast origins 2005-2010 | five-year building permit totals that fell inside the baseline range (runs inside, of 306; historical coverage target 80% (245)) | 245 to 306 | 172 of 306 (56%) | miss |
+| Baseline range, forecasts made in the 2011 to 2015 recovery | Historical check | 50 states and DC, forecast origins 2011-2015 | five-year building permit totals that fell inside the baseline range (runs inside, of 255; historical coverage target 80% (204)) | 204 to 255 | 190 of 255 (75%) | miss |
+| Baseline range refitted each year with only the data available then | Historical check | 50 states and DC, forecast origins 2000-2020 | five-year building permit totals inside a range refitted each year on closed windows only (runs inside, of 1,071; coverage target 80% (857)) | 857 to 1,071 | 656 of 1,071 (61%) | miss |
 | The 20-year swing range from the team's earlier prototype, side by side | Historical check | 50 states and DC, the earlier prototype's 255 runs; and forecast origins 2016-2020 | five-year permit totals inside the slowest-to-fastest range of each state's prior 20 years (runs inside, of 255) | none | 181 of 255 (71%); 87% on origins 2016-2020 | not a test |
 | ADU rates by home value, California city splits | Calibration (not a test) | 457 California cities, ADU completions 2023-2025 | a held-out half of the cities' completions inside the low-to-high range fitted on the other half (splits inside, of 1,000) | none | 1,000 of 1,000 without Los Angeles; 975 with it | not a test |
 | Seattle ADU completions, frozen in the team's earlier prototype | Frozen holdout | Seattle, Washington, 2023-2025 | new attached and detached ADUs on finaled permits, by completion year (ADUs a year) | 206 / 361 / 644 | 851, 845 and 945 (880 a year) | miss |
-| Austin ADU permits, frozen before the count was fetched | Frozen holdout | Austin, Texas, 2023-2025 | building permits for new secondary apartments (ADUs), city full-purpose jurisdiction, by year issued (ADU permits a year) | 139 / 394 / 1,217 | 247, 93 and 10 (117 a year) | miss |
+| Austin ADU permits, 2023 to 2025 | Frozen holdout | Austin, Texas, 2023-2025 | building permits for new secondary apartments (ADUs), city full-purpose jurisdiction, by year issued (ADU permits a year) | 139 / 394 / 1,217 | 247, 93 and 10 (117 a year) | miss |
 | 2026 building permits in every state, frozen before they are published | Prospective holdout, outcome not yet published | 50 states and DC, 2026 | housing units authorized by building permits in 2026, each state inside its published 2026 range (states inside their 2026 range, of 51; a hit needs at least 41 (80%)) | 41 to 51 | not yet published (expected in the first half of 2027) | pending |
 | Seattle's plateau as the ADU high case | Calibration (not a test) | Seattle, Washington, 2022 plateau (year 3; 2023 and 2024 held near it) | ADU permits per single-family home a year at the plateau (permits per 1,000 single-family homes a year) | none | 5.45 | not a test |
 | Maine's first statewide year as the ADU low case | Calibration (not a test) | Maine, 2025 | ADU permits in the first full year of the statewide law (permits per 1,000 single-family homes a year) | none | 0.95 (about 525 permits, 7% of the state's 2025 permits) | not a test |
@@ -24,7 +24,7 @@ Totals: 1 hit, 5 miss, 1 pending, 6 not a test.
 
 ### Baseline range, forecasts made in 2016 to 2020
 
-251 of 255 five-year totals fell inside the range, against the 80% it promises; 3 were above it and 1 below.
+Historical coverage target, 80%. Actual five-year totals fell within the range for 251 of the 255 forecasts made in 2016-2020 (98%). Three were above the range and one was below.
 
 - Independence: The range's two numbers were fitted on forecasts made in 1990 to 2015; these later forecasts were never used in the fit. Their outcomes were already published, so this is a historical holdout; it is not a blind one.
 - Supports: The range holds the size of a typical five-year surprise in recent years.
@@ -44,7 +44,7 @@ Only 56% of the forecasts made in the bust held the real total; 125 of the 134 m
 
 ### Baseline range, forecasts made in the 2011 to 2015 recovery
 
-75% of the forecasts made in the recovery held the real total, just short of the promise; 63 of the 65 misses were above the range.
+75% of the forecasts made in the recovery held the real total, short of the 80% target; 63 of the 65 misses were above the range.
 
 - Independence: In the fitting period; shown for how coverage moves with the market.
 - Supports: The range errs in both directions when the market turns.
@@ -96,9 +96,9 @@ Seattle completed more than twice the middle estimate in each of the three years
 - Frozen: `the archive of the team's earlier prototype: validation/seattle_adu_2023_2025/protocol.json (not in this repository)`, SHA-256 `b2a1649b5bc2c74c018321279f90dc866d4b89e88bb16f1fd554ee654dbf4259`
 - Credit: Designed, frozen and run in the team's earlier prototype (October 2026). That archive is not in this repository, so the hash is recorded as reported there.
 
-### Austin ADU permits, frozen before the count was fetched
+### Austin ADU permits, 2023 to 2025
 
-A miss on the frozen rule: 117 permits a year against a range of 139 to 1,217. The first year, 2023 (247 permits), was inside the range at 0.63 times the middle; 2024 and 2025 fell far below it. The fall coincides with Austin's 2024 changes to its residential code, so the permit class frozen in advance may have stopped capturing ADUs; that has not been checked, and the score stands as frozen. A corrected outcome definition would be a new check; the frozen score stands.
+Austin recorded an average of 117 ADU permits a year in 2023-2025, below our estimated range of 139 to 1,217. We haven't verified whether a 2024 code change affected which permits the city recorded in this category. We count this as a miss.
 
 - Independence: Austin was used in no ADU number in the model or in the team's earlier prototype. The place, years, outcome rule and prediction (the ADU scenario's own code on Austin's ACS detached homes and median value) were hashed and published before the counts were fetched; only the dataset's column names and category lists were read beforehand.
 - Supports: An honest record that a California-rate benchmark sits above what one Texas city permitted, at least in the frozen permit class.
