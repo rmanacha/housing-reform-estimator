@@ -157,9 +157,9 @@ function Ledger() {
       ) : (
         <>
           <p>
-            Every check of the model, including the ones it failed. The <Term term="evidence-class">evidence class</Term> says how
-            much each one proves: a <Term term="frozen-holdout">frozen holdout</Term> was predicted and hashed before its outcome was
-            fetched; a calibration check is where a number came from, so it cannot also test it.
+            Every check of the model, including the ones it failed. We recorded some predictions before we looked up the results
+            (each a <Term term="frozen-holdout">frozen holdout</Term>). Other figures helped us build the model, so they can't
+            independently test it. Each row's <Term term="evidence-class">evidence class</Term> says which kind it is.
           </p>
           {/* the caption sits outside the scrolling frame, so it stays on screen at phone width */}
           <p className="table-caption" id="ledger-caption">
