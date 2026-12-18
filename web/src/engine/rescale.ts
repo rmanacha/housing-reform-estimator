@@ -28,9 +28,11 @@ export interface RescaleScenario {
 /** A register entry's three values (and nothing else the rescale needs). */
 export interface RegisterValues {
   id: string;
+  unit: string;
   low: ParamValue;
   mid: ParamValue;
   high: ParamValue;
+  divisor?: boolean;
 }
 
 export type Choice = { level: Level } | { value: number };
@@ -205,6 +207,17 @@ const REASONS = {
   bounds: 'Not computed: a typed value must lie between 0 and ten times the high end of this assumption.',
 };
 
+/**
+ * The allowed range when a typed value is impossible, else null: a share (its unit says so) takes 0 to 1,
+ * and a value the engine divides by takes only values above 0. hre run --set applies the same rule
+ * (src/hre/assumptions/loader.py).
+ */
+export function outOfRange(e: RegisterValues, value: number): string | null {
+  if (e.unit.startsWith('share') && !(value >= 0 && value <= 1)) return 'from 0 to 1 (it’s a share)';
+  if (e.divisor && !(value > 0)) return 'above 0 (the model divides by it)';
+  return null;
+}
+
 /** A typed value is used only between 0 and ten times the assumption's high end (every value a reader can type is 0 or more). */
 function inBounds(ch: Change, reg: Record<string, RegisterValues>): boolean {
   const e = reg[ch.id];
@@ -231,6 +244,10 @@ export function adjust(
   const base = caseKey === 'register_default' ? c.increment_mid_permits : s.cases[caseKey].estimate_permits.mid;
   if (changes.length === 0) {
     return { value: base, exactness: 'unchanged', route: caseKey === 'register_default' ? 'none' : 'case', reason: REASONS.unchanged };
+  }
+  for (const ch of changes) {
+    const why = typeof ch.value === 'number' ? outOfRange(reg[ch.id], ch.value) : null;
+    if (why) return { value: null, exactness: 'not_available', route: 'none', reason: `Not computed: the value must be ${why}.` };
   }
   if (!changes.every((ch) => inBounds(ch, reg))) {
     return { value: null, exactness: 'not_available', route: 'none', reason: REASONS.bounds };

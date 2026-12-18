@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { adjust, cliCommand, gridValue, relevantIds, type RegisterValues } from './rescale.ts';
+import { adjust, cliCommand, gridValue, outOfRange, relevantIds, type RegisterValues } from './rescale.ts';
 import type { Registers, Results, ScenarioName } from '../types/results.ts';
 
 const DIR = fileURLToPath(new URL('../../public/results/', import.meta.url));
@@ -26,6 +26,22 @@ test('a typed value below zero or above ten times the register high is not compu
   assert.equal(adjust(s, REG, { total_fee_per_unit: { value: -5000 } }).exactness, 'not_available');
   assert.equal(adjust(s, REG, { total_fee_per_unit: { value: 1e12 } }).exactness, 'not_available');
   assert.equal(adjust(s, REG, { total_fee_per_unit: { value: 500000 } }).exactness, 'exact');
+});
+
+test('an impossible typed value is refused with its range: a share above 1, a divisor of 0', () => {
+  const oh = results.get('OH')!.scenarios;
+  for (const [sc, id, value, range] of [
+    ['fees', 'fee_cut_share', 1.5, 'from 0 to 1'],
+    ['missing_middle', 'mm_sf_only_share', 1.2, 'from 0 to 1'],
+    ['adu', 'adu_permits_per_completion', 0, 'above 0'],
+  ] as const) {
+    assert.match(outOfRange(REG[id], value) ?? '', new RegExp(range));
+    const a = adjust(oh[sc], REG, { [id]: { value } });
+    assert.equal(a.value, null);
+    assert.match(a.reason, new RegExp(range));
+  }
+  assert.equal(outOfRange(REG.fee_cut_share, 1), null);
+  assert.equal(outOfRange(REG.adu_permits_per_completion, 1.1), null);
 });
 
 test('the bundle has 51 jurisdictions', () => {

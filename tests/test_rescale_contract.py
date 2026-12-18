@@ -116,3 +116,12 @@ def test_a_named_level_on_the_command_line_matches_the_page(st, sample_dir, tmp_
     assert bar["at_high"] > 0 and got == pytest.approx(bar["at_high"], abs=1e-3)
     if st == "OH":
         assert round(got) == 12534
+
+
+@pytest.mark.parametrize(("setting", "why"), [("fee_cut_share=1.5", "from 0 to 1"),
+                                               ("mm_sf_only_share=1.2", "from 0 to 1"),
+                                               ("adu_permits_per_completion=0", "above 0")])
+def test_hre_run_set_refuses_an_impossible_value(setting, why, sample_dir, tmp_path):
+    r = CliRunner().invoke(app, ["run", "--state", "ZZ", "--data-dir", str(sample_dir), "--out",
+                                 str(tmp_path / "x.json"), "--quiet", "--set", setting])
+    assert r.exit_code != 0 and why in r.output, r.output

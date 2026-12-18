@@ -465,7 +465,7 @@ def run(
 
 def _parse_overrides(values: list[str], levels: list[str]) -> dict[str, dict[str, Any]]:
     """``--set id=number`` and ``--level id=low|mid|high`` -> {"set": {...}, "level": {...}}."""
-    from hre.assumptions.loader import load_entries
+    from hre.assumptions.loader import load_entries, out_of_range
 
     entries = load_entries()
     out: dict[str, dict[str, Any]] = {"set": {}, "level": {}}
@@ -489,6 +489,9 @@ def _parse_overrides(values: list[str], levels: list[str]) -> dict[str, dict[str
                 except ValueError as e:
                     raise typer.BadParameter(f"--set {pid}: {raw!r} is not a number (use --level for a "
                                              "named level, e.g. a ramp)") from e
+                why = out_of_range(entries[pid], out["set"][pid])
+                if why:
+                    raise typer.BadParameter(f"--set {pid}={raw}: the value must be {why}")
     return out
 
 

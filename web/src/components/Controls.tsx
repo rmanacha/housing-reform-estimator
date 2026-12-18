@@ -1,7 +1,7 @@
 // The control for one assumption's level or value (the reform page's editors).
 import { useId, useState } from 'react';
 import { useView } from '../app/context.tsx';
-import type { Choice } from '../engine/rescale.ts';
+import { outOfRange, type Choice } from '../engine/rescale.ts';
 import { levelText } from '../lib/format.ts';
 import type { Level, RegisterEntry } from '../types/results.ts';
 import { Button } from './ds/Button.tsx';
@@ -15,6 +15,7 @@ export function LevelControl({ entry, accepts }: { entry: RegisterEntry; accepts
   const current: Level | null = choice === undefined ? 'mid' : 'level' in choice ? choice.level : null;
   const chosen = choice && 'value' in choice ? String(choice.value) : '';
   const [draft, setDraft] = useState(chosen);
+  const [refused, setRefused] = useState<string | null>(null);
   // a reset elsewhere (Reset to defaults, Reset to default assumptions) clears a value that was applied
   const [shown, setShown] = useState(chosen);
   if (shown !== chosen) {
@@ -56,17 +57,24 @@ export function LevelControl({ entry, accepts }: { entry: RegisterEntry; accepts
           onSubmit={(e) => {
             e.preventDefault();
             const n = Number(draft);
-            if (draft.trim() !== '' && Number.isFinite(n)) set({ value: n });
+            if (draft.trim() === '' || !Number.isFinite(n)) return;
+            const why = outOfRange(entry, n);
+            setRefused(why && `Type a value ${why}.`);
+            if (!why) set({ value: n });
           }}
         >
           <Input
             label={`Or type a value${accepts === 'interpolated' ? ' (between low and high)' : ''}`}
             helper={entry.unit}
+            error={refused ?? undefined}
             type="number"
             step="any"
             inputMode="decimal"
             value={draft}
-            onChange={(e) => setDraft(e.target.value)}
+            onChange={(e) => {
+              setDraft(e.target.value);
+              setRefused(null);
+            }}
           />
           <Button type="submit" variant="outline" size="sm">
             Use this value

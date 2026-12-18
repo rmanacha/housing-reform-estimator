@@ -317,6 +317,7 @@ export interface RegisterEntry {
   transferability?: string;
   levels?: Partial<Record<Level, string>>;
   ported_from?: string;
+  divisor?: boolean;
   [extra: string]: unknown;
 }
 

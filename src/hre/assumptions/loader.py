@@ -74,7 +74,24 @@ def check_entry(e: dict[str, Any]) -> list[str]:
         p.append(f"{pid}: direction must be -1, 0 or 1")
     if e.get("ported_from") not in (None, "v2.0"):
         p.append(f"{pid}: ported_from must be 'v2.0' when present")
+    if e.get("divisor") not in (None, True):
+        p.append(f"{pid}: divisor must be true when present")
+    for v in vals:
+        for x in v if isinstance(v, list) else [v]:
+            if isinstance(x, (int, float)) and out_of_range(e, x):
+                p.append(f"{pid}: level value {x} must be {out_of_range(e, x)}")
     return p
+
+
+def out_of_range(e: dict[str, Any], value: float) -> str | None:
+    """The allowed range when a value is impossible for this entry, else None: a share (its unit says
+    so) takes 0 to 1, and a value the engine divides by (``divisor: true``) takes only values above 0.
+    The site applies the same rule (web/src/engine/rescale.ts)."""
+    if e["unit"].startswith("share") and not 0 <= value <= 1:
+        return "from 0 to 1 (it's a share)"
+    if e.get("divisor") and not value > 0:
+        return "above 0 (the model divides by it)"
+    return None
 
 
 def load_entries(path: Path = PARAMETERS_PATH) -> dict[str, dict[str, Any]]:

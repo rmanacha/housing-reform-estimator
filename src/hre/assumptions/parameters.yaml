@@ -34,6 +34,7 @@ parameters:
     label: Time horizon
     description: Number of years every estimate covers.
     unit: years
+    divisor: true
     low: 5
     mid: 5
     high: 5
@@ -246,6 +247,7 @@ parameters:
     label: Completed homes per permitted home, 5 or more units
     description: Cumulative completions divided by cumulative permits, 5+ unit structures.
     unit: completed homes per permitted home
+    divisor: true
     low: 0.75
     mid: 0.79
     high: 0.79
@@ -459,6 +461,7 @@ parameters:
     label: New home price compared with the median home value
     description: Converts a county's median owner-occupied value to a new-home price.
     unit: price of a new home / median value of owned homes
+    divisor: true
     low: 1.0
     mid: 1.2546
     high: 1.5744
@@ -1027,6 +1030,7 @@ parameters:
       California ADU permits divided by ADU completions with completions lagged behind permits.
       Converts completed ADUs (the tier rates' unit) into the headline unit, permits.
     unit: permits per completed ADU
+    divisor: true
     low: 1.00
     mid: 1.18
     high: 1.40
@@ -1297,6 +1301,7 @@ parameters:
     label: Median home value in the missing-middle source city (Portland, OR)
     description: Denominator of the market adjustment for missing middle.
     unit: dollars (ACS median value of owner-occupied homes)
+    divisor: true
     low: 581500
     mid: 581500
     high: 581500
@@ -1321,6 +1326,7 @@ parameters:
     label: Median home value in the TOD source city (Los Angeles)
     description: Denominator of the market adjustment for transit-oriented density.
     unit: dollars (ACS median value of owner-occupied homes)
+    divisor: true
     low: 921200
     mid: 921200
     high: 921200
@@ -1402,6 +1408,7 @@ parameters:
     label: U.S. permits a year per existing home, 2023-2025
     description: The national building rate each county's rate is compared with in the crowd-out scale.
     unit: permits a year per housing unit
+    divisor: true
     low: 0.009919
     mid: 0.009919
     high: 0.009919
@@ -1701,6 +1708,7 @@ parameters:
     label: Missing-middle units per redeveloped lot (combined package only)
     description: Turns missing-middle units into lots used, so those lots leave the ADU exposure in the combined package.
     unit: permitted units per lot
+    divisor: true
     low: 3.35
     mid: 3.35
     high: 3.35
