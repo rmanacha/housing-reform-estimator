@@ -256,7 +256,7 @@
   {
    "id": "home-value-tier",
    "term": "Home-value tier",
-   "definition": "One of five groups of California cities by median home value; each county elsewhere takes the ADU rate of the tier its own median value falls in.",
+   "definition": "One of five groups of California cities by median home value. Each tier's ADU rate sits at the value of the tier's typical home, and a county elsewhere gets the rate on the curve through those five points at its own median value.",
    "section": "Validation and data"
   },
   {

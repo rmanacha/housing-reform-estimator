@@ -147,7 +147,7 @@ test('the leaders line names the reform that leads under the middle, low and hig
   const rows = (r: Results) => SCENARIOS.map((n) => ({ name: n, increment: r.scenarios[n].increment.estimate }));
   assert.equal(
     rankIncrements(rows(CT)).lead,
-    'Under the middle assumptions, Missing middle has the largest estimate (+2,505). Under the low assumptions, ADUs by right leads (+167). Under the high assumptions, Fees cut in half leads (+9,680).',
+    'Under the middle assumptions, Missing middle has the largest estimate (+2,505). Under the low assumptions, ADUs by right leads (+172). Under the high assumptions, Fees cut in half leads (+9,680).',
   );
   // one reform leads in all three sets: no line
   assert.equal(rankIncrements([{ name: 'fees', increment: { low: 5, mid: 900, high: 3000 } }, { name: 'adu', increment: { low: 1, mid: 200, high: 900 } }]).lead, '');
