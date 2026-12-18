@@ -61,7 +61,7 @@ def test_evidence_page_lists_every_check(tmp_path):
 
 
 def test_hindcasts_smoke(zz_state, params):
-    """The frozen Austin protocol cites adu_place_prediction; Alder as a place is central and tier 1, below Seattle's tier."""
+    """The frozen Austin protocol cites adu_place_prediction; Alder as a place is central and below tier 1's point."""
     from pathlib import Path
 
     from hre.validation.hindcasts import adu_place_prediction, baseline_year_prediction

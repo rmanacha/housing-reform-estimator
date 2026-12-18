@@ -94,16 +94,9 @@ def test_register_block_round_trips():
 
     c = _cities()
     fit = cal.fit_tiers(c.value, c.detached, c.completed)
-    block = cal.register_block(fit, 20, 0.01, "2026-11-03", seattle_value=float(fit.bounds[3]) - 1,
-                               seattle_rate=float(fit.high[3]) + 0.001)
+    block = cal.register_block(fit, 20, 0.01, "2026-11-03")
     entries = yaml.safe_load("parameters:\n" + block)["parameters"]
     assert len(entries) == 10
     for e in entries:
         assert check_entry(e) == [], e["id"]
-    # only the tier holding Seattle's value (just below the fourth bound: tier 4) names Seattle's plateau
-    assert [("Seattle" in e["levels"]["high"]) for e in entries[5:]] == [False, False, False, True, False]
     assert [e["mid"] for e in entries[:5]] == [round(x) for x in fit.points]
-    # and only where the plateau tops that tier's own high, which is the only place it applies
-    lower = cal.register_block(fit, 20, 0.01, "2026-11-03", seattle_value=float(fit.bounds[3]) - 1,
-                               seattle_rate=float(fit.high[3]) - 0.001)
-    assert not any("Seattle" in e["levels"]["high"] for e in yaml.safe_load("parameters:\n" + lower)["parameters"][5:])

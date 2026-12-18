@@ -202,8 +202,7 @@ def _tier_range(fit: TierFit, k: int) -> str:
     return f"{_money(fit.bounds[k - 1])} to {_money(fit.bounds[k])}"
 
 
-def register_block(fit: TierFit, n_cities: int, la_rate: float, run_date: str, seattle_value: float,
-                   seattle_rate: float) -> str:
+def register_block(fit: TierFit, n_cities: int, la_rate: float, run_date: str) -> str:
     """YAML for the 10 curve entries (replaces the generated block in parameters.yaml)."""
     src = ("      - title: California HCD Annual Progress Report Table A2 (ADU rows), de-duplicated, California cities only\n"
            "        url: https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year\n"
@@ -236,10 +235,7 @@ def register_block(fit: TierFit, n_cities: int, la_rate: float, run_date: str, s
             f"    rationale: The tier's rate is home-weighted, so it sits at the value of the tier's typical detached home.\n"
             f"    transferability: A county's median value places it on the curve beside California cities of similar value.\n"
             f"    levels: {{low: \"{_money(p)}\", mid: \"{_money(p)}\", high: \"{_money(p)}\"}}\n")
-    seattle_tier = int(np.searchsorted(fit.bounds, seattle_value, side="left")) + 1   # the tier whose cities hold Seattle's value
     for k in range(5):
-        # Seattle's plateau (as completions) applies at its tier's point in central counties only where it tops the tier's high
-        seattle = " (Seattle's in central metro counties)" if k + 1 == seattle_tier and seattle_rate > fit.high[k] else ""
         out.append(
             f"  - id: adu_rate_tier_{k + 1}\n"
             f"    label: ADU completions per detached home per year, tier {k + 1} (cities {_tier_range(fit, k)}; applies at {_money(fit.points[k])})\n"
@@ -257,9 +253,9 @@ def register_block(fit: TierFit, n_cities: int, la_rate: float, run_date: str, s
             f"      out because it alone would set its tier's rate. The value in the team's earlier prototype for this tier:\n"
             f"      {V2['mid'][k]:.6f} (raw completions, 403 cities).\n"
             f"    rationale: Under the same state law, California cities where homes are worth more completed more ADUs per detached home.\n"
-            f"    transferability: California's mature ADU law and high prices; other states start slower (ramp) and the Seattle and Maine overlays bracket it where they apply.\n"
+            f"    transferability: California's mature ADU law and high prices; other states start slower (ramp), and Maine's first year sets the low where it is lower.\n"
             f"    levels: {{low: \"{100 * fit.low[k]:.3f}% (Maine's rate where lower)\", mid: \"{100 * fit.mid[k]:.3f}%\", "
-            f"high: \"{100 * fit.high[k]:.3f}%{seattle}\"}}\n")
+            f"high: \"{100 * fit.high[k]:.3f}%\"}}\n")
     out.append("  # ---- end ADU value tiers\n")
     return "".join(out)
 

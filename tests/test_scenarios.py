@@ -21,6 +21,7 @@ from hre.model.scenarios.common import (
     run_scenario,
 )
 from hre.model.scenarios.tod import near_homes
+from hre.model.tiers import county_adu_rates
 
 META = {"build_id": "x", "vintages": {}, "git_sha": "x", "run_date": "2026-11-03"}
 ALL = ["baseline", "adu", "missing_middle", "tod", "parking", "fees"]
@@ -59,31 +60,27 @@ def test_adu_by_hand(zz_results, params):
     native = s["increment"]["native"]["mid"]                  # the crowd-out scale is by hand in test_crowd_out_by_hand
     assert native < 20000 * rate * ramp_sum                    # Birch builds slower than the nation
     assert s["increment"]["estimate"]["mid"] == pytest.approx(native * params["adu_permits_per_completion"])
-    # high set: Alder is central but in tier 1, below Seattle's tier 4 ($938,600), so it keeps its tier high
+    # high set: Alder takes tier 1's high
     alder_high = s["benchmark"]["by_county"][0]["high"]
     assert alder_high == pytest.approx(12000 * params.level_value("adu_rate_tier_1", "high") * 5)
 
 
+SEATTLE_PLATEAU = 924 / 169497   # OPCD 2024 ADU report, Exhibit 2 (p. 6): year 3's permits over Seattle's 1-unit homes
+SEATTLE_VALUE = 938600            # ACS 2020-2024 B25077, Seattle city, WA (place 5363000)
+
+
 def test_seattle_counts_are_the_2024_reports(params):
     """OPCD's 2024 ADU report, Exhibit 2 (p. 6): 476, 762 and 924 permits in years 1-3 after the 2019 reform;
-    Seattle's plateau is year 3's 924 over its 169,497 one-unit homes."""
-    assert params["adu_overlay_seattle"] == pytest.approx(924 / 169497, abs=5e-6)        # 0.00545
+    the plateau is year 3's 924 over Seattle's 169,497 one-unit homes, and the ramp's high is the three years."""
+    assert SEATTLE_PLATEAU == pytest.approx(0.00545, abs=5e-6)
     assert params.level_value("ramp_adu", "high") == pytest.approx([476 / 924, 762 / 924, 1, 1, 1], abs=0.005)
 
 
-def test_seattle_plateau_only_in_seattles_tier(zz_state, params, ctx):
-    """Alder at tier 4's value point (the one nearest Seattle's $938,600) takes the larger of tier 4's high and
-    Seattle's plateau as completions. At 0.00545 / 1.18 = 0.00462 the plateau is below tier 4's high, so the tier's
-    high stands; a plateau above it (the 0.0058 the register held before the 2024 report's counts) takes over."""
-    s = copy.deepcopy(zz_state)
-    s.counties[0].median_value = int(params["adu_value_point_4"])
-    high = level_set(params, SPECS["adu"].band, "high")
-    c = SPECS["adu"].core(s, high, ctx)
-    assert c.factors["overlay"] == ["", ""]
-    assert c.benchmark_by_year[:, 0].sum() == pytest.approx(12000 * params.level_value("adu_rate_tier_4", "high") * 5)
-    c = SPECS["adu"].core(s, high.with_values({"adu_overlay_seattle": 0.0058}), ctx)
-    assert c.factors["overlay"] == ["Seattle plateau", ""]          # Birch is not central
-    assert c.benchmark_by_year[:, 0].sum() == pytest.approx(12000 * 0.0058 / params["adu_permits_per_completion"] * 5)
+def test_seattle_is_inside_the_high_rate(params):
+    """Seattle as a check: at Seattle's home value the curve's high rate is at least Seattle's plateau as
+    completions (0.00545 / 1.18 = 0.00462), so a high case taking Seattle's rate would change nothing."""
+    high = county_adu_rates([SEATTLE_VALUE], params, level="high")["rate"][0]
+    assert high >= SEATTLE_PLATEAU / params["adu_permits_per_completion"]
 
 
 def test_missing_middle_by_hand(zz_results):

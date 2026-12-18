@@ -6,10 +6,10 @@
 Exposure: ACS single-family detached homes by county (a parcel count replaces it
 where an adapter supplies one within tolerance). Rate: the HCD Table A2 completion rates of
 California cities' five home-value tiers, each at its tier's value point, interpolated in log value
-between points (``tiers.county_adu_rates``). Overlays act on the rate at a value point: in the high set,
-for central metropolitan counties, the point of Seattle's tier takes the larger of the tier high and
-Seattle's plateau; in the low set every point takes the smaller of its tier low and Maine's first year;
-both overlays are permit rates and are converted to completions with the mid HCD permits per completion. No price adjustment (the tiers are already
+between points (``tiers.county_adu_rates``). Overlay: in the low set every value point takes the smaller of
+its tier low and Maine's first year, a permit rate converted to completions with the mid HCD permits per
+completion. Seattle's plateau is a check, not a step: the high rate at Seattle's home value is above it
+(tests/test_scenarios.py). No price adjustment (the tiers are already
 price-dependent); the market factor is the crowd-out scale, ``common.crowd_out``. Design modifiers (owner occupancy, ADU fees, discretionary review)
 are not separate factors: the benchmark uses the challenge's terms, and a state's current
 law enters through the newly affected share.
@@ -26,10 +26,8 @@ from hre.model.scenarios.common import Core, Spec, crowd_out, flat_years
 from hre.model.tiers import (
     TIER_IDS,
     county_adu_rates,
-    curve_position,
     interpolate,
     tier_rates,
-    value_points,
 )
 from hre.schema import StateInputs
 
@@ -40,23 +38,15 @@ def core(state: StateInputs, params: Params, ctx: dict[str, Any]) -> Core:
     exposure = np.maximum(exposure, 0.0)
     t = county_adu_rates([c.median_value for c in state.counties], params)
     ppc_mid = float(params.level_value("adu_permits_per_completion", "mid"))
-    seattle = float(params["adu_overlay_seattle"]) / ppc_mid
     maine = float(params["adu_overlay_maine"]) / ppc_mid
-    k, w = curve_position(float(params["adu_overlay_seattle_value"]), value_points(params))
-    seattle_k = k - 1 + round(w)                    # the value point nearest Seattle's value, in logs
     point, tags = tier_rates(params), [""] * len(TIER_IDS)
     for i, pid in enumerate(TIER_IDS):
         if params.level_of(pid) == "low" and maine < point[i]:
             point[i], tags[i] = maine, "Maine first year"
-    central, ctags = point.copy(), list(tags)
-    if params.level_of(TIER_IDS[seattle_k]) == "high" and seattle > central[seattle_k]:
-        central[seattle_k], ctags[seattle_k] = seattle, "Seattle plateau"
-    is_central = [c.metro_role == "central" for c in state.counties]
-    rate = interpolate(np.array([central if x else point for x in is_central]), t["tier"], t["weight"])
+    rate = interpolate(point, t["tier"], t["weight"])
     overlay = []
-    for j, x in enumerate(is_central):
-        used = (ctags if x else tags)[int(t["tier"][j]) - 1: int(t["tier"][j]) + (1 if t["weight"][j] > 0 else 0)]
-        overlay.append(next((g for g in used if g), ""))
+    for k, w in zip(t["tier"], t["weight"], strict=True):
+        overlay.append(next((g for g in tags[int(k) - 1: int(k) + (1 if w > 0 else 0)] if g), ""))
     horizon = int(params["horizon_years"])
     notes = [f"{c.fips} {c.name}: {n}" for c, n in zip(state.counties, t["notes"]) if n]
     return Core(
@@ -88,7 +78,7 @@ SPEC = Spec(
     limits=(
         ("The Census Building Permits Survey undercounts ADUs (conversions and many attached units are "
         "not new-building permits), so the baseline and this increment are not measured the same way."),
-        "Rates come from California cities and, at the high end, Seattle; uptake elsewhere may be slower.",
+        "Rates come from California cities, and the fastest phase-in from Seattle; uptake elsewhere may be slower.",
         "Results are statewide; the model does not say which places will build.",
         ("Where a county builds slower than the nation, the middle estimate keeps between half and all of its "
         "increment by its permit rate; the high end assumes no homes are crowded out."),
