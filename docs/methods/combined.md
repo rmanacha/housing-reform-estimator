@@ -13,9 +13,12 @@ file quotes that in `combined.limits`.
 
 ## Rules (applied at the same assumption set: low with low, mid with mid, high with high)
 
-1. **Transit first.** Detached homes in block groups within the TOD distance of a rail, streetcar
-   or ferry stop, in central metropolitan counties, leave the missing-middle exposure: those lots
-   are counted under transit-oriented density.
+1. **Near stations, whichever gives more.** Detached homes in block groups within the TOD distance
+   of a rail, streetcar or ferry stop, in central metropolitan counties, count once. In each county
+   the package compares, in permits, transit-oriented density's increment with the missing-middle
+   permits those lots would give. If transit's is at least as large, the lots leave the
+   missing-middle exposure and count under transit; otherwise they stay with missing middle and
+   that county's transit increment isn't counted.
 2. **Missing middle before ADUs.** Lots redeveloped as middle housing (the scenario's net units
    divided by Portland's 2.78 net units per lot, (271 - 46 demolished) / 81, register `mm_units_per_lot`) leave the ADU exposure.
 3. **One builder response for parking and fees.** On an apartment permit the parking saving and
@@ -29,11 +32,9 @@ The code asserts that the package is never larger than the sum of the parts, and
 validator checks it again.
 
 **What each reform adds.** `combined.contribution` gives, at each assumption set, the package less
-the package with that reform left out under the same rules. Near a station the package counts
-transit-oriented density only, so it and missing middle never add together on the same lot. Where
-missing middle would have built more on those lots than transit adds, adding transit lowers the
-total and its contribution is negative: nationally at the middle it is -864 permits, negative in 28
-jurisdictions (`docs/evidence/results_overview.md`).
+the package with that reform left out under the same rules. Because rule 1 keeps whichever of transit
+and missing middle gives more near stations, adding a reform never lowers the package: every
+contribution is zero or more (`docs/evidence/results_overview.md`).
 
 ## Worked example: New Hampshire (results run 2026-12-14)
 

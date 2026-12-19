@@ -289,7 +289,7 @@ export function overlapShows(c: Combined): boolean {
   return Math.round(c.overlap_removed.mid) > 0;
 }
 
-/** The package line's second sentence: what each reform adds to it at the middle, in the chart's order (transit's can be negative). */
+/** The package line's second sentence: what each reform adds to it at the middle, in the chart's order. */
 export function contributionText(c: Combined, order: ScenarioName[]): string {
   const signed = (n: number) => `${Math.round(n) > 0 ? '+' : Math.round(n) < 0 ? '−' : ''}${fmtCount(Math.abs(n))}`;
   return `What each reform adds to it (all five less the other four): ${order.map((n) => `${SHORT[n]} ${signed(c.contribution.mid[n])}`).join(', ')}.`;

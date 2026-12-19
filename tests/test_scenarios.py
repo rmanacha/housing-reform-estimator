@@ -33,6 +33,12 @@ def zz_results(zz_state, params):
 
 
 @pytest.fixture(scope="module")
+def zz_transit_wins(zz_state, params):
+    """ZZ with transit's rate at 0.002 a home (mid 0.000117), so near Alder's stops transit gives more."""
+    return run_state(zz_state, params.with_values({"tod_rate_per_home": 0.002}), ALL, META, {}, state_name="Zetaland")
+
+
+@pytest.fixture(scope="module")
 def ctx(zz_state, params):
     return scenario_context(zz_state, params, baseline(zz_state, params))
 
@@ -232,12 +238,12 @@ def test_level_sets_follow_direction(params):
     assert s.level_of("builder_response_override") == "high"
 
 
-def test_combined_is_at_most_the_sum_and_rules_bite(zz_results):
+def test_combined_is_at_most_the_sum_and_rules_bite(zz_results, zz_transit_wins):
     c = zz_results["combined"]
     for lv in ("low", "mid", "high"):
         assert c["increment"]["estimate"][lv] <= c["sum_of_parts"][lv] + 1e-9
-    # rule 1: Alder's detached homes within half a mile (360 + 270) leave missing middle
-    assert c["adjustments"]["mid"]["detached_homes_moved_from_missing_middle_to_tod"] == 630
+    # rule 1, where transit gives more: Alder's detached homes within half a mile (360 + 270) leave missing middle
+    assert zz_transit_wins["combined"]["adjustments"]["mid"]["detached_homes_moved_from_missing_middle_to_tod"] == 630
     assert c["overlap_removed"]["mid"] > 0
     # rule 3: parking and fees are linear in the cut, so the package keeps them whole
     assert c["parts_in_package"]["mid"]["fees"] == c["parts_alone"]["mid"]["fees"]
@@ -303,14 +309,15 @@ def test_the_package_counts_lots_after_demolitions(zz_results, params):
         assert c["adjustments"][lv]["lots_removed_from_adu_exposure"] == pytest.approx(mm / 2.78)
 
 
-def test_package_overlap_by_hand(zz_results, params):
-    """Rules 1 and 2 at mid: Alder's 630 detached homes near a stop leave missing middle, then the lots
-    missing middle redevelops (its permits / 2.78 net units per lot) leave the ADU exposure."""
-    c = zz_results["combined"]
+def test_package_overlap_by_hand(zz_transit_wins, params):
+    """Rules 1 and 2 at mid, where transit gives more: Alder's 630 detached homes near a stop leave missing
+    middle, then the lots missing middle redevelops (its permits / 2.78 net units per lot) leave the ADU exposure."""
+    c = zz_transit_wins["combined"]
     alone = c["parts_alone"]["mid"]
     mm = alone["missing_middle"] * (12000 - 630) / 12000      # only Alder is eligible; linear in its lots
+    assert alone["missing_middle"] - mm < alone["tod"]        # transit gives more on those lots
     lots = mm / params["mm_units_per_lot"]
-    alder_adu = zz_results["scenarios"]["adu"]["increment"]["by_county"][0]["mid"]   # Alder's 12,000 homes alone
+    alder_adu = zz_transit_wins["scenarios"]["adu"]["increment"]["by_county"][0]["mid"]   # Alder's 12,000 homes alone
     adu = alone["adu"] - lots * alder_adu / 12000             # the lots leave Alder's exposure, at Alder's rate
     assert c["parts_in_package"]["mid"]["missing_middle"] == pytest.approx(mm)
     assert c["adjustments"]["mid"]["lots_removed_from_adu_exposure"] == pytest.approx(lots)
@@ -321,7 +328,8 @@ def test_package_overlap_by_hand(zz_results, params):
 
 def test_each_reforms_contribution_is_the_package_less_the_package_without_it(zz_results, params):
     """At mid on ZZ: parking and fees add their own amounts; ADUs add their package part; leaving missing middle
-    out gives the ADUs back their lots; leaving transit out gives missing middle back Alder's 630 homes near a stop."""
+    out gives the ADUs back their lots; leaving transit out changes nothing, since missing middle gives more near
+    Alder's stop and keeps those lots."""
     c = zz_results["combined"]
     alone, part = c["parts_alone"]["mid"], c["parts_in_package"]["mid"]
     pkg = c["increment"]["estimate"]["mid"]
@@ -336,6 +344,19 @@ def test_each_reforms_contribution_is_the_package_less_the_package_without_it(zz
     for n, w in want.items():
         assert got[n] == pytest.approx(w), n
     assert set(c["contribution"]) == {"low", "mid", "high"}
+
+
+def test_near_stops_the_package_counts_whichever_reform_gives_more(zz_results):
+    """On Alder's lots near a stop missing middle would build more than transit adds (3.3 against 0.5 permits at
+    mid), so the package keeps missing middle there and drops Alder's transit; adding transit never lowers it."""
+    c = zz_results["combined"]
+    for lv in ("mid", "high"):
+        alone, part = c["parts_alone"][lv], c["parts_in_package"][lv]
+        assert part["missing_middle"] == pytest.approx(alone["missing_middle"])
+        assert part["tod"] == 0
+        assert c["adjustments"][lv]["detached_homes_moved_from_missing_middle_to_tod"] == 0
+    for lv in ("low", "mid", "high"):
+        assert all(v >= -1e-9 for v in c["contribution"][lv].values()), lv
 
 
 def test_fee_revenue_a_half_cut_gives_up_by_hand(zz_results):

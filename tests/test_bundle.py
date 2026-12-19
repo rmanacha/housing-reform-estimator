@@ -116,3 +116,13 @@ def test_the_bundle_carries_the_fee_survey_as_stored():
     bundled = json.loads((BUNDLE / "registers.json").read_text(encoding="utf-8"))["fee_survey"]
     assert bundled == stored
     assert len(stored["states"]) == 34 and stored["national"] == {"fee": 13627, "places": 270}
+
+
+def test_no_reform_lowers_the_package_in_any_state():
+    """Near stations the package counts whichever of transit and missing middle gives more, so in every state and
+    at every assumption set each reform's contribution (the package less the package without it) is at least zero."""
+    states = [r["state"] for r in json.loads((BUNDLE / "index.json").read_text(encoding="utf-8"))["states"]]
+    neg = [(s, lv, n, v) for s in states
+           for lv, c in json.loads((BUNDLE / f"{s}.json").read_text(encoding="utf-8"))["combined"]["contribution"].items()
+           for n, v in c.items() if v < -1e-9]
+    assert not neg, neg[:5]

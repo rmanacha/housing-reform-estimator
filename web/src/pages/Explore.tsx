@@ -270,7 +270,7 @@ function Chart({ r, views, name, order, lead, max }: { r: Results; views: Scenar
           </span>
           <span className="small muted">
             {overlapShows(combined)
-              ? 'Some lots qualify under more than one reform. For example, a lot near a station counts under transit-oriented density and is left out of the missing middle estimate.'
+              ? 'Some lots qualify under more than one reform. For example, a lot near a station counts once, under transit-oriented density or missing middle, whichever gives more there.'
               : 'The same as the sum, because the reforms barely overlap here.'}{' '}
             {contributionText(combined, order)} <a href={href({ page: 'methods', at: 'package' })}>Why</a>
           </span>

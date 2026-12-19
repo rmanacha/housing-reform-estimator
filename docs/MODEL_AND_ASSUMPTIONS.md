@@ -263,7 +263,7 @@ The headline case takes the newly affected share from current law (1 minus the s
 
 ## The five reforms together
 
-Legislators ask what happens if a bill does all of it. No study has measured these five together, so the package is labeled an illustration and follows four rules: lots near rail count under transit density only; lots redeveloped as middle housing can't also add an ADU; parking and fee savings are one cost cut with one builder response; totals are added only in permits. The code checks that the package is never larger than the sum of its parts.
+Legislators ask what happens if a bill does all of it. No study has measured these five together, so the package is labeled an illustration and follows four rules: lots near rail count under transit density or missing middle, whichever gives more; lots redeveloped as middle housing can't also add an ADU; parking and fee savings are one cost cut with one builder response; totals are added only in permits. The code checks that the package is never larger than the sum of its parts.
 
 ## How the method is checked
 
