@@ -74,9 +74,9 @@ test('once a setting moves a bar, its range is labeled as the published one', ()
   assert.match(rangeText(scenarioView(OH, 'adu', REG, { total_fee_per_unit: { value: 13627 } }, { kind: 'register_default' })), /^\d[\d,]* to /);
 });
 
-test("the fees row names the fee and cut the bar shows (the reader's when it shows theirs) and the NAHB average from the register", () => {
+test("the fees row names the fee and cut the bar shows (the reader's when it shows theirs) and the 2019 survey's average from the register", () => {
   const line = (settings: Settings) => feeLine(scenarioView(OH, 'fees', REG, settings, { kind: 'register_default' }), REG, settings);
-  const rest = ' We use that starting fee for every state. The estimate depends most on how many more homes builders would plan at the lower cost. For comparison, impact fees alone averaged $13,627 per home where towns charged them in 2019 (NAHB).';
+  const rest = ' We use that starting fee for every state. The estimate depends most on how many more homes builders would plan at the lower cost. For comparison, impact fees alone averaged $13,627 per home where towns charged them in 2019 (Duncan Associates\' national survey).';
   assert.equal(line({ total_fee_per_unit: { value: 13627 } }), `Suppose fees fell from $13,627 to $6,814 per home.${rest}`);
   assert.equal(line({ fee_cut_share: { value: 0.25 } }), `Suppose fees fell from $50,000 to $37,500 per home.${rest}`);
   assert.equal(line({}), `Suppose fees fell from $50,000 to $25,000 per home.${rest}`);

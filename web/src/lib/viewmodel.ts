@@ -314,7 +314,7 @@ export function rangeText(v: ScenarioView): string {
 /**
  * The fee reform's row under its bar (null for any other reform): the fee and cut the bar shows (the
  * reader's when the bar shows a value computed from them, else the register's), what the estimate rests
- * on, and the NAHB average impact fee from the register for comparison.
+ * on, and the 2019 survey's average impact fee from the register for comparison.
  */
 export function feeLine(v: ScenarioView, register: Record<string, RegisterValues>, settings: Settings): string | null {
   if (v.name !== 'fees') return null;
@@ -326,7 +326,7 @@ export function feeLine(v: ScenarioView, register: Record<string, RegisterValues
   return (
     `Suppose fees fell from $${fmtCount(fee)} to $${fmtCount(fee * (1 - cut))} per home. We use that starting fee for every state. ` +
     'The estimate depends most on how many more homes builders would plan at the lower cost. ' +
-    `For comparison, impact fees alone averaged $${fmtCount(Number(register.actual_fee_per_unit.mid))} per home where towns charged them in 2019 (NAHB).`
+    `For comparison, impact fees alone averaged $${fmtCount(Number(register.actual_fee_per_unit.mid))} per home where towns charged them in 2019 (Duncan Associates' national survey).`
   );
 }
 
