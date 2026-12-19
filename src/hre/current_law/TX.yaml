@@ -247,7 +247,13 @@ scenarios:
       Harris County 2,559.9, Dallas County 998.8, Travis County 916.3, Tarrant County 712.7, of 8,400.2 in
       254 counties. Share each county''s benchmark the law removes: within the places of coverage.rule (each county''s
       share of its detached homes in them); a cap of 1 spaces per home on the rest, removing 1 - cap / the engine''s
-      required spaces (results factors.required_spaces). Sum of weight x share / total weight = 0.2236, stored 0.22.'
+      required spaces (results factors.required_spaces). Sum of weight x share / total weight = 0.2236, stored 0.22.
+      Every county''s weight x share, where both are above zero at these decimals (the other counties add nothing):
+      Harris County 2,559.9 x 0.2771, Dallas County 998.8 x 0.3208, Travis County 916.3 x 0.2326, Tarrant County 712.7
+      x 0.2784, Bexar County 593.6 x 0.3836, Collin County 511.7 x 0.2455, Fort Bend County 277.6 x 0.0279, Montgomery
+      County 156.7 x 0.0028, Denton County 140.5 x 0.0617, Cameron County 129.7 x 0.1960, Williamson County 123.9 x
+      0.0246, Lubbock County 82.2 x 0.2781, Nueces County 29.2 x 0.5343. Sum / total weight = 1,878.42 / 8,400.2 =
+      0.2236.'
     strength_rationale: Since September 1, 2025, Texas cities of more than 150,000 people in counties of more than
       300,000 may require at most one parking space per home for apartment and mixed-use projects of three or more
       homes. The parking estimate assumes about 1.6 to 3 spaces per home in those metro areas. Those cities hold 44%

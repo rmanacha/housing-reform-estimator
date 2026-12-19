@@ -315,7 +315,20 @@ scenarios:
       Wake County 560.4, Mecklenburg County 539.0, Guilford County 314.3, Buncombe County 253.1, of 2,929.2 in 100
       counties. Share each county''s benchmark the law removes: within the places of coverage.rule (each county''s
       share of its detached homes in them); no minimums, in force for 0.8001 of 2026-2030. Sum of weight x share /
-      total weight = 0.7303, stored 0.73.'
+      total weight = 0.7303, stored 0.73. Every county''s weight x share, where both are above zero at these decimals
+      (the other counties add nothing): Wake County 560.4 x 0.8004, Mecklenburg County 539.0 x 0.7999, Guilford County
+      314.3 x 0.8004, Buncombe County 253.1 x 0.7993, Durham County 220.9 x 0.7994, Forsyth County 137.6 x 0.7997,
+      Alamance County 111.3 x 0.7993, Iredell County 89.6 x 0.8014, Catawba County 70.5 x 0.8015, Henderson County 68.1
+      x 0.8006, Pitt County 43.9 x 0.8030, Cumberland County 33.4 x 0.7994, Cabarrus County 32.7 x 0.8009, Orange
+      County 32.5 x 0.8022, Burke County 26.1 x 0.7976, Union County 24.1 x 0.7997, Davidson County 18.7 x 0.7993,
+      Chatham County 15.4 x 0.8003, Johnston County 12.5 x 0.7991, Davie County 9.7 x 0.7974, Cleveland County 8.4 x
+      0.8033, Randolph County 8.0 x 0.8006, Gaston County 7.9 x 0.7988, Wayne County 4.5 x 0.8017, Edgecombe County 4.2
+      x 0.7929, Haywood County 4.1 x 0.7996, Robeson County 4.1 x 0.7973, Wilson County 3.8 x 0.7962, Watauga County
+      3.8 x 0.7960, Rockingham County 2.2 x 0.7969, Granville County 1.8 x 0.7936, Rutherford County 1.7 x 0.7988,
+      Richmond County 1.6 x 0.8078, Cherokee County 0.9 x 0.8045, Lenoir County 0.8 x 0.7998, Madison County 0.7 x
+      0.7855, Stokes County 0.7 x 0.8022, Avery County 0.2 x 0.7955, Harnett County 0.2 x 0.7993, Rowan County 0.1 x
+      0.8005, Transylvania County 0.1 x 0.7944, Clay County 0.1 x 0.7958. Sum / total weight = 2,139.14 / 2,929.2 =
+      0.7303.'
     strength_rationale: From January 1, 2027, no North Carolina zoning rule may require a minimum number of parking
       spaces outside the 20 coastal counties. Those counties hold 9% of the parking benchmark, and the rule is in
       force for 80% of 2026 to 2030, so 0.73 of the benchmark is in law and 0.27 newly affected.

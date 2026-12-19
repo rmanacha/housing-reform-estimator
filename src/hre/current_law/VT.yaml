@@ -285,7 +285,9 @@ scenarios:
       Chittenden County 51.8, Orleans County 3.3, Windsor County 3.2, Franklin County 2.9, of 67.5 in 14 counties.
       Share each county''s benchmark the law removes: within the places of coverage.rule (each county''s share of
       its detached homes in them); a cap of 1 spaces per home on the rest, removing 1 - cap / the engine''s required
-      spaces (results factors.required_spaces). Sum of weight x share / total weight = 0.1431, stored 0.14.'
+      spaces (results factors.required_spaces). Sum of weight x share / total weight = 0.1431, stored 0.14. Every
+      county''s weight x share, where both are above zero at these decimals (the other counties add nothing):
+      Chittenden County 51.8 x 0.1815, Franklin County 2.9 x 0.0852. Sum / total weight = 9.65 / 67.5 = 0.1429.'
     strength_rationale: Vermont towns may require at most one parking space per home in districts served by municipal
       sewer and water. The parking estimate assumes about 1.7 spaces per home in the Burlington area and one elsewhere,
       so the cap removes the part above one where it applies. Counting cities and village centers as the sewered districts,

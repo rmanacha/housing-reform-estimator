@@ -279,7 +279,11 @@ scenarios:
       Baltimore city 220.7, Montgomery County 124.0, Baltimore County 72.8, Prince George''s County 64.9, of 648.1
       in 24 counties. Share each county''s benchmark the law removes: no minimums for the county''s homes in buildings
       of 5 or more units in block groups within 0.25 mile of a rail, streetcar or ferry stop, in force for 0.8505
-      of 2026-2030. Sum of weight x share / total weight = 0.1000, stored 0.10.'
+      of 2026-2030. Sum of weight x share / total weight = 0.1000, stored 0.10. Every county''s weight x share, where
+      both are above zero at these decimals (the other counties add nothing): Baltimore city 220.7 x 0.2036, Montgomery
+      County 124.0 x 0.1295, Baltimore County 72.8 x 0.0069, Prince George''s County 64.9 x 0.0330, Anne Arundel County
+      48.1 x 0.0040, Frederick County 22.9 x 0.0070, Harford County 19.9 x 0.0022, Cecil County 12.4 x 0.0631. Sum /
+      total weight = 64.82 / 648.1 = 0.1000.'
     strength_rationale: From October 1, 2026, Maryland localities may not require parking for homes within a quarter
       mile of a rail station with at least hourly weekday service. Measured on the apartment homes the parking estimate
       counts, weighted by county, 12% are within a quarter mile of a rail stop; in force for 85% of 2026 to 2030,

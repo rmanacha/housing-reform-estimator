@@ -271,7 +271,10 @@ scenarios:
       Share each county''s benchmark the law removes: within the places of coverage.rule (each county''s share of
       its detached homes in them); a cap of 1 spaces per home on the rest, removing 1 - cap / the engine''s required
       spaces (results factors.required_spaces), in force for 0.7010 of 2026-2030. Sum of weight x share / total weight
-      = 0.1227, stored 0.12.'
+      = 0.1227, stored 0.12. Every county''s weight x share, where both are above zero at these decimals (the other
+      counties add nothing): Cumberland County 49.3 x 0.1215, York County 37.8 x 0.1255, Androscoggin County 16.3 x
+      0.1835, Penobscot County 10.1 x 0.1246, Sagadahoc County 4.0 x 0.1207. Sum / total weight = 15.47 / 126.1 =
+      0.1226.'
     strength_rationale: From July 1, 2027, Maine towns may require at most one parking space per home in designated
       growth areas. The parking estimate assumes about 1.7 to 1.8 spaces per home in the Portland, Lewiston and Bangor
       areas and one elsewhere, so the cap removes the part above one where it applies. Counting cities and village

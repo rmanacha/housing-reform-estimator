@@ -259,7 +259,11 @@ scenarios:
       components.by_county): Multnomah County 1,341.7, Washington County 950.2, Clackamas County 802.4, Lane County
       708.5, of 6,059.3 in 36 counties. Feature share 0.7500. Share each county''s benchmark the law reaches: its
       detached homes in the places of coverage.rule (with any county''s later date). Sum of weight x share / total
-      weight = 0.6059, stored 0.61.'
+      weight = 0.6059, stored 0.61. Every county''s weight x share, where both are above zero at these decimals (the
+      other counties add nothing): Multnomah County 1,341.7 x 0.9731, Washington County 950.2 x 0.8726, Clackamas
+      County 802.4 x 0.7235, Lane County 708.5 x 0.7443, Marion County 565.9 x 0.8168, Deschutes County 514.4 x 0.7750,
+      Jackson County 433.0 x 0.7300, Linn County 228.6 x 0.6218, Josephine County 192.2 x 0.5207, Benton County 164.3 x
+      0.7058, Polk County 158.2 x 0.7429. Feature share x sum / total weight = 0.7500 x 4,895.31 / 6,059.3 = 0.6059.'
     strength_rationale: Oregon requires cities of 25,000 or more, Portland-area cities of 1,000 or more and urban
       county land to allow every middle housing type on residential lots, and other cities of 2,500 or more to allow
       duplexes, under rules no stricter than for a house; three-story height is not required. Three of the four benchmark
@@ -582,7 +586,11 @@ scenarios:
       its detached homes in them); no minimums for the county''s homes in buildings of 5 or more units in block groups
       within 0.5 mile of a rail, streetcar or ferry stop; then a cap of 1 spaces per home on the rest, removing 1
       - cap / the engine''s required spaces (results factors.required_spaces). Sum of weight x share / total weight
-      = 0.3713, stored 0.37.'
+      = 0.3713, stored 0.37. Every county''s weight x share, where both are above zero at these decimals (the other
+      counties add nothing): Multnomah County 81.9 x 0.7081, Marion County 79.4 x 0.2973, Lane County 75.9 x 0.3043,
+      Deschutes County 61.8 x 0.2354, Jackson County 41.2 x 0.3586, Washington County 23.8 x 0.4210, Benton County 18.2
+      x 0.3553, Clackamas County 15.8 x 0.2681, Linn County 6.5 x 0.1772, Polk County 0.9 x 0.1752. Sum / total weight
+      = 156.05 / 420.4 = 0.3712.'
     strength_rationale: In Oregon's eight metropolitan areas, state rules since 2023 cap parking at one space per
       home for buildings of two or more homes, and remove it near rail stops and frequent transit and for small and
       affordable homes. The parking estimate assumes about 1.6 to 2 spaces per home there. Counting the rail-stop

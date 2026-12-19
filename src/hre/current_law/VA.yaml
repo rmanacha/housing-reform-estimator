@@ -272,7 +272,11 @@ scenarios:
       Richmond city 218.6, Fairfax County 142.7, Henrico County 133.3, Chesterfield County 86.0, of 1,177.1 in 133
       counties. Share each county''s benchmark the law removes: a cap of 0.5 spaces per home for those homes within
       0.5 mile of a stop, removing 1 - cap / required spaces, in force for 0.9009 of 2026-2030. Sum of weight x share
-      / total weight = 0.0515, stored 0.05.'
+      / total weight = 0.0515, stored 0.05. Every county''s weight x share, where both are above zero at these decimals
+      (the other counties add nothing): Fairfax County 142.7 x 0.1496, Loudoun County 79.1 x 0.0064, Prince William
+      County 62.4 x 0.0200, Norfolk city 50.1 x 0.1295, Arlington County 50.1 x 0.4331, Virginia Beach city 23.1 x
+      0.0006, Manassas Park city 12.9 x 0.6536, Portsmouth city 6.9 x 0.0972, Alexandria city 1.9 x 0.1241. Sum / total
+      weight = 60.64 / 1,177.1 = 0.0515.'
     strength_rationale: From July 1, 2026, Virginia localities may require at most half a parking space per home for
       apartment and mixed-use buildings within half a mile of a transit station. Only 7% of the apartment homes the
       parking estimate counts are within half a mile of a rail or ferry stop; with the cap in force for 90% of 2026

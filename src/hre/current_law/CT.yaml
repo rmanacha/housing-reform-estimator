@@ -438,7 +438,12 @@ scenarios:
       the law removes: no minimums for the county''s homes in buildings of 5 to 19 units (ACS B25024), the stand-in
       for developments of 16 or fewer, in force for 0.9009 of 2026-2030; then a cap of 1.5 spaces per home on the
       rest, removing 1 - cap / the engine''s required spaces (results factors.required_spaces), in force for 0.9009
-      of 2026-2030. Sum of weight x share / total weight = 0.4692, stored 0.47.'
+      of 2026-2030. Sum of weight x share / total weight = 0.4692, stored 0.47. Every county''s weight x share, where
+      both are above zero at these decimals (the other counties add nothing): Capitol Planning Region 131.4 x 0.5180,
+      South Central Connecticut Planning Region 98.3 x 0.4525, Western Connecticut Planning Region 68.0 x 0.3176,
+      Greater Bridgeport Planning Region 36.2 x 0.3566, Southeastern Connecticut Planning Region 33.5 x 0.7159,
+      Naugatuck Valley Planning Region 11.2 x 0.5221, Lower Connecticut River Valley Planning Region 10.7 x 0.5399,
+      Northwest Hills Planning Region 0.1 x 0.5171. Sum / total weight = 182.71 / 389.4 = 0.4692.'
     strength_rationale: From July 1, 2026, Connecticut towns may not reject a development of 16 or fewer homes for
       lacking parking, and in larger developments may require at most one space per small home and two per larger
       home. The parking estimate assumes local codes require about 1.5 to 3 spaces per home here. Counting homes in

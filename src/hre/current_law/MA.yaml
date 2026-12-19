@@ -544,7 +544,10 @@ scenarios:
       share 0.6667 (equal features, density from its date). Share each county''s benchmark the law reaches: its detached
       homes in the places of coverage.rule, times 0.2243, the share of developable station land the required districts
       cover (760 CMR 72.12: 9,144 of 40,762 acres at 15 homes per acre, an upper bound). Sum of weight x share / total
-      weight = 0.0600, stored 0.06.'
+      weight = 0.0600, stored 0.06. Every county''s weight x share, where both are above zero at these decimals (the
+      other counties add nothing): Suffolk County 145.9 x 0.0351, Middlesex County 86.1 x 0.1297, Norfolk County 43.0 x
+      0.1922, Essex County 26.9 x 0.1136, Bristol County 9.1 x 0.0938, Plymouth County 8.3 x 0.0923, Worcester County
+      4.7 x 0.0570. Feature share x sum / total weight = 0.6667 x 29.50 / 327.9 = 0.0600.'
     strength_rationale: 'Each Massachusetts community the MBTA serves must have at least one district where apartment
       buildings are allowed by right at 15 homes per acre, near a station where it has one. Two of the three benchmark
       features are in law; parking near stations is not reduced. The district covers only part of the land near stations:

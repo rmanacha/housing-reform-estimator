@@ -275,7 +275,9 @@ scenarios:
       Providence County 38.1, Kent County 12.7, Newport County 4.4, Washington County 3.1, of 58.2 in 5 counties.
       Share each county''s benchmark the law removes: a cap of 1 spaces per home for those homes within 0.25 mile
       of a stop, removing 1 - cap / required spaces, in force for 0.9053 of 2026-2030. Sum of weight x share / total
-      weight = 0.0105, stored 0.01.'
+      weight = 0.0105, stored 0.01. Every county''s weight x share, where both are above zero at these decimals (the
+      other counties add nothing): Providence County 38.1 x 0.0106, Newport County 4.4 x 0.0468. Sum / total weight =
+      0.61 / 58.2 = 0.0105.'
     strength_rationale: From June 23, 2026, Rhode Island towns may require at most one parking space per home in apartment
       buildings within a quarter mile of a regional mobility hub or an eighth of a mile of a frequent transit stop.
       Only 2% of the apartment homes the parking estimate counts are within a quarter mile of a rail or ferry stop,

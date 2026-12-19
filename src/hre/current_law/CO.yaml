@@ -451,7 +451,9 @@ scenarios:
       Denver County 247.6, Arapahoe County 154.4, El Paso County 144.6, Boulder County 79.4, of 999.5 in 64 counties.
       Share each county''s benchmark the law removes: no minimums for the county''s homes in buildings of 5 or more
       units in block groups within 0.25 mile of a rail, streetcar or ferry stop. Sum of weight x share / total weight
-      = 0.0319, stored 0.03.'
+      = 0.0319, stored 0.03. Every county''s weight x share, where both are above zero at these decimals (the other
+      counties add nothing): Denver County 247.6 x 0.0753, Arapahoe County 154.4 x 0.0430, Douglas County 61.6 x
+      0.0918, Adams County 51.2 x 0.0080, Jefferson County 14.3 x 0.0381. Sum / total weight = 31.89 / 999.5 = 0.0319.'
     strength_rationale: Since June 30, 2025, cities and counties in Colorado's metropolitan planning areas may not
       require parking for apartment buildings within a quarter mile of frequent transit. Measured on the apartment
       homes the parking estimate counts, weighted by county, 3% are within a quarter mile of a rail stop, so 0.03

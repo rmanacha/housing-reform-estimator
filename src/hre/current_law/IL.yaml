@@ -205,7 +205,10 @@ scenarios:
       Cook County 481.6, Champaign County 112.9, Lake County 63.6, McHenry County 57.8, of 964.9 in 102 counties.
       Share each county''s benchmark the law removes: no minimums for the county''s homes in buildings of 5 or more
       units in block groups within 0.5 mile of a rail, streetcar or ferry stop, in force for 0.9173 of 2026-2030.
-      Sum of weight x share / total weight = 0.2987, stored 0.30.'
+      Sum of weight x share / total weight = 0.2987, stored 0.30. Every county''s weight x share, where both are above
+      zero at these decimals (the other counties add nothing): Cook County 481.6 x 0.5470, Lake County 63.6 x 0.0848,
+      McHenry County 57.8 x 0.1109, DuPage County 48.2 x 0.1173, Kane County 45.8 x 0.1019, St. Clair County 35.7 x
+      0.0544, Will County 32.1 x 0.0212. Sum / total weight = 288.18 / 964.9 = 0.2987.'
     strength_rationale: From June 1, 2026, no Illinois city or county, home rule included, may require parking within
       half a mile of a rail station or bus hub, or an eighth of a mile of a frequent bus corridor. Measured on the
       apartment homes the parking estimate counts, weighted by county, 33% are within half a mile of a rail or ferry

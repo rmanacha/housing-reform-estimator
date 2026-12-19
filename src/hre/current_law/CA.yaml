@@ -280,7 +280,18 @@ scenarios:
       components.by_county): Los Angeles County 11,776.1, San Diego County 4,268.2, Riverside County 4,064.4, Orange
       County 3,858.7, of 52,106.4 in 58 counties. Feature share 0.7500. Share each county''s benchmark the law reaches:
       its detached homes in the places of coverage.rule (with any county''s later date). Sum of weight x share / total
-      weight = 0.6955, stored 0.70.'
+      weight = 0.6955, stored 0.70. Every county''s weight x share, where both are above zero at these decimals (the
+      other counties add nothing): Los Angeles County 11,776.1 x 0.9870, San Diego County 4,268.2 x 0.9304, Riverside
+      County 4,064.4 x 0.9547, Orange County 3,858.7 x 0.9879, San Bernardino County 3,552.2 x 0.9271, Sacramento
+      County 2,651.2 x 0.9864, Santa Clara County 2,415.8 x 0.9741, Alameda County 2,216.1 x 0.9950, Fresno County
+      1,587.2 x 0.8400, Kern County 1,515.4 x 0.9061, San Joaquin County 1,323.5 x 0.8868, Ventura County 1,264.7 x
+      0.9280, San Mateo County 1,083.5 x 0.9518, Placer County 958.0 x 0.7494, Stanislaus County 955.2 x 0.8649, Sonoma
+      County 945.8 x 0.6988, Solano County 803.5 x 0.9502, Tulare County 793.2 x 0.7901, Monterey County 625.4 x
+      0.7927, Santa Barbara County 614.3 x 0.9090, San Luis Obispo County 581.4 x 0.7545, El Dorado County 520.0 x
+      0.5807, San Francisco County 507.9 x 0.9984, Marin County 483.5 x 0.8366, Santa Cruz County 462.1 x 0.7892,
+      Merced County 460.2 x 0.8295, Shasta County 386.7 x 0.7220, Butte County 382.9 x 0.8035, Napa County 255.1 x
+      0.7594, Imperial County 245.7 x 0.8814, Kings County 228.2 x 0.8240, Sutter County 171.9 x 0.7953, Yuba County
+      148.2 x 0.7690. Feature share x sum / total weight = 0.7500 x 48,321.87 / 52,106.4 = 0.6955.'
     strength_rationale: California requires every city and county to approve two homes on each single-family lot,
       and a split of the lot into two, under rules that may not prevent them; three-story height is not required.
       Three of the four benchmark features are in law. The law covers cities and urban unincorporated land, which
@@ -526,7 +537,13 @@ scenarios:
       Los Angeles County 489.4, San Diego County 311.9, San Bernardino County 207.7, Riverside County 198.2, of 1,953.7
       in 58 counties. Share each county''s benchmark the law removes: no minimums for the county''s homes in buildings
       of 5 or more units in block groups within 0.5 mile of a rail, streetcar or ferry stop. Sum of weight x share
-      / total weight = 0.1461, stored 0.15.'
+      / total weight = 0.1461, stored 0.15. Every county''s weight x share, where both are above zero at these decimals
+      (the other counties add nothing): Los Angeles County 489.4 x 0.2252, San Diego County 311.9 x 0.2327, San
+      Bernardino County 207.7 x 0.0427, Riverside County 198.2 x 0.0200, Sacramento County 139.5 x 0.1653, Orange
+      County 116.9 x 0.0191, Santa Clara County 58.7 x 0.3522, Sonoma County 43.4 x 0.1628, Alameda County 39.8 x
+      0.2839, Ventura County 38.5 x 0.0447, San Francisco County 23.1 x 0.6449, San Mateo County 19.4 x 0.3122, Solano
+      County 18.7 x 0.0596, Contra Costa County 9.6 x 0.1499, Marin County 0.8 x 0.1797. Sum / total weight = 285.33 /
+      1,953.7 = 0.1460.'
     strength_rationale: Since January 1, 2023, California cities and counties may not require parking for homes within
       half a mile of a major transit stop. Measured on the apartment homes the parking estimate counts, weighted by
       county, 15% are within half a mile of a rail, streetcar or ferry stop, so 0.15 of the benchmark is already in

@@ -233,7 +233,10 @@ scenarios:
       components.by_county): Yellowstone County 330.9, Gallatin County 227.1, Missoula County 224.1, Cascade County
       180.6, of 1,116.1 in 56 counties. Feature share 0.7500. Share each county''s benchmark the law reaches: its
       detached homes in the places of coverage.rule (with any county''s later date). Sum of weight x share / total
-      weight = 0.4340, stored 0.43.'
+      weight = 0.4340, stored 0.43. Every county''s weight x share, where both are above zero at these decimals (the
+      other counties add nothing): Yellowstone County 330.9 x 0.7378, Gallatin County 227.1 x 0.4108, Missoula County
+      224.1 x 0.5524, Cascade County 180.6 x 0.6992, Lewis and Clark County 153.4 x 0.3801. Feature share x sum / total
+      weight = 0.7500 x 645.81 / 1,116.1 = 0.4340.'
     strength_rationale: Montana requires cities of 5,000 or more to allow a duplex wherever a single-family home is
       allowed, under rules no stricter than for a house; three stories are not required. Three of the four benchmark
       features are in law, in cities that hold 58% of the middle-housing benchmark county by county, so 0.75 × 0.58
@@ -380,7 +383,8 @@ scenarios:
       Share each county''s benchmark the law removes: within the places of coverage.rule (each county''s share of
       its detached homes in them); a cap of 1 spaces per home on the rest, removing 1 - cap / the engine''s required
       spaces (results factors.required_spaces), in force for 0.8505 of 2026-2030. Sum of weight x share / total weight
-      = 0.0274, stored 0.03.'
+      = 0.0274, stored 0.03. Every county''s weight x share, where both are above zero at these decimals (the other
+      counties add nothing): Cascade County 6.3 x 0.3055. Sum / total weight = 1.92 / 70.7 = 0.0272.'
     strength_rationale: 'From October 1, 2026, zoning in every Montana city and town may require at most one parking
       space per home. The parking estimate assumes one space per home in most of Montana, so the cap removes little:
       0.03 of the benchmark is in law and 0.97 newly affected. Homes under 1,200 square feet may face at most half
