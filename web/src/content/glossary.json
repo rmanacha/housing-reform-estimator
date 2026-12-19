@@ -166,7 +166,7 @@
   {
    "id": "interpolated",
    "term": "Interpolated",
-   "definition": "A value between two results the engine computed in advance (at the low, middle and high values), drawn on a straight line between them. Close to the engine's value; the command line gives the exact one.",
+   "definition": "A value between two results the engine computed in advance (at the low, middle and high values), drawn on a straight line between them (for the new-home price ratio, a straight line in one over the ratio, which gives the engine's value). Close to the engine's value; the command line gives the exact one.",
    "section": "Assumptions and cases"
   },
   {
