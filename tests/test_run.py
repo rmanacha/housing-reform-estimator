@@ -13,6 +13,7 @@ from hre.current_law.loader import HERE as LAW_DIR
 from hre.data.cache import sha256_of
 from hre.model.drivers import (
     NO_LLM_STATEMENT,
+    about,
     baseline_decomposition,
     round_display,
     scenario_narrative,
@@ -58,6 +59,9 @@ def test_narrative_templates(zz_state, params):
     d = baseline_decomposition(r["baseline"])
     assert d["top_county_share"] == pytest.approx(1380 / 1670)
     assert round_display(944) == "940" and round_display(24250) == "24,300"
+    # a positive middle that rounds to 0 reads as the pages read it; zero and everything else keep "about"
+    assert about(1.6) == about(0.4) == "fewer than 5"
+    assert about(0) == "about 0" and about(5.0) == "about 10" and about(944) == "about 940"
 
 
 def test_scenario_sentences_name_what_moves_the_estimate(zz_state, params):

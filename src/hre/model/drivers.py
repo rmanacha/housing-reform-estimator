@@ -24,6 +24,11 @@ def round_display(x: float) -> str:
     return f"{math.copysign(math.floor(abs(x) / step + 0.5) * step, x):,.0f}"   # halves away from zero
 
 
+def about(x: float) -> str:
+    """A middle in a sentence, as the pages show it: "fewer than 5" for a positive value that rounds to 0."""
+    return "fewer than 5" if x > 0 and round_display(x) == "0" else f"about {round_display(x)}"
+
+
 def baseline_decomposition(b: dict[str, Any]) -> dict[str, Any]:
     """Factor shares behind the baseline: by county and by structure type."""
     total = b["state"]["mid"]
@@ -133,18 +138,18 @@ def scenario_narrative(res: dict[str, Any], state_name: str, phrases: dict[str, 
         cut = res["factors"].get("fee_cut")
         what = (f"a ${cut:,.0f} drop in fees per home" if cut is not None
                 else "no longer having to build the parking local rules require")
-        first = (f"We estimated how builders might respond to {what}. The middle estimate is about "
-                 f"{round_display(b['mid'])} additional homes permitted over five years. If builders don't change "
+        first = (f"We estimated how builders might respond to {what}. The middle estimate is "
+                 f"{about(b['mid'])} additional homes permitted over five years. If builders don't change "
                  f"their plans, the estimate falls to {'zero' if b['low'] == 0 else round_display(b['low'])}.")
     else:
-        first = (f"{res['label']}: the source policy's activity, transferred to {state_name}, comes to about "
-                 f"{round_display(b['mid'])} {OUTCOME_WORDS[b['outcome']]} over five years "
+        first = (f"{res['label']}: the source policy's activity, transferred to {state_name}, comes to "
+                 f"{about(b['mid'])} {OUTCOME_WORDS[b['outcome']]} over five years "
                  f"({round_display(b['low'])} to {round_display(b['high'])} across the low and high assumption sets).")
     out = [
         first,
         (f"Over current law the register default counts {share:.0%} of it as newly affected"
          + ("" if share == 1 else f" (current strength {1 - share:.2f})")
-         + f", which gives about {round_display(e['mid'])} more permits "
+         + f", which gives {about(e['mid'])} more permits "
          f"({round_display(e['low'])} to {round_display(e['high'])}). Low and high are an assumption set; "
          "they carry no probability."),
     ]
