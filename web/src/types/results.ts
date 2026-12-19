@@ -222,6 +222,8 @@ export interface Combined {
   sum_of_parts: LMH;
   overlap_removed: LMH;
   adjustments: Record<Level, Record<string, number>>;
+  /** Per level, each reform's contribution: the package less the package with that reform left out. */
+  contribution: Record<Level, Record<ScenarioName, number>>;
   rules: string[];
   limits: string[];
 }

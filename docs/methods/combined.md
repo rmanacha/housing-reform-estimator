@@ -28,6 +28,13 @@ file quotes that in `combined.limits`.
 The code asserts that the package is never larger than the sum of the parts, and the results
 validator checks it again.
 
+**What each reform adds.** `combined.contribution` gives, at each assumption set, the package less
+the package with that reform left out under the same rules. Near a station the package counts
+transit-oriented density only, so it and missing middle never add together on the same lot. Where
+missing middle would have built more on those lots than transit adds, adding transit lowers the
+total and its contribution is negative: nationally at the middle it is -864 permits, negative in 28
+jurisdictions (`docs/evidence/results_overview.md`).
+
 ## Worked example: New Hampshire (results run 2026-12-14)
 
 | Set | ADU | Missing middle | TOD | Parking | Fees | Sum of parts | Package |

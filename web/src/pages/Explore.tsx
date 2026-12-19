@@ -19,7 +19,7 @@ import { mainPart, readingText } from '../content/readings.ts';
 import { THREE_LIMITS } from '../content/site.ts';
 import { fmtCount, fmtShare, midText } from '../lib/format.ts';
 import { SHORT, stateName } from '../lib/names.ts';
-import { chartMax, feeLine, lawClause, overlapShows, rangeText, rankViews, readingNote, registerLookup, scenarioView, shownMid, type ScenarioView } from '../lib/viewmodel.ts';
+import { chartMax, contributionText, feeLine, lawClause, overlapShows, rangeText, rankViews, readingNote, registerLookup, scenarioView, shownMid, type ScenarioView } from '../lib/viewmodel.ts';
 import { countyTable, saveFile, toCSV, viewTable } from '../lib/downloads.ts';
 import { SCENARIOS, type Results, type ScenarioName } from '../types/results.ts';
 
@@ -272,7 +272,7 @@ function Chart({ r, views, name, order, lead, max }: { r: Results; views: Scenar
             {overlapShows(combined)
               ? 'Some lots qualify under more than one reform. For example, a lot near a station counts under transit-oriented density and is left out of the missing middle estimate.'
               : 'The same as the sum, because the reforms barely overlap here.'}{' '}
-            <a href={href({ page: 'methods', at: 'package' })}>Why</a>
+            {contributionText(combined, order)} <a href={href({ page: 'methods', at: 'package' })}>Why</a>
           </span>
         </div>
       )}

@@ -97,6 +97,11 @@ function Package({ r }: { r: Results }) {
           <li key={t}>{t}</li>
         ))}
       </ul>
+      <p>
+        The state page also gives what each reform adds to the package: all five less the other four. Near a station the package counts
+        transit-oriented density only, so it and missing middle never add together on the same lot. Where missing middle would have built
+        more on those lots than transit adds, adding transit lowers the total, and its share is negative.
+      </p>
     </section>
   );
 }

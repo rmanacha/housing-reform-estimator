@@ -23,7 +23,7 @@ import { acceptsValue, isMultiplicative, relevantIds } from '../engine/rescale.t
 import { fmtCount, fmtNumber, fmtShare, horizonText, outcomeLabel } from '../lib/format.ts';
 import { ESTIMATE, SCENARIO_TERM, SHORT, stateName } from '../lib/names.ts';
 import { DELAYS, SHARES, caseKey, type CaseSel } from '../lib/route.ts';
-import { cardLimitations, equalWeightsText, humanReviewText, lawCheckLead, lawHeadline, registerLookup, scenarioView, yearsNote, type ScenarioView } from '../lib/viewmodel.ts';
+import { cardLimitations, equalWeightsText, feeRevenueText, humanReviewText, lawCheckLead, lawHeadline, registerLookup, scenarioView, yearsNote, type ScenarioView } from '../lib/viewmodel.ts';
 import { SCENARIOS, type Results, type Scenario, type ScenarioName } from '../types/results.ts';
 
 const ON_PAGE: Array<{ id: string; label: string }> = [
@@ -576,8 +576,11 @@ function Diagnostics({ r, s, name }: { r: Results; s: Scenario; name: ScenarioNa
   if (name === 'fees') {
     const a = d.actual_fee_variant as { fee_cut?: number; permits?: { low: number; mid: number; high: number }; reading?: string } | undefined;
     const st = d.stock_route as { homes?: number; flow_route_mid?: number; ratio_to_flow?: number; reading?: string } | undefined;
+    const fr = d.fee_revenue as { dollars: number; per_extra_permit: number | null } | undefined;
+    const lin = s.components.linear_in;
     items.push(
       <ul key="fees">
+        {fr && <li>{feeRevenueText(fr, lin.total_fee_per_unit, lin.fee_cut_share, s.increment.years)}</li>}
         {a?.permits && (
           <li>
             Half of a typical actual fee (a ${fmtCount(a.fee_cut ?? 0)} cut): {fmtCount(a.permits.mid)} permits (range {fmtCount(a.permits.low)} to{' '}

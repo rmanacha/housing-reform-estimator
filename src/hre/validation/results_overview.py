@@ -163,6 +163,16 @@ def render(results: list[dict[str, Any]], run_date: str, keep: str = "") -> str:
     L.append(f"- **The national tie point.** Missing middle leads fees nationally ({_f(tot['missing_middle'])} against "
              f"{_f(tot['fees'])}) at a single-family-only share of {100 * mm_share:.0f}%. Its estimate is proportional "
              f"to that share, so it stops leading below {100 * mm_share * tot['fees'] / tot['missing_middle']:.1f}%.")
+    con = {s: sum(r["combined"]["contribution"]["mid"][s] for r in results) for s in SCENARIOS}
+    neg = sum(1 for r in results if r["combined"]["contribution"]["mid"]["tod"] < 0)
+    L.append("- **What each reform adds to the package.** All five less the other four, at the middle: "
+             + ", ".join(f"{s} {con[s]:+,.0f}" for s in sorted(SCENARIOS, key=lambda s: -con[s]))
+             + f". Transit's is negative in {neg} jurisdictions: near stations the package counts transit only, and "
+             "missing middle would have built more on those lots than transit adds.")
+    fr = [r["scenarios"]["fees"]["diagnostics"]["fee_revenue"]["dollars"] for r in results]
+    L.append(f"- **Fee receipts a half cut gives up.** If every home paid $50,000 in fees before the cut and $25,000 "
+             f"after it, the cut would give up about ${sum(fr) / 1e9:,.1f} billion over five years nationally, about "
+             f"${sum(fr) / tot['fees']:,.0f} per extra permit. Most of that is on homes that would be built anyway.")
     national, lead, lead_now = survey_fees(results)
     L.append(f"- **Real fees.** At the 2019 survey's national average fee, $13,627 a home where places charge fees, "
              f"instead of the challenge's $50,000, the national fee estimate is {_f(national)} permits. At each "

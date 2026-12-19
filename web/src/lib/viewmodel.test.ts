@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { cardLimitations, chartMax, surveyFee, equalWeightsText, FEATURE_STATUS, featureStatusText, feeLine, humanReviewText, lawCheckLead, lawClause, lawHeadline, feeNote, overlapShows, rangeText, rankIncrements, rankViews, readingNote, registerLookup, plainSummary, yoursText, scenarioView, yearsNote } from './viewmodel.ts';
+import { cardLimitations, chartMax, contributionText, feeRevenueText, surveyFee, equalWeightsText, FEATURE_STATUS, featureStatusText, feeLine, humanReviewText, lawCheckLead, lawClause, lawHeadline, feeNote, overlapShows, rangeText, rankIncrements, rankViews, readingNote, registerLookup, plainSummary, yoursText, scenarioView, yearsNote } from './viewmodel.ts';
 import { SCENARIOS, type LawScenario, type Registers, type Results } from '../types/results.ts';
 import type { Settings } from './route.ts';
 
@@ -270,4 +270,20 @@ test('a close call: the line says when the top two middles are within 10% of the
   assert.equal(share, 0.1);
   assert.match(rankViews(views(read('HI')), share).lead, /ADUs by right and Missing middle are within 10% of each other here, so a different local input could swap them\.$/);
   assert.doesNotMatch(rankViews(views(read('MI')), share).lead, /within 10%/);
+});
+
+test("the package line gives what each reform adds (all five less the other four), and transit's can be negative", () => {
+  assert.equal(
+    contributionText(OH.combined!, ['missing_middle', 'fees', 'adu', 'parking', 'tod']),
+    'What each reform adds to it (all five less the other four): Missing middle +6,983, Fees cut in half +6,344, ADUs by right +4,625, No parking minimums +1,700, Transit-oriented density −15.',
+  );
+});
+
+test('the fee receipts a half cut gives up, by hand for Ohio: 153,948 x $50,000 - (153,948 + 6,344) x $25,000', () => {
+  const fr = OH.scenarios.fees.diagnostics.fee_revenue as { dollars: number; per_extra_permit: number };
+  assert.ok(Math.abs(fr.dollars - (153948.3333 * 50000 - (153948.3333 + 6344.4154) * 25000)) < 10);
+  assert.equal(
+    feeRevenueText(fr, 50000, 0.5, YEARS),
+    'If every home paid $50,000 in fees before the cut and $25,000 after it, the cut would give up about $3.7 billion in fee receipts over 2026-2030, about $582,000 per extra permit. Most of that is on homes that would be built anyway, and real fees and exemptions would change it.',
+  );
 });

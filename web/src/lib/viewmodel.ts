@@ -289,6 +289,23 @@ export function overlapShows(c: Combined): boolean {
   return Math.round(c.overlap_removed.mid) > 0;
 }
 
+/** The package line's second sentence: what each reform adds to it at the middle, in the chart's order (transit's can be negative). */
+export function contributionText(c: Combined, order: ScenarioName[]): string {
+  const signed = (n: number) => `${Math.round(n) > 0 ? '+' : Math.round(n) < 0 ? '−' : ''}${fmtCount(Math.abs(n))}`;
+  return `What each reform adds to it (all five less the other four): ${order.map((n) => `${SHORT[n]} ${signed(c.contribution.mid[n])}`).join(', ')}.`;
+}
+
+/** The fees page's line on the fee receipts the cut gives up (the engine's fee_revenue), under the challenge's assumptions. */
+export function feeRevenueText(fr: { dollars: number; per_extra_permit: number | null }, fee: number, cut: number, years: number[]): string {
+  const money = (d: number) => (d >= 1e9 ? `$${(d / 1e9).toFixed(1)} billion` : `$${fmtCount(d / 1e6)} million`);
+  const per = fr.per_extra_permit === null ? '' : `, about $${fmtCount(Math.round(fr.per_extra_permit / 1000) * 1000)} per extra permit`;
+  return (
+    `If every home paid $${fmtCount(fee)} in fees before the cut and $${fmtCount(fee * (1 - cut))} after it, the cut would give up about ` +
+    `${money(fr.dollars)} in fee receipts over ${years[0]}-${years[years.length - 1]}${per}. ` +
+    'Most of that is on homes that would be built anyway, and real fees and exemptions would change it.'
+  );
+}
+
 /** The range under a bar; once the reader changes something that moves it, the low and high stay the published ones and say so. */
 export function rangeText(v: ScenarioView): string {
   return `${v.adjusted.exactness === 'unchanged' ? '' : 'published range '}${fmtCount(v.increment.low)} to ${fmtCount(v.increment.high)}`;
