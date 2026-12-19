@@ -267,15 +267,21 @@ export function chartMax(...charts: ScenarioView[][]): number {
 /**
  * The state page's ranking, on the middle each bar shows. Where the page can't compute the reader's change
  * for some reform, its bar still shows the default, so nothing is ranked: the default order stays and the
- * line names those reforms.
+ * line names those reforms. Where the top two middles are within `closeShare` of the leader
+ * (content/close_call.json), the line says they could swap.
  */
-export function rankViews(views: ScenarioView[]): ReturnType<typeof rankIncrements> {
+export function rankViews(views: ScenarioView[], closeShare: number): ReturnType<typeof rankIncrements> {
   const stale = views.filter((v) => v.adjusted.exactness === 'not_available').map((v) => SHORT[v.name]);
   if (stale.length) {
     const lead = `This page can't compute your changes for ${joinWords(stale)}, so ${stale.length > 1 ? 'those bars still show' : 'that bar still shows'} the default values. The bars keep the default order and no reform is named the largest.`;
     return { order: rankIncrements(views).order, lead };
   }
-  return rankIncrements(views.map((v) => ({ name: v.name, increment: { ...v.increment, mid: shownMid(v) } })));
+  const rows = views.map((v) => ({ name: v.name, increment: { ...v.increment, mid: shownMid(v) } }));
+  const ranked = rankIncrements(rows);
+  const [a, b] = ranked.order.map((n) => rows.find((r) => r.name === n)!.increment.mid);
+  if (!(a > 0 && a - b < closeShare * a)) return ranked;
+  const close = `${SHORT[ranked.order[0]]} and ${SHORT[ranked.order[1]]} are within ${Math.round(closeShare * 100)}% of each other here, so a different local input could swap them.`;
+  return { ...ranked, lead: ranked.lead ? `${ranked.lead} ${close}` : close };
 }
 
 /** Whether "all five together" is less than the sum as the page counts it: the overlap the package removes reaches one permit. */

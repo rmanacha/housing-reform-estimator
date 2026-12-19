@@ -1,0 +1,4 @@
+{
+ "rule": "Two reforms are a close call when the second-largest middle estimate is within this share of the largest. Read by the state page (web/src/pages/Explore.tsx) and the results overview (src/hre/validation/results_overview.py).",
+ "share": 0.1
+}

@@ -13,6 +13,7 @@ import { loadState, useAsync } from '../data/load.ts';
 import { Button } from '../components/ds/Button.tsx';
 import { Select } from '../components/ds/Select.tsx';
 import { tourStart } from '../components/Tour.tsx';
+import closeCall from '../content/close_call.json';
 import { moverPhrase } from '../content/movers.ts';
 import { mainPart, readingText } from '../content/readings.ts';
 import { THREE_LIMITS } from '../content/site.ts';
@@ -399,7 +400,7 @@ function useViews(r: Results | null): ScenarioView[] {
 function useRanked(r: Results) {
   const { index } = useShared();
   const views = useViews(r);
-  return { name: stateName(index, r.meta.state), views, ...rankViews(views) };
+  return { name: stateName(index, r.meta.state), views, ...rankViews(views, closeCall.share) };
 }
 
 function SecondChart({ r, max }: { r: Results; max: number }) {

@@ -41,8 +41,8 @@ test('the package is less than the sum only where the overlap reaches one permit
 
 test("the state page ranks on the reader's value: Kansas with a $13,627 fee ranks missing middle first", () => {
   const views = (settings = {}) => SCENARIOS.map((n) => scenarioView(KS, n, REG, settings, { kind: 'register_default' }));
-  assert.equal(rankViews(views()).order[0], 'fees');
-  assert.equal(rankViews(views({ total_fee_per_unit: { value: 13627 } })).order[0], 'missing_middle');
+  assert.equal(rankViews(views(), 0.1).order[0], 'fees');
+  assert.equal(rankViews(views({ total_fee_per_unit: { value: 13627 } }), 0.1).order[0], 'missing_middle');
 });
 
 test("when the page can't compute a reader's change for some reform, it ranks nothing and names those still at their defaults", () => {
@@ -50,7 +50,7 @@ test("when the page can't compute a reader's change for some reform, it ranks no
   const settings = { new_home_price_ratio: { value: 1 }, demand_elasticity: { value: -0.3 } };
   const views = SCENARIOS.map((n) => scenarioView(AL, n, REG, settings, { kind: 'register_default' }));
   const published = rankIncrements(SCENARIOS.map((n) => ({ name: n, increment: AL.scenarios[n].increment.estimate })));
-  const { order, lead } = rankViews(views);
+  const { order, lead } = rankViews(views, 0.1);
   assert.deepEqual(order, published.order);
   assert.equal(
     lead,
@@ -261,4 +261,13 @@ test("the fees page names the 2019 survey's average for the state, or the nation
     fee: 13627,
     text: 'For comparison, a 2019 national survey has no New York places; the 270 places it covers that charge impact fees averaged $13,627 a home. Places with no fees aren\'t in that average.',
   });
+});
+
+test('a close call: the line says when the top two middles are within 10% of the leader (Hawaii 9.9%), and not otherwise (Michigan 11.5%)', () => {
+  const read = (st: string) => JSON.parse(readFileSync(`${DIR}${st}.json`, 'utf8')) as Results;
+  const views = (r: Results) => SCENARIOS.map((n) => scenarioView(r, n, REG, {}, { kind: 'register_default' }));
+  const share = JSON.parse(readFileSync(new URL('../content/close_call.json', import.meta.url), 'utf8')).share;
+  assert.equal(share, 0.1);
+  assert.match(rankViews(views(read('HI')), share).lead, /ADUs by right and Missing middle are within 10% of each other here, so a different local input could swap them\.$/);
+  assert.doesNotMatch(rankViews(views(read('MI')), share).lead, /within 10%/);
 });

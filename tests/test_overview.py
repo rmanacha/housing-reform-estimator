@@ -22,3 +22,14 @@ def test_render_and_keep_observations(zz_state, params, tmp_path):
     again = dest.read_text()
     assert again.count(ov.MARKER) == 1 and again.endswith("1. A hand-written observation.\n")
     assert "on 2026-11-04" in again
+
+
+def test_close_calls_use_the_page_rule():
+    """The overview and the state page share one rule (web/src/content/close_call.json): the top two middles within
+    10% of the leader."""
+    def row(st, a, b):
+        return {"state": st, "adu": {"increment": a}, "missing_middle": {"increment": b}, "tod": {"increment": 0},
+                "parking": {"increment": 0}, "fees": {"increment": 0}}
+    assert ov.CLOSE_CALL == 0.1
+    calls = ov.close_calls([row("IN", 1000, 901), row("OUT", 1000, 899), row("ZERO", 0, 0)])
+    assert [c[0] for c in calls] == ["IN"]

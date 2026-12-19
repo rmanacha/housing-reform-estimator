@@ -24,6 +24,8 @@ from hre.data.states import lookup
 from hre.model.scenarios import SPECS
 
 SCENARIOS = tuple(SPECS)
+# the close-call rule the state page uses, kept in one file for both
+CLOSE_CALL = json.loads((Path(__file__).resolve().parents[3] / "web/src/content/close_call.json").read_text())["share"]
 MIN_MEDIAN_PCT = 0.1
 MARKER = "<!-- observations below are written by hand; hre validate --overview keeps them -->"
 # the earlier build's (v2.0) New Hampshire results, for comparison only
@@ -71,6 +73,16 @@ def outliers(rs: list[dict[str, Any]]) -> list[str]:
             if p > 3 * med or p < med / 3:
                 flags.append(f"{s}: {r['state']} {p:.2f}% of baseline (median {med:.2f}%)")
     return flags
+
+
+def close_calls(rs: list[dict[str, Any]]) -> list[tuple[str, str, str, float]]:
+    """States whose two largest middles are within CLOSE_CALL of the larger: (state, first, second, gap share)."""
+    out = []
+    for r in rs:
+        (a, first), (b, second) = sorted(((r[s]["increment"], s) for s in SCENARIOS), reverse=True)[:2]
+        if a > 0 and a - b < CLOSE_CALL * a:
+            out.append((r["state"], first, second, (a - b) / a))
+    return sorted(out, key=lambda c: c[3])
 
 
 def survey_fees(results: list[dict[str, Any]]) -> tuple[float, int, int]:
@@ -143,6 +155,14 @@ def render(results: list[dict[str, Any]], run_date: str, keep: str = "") -> str:
     worst = max(rs, key=lambda r: (r["missing_middle"]["high"] + r["tod"]["high"]) / r["stock"] if r["stock"] else 0)
     L.append(f"- **National scale.** All five together add {_f(combined)} permits at mid over five years, "
              f"{100 * combined / base:.1f}% of the {_f(base)}-permit national baseline.")
+    calls = close_calls(rs)
+    L.append(f"- **Close calls.** In {len(calls)} jurisdictions the two largest middle estimates are within "
+             f"{100 * CLOSE_CALL:.0f}% of the larger, so a different local input could swap them (the state page says "
+             "so): " + "; ".join(f"{s} {a} over {b} by {100 * g:.1f}%" for s, a, b, g in calls) + ".")
+    mm_share = results[0]["scenarios"]["missing_middle"]["components"]["linear_in"]["mm_sf_only_share"]
+    L.append(f"- **The national tie point.** Missing middle leads fees nationally ({_f(tot['missing_middle'])} against "
+             f"{_f(tot['fees'])}) at a single-family-only share of {100 * mm_share:.0f}%. Its estimate is proportional "
+             f"to that share, so it stops leading below {100 * mm_share * tot['fees'] / tot['missing_middle']:.1f}%.")
     national, lead, lead_now = survey_fees(results)
     L.append(f"- **Real fees.** At the 2019 survey's national average fee, $13,627 a home where places charge fees, "
              f"instead of the challenge's $50,000, the national fee estimate is {_f(national)} permits. At each "
