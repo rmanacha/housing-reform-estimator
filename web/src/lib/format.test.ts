@@ -15,7 +15,9 @@ test('counts, shares and labels', () => {
 });
 
 test('every page shows the middle of an increment the same way: below 50 permits, to the nearest 10 as the engine rounds', () => {
-  assert.equal(midText(1.6), 'about 0'); // Wisconsin's transit middle
+  assert.equal(midText(1.6), 'fewer than 5'); // Wisconsin's transit middle: positive, so never "about 0"
+  assert.equal(midText(0.4), 'fewer than 5');
+  assert.equal(midText(0), 'about 0');
   assert.equal(midText(5.0), 'about 10'); // Maryland's transit middle: the engine's sentence says "about 10"
   assert.equal(midText(27.4), 'about 30');
   assert.equal(midText(44.9), 'about 40');

@@ -12,9 +12,11 @@ export function fmtCount(n: number | null | undefined): string {
   return whole.format(Math.round(n));
 }
 
-/** An increment's middle as every page shows it: "+1,035", or below 50 permits "about 10", to the nearest 10 as the engine's sentences round. */
+/** An increment's middle as every page shows it: "+1,035", or below 50 permits "about 10", to the nearest 10 as the engine's sentences round ("fewer than 5" for a positive middle that rounds to 0). */
 export function midText(mid: number): string {
-  return Math.round(mid) < 50 ? `about ${Math.floor(mid / 10 + 0.5) * 10}` : `+${fmtCount(mid)}`;
+  if (Math.round(mid) >= 50) return `+${fmtCount(mid)}`;
+  const tens = Math.floor(mid / 10 + 0.5) * 10;
+  return tens === 0 && mid > 0 ? 'fewer than 5' : `about ${tens}`;
 }
 
 /** A share (0.137 -> "13.7%"): one decimal below 10%, none above. */

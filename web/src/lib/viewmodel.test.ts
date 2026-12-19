@@ -236,8 +236,8 @@ test('the reform page summary names the reform, the published middle and range; 
     plainSummary('Washington', 'the proposed statewide rules for accessory dwelling units (ADUs)', YEARS, { low: 0, mid: 7096.6, high: 12655.4 }, true, false),
     'Beyond what Washington law already allows, under the proposed statewide rules for accessory dwelling units (ADUs), we estimate Washington could permit 7,097 more homes from 2026 through 2030. Estimates range from 0 to 12,655.',
   );
-  // below 50 permits the page says "about 0", and so does the sentence
-  assert.match(plainSummary('Wisconsin', rules, YEARS, { low: 0, mid: 1.61, high: 18.29 }, false, false), /could permit about 0 more homes/);
+  // below 50 permits the page rounds to the nearest 10, and a positive middle that rounds to 0 says "fewer than 5"
+  assert.match(plainSummary('Wisconsin', rules, YEARS, { low: 0, mid: 1.61, high: 18.29 }, false, false), /could permit fewer than 5 more homes/);
   // with the reader's assumptions the summary keeps the published middle, and the next sentence gives theirs and the published range
   assert.equal(
     plainSummary('Connecticut', rules, YEARS, range, false, true),
