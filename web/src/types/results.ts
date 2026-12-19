@@ -388,6 +388,8 @@ export interface LedgerEntry {
   outcome: string;
   unit: string;
   prediction?: { low: number | null; mid: number | null; high: number | null } | null;
+  /** A frozen check that predicts each state: its protocol's prediction by state. */
+  prediction_by_state?: Record<string, LMH>;
   actual?: number | null;
   actual_text?: string | null;
   result: 'hit' | 'miss' | 'pending' | 'not_a_test';

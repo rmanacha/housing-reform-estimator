@@ -345,6 +345,15 @@ export function surveyFee(survey: FeeSurvey, state: string, stateName: string): 
   return { fee: s.fee, text: `For comparison, in a 2019 national survey ${who} $${fmtCount(s.fee)} a home.${tail}` };
 }
 
+/** The 2026 state test for one state: the frozen prediction and the simplest comparison, 2026 equals 2025 (the county totals plus the permits with no county). */
+export function sameAsLastYear(r: Results, frozen: LMH, stateName: string): string {
+  const last = r.baseline.county.reduce((t, c) => t + (c.recent_annual['2025'] ?? 0), r.baseline.unassigned.recent_annual?.['2025'] ?? 0);
+  return (
+    `For ${stateName} the frozen 2026 prediction is ${fmtCount(frozen.mid)} permits (${fmtCount(frozen.low)} to ${fmtCount(frozen.high)}). ` +
+    `The simplest comparison, 2026 equals 2025, gives ${fmtCount(last)}. Neither is scored until the Census publishes the 2026 total.`
+  );
+}
+
 /** The year chart's caption, only when the years shown differ (a reform with no phase-in has equal years). */
 export function yearsNote(mid: number[]): string | undefined {
   return new Set(mid.map(fmtCount)).size > 1

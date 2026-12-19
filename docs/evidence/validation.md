@@ -110,7 +110,7 @@ Austin recorded an average of 117 ADU permits a year in 2023-2025, below our est
 
 Every state's 2026 low, middle and high (national middle 1,470,510 permits) was hashed and published on 2026-11-03, before any 2026 annual total existed. The range was built for five-year totals, so one year is a harsher test; that was written into the protocol in advance.
 
-- Independence: Fully blind: the outcome did not exist when the prediction was frozen.
+- Independence: Blind to the outcome: the 2026 totals had not been published when the prediction was frozen, though the monthly 2026 figures were already out.
 - Supports: When scored, a clean out-of-sample test of the baseline's first year.
 - Does not support: Anything about the reforms.
 - Next check: Score it when the Census publishes the 2026 annual file.

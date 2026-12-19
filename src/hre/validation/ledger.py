@@ -20,6 +20,7 @@ A hit is an actual inside [low, high]; the test suite recomputes every hit and m
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any
 
@@ -76,8 +77,15 @@ def problems(doc: dict[str, Any]) -> list[str]:
 
 
 def for_export() -> dict[str, Any]:
+    """The ledger for the bundle. A frozen check whose protocol predicts each state also carries that per-state
+    prediction, read from the protocol (the Validation page shows it beside the simplest comparison)."""
     doc = load()
-    return {"status": doc.get("status", ""), "classes": EVIDENCE_CLASSES, "entries": doc.get("entries") or []}
+    entries = []
+    for e in doc.get("entries") or []:
+        proto = REPO / ((e.get("frozen") or {}).get("protocol") or "-")
+        by_state = json.loads(proto.read_text(encoding="utf-8"))["prediction"].get("by_state") if proto.is_file() else None
+        entries.append({**e, "prediction_by_state": by_state} if by_state else e)
+    return {"status": doc.get("status", ""), "classes": EVIDENCE_CLASSES, "entries": entries}
 
 
 MARKER = "<!-- narrative below is written by hand; hre validate --ledger keeps it -->"

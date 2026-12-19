@@ -168,7 +168,7 @@ entries:
     result_text: "Every state's 2026 low, middle and high (national middle 1,470,510 permits) was hashed and published on 2026-11-03, before any 2026 annual total existed. The range was built for five-year totals, so one year is a harsher test; that was written into the protocol in advance."
     frozen: {sha256: d54a5013e7fb771f87e978a94f70cc636023bb77b339d476c7208cb40ccf85fc, protocol: "validation/bps_2026_states/protocol.json", commit: 199a9081213e283aaf4ed7bc89830772ce2ca935}
     source: {title: "Census Building Permits Survey, annual state file for 2026", url: "https://www2.census.gov/econ/bps/State/"}
-    independence: "Fully blind: the outcome did not exist when the prediction was frozen."
+    independence: "Blind to the outcome: the 2026 totals had not been published when the prediction was frozen, though the monthly 2026 figures were already out."
     supports: "When scored, a clean out-of-sample test of the baseline's first year."
     does_not_support: "Anything about the reforms."
     next_check: "Score it when the Census publishes the 2026 annual file."

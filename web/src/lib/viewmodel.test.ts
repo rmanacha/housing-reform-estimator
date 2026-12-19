@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { cardLimitations, chartMax, contributionText, feeRevenueText, surveyFee, equalWeightsText, FEATURE_STATUS, featureStatusText, feeLine, humanReviewText, lawCheckLead, lawClause, lawHeadline, feeNote, overlapShows, rangeText, rankIncrements, rankViews, readingNote, registerLookup, plainSummary, yoursText, scenarioView, yearsNote } from './viewmodel.ts';
+import { cardLimitations, chartMax, contributionText, feeRevenueText, sameAsLastYear, surveyFee, equalWeightsText, FEATURE_STATUS, featureStatusText, feeLine, humanReviewText, lawCheckLead, lawClause, lawHeadline, feeNote, overlapShows, rangeText, rankIncrements, rankViews, readingNote, registerLookup, plainSummary, yoursText, scenarioView, yearsNote } from './viewmodel.ts';
 import { SCENARIOS, type LawScenario, type Registers, type Results } from '../types/results.ts';
 import type { Settings } from './route.ts';
 
@@ -285,5 +285,15 @@ test('the fee receipts a half cut gives up, by hand for Ohio: 153,948 x $50,000 
   assert.equal(
     feeRevenueText(fr, 50000, 0.5, YEARS),
     'If every home paid $50,000 in fees before the cut and $25,000 after it, the cut would give up about $3.7 billion in fee receipts over 2026-2030, about $582,000 per extra permit. Most of that is on homes that would be built anyway, and real fees and exemptions would change it.',
+  );
+});
+
+test('beside the frozen 2026 prediction, the simplest comparison: 2026 equals 2025 (New Mexico 7,747 permits in 2025)', () => {
+  const NM = JSON.parse(readFileSync(`${DIR}NM.json`, 'utf8')) as Results;
+  const e = REGISTERS.validation_ledger.entries.find((x) => x.id === 'bps_2026_states')!;
+  assert.deepEqual(e.prediction_by_state!.NM, { high: 8365.9388, low: 2814.3892, mid: 5253.6667 }); // the protocol's, not today's bundle
+  assert.equal(
+    sameAsLastYear(NM, e.prediction_by_state!.NM, 'New Mexico'),
+    'For New Mexico the frozen 2026 prediction is 5,254 permits (2,814 to 8,366). The simplest comparison, 2026 equals 2025, gives 7,747. Neither is scored until the Census publishes the 2026 total.',
   );
 });

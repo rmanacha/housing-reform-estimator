@@ -6,6 +6,7 @@ import { StatCallout } from '../components/ds/StatCallout.tsx';
 import { doc } from '../content/site.ts';
 import { fmtCount, fmtShare } from '../lib/format.ts';
 import { stateName } from '../lib/names.ts';
+import { sameAsLastYear } from '../lib/viewmodel.ts';
 import { Tag, type TagProps } from '../components/ds/Tag.tsx';
 import type { LedgerEntry, Results } from '../types/results.ts';
 
@@ -139,7 +140,7 @@ function Range({ e }: { e: LedgerEntry }) {
   );
 }
 
-function Ledger() {
+function Ledger({ st, name }: { st: string; name: string }) {
   const { registers } = useShared();
   const l = registers.validation_ledger;
   const classes = l.classes ?? {};
@@ -208,6 +209,9 @@ function Ledger() {
             <details key={e.id} id={e.id.replace(/_/g, '-')} className="ledger-detail">
               <summary>{e.title}</summary>
               <p>{e.result_text}</p>
+              {e.prediction_by_state?.[st] && (
+                <StateResults state={st}>{(r) => <p>{sameAsLastYear(r, e.prediction_by_state![st], name)}</p>}</StateResults>
+              )}
               <p>
                 <strong>Independence:</strong> {e.independence}
               </p>
@@ -263,7 +267,7 @@ export function ValidationPage() {
         )}
       </StateResults>
       {!view.state && <p className="small muted">Showing New Hampshire's swing range; choose a state at the top for its own.</p>}
-      <Ledger />
+      <Ledger st={st} name={name} />
     </div>
   );
 }
