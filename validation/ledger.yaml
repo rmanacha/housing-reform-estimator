@@ -146,7 +146,7 @@ entries:
     actual: 116.7
     actual_text: "247, 93 and 10 (117 a year)"
     result: miss
-    result_text: "Austin recorded an average of 117 ADU permits a year in 2023-2025, below our estimated range of 139 to 1,217. We haven't verified whether a 2024 code change affected which permits the city recorded in this category. We count this as a miss."
+    result_text: "Austin recorded an average of 117 ADU permits a year in 2023-2025, below our estimated range of 139 to 1,217. The city's labels changed after its 2024 code change: new secondary-apartment permits fell from 247 in 2023 to 10 in 2025 while new two-family buildings rose from 71 to 344, so the frozen class likely stopped capturing many second units. We count this as a miss."
     frozen: {sha256: a936174a1f8b321806c6fc648d6610a1ac82350c47db9a13e1d29db232fcfce9, protocol: "validation/austin_adu_2023_2025/protocol.json", commit: 199a9081213e283aaf4ed7bc89830772ce2ca935}
     source: {title: "City of Austin, Issued Construction Permits (public domain)", url: "https://data.austintexas.gov/Building-and-Development/Issued-Construction-Permits/3syk-w9eu"}
     independence: "Austin was used in no ADU number in the model or in the team's earlier prototype. The place, years, outcome rule and prediction (the ADU scenario's own code on Austin's ACS detached homes and median value) were hashed and published before the counts were fetched; only the dataset's column names and category lists were read beforehand."

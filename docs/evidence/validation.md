@@ -97,7 +97,7 @@ Seattle completed more than twice the middle estimate in each of the three years
 
 ### Austin ADU permits, 2023 to 2025
 
-Austin recorded an average of 117 ADU permits a year in 2023-2025, below our estimated range of 139 to 1,217. We haven't verified whether a 2024 code change affected which permits the city recorded in this category. We count this as a miss.
+Austin recorded an average of 117 ADU permits a year in 2023-2025, below our estimated range of 139 to 1,217. The city's labels changed after its 2024 code change: new secondary-apartment permits fell from 247 in 2023 to 10 in 2025 while new two-family buildings rose from 71 to 344, so the frozen class likely stopped capturing many second units. We count this as a miss.
 
 - Independence: Austin was used in no ADU number in the model or in the team's earlier prototype. The place, years, outcome rule and prediction (the ADU scenario's own code on Austin's ACS detached homes and median value) were hashed and published before the counts were fetched; only the dataset's column names and category lists were read beforehand.
 - Supports: An honest record that a California-rate benchmark sits above what one Texas city permitted, at least in the frozen permit class.
