@@ -22,7 +22,7 @@ entries:
     independence: "The range's two numbers were fitted on forecasts made in 1990 to 2015; these later forecasts were never used in the fit. Their outcomes were already published, so this is a historical holdout; it is not a blind one."
     supports: "The range holds the size of a typical five-year surprise in recent years."
     does_not_support: "That the range will hold through a turn in the market (see the 2005-2010 row), or anything about the reforms."
-    next_check: "The 2026 permit totals, frozen before they are published."
+    next_check: "The 2026 annual permit totals, frozen before they are published."
 
   - id: baseline_bust_2005_2010
     title: "Baseline range, forecasts made in the 2005 to 2010 bust"
@@ -155,7 +155,7 @@ entries:
     next_check: "A second frozen check in Austin with a definition that follows the 2024 code (all new units on lots with an existing house), and one in another state."
 
   - id: bps_2026_states
-    title: "2026 building permits in every state, frozen before they are published"
+    title: "2026 building permits in every state, frozen before the annual totals are published"
     evidence_class: prospective_holdout
     place: "50 states and DC"
     years: "2026"

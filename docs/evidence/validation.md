@@ -1,6 +1,6 @@
 # Validation: every check of the model, hits and misses
 
-Generated 2026-12-18 by `uv run hre validate --ledger` from `validation/ledger.yaml` (the same entries the website's Validation page shows). Frozen checks keep their protocol and hash in `validation/<check>/`; `tests/test_ledger.py` recomputes every hit and miss and re-hashes every protocol.
+Generated 2026-12-19 by `uv run hre validate --ledger` from `validation/ledger.yaml` (the same entries the website's Validation page shows). Frozen checks keep their protocol and hash in `validation/<check>/`; `tests/test_ledger.py` recomputes every hit and miss and re-hashes every protocol.
 
 | Check | Evidence class | Place and years | Outcome | Model low / mid / high | Actual | Result |
 |---|---|---|---|---|---|---|
@@ -12,7 +12,7 @@ Generated 2026-12-18 by `uv run hre validate --ledger` from `validation/ledger.y
 | ADU rates by home value, California city splits | Calibration (not a test) | 457 California cities, ADU completions 2023-2025 | a held-out half of the cities' completions inside the low-to-high range fitted on the other half (splits inside, of 1,000) | none | 1,000 of 1,000 without Los Angeles; 975 with it | not a test |
 | Seattle ADU completions, a check from the team's earlier prototype | Historical check | Seattle, Washington, 2023-2025 | new attached and detached ADUs on finaled permits, by completion year (ADUs a year) | 206 / 361 / 644 | 851, 845 and 945 (880 a year) | miss |
 | Austin ADU permits, 2023 to 2025 | Frozen holdout | Austin, Texas, 2023-2025 | building permits for new secondary apartments (ADUs), city full-purpose jurisdiction, by year issued (ADU permits a year) | 139 / 394 / 1,217 | 247, 93 and 10 (117 a year) | miss |
-| 2026 building permits in every state, frozen before they are published | Prospective holdout, outcome not yet published | 50 states and DC, 2026 | housing units authorized by building permits in 2026, each state inside its published 2026 range (states inside their 2026 range, of 51; a hit needs at least 41 (80%)) | 41 to 51 | not yet published (expected in the first half of 2027) | pending |
+| 2026 building permits in every state, frozen before the annual totals are published | Prospective holdout, outcome not yet published | 50 states and DC, 2026 | housing units authorized by building permits in 2026, each state inside its published 2026 range (states inside their 2026 range, of 51; a hit needs at least 41 (80%)) | 41 to 51 | not yet published (expected in the first half of 2027) | pending |
 | Seattle's plateau as the ADU high case | Calibration (not a test) | Seattle, Washington, 2022 plateau (year 3; 2023 and 2024 held near it) | ADU permits per single-family home a year at the plateau (permits per 1,000 single-family homes a year) | none | 5.45 | not a test |
 | Maine's first statewide year as the ADU low case | Calibration (not a test) | Maine, 2025 | ADU permits in the first full year of the statewide law (permits per 1,000 single-family homes a year) | none | 0.95 (about 525 permits, 7% of the state's 2025 permits) | not a test |
 | Missing-middle rates and the cities they came from | Calibration context | Portland, Minneapolis, Arlington, Spokane, Austin, Charlotte, 2020-2025 | middle-housing units permitted per 1,000 detached homes a year (units per 1,000 detached homes a year) | none | 0.3 to 0.6 (Minneapolis, Arlington); 1.8 to 2.0 (Spokane, Austin, Charlotte); 3.5 to 4 (Portland) | not a test |
@@ -29,7 +29,7 @@ Historical coverage target, 80%. Actual five-year totals fell within the range f
 - Independence: The range's two numbers were fitted on forecasts made in 1990 to 2015; these later forecasts were never used in the fit. Their outcomes were already published, so this is a historical holdout; it is not a blind one.
 - Supports: The range holds the size of a typical five-year surprise in recent years.
 - Does not support: That the range will hold through a turn in the market (see the 2005-2010 row), or anything about the reforms.
-- Next check: The 2026 permit totals, frozen before they are published.
+- Next check: The 2026 annual permit totals, frozen before they are published.
 - Source: [Baseline backtest (docs/evidence/baseline_backtest.md)](https://github.com/rmanacha/housing-reform-estimator/blob/main/docs/evidence/baseline_backtest.md)
 
 ### Baseline range, forecasts made in the 2005 to 2010 bust
@@ -106,7 +106,7 @@ Austin recorded an average of 117 ADU permits a year in 2023-2025, below our est
 - Source: [City of Austin, Issued Construction Permits (public domain)](https://data.austintexas.gov/Building-and-Development/Issued-Construction-Permits/3syk-w9eu)
 - Frozen: `validation/austin_adu_2023_2025/protocol.json`, SHA-256 `a936174a1f8b321806c6fc648d6610a1ac82350c47db9a13e1d29db232fcfce9`, committed in `199a908`
 
-### 2026 building permits in every state, frozen before they are published
+### 2026 building permits in every state, frozen before the annual totals are published
 
 Every state's 2026 low, middle and high (national middle 1,470,510 permits) was hashed and published on 2026-11-03, before any 2026 annual total existed. The range was built for five-year totals, so one year is a harsher test; that was written into the protocol in advance.
 
