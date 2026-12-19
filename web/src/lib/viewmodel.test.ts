@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { cardLimitations, chartMax, equalWeightsText, FEATURE_STATUS, featureStatusText, feeLine, humanReviewText, lawCheckLead, lawClause, lawHeadline, feeNote, overlapShows, rangeText, rankIncrements, rankViews, readingNote, registerLookup, plainSummary, yoursText, scenarioView, yearsNote } from './viewmodel.ts';
+import { cardLimitations, chartMax, surveyFee, equalWeightsText, FEATURE_STATUS, featureStatusText, feeLine, humanReviewText, lawCheckLead, lawClause, lawHeadline, feeNote, overlapShows, rangeText, rankIncrements, rankViews, readingNote, registerLookup, plainSummary, yoursText, scenarioView, yearsNote } from './viewmodel.ts';
 import { SCENARIOS, type LawScenario, type Registers, type Results } from '../types/results.ts';
 import type { Settings } from './route.ts';
 
@@ -248,4 +248,17 @@ test('the reform page summary names the reform, the published middle and range; 
     yoursText(range, 422.7, 'Half the eligible places, one year late'),
     'With your assumptions and the case "Half the eligible places, one year late", the estimate changes from 845 to 423. The published range is 0 to 9,680.',
   );
+});
+
+test("the fees page names the 2019 survey's average for the state, or the national one where the survey has no places there", () => {
+  const survey = REGISTERS.fee_survey;
+  assert.deepEqual(surveyFee(survey, 'CA', 'California'), {
+    fee: 37471,
+    text: 'For comparison, in a 2019 national survey the 37 California places that charge impact fees averaged $37,471 a home. Places with no fees aren\'t in that average.',
+  });
+  assert.equal(surveyFee(survey, 'DE', 'Delaware').text, 'For comparison, in a 2019 national survey the one Delaware place that charges impact fees charged $3,299 a home. Places with no fees aren\'t in that average.');
+  assert.deepEqual(surveyFee(survey, 'NY', 'New York'), {
+    fee: 13627,
+    text: 'For comparison, a 2019 national survey has no New York places; the 270 places it covers that charge impact fees averaged $13,627 a home. Places with no fees aren\'t in that average.',
+  });
 });

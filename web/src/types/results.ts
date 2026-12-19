@@ -404,7 +404,15 @@ export interface Registers {
   current_law: Record<string, LawFile>;
   current_law_default: string;
   validation_ledger: { status: string; classes?: Record<string, string>; entries: LedgerEntry[] };
+  /** The 2019 impact-fee survey: the average total fee per single-family home where places charge fees, and how many places. */
+  fee_survey: FeeSurvey;
   sources: DataSource[];
+}
+
+export interface FeeSurvey {
+  source: { title: string; url: string; locator: string; accessed: string; covers: string };
+  national: { fee: number; places: number };
+  states: Record<string, { fee: number; places: number }>;
 }
 
 export interface BundleMeta {

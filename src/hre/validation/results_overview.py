@@ -17,6 +17,9 @@ import statistics
 from pathlib import Path
 from typing import Any
 
+import yaml
+
+from hre.assumptions.loader import PARAMETERS_PATH
 from hre.data.states import lookup
 from hre.model.scenarios import SPECS
 
@@ -70,6 +73,25 @@ def outliers(rs: list[dict[str, Any]]) -> list[str]:
     return flags
 
 
+def survey_fees(results: list[dict[str, Any]]) -> tuple[float, int, int]:
+    """The fee estimate at the 2019 survey's fees (src/hre/assumptions/fee_survey.yaml): the national total at the
+    national average, and in how many states fees lead the five at each state's own average (the national one where
+    the survey has none) against how many at the register's fee. The fee estimate is linear in the fee
+    (components.linear_in, the engine's own arithmetic, as the page rescales it)."""
+    survey = yaml.safe_load((PARAMETERS_PATH.parent / "fee_survey.yaml").read_text(encoding="utf-8"))
+    national, lead, lead_now = 0.0, 0, 0
+    for r in results:
+        sc = r["scenarios"]
+        fee = sc["fees"]["components"]["linear_in"]["total_fee_per_unit"]
+        mid = sc["fees"]["increment"]["estimate"]["mid"]
+        at = survey["states"].get(r["meta"]["state"], survey["national"])["fee"]
+        national += mid * survey["national"]["fee"] / fee
+        others = max(sc[s]["increment"]["estimate"]["mid"] for s in SCENARIOS if s != "fees")
+        lead += mid * at / fee > others
+        lead_now += mid > others
+    return national, lead, lead_now
+
+
 def _f(x: float) -> str:
     return f"{x:,.0f}"
 
@@ -121,6 +143,11 @@ def render(results: list[dict[str, Any]], run_date: str, keep: str = "") -> str:
     worst = max(rs, key=lambda r: (r["missing_middle"]["high"] + r["tod"]["high"]) / r["stock"] if r["stock"] else 0)
     L.append(f"- **National scale.** All five together add {_f(combined)} permits at mid over five years, "
              f"{100 * combined / base:.1f}% of the {_f(base)}-permit national baseline.")
+    national, lead, lead_now = survey_fees(results)
+    L.append(f"- **Real fees.** At the 2019 survey's national average fee, $13,627 a home where places charge fees, "
+             f"instead of the challenge's $50,000, the national fee estimate is {_f(national)} permits. At each "
+             f"state's own survey average (the national one where the survey has no places), fees would have the "
+             f"largest estimate in {lead} states, against {lead_now} at $50,000.")
     if worst["stock"]:
         share = 100 * (worst["missing_middle"]["high"] + worst["tod"]["high"]) / worst["stock"]
         L.append(f"- **Upzoning upper bound.** Auckland's upzoning added 4.1% of its stock in five years. Our "

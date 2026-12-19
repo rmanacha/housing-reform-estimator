@@ -1,0 +1,50 @@
+# Real fees beside the challenge's $50,000: the average total impact fee per single-family home in the
+# places that charge impact fees, by state, with how many places the average covers. Shown on the fees
+# reform page and in the results overview; it feeds no estimate (the estimate uses total_fee_per_unit).
+# Exported into the web bundle as registers.json "fee_survey" (docs/methods/schema.md).
+source:
+  title: Duncan Associates, 2019 National Impact Fee Survey
+  url: http://www.impactfees.com/publications%20pdf/2019survey.pdf
+  locator: >-
+    PDF page 7 (labeled Page 4 of 20), the single-family unit table (3 bedrooms, 2,000 square feet):
+    State Average Fees, column Total, and its sample size; National Average $13,627, sample size 270
+  accessed: "2026-12-18"
+  covers: >-
+    Only places that charge impact fees; the survey's sample, not every place in the state. Utility
+    fees (water and sewer) are included in the total.
+national: {fee: 13627, places: 270}
+states:
+  AR: {fee: 2148, places: 4}
+  AZ: {fee: 10068, places: 30}
+  CA: {fee: 37471, places: 37}
+  CO: {fee: 12337, places: 17}
+  DE: {fee: 3299, places: 1}
+  FL: {fee: 10878, places: 58}
+  GA: {fee: 2735, places: 10}
+  HI: {fee: 6520, places: 1}
+  ID: {fee: 8308, places: 2}
+  IL: {fee: 2363, places: 3}
+  IN: {fee: 6498, places: 2}
+  KS: {fee: 6280, places: 3}
+  LA: {fee: 2551, places: 2}
+  MD: {fee: 17085, places: 10}
+  MO: {fee: 900, places: 2}
+  MT: {fee: 16983, places: 1}
+  NC: {fee: 7022, places: 4}
+  NE: {fee: 4836, places: 1}
+  NH: {fee: 4869, places: 4}
+  NM: {fee: 6035, places: 8}
+  NV: {fee: 2417, places: 4}
+  OH: {fee: 6802, places: 2}
+  OK: {fee: 1347, places: 1}
+  OR: {fee: 21911, places: 11}
+  PA: {fee: 2198, places: 1}
+  SC: {fee: 6555, places: 3}
+  TN: {fee: 6226, places: 6}
+  TX: {fee: 6906, places: 8}
+  UT: {fee: 6757, places: 10}
+  VA: {fee: 12687, places: 2}
+  VT: {fee: 5665, places: 2}
+  WA: {fee: 16079, places: 15}
+  WV: {fee: 6423, places: 1}
+  WI: {fee: 5366, places: 4}

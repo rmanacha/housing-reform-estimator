@@ -90,6 +90,7 @@ Outlier flags (more than 3x or under 1/3 of the median; scenarios with a median 
 
 - **California ADUs.** Our CA benchmark is 87,319 completed ADUs over five years, 17,464 a year; California completed about 17,500 to 22,500 a year in 2023-2025 (de-duplicated HCD) and permitted 30,000 to 40,000. The tier rates are fitted on California, so this is a consistency check, not a test.
 - **National scale.** All five together add 648,396 permits at mid over five years, 8.8% of the 7,367,863-permit national baseline.
+- **Real fees.** At the 2019 survey's national average fee, $13,627 a home where places charge fees, instead of the challenge's $50,000, the national fee estimate is 62,204 permits. At each state's own survey average (the national one where the survey has no places), fees would have the largest estimate in 0 states, against 24 at $50,000.
 - **Upzoning upper bound.** Auckland's upzoning added 4.1% of its stock in five years. Our largest missing middle plus TOD high case relative to the housing stock is MA, 0.71% of its stock: below Auckland, as a single-state reform with a narrower scope should be.
 
 ## 4. New Hampshire against the team's earlier prototype

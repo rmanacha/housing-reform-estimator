@@ -5,14 +5,14 @@
 // page's); the law in the state page's words. The plain-words test keeps the model's words out of this file.
 import { useShared, useView } from '../app/context.tsx';
 import { mainPart, readingText } from '../content/readings.ts';
-import { horizonText, midText } from '../lib/format.ts';
+import { fmtCount, horizonText, midText } from '../lib/format.ts';
 import { RULES } from '../lib/names.ts';
-import { lawClause, plainSummary, shownMid, yoursText, type ScenarioView } from '../lib/viewmodel.ts';
+import { lawClause, plainSummary, shownMid, surveyFee, yoursText, type ScenarioView } from '../lib/viewmodel.ts';
 import type { Results } from '../types/results.ts';
 
 export function PlainTop({ r, v, stateLabel }: { r: Results; v: ScenarioView; stateLabel: string }) {
   const { registers } = useShared();
-  const { href } = useView();
+  const { view, href } = useView();
   const law = v.lawSource === 'register' ? registers.current_law[r.meta.state]?.scenarios?.[v.name] : undefined;
   const a = v.adjusted;
   const computed = a.exactness !== 'unchanged' && a.value !== null;
@@ -20,6 +20,7 @@ export function PlainTop({ r, v, stateLabel }: { r: Results; v: ScenarioView; st
   const caseOn = v.caseKey !== 'register_default';
   const yours = computed || caseOn;
   const published = r.scenarios[v.name].increment.estimate;
+  const survey = v.name === 'fees' ? surveyFee(registers.fee_survey, r.meta.state, stateLabel) : null;
   return (
     <section id="number" aria-labelledby="number-h" className="sec number">
       <div className="number-block">
@@ -50,6 +51,14 @@ export function PlainTop({ r, v, stateLabel }: { r: Results; v: ScenarioView; st
       <div className="plain-top">
         <p className="ds-eyebrow">The reform</p>
         <p>{readingText(v.name)}</p>
+        {survey && (
+          <p>
+            {survey.text}{' '}
+            <a href={href({ settings: { ...view.settings, total_fee_per_unit: { value: survey.fee } } })}>
+              See the estimate at ${fmtCount(survey.fee)}
+            </a>
+          </p>
+        )}
         <p className="ds-eyebrow">Current law</p>
         <p>
           {lawClause(law, stateLabel, mainPart(v.name))} <a href={href({ at: 'law' })}>The law and our reading</a>

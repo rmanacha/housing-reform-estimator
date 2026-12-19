@@ -8,6 +8,7 @@ writes, from the results files ``hre run --all`` produced:
                      scenarios with components and the parking and fee grids, combined)
     index.json       one row per jurisdiction: baseline and every scenario's mid and range
     registers.json   the assumption register, every current-law file, the validation ledger,
+                     the 2019 impact-fee survey by state (src/hre/assumptions/fee_survey.yaml),
                      and every data source from data/manifests/ (licence, access dates, URLs)
     meta.json        vintages, run date, git sha, schema versions, counts
 
@@ -121,6 +122,7 @@ def registers() -> dict[str, Any]:
         "current_law": laws,
         "current_law_default": f"States and scenarios with no file default to current strength 0: \"{DEFAULT_NOTE}\"",
         "validation_ledger": ledger.for_export(),
+        "fee_survey": yaml.safe_load((PARAMETERS_PATH.parent / "fee_survey.yaml").read_text(encoding="utf-8")),
         "sources": _sources(),
     }
 

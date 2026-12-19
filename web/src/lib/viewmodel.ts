@@ -8,6 +8,7 @@ import { SHORT } from './names.ts';
 import { caseKey, type CaseSel, type Settings } from './route.ts';
 import {
   type Combined,
+  type FeeSurvey,
   type HumanReview,
   type LawFeature,
   type LawScenario,
@@ -304,6 +305,21 @@ export function feeLine(v: ScenarioView, register: Record<string, RegisterValues
     'The estimate depends most on how many more homes builders would plan at the lower cost. ' +
     `For comparison, impact fees alone averaged $${fmtCount(Number(register.actual_fee_per_unit.mid))} per home where towns charged them in 2019 (NAHB).`
   );
+}
+
+/**
+ * The fees page's real-fee sentence: the 2019 survey's average for this state and how many places it covers, or the
+ * national average where the survey has no places here. `fee` is the amount the page's link reruns the estimate at.
+ */
+export function surveyFee(survey: FeeSurvey, state: string, stateName: string): { fee: number; text: string } {
+  const s = survey.states[state];
+  const tail = " Places with no fees aren't in that average.";
+  if (!s) {
+    const n = survey.national;
+    return { fee: n.fee, text: `For comparison, a 2019 national survey has no ${stateName} places; the ${fmtCount(n.places)} places it covers that charge impact fees averaged $${fmtCount(n.fee)} a home.${tail}` };
+  }
+  const who = s.places === 1 ? `the one ${stateName} place that charges impact fees charged` : `the ${s.places} ${stateName} places that charge impact fees averaged`;
+  return { fee: s.fee, text: `For comparison, in a 2019 national survey ${who} $${fmtCount(s.fee)} a home.${tail}` };
 }
 
 /** The year chart's caption, only when the years shown differ (a reform with no phase-in has equal years). */

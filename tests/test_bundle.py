@@ -15,6 +15,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+import yaml
 
 from hre.assumptions.loader import PARAMETERS_PATH
 from hre.model.run import RESULTS_SCHEMA_VERSION
@@ -107,3 +108,11 @@ def test_text_the_website_shows_has_no_internal_references():
             data.pop("validation_ledger", None)   # checked by tests/test_ledger.py
         hits += [f"{f.name}: {m.group(0)!r} in {s[:90]!r}" for s in _sentences(data) if (m := bad.search(s))]
     assert not hits, hits[:10]
+
+
+def test_the_bundle_carries_the_fee_survey_as_stored():
+    """The 2019 impact-fee survey by state (fees page, results overview) is exported as stored, 34 states."""
+    stored = yaml.safe_load((PARAMETERS_PATH.parent / "fee_survey.yaml").read_text(encoding="utf-8"))
+    bundled = json.loads((BUNDLE / "registers.json").read_text(encoding="utf-8"))["fee_survey"]
+    assert bundled == stored
+    assert len(stored["states"]) == 34 and stored["national"] == {"fee": 13627, "places": 270}
