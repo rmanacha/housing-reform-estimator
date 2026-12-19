@@ -2,7 +2,8 @@
 // the engine itself. For each state it runs `hre run` once at the register default, applies
 // three sets of multiplicative changes in TypeScript, then runs `hre run --set/--level` with the
 // same changes and compares every scenario's middle increment to a relative 1e-9. A fourth set
-// checks the lookup routes (tornado bar, grid cell), whose bundle values carry 4 decimals.
+// checks the lookup routes (tornado bar, grid cell), whose bundle values carry 4 decimals, and a
+// fifth a typed price ratio between two grid levels (interpolated on its reciprocal).
 //
 //   node scripts/rescale_equality.mjs            # NH, UT and the demo state ZZ
 //   node scripts/rescale_equality.mjs AZ CT      # any states with data/processed/{ST}.json
@@ -54,6 +55,10 @@ const LOOKUP_SET = {
   name: 'lookups: ADU ramp high and missing middle rate per lot high (tornado bars), parking share still built low (grid cell)',
   settings: { ramp_adu: { level: 'high' }, mm_rate_per_lot: { level: 'high' }, parking_built_share: { level: 'low' } },
 };
+const PREMIUM_SET = {
+  name: 'typed value between grid levels: new-home price ratio 1.12',
+  settings: { new_home_price_ratio: { value: 1.12 } },
+};
 
 function hre(st, out, settings = {}) {
   const args = ['run', 'hre', 'run', '--state', st, '--out', out, '--quiet'];
@@ -89,8 +94,8 @@ try {
       if (!ok) failures += 1;
       console.log(`${st}: the committed bundle's components equal a fresh run (worst relative difference ${worst.toExponential(1)}) ${ok ? 'ok' : 'FAIL'}`);
     }
-    for (const set of [...EXACT_SETS, LOOKUP_SET]) {
-      const exact = set !== LOOKUP_SET;
+    for (const set of [...EXACT_SETS, LOOKUP_SET, PREMIUM_SET]) {
+      const exact = EXACT_SETS.includes(set);
       const run = hre(st, join(tmp, `${st}.set.json`), set.settings);
       const rows = [];
       for (const [name, s] of Object.entries(base.scenarios)) {

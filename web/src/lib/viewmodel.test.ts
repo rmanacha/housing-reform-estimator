@@ -45,6 +45,19 @@ test("the state page ranks on the reader's value: Kansas with a $13,627 fee rank
   assert.equal(rankViews(views({ total_fee_per_unit: { value: 13627 } })).order[0], 'missing_middle');
 });
 
+test("when the page can't compute a reader's change for some reform, it ranks nothing and names those still at their defaults", () => {
+  // Alabama, price ratio 1 and demand response -0.30: the engine puts missing middle (3,839) just ahead of fees (3,831)
+  const settings = { new_home_price_ratio: { value: 1 }, demand_elasticity: { value: -0.3 } };
+  const views = SCENARIOS.map((n) => scenarioView(AL, n, REG, settings, { kind: 'register_default' }));
+  const published = rankIncrements(SCENARIOS.map((n) => ({ name: n, increment: AL.scenarios[n].increment.estimate })));
+  const { order, lead } = rankViews(views);
+  assert.deepEqual(order, published.order);
+  assert.equal(
+    lead,
+    "This page can't compute your changes for No parking minimums and Fees cut in half, so those bars still show the default values. The bars keep the default order and no reform is named the largest.",
+  );
+});
+
 test("a chart's scale runs to its largest high end or reader's value; compare mode takes the larger of the two states'", () => {
   const views = (r: Results, settings: Settings = {}) => SCENARIOS.map((n) => scenarioView(r, n, REG, settings, { kind: 'register_default' }));
   const highs = (r: Results) => Math.max(...SCENARIOS.map((n) => r.scenarios[n].increment.estimate.high));

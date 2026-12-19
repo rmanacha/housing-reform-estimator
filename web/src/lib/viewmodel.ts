@@ -263,8 +263,17 @@ export function chartMax(...charts: ScenarioView[][]): number {
   return Math.max(1, ...charts.flat().map((v) => Math.max(v.increment.high, v.adjusted.value ?? 0)));
 }
 
-/** The state page's ranking, on the middle each bar shows. */
+/**
+ * The state page's ranking, on the middle each bar shows. Where the page can't compute the reader's change
+ * for some reform, its bar still shows the default, so nothing is ranked: the default order stays and the
+ * line names those reforms.
+ */
 export function rankViews(views: ScenarioView[]): ReturnType<typeof rankIncrements> {
+  const stale = views.filter((v) => v.adjusted.exactness === 'not_available').map((v) => SHORT[v.name]);
+  if (stale.length) {
+    const lead = `This page can't compute your changes for ${joinWords(stale)}, so ${stale.length > 1 ? 'those bars still show' : 'that bar still shows'} the default values. The bars keep the default order and no reform is named the largest.`;
+    return { order: rankIncrements(views).order, lead };
+  }
   return rankIncrements(views.map((v) => ({ name: v.name, increment: { ...v.increment, mid: shownMid(v) } })));
 }
 

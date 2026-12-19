@@ -105,6 +105,14 @@ test('a value between two grid levels is interpolated and labeled so', () => {
   assert.equal(gridValue(g, REG, { parking_built_share: 1.5 }), null, 'no extrapolation');
 });
 
+test('a typed price ratio is interpolated on its reciprocal, so the fee result equals direct division (Texas at 1.12)', () => {
+  const s = (results.get('TX') as Results).scenarios.fees;
+  const a = adjust(s, REG, { new_home_price_ratio: { value: 1.12 } });
+  assert.equal(a.exactness, 'interpolated');
+  const direct = s.components.increment_mid_permits * (REG.new_home_price_ratio.mid as number) / 1.12;
+  assert.ok(near(a.value as number, direct, 1e-6), `${a.value} vs ${direct}`);
+});
+
 test('a typed value for a multiplicative id is exact', () => {
   const s = NH.scenarios.fees;
   const a = adjust(s, REG, { fee_cut_share: { value: 0.3 } });

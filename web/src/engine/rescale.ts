@@ -7,7 +7,8 @@
 //      web/scripts/rescale_equality.mjs checks it against `hre run --set` to 1e-9.
 //   2. the parking and fee grids: the engine ran every low/mid/high combination of their
 //      assumptions, so a combination of levels is a lookup (exact); a value between two levels
-//      is interpolated linearly between the engine's results and labeled "interpolated".
+//      is interpolated linearly between the engine's results and labeled "interpolated" (on the
+//      reciprocal for a value the engine divides by, so the price ratio's result is exact).
 //   3. one other assumption at its low or high end: the engine's tornado bar holds that exact
 //      one-at-a-time result.
 //   4. anything else: not computed in the browser; the page shows the `hre run --set` command.
@@ -137,7 +138,8 @@ function uniformRatio(c: Components, changes: Array<{ id: string; value: number 
 
 /**
  * Route 2: a grid value at the chosen values of some grid ids (others at mid). Exact at the
- * levels, linear interpolation between adjacent levels, null outside the low-high range.
+ * levels, linear interpolation between adjacent levels (in 1 / value for a divisor, since the
+ * result is proportional to it), null outside the low-high range.
  */
 export function gridValue(
   grid: Grid,
@@ -165,7 +167,7 @@ export function gridValue(
       const a = pts[i];
       const b = pts[i + 1];
       if (a.x < v && v < b.x) {
-        const t = (v - a.x) / (b.x - a.x);
+        const t = entry.divisor ? (1 / v - 1 / a.x) / (1 / b.x - 1 / a.x) : (v - a.x) / (b.x - a.x);
         found = [
           { level: a.level, weight: 1 - t },
           { level: b.level, weight: t },
