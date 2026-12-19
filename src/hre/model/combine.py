@@ -11,7 +11,9 @@ Rules, each applied at the same assumption set (low with low, high with high):
    this equals parking plus fees exactly; the rule is stated so nobody counts it twice.
 4. Totals only in permits (each scenario's converted increment); native units are not mixed.
 
-Result <= sum of the parts, asserted. The earlier build (v2.0) did not combine reforms ("the
+Result <= sum of the parts, asserted. Each reform's contribution is the package less the package
+with that reform left out (the same rules), so transit's can be negative: near stations missing
+middle would have built more than transit adds. The earlier build (v2.0) did not combine reforms ("the
 results cannot be added across reforms"); this view is labeled an illustration for that reason.
 """
 
@@ -43,24 +45,40 @@ LIMITS = (
 )
 
 
+def _parts(state: StateInputs, params: Params, p: dict[str, Params], ctx: dict[str, Any], shares: dict[str, float],
+           alone: dict[str, float], drop: str | None = None) -> tuple[dict[str, float], Any, Any]:
+    """Each reform's permits in the package at one assumption set (rules 1 and 2), with `drop` left out; and
+    the detached homes rule 1 moves and the lots rule 2 removes (None where the rule has nothing to apply)."""
+    tod_sf = lots = None
+    mm_ctx = ctx
+    if drop != "tod":
+        tod_sf = near_homes(state, float(p["tod"]["tod_distance_miles"]), "sf_detached") * eligible(state)
+        mm_ctx = {**ctx, "mm_exposure_removed": tod_sf}
+    got = {n: v for n, v in alone.items() if n != drop}
+    if drop != "missing_middle":
+        mm = evaluate(SPECS["missing_middle"], state, p["missing_middle"], mm_ctx, shares["missing_middle"])
+        lots = mm["inc"].sum(axis=0) / float(params["mm_units_per_lot"])
+        got["missing_middle"] = mm["permits"]
+        if drop != "adu":
+            got["adu"] = evaluate(SPECS["adu"], state, p["adu"], {**ctx, "adu_exposure_removed": lots},
+                                  shares["adu"])["permits"]
+    order = ("adu", "missing_middle", "tod", "parking", "fees")
+    return {n: got[n] for n in order if n in got}, tod_sf, lots
+
+
 def combined(state: StateInputs, params: Params, ctx: dict[str, Any], law: dict[str, dict[str, Any]]) -> dict[str, Any]:
     shares = {n: 1.0 - float(law[n]["current_strength"]) for n in SPECS}
-    est, parts, solo, adj = {}, {}, {}, {}
+    est, parts, solo, adj, contrib = {}, {}, {}, {}, {}
     for lv in LEVELS:
         p = {n: level_set(params, s.band, lv) for n, s in SPECS.items()}
         alone = {n: evaluate(s, state, p[n], ctx, shares[n])["permits"] for n, s in SPECS.items()}
-        miles = float(p["tod"]["tod_distance_miles"])
-        tod_sf = near_homes(state, miles, "sf_detached") * eligible(state)
-        mm = evaluate(SPECS["missing_middle"], state, p["missing_middle"], {**ctx, "mm_exposure_removed": tod_sf},
-                      shares["missing_middle"])
-        lots = mm["inc"].sum(axis=0) / float(params["mm_units_per_lot"])
-        adu = evaluate(SPECS["adu"], state, p["adu"], {**ctx, "adu_exposure_removed": lots}, shares["adu"])
-        got = {"adu": adu["permits"], "missing_middle": mm["permits"], "tod": alone["tod"],
-               "parking": alone["parking"], "fees": alone["fees"]}
+        got, tod_sf, lots = _parts(state, params, p, ctx, shares, alone)
         est[lv] = float(sum(got.values()))
         parts[lv], solo[lv] = got, alone
         adj[lv] = {"detached_homes_moved_from_missing_middle_to_tod": float(tod_sf.sum()),
                    "lots_removed_from_adu_exposure": float(lots.sum())}
+        contrib[lv] = {n: est[lv] - float(sum(_parts(state, params, p, ctx, shares, alone, n)[0].values()))
+                       for n in SPECS}
         if est[lv] > sum(alone.values()) + 1e-9:
             raise AssertionError(f"combined {est[lv]} exceeds the sum of the parts {sum(alone.values())}")
     base = ctx["baseline_state"]
@@ -76,6 +94,7 @@ def combined(state: StateInputs, params: Params, ctx: dict[str, Any], law: dict[
         "sum_of_parts": {lv: float(sum(solo[lv].values())) for lv in LEVELS},
         "overlap_removed": {lv: float(sum(solo[lv].values()) - est[lv]) for lv in LEVELS},
         "adjustments": adj,
+        "contribution": contrib,
         "rules": list(RULES),
         "limits": list(LIMITS),
     }

@@ -79,7 +79,7 @@ Rules the validator checks: low ≤ mid ≤ high in every layer; outcome labels 
 
 Present when all five scenarios ran: `label` ("If all five passed together (illustration)"),
 `increment` {estimate{low, mid, high}, outcome `permits`, can_add_to_baseline}, `total`,
-`outcome` ("permits": every number in the block is in permits), `parts_in_package` and `parts_alone` per level, `sum_of_parts`, `overlap_removed`, `adjustments`,
+`outcome` ("permits": every number in the block is in permits), `parts_in_package` and `parts_alone` per level, `sum_of_parts`, `overlap_removed`, `adjustments`, `contribution` per level {name: the package less the package with that reform left out, under the same rules; transit's can be negative},
 `rules[]`, `limits[]`. The validator refuses a package larger than the sum of its parts.
 
 ## The web bundle (`hre export --out web/public/results/`)

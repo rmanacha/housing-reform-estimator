@@ -317,3 +317,23 @@ def test_package_overlap_by_hand(zz_results, params):
     assert c["parts_in_package"]["mid"]["adu"] == pytest.approx(adu)
     rest = alone["tod"] + alone["parking"] + alone["fees"]
     assert c["increment"]["estimate"]["mid"] == pytest.approx(adu + mm + rest)
+
+
+def test_each_reforms_contribution_is_the_package_less_the_package_without_it(zz_results, params):
+    """At mid on ZZ: parking and fees add their own amounts; ADUs add their package part; leaving missing middle
+    out gives the ADUs back their lots; leaving transit out gives missing middle back Alder's 630 homes near a stop."""
+    c = zz_results["combined"]
+    alone, part = c["parts_alone"]["mid"], c["parts_in_package"]["mid"]
+    pkg = c["increment"]["estimate"]["mid"]
+    alder_adu = zz_results["scenarios"]["adu"]["increment"]["by_county"][0]["mid"]
+    adu_after = lambda mm: alone["adu"] - mm / params["mm_units_per_lot"] * alder_adu / 12000
+    rest = alone["parking"] + alone["fees"]
+    want = {"adu": part["adu"], "parking": alone["parking"], "fees": alone["fees"],
+            "missing_middle": pkg - (alone["adu"] + alone["tod"] + rest),
+            "tod": pkg - (adu_after(alone["missing_middle"]) + alone["missing_middle"] + rest)}
+    got = c["contribution"]["mid"]
+    assert got.keys() == want.keys()
+    for n, w in want.items():
+        assert got[n] == pytest.approx(w), n
+    assert set(c["contribution"]) == {"low", "mid", "high"}
+
