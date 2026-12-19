@@ -67,6 +67,17 @@ def core(state: StateInputs, params: Params, ctx: dict[str, Any], cut: float | N
     )
 
 
+def fee_revenue(baseline_mid: float, increment_mid: float, params: Params) -> dict[str, Any]:
+    """The fee receipts the cut gives up over the five years under the challenge's assumptions, every home paying
+    the full fee before the cut and the cut fee after it: baseline x fee - (baseline + extra permits) x cut fee."""
+    fee = float(params["total_fee_per_unit"])
+    given_up = baseline_mid * fee - (baseline_mid + increment_mid) * (fee - fee_cut(params))
+    return {"dollars": given_up, "per_extra_permit": given_up / increment_mid if increment_mid else None,
+            "reading": ("Fee receipts the cut gives up over five years if every home pays the full fee before the cut "
+                        "and the cut fee after it (middle baseline and fee estimate). Most of it is on homes that "
+                        "would be built anyway; real fees and exemptions would change it. Shown for comparison only.")}
+
+
 def diagnostics(state: StateInputs, params: Params, ctx: dict[str, Any]) -> dict[str, Any]:
     pm = params.all_at("mid")
     flow = float(core(state, pm, ctx).benchmark_by_year.sum())

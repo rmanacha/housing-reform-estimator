@@ -337,3 +337,12 @@ def test_each_reforms_contribution_is_the_package_less_the_package_without_it(zz
         assert got[n] == pytest.approx(w), n
     assert set(c["contribution"]) == {"low", "mid", "high"}
 
+
+def test_fee_revenue_a_half_cut_gives_up_by_hand(zz_results):
+    """Every home pays $50,000 before the cut and $25,000 after: ZZ's 1,670 baseline permits and its fee
+    increment give 1,670 x 50,000 - (1,670 + increment) x 25,000 over five years."""
+    inc = zz_results["scenarios"]["fees"]["increment"]["estimate"]["mid"]
+    assert zz_results["baseline"]["state"]["mid"] == pytest.approx(1670)
+    got = zz_results["scenarios"]["fees"]["diagnostics"]["fee_revenue"]
+    assert got["dollars"] == pytest.approx(1670 * 50000 - (1670 + inc) * 25000)
+    assert got["per_extra_permit"] == pytest.approx(got["dollars"] / inc)

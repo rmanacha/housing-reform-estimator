@@ -35,6 +35,7 @@ from hre.model.params import LEVELS, Params
 from hre.model.response import county_supply_elasticity, with_state_growth
 from hre.model.scenarios import SPECS
 from hre.model.scenarios.common import run_scenario
+from hre.model.scenarios.fees import fee_revenue
 from hre.schema import OUTCOMES, PERMIT_KEYS, StateInputs
 
 RESULTS_SCHEMA_VERSION = "1"
@@ -83,6 +84,9 @@ def run_state(state: StateInputs, params: Params, scenarios: list[str], meta: di
         res = run_scenario(SPECS[sc], state, params, ctx, (law or {}).get(sc, DEFAULT_LAW))
         res["narrative"] = scenario_narrative(res, name, phrases)
         out_sc[sc] = res
+    if "fees" in out_sc:
+        out_sc["fees"]["diagnostics"]["fee_revenue"] = fee_revenue(b["state"]["mid"],
+                                                                   out_sc["fees"]["increment"]["estimate"]["mid"], params)
     combo = None
     if all(sc in out_sc for sc in SPECS):
         combo = combined_package(state, params, ctx, {sc: (law or {}).get(sc, DEFAULT_LAW) for sc in SPECS})
