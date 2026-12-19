@@ -272,10 +272,10 @@ test('a close call: the line says when the top two middles are within 10% of the
   assert.doesNotMatch(rankViews(views(read('MI')), share).lead, /within 10%/);
 });
 
-test("the package line gives what each reform adds (all five less the other four), and transit's can be negative", () => {
+test('the package line gives what each reform adds (all five less the other four); none lowers the package', () => {
   assert.equal(
     contributionText(OH.combined!, ['missing_middle', 'fees', 'adu', 'parking', 'tod']),
-    'What each reform adds to it (all five less the other four): Missing middle +6,983, Fees cut in half +6,344, ADUs by right +4,625, No parking minimums +1,700, Transit-oriented density −15.',
+    'What each reform adds to it (all five less the other four): Missing middle +7,001, Fees cut in half +6,344, ADUs by right +4,624, No parking minimums +1,700, Transit-oriented density +2.',
   );
 });
 

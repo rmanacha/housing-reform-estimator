@@ -27,7 +27,7 @@ Baseline, no change: 126,730 (67,889 to 201,805) permits over 2026-2030.
 | 4 | No parking minimums | 641 (0 to 997) | 0.5% | none |
 | 5 | Transit-oriented density | 46 (0 to 526) | 0.0% | none |
 
-If all five passed together (an illustration with overlaps removed, not ranked): 9,032 (382 to 20,320) permits. Register confidence in the evidence behind these ranges: low.
+If all five passed together (an illustration with overlaps removed, not ranked): 9,134 (382 to 20,320) permits. Register confidence in the evidence behind these ranges: low.
 <!-- END generated:ranking-UT -->
 
 **Check first in Utah:** how much middle housing its central metro counties would see. Below 65% of Portland's first-year rate, fees lead.
@@ -45,7 +45,7 @@ Baseline, no change: 24,250 (12,991 to 38,616) permits over 2026-2030.
 | 4 | No parking minimums | 61 (0 to 353) | 0.3% | 43%, so 57% is new |
 | 5 | Transit-oriented density | 3 (0 to 35) | 0.0% | none |
 
-If all five passed together (an illustration with overlaps removed, not ranked): 1,797 (42 to 7,417) permits. Register confidence in the evidence behind these ranges: low.
+If all five passed together (an illustration with overlaps removed, not ranked): 1,799 (42 to 7,417) permits. Register confidence in the evidence behind these ranges: low.
 <!-- END generated:ranking-NH -->
 
 **Check first in New Hampshire:** how much middle housing Hillsborough and Rockingham counties would see. Below 75% of Portland's first-year rate, fees lead.
@@ -63,7 +63,7 @@ Baseline, no change: 282,635 (151,408 to 450,068) permits over 2026-2030.
 | 4 | ADUs | 1,373 (240 to 5,731) | 0.5% | 80%, so 20% is new |
 | 5 | Transit-oriented density | 52 (0 to 588) | 0.0% | none |
 
-If all five passed together (an illustration with overlaps removed, not ranked): 21,276 (240 to 45,678) permits. Register confidence in the evidence behind these ranges: low.
+If all five passed together (an illustration with overlaps removed, not ranked): 21,364 (240 to 45,678) permits. Register confidence in the evidence behind these ranges: low.
 <!-- END generated:ranking-AZ -->
 
 So treat two reforms that sit close together as a tie.
