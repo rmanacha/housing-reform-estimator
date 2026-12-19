@@ -15,7 +15,9 @@ metro charges fees, is not significant. The mid (0.75% per 1%) is Mayer and Some
 response read over five years; the high is Baum-Snow and Han's unit elasticity 0.3, half
 assumed to arrive within five years, over the state's own housing growth since 2020 (2.84% at the
 nation's 5.29%), and at most what the stock route below implies. `builder_response.md` quotes both
-with their pages.
+with their pages. Because growth is the divisor, the high is larger where housing grows slowly: across
+the states it runs from 1.17% per 1% (Utah) to 11.07% (Illinois), and the stock-route cap sets it in
+Hawaii, Illinois, New Jersey and Rhode Island.
 
 **No pass-through on top.** The response applies to the share of the cut builders keep once prices
 fall (68% at the middle), so the fee pass-through (NAHB $1.20 per $1) belongs to the composite route only.

@@ -19,7 +19,9 @@ Code: `src/hre/model/scenarios/parking.py`. Register ids: `builder_response_over
 4. **Response:** the measured builder response, 0 / 0.75% more homes over five years per 1% of price
    (at the high end 0.15 ÷ the state's housing growth since 2020, at most the fee's stock route; 2.84% for the nation), on the 68% of
    the saving builders keep once prices fall (`builder_response.md`), applied to the baseline's permits in
-   buildings of 5 or more homes.
+   buildings of 5 or more homes. Because growth is the divisor, the high is larger where housing grows
+   slowly: 1.17% per 1% in Utah to 11.07% in Illinois, with the stock-route cap setting it in Hawaii,
+   Illinois, New Jersey and Rhode Island (`fees.md`).
 5. **Density factor:** counties outside the central counties of metropolitan areas get 0 / 50% /
    100% of the response (Sohoni and Lee 2025: car-oriented low-density cities changed little).
 
