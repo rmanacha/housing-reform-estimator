@@ -35,3 +35,14 @@ test("the county download ends the baseline rows with the permits Census reports
   assert.ok(Math.abs(sum - NM.baseline.state.mid) < 1e-6 * NM.baseline.state.mid);
   assert.equal(base(UT).length, UT.baseline.county.length);   // no row where Census reports none
 });
+
+test('a county baseline of 0 to 0 says why and that about half such counties later had permits; other rows are unchanged', () => {
+  const NE = JSON.parse(readFileSync(`${DIR}NE.json`, 'utf8')) as Results;
+  const t = countyTable(NE);
+  const col = t.header.indexOf('caveats');
+  const base = t.rows.filter((row) => row[3] === 'baseline');
+  const zero = base.filter((row) => row[5] === 0);
+  assert.equal(zero.length, 6);
+  for (const row of zero) assert.match(row[col] as string, /no permits in the last three years, so its range is 0 to 0; about half/);
+  for (const row of base.filter((r) => r[5] !== 0)) assert.equal(row[col], NE.baseline.band_rule.applied_to_counties);
+});

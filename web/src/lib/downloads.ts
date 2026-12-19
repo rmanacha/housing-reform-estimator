@@ -51,8 +51,9 @@ export function countyTable(r: Results) {
   const header = ['state', 'county_fips', 'county', 'measure', 'low', 'mid', 'high', 'outcome', 'caveats'];
   const st = r.meta.state;
   const rows: Array<Array<string | number | null>> = [];
+  const zeroNote = ' This county had no permits in the last three years, so its range is 0 to 0; about half such counties later had some.';
   for (const c of r.baseline.county) {
-    rows.push([st, c.fips, c.name, 'baseline', c.low, c.mid, c.high, 'permits', r.baseline.band_rule.applied_to_counties]);
+    rows.push([st, c.fips, c.name, 'baseline', c.low, c.mid, c.high, 'permits', r.baseline.band_rule.applied_to_counties + (c.mid === 0 ? zeroNote : '')]);
   }
   const u = r.baseline.unassigned;
   if (u.mid > 0) {
