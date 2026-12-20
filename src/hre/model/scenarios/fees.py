@@ -11,7 +11,7 @@ price change: builders keep |e_d| / (0.3 + |e_d|) of it once the price falls
 not applied on top. The composite per county is kept as the geography check. Low is zero: Mayer and Somerville found no significant impact-fee effect,
 and Burge and Ihlanfeldt note that some fees buy approvals that let building happen.
 
-Diagnostics outside the band: the same formula with a typical actual fee (half of NAHB's
+Diagnostics outside the band: the same formula with a typical actual fee (half of Duncan Associates'
 $13,627); and the stock-elasticity route (stock x 0.3 x 0.5 x cut / price): the high end's
 long-run response (with the same price step) applied to the state's housing stock instead of its five years of permits,
 so it differs from the high end where the state's permits run ahead of or behind its growth in
@@ -91,7 +91,7 @@ def diagnostics(state: StateInputs, params: Params, ctx: dict[str, Any]) -> dict
                          * share).sum())
     return {
         "actual_fee_variant": {"fee_cut": actual_cut, "permits": actual, "outcome": "cost_response_proxy",
-                               "reading": "The same formula with half of a typical actual fee (NAHB's $13,627) "
+                               "reading": "The same formula with half of a typical actual fee (Duncan Associates' 2019 survey, $13,627) "
                                           "instead of half of the challenge's $50,000."},
         "stock_route": {"homes": stock_route, "flow_route_mid": flow, "outcome": "stock_change",
                         "ratio_to_flow": stock_route / flow if flow else None,
@@ -120,7 +120,7 @@ SPEC = Spec(
         "the approvals that let building happen (Burge and Ihlanfeldt)."),
         ("The high end is wide in slow-growing states, because the long-run response to lower costs is spread "
          "over few new homes."),
-        "The challenge assumes $50,000 a home; impact fees averaged $13,627 where they're charged (NAHB, 2019).",
+        "The challenge assumes $50,000 a home; impact fees averaged $13,627 where they're charged (Duncan Associates, 2019).",
         ("About a third of a fee cut reaches buyers as a lower price at the middle setting; the model doesn't "
         "say how builders and landowners split the rest."),
         "Results are statewide; the model does not say which places will build.",

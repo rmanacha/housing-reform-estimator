@@ -460,7 +460,7 @@ The fee scenario, the combined package and the cross-check (lists cut to their f
       "mid": 254.4243,
       "high": 963.4199
      },
-     "reading": "The same formula with half of a typical actual fee (NAHB's $13,627) instead of half of the challenge's $50,000."
+     "reading": "The same formula with half of a typical actual fee (Duncan Associates' 2019 survey, $13,627) instead of half of the challenge's $50,000."
     },
     "stock_route": {
      "outcome": "stock_change",

@@ -32,7 +32,7 @@ fall (68% at the middle), so the fee pass-through (NAHB $1.20 per $1) belongs to
   (`tests/test_scenarios.py::test_fees_reproduce_v2_nh_number`). Ours is higher than 576 because our
   baseline is the 3-year mean of permits (24,250, not its 22,690 address-count pace) and each county
   uses its own price (cheaper counties respond more per dollar).
-- **Actual-fee variant:** half of NAHB's national average fee ($13,627 ÷ 2 = $6,814) gives 174 permits
+- **Actual-fee variant:** half of the national average fee in Duncan Associates' 2019 survey ($13,627 ÷ 2 = $6,814) gives 174 permits
   at mid (0 to 1,001): few places charge $50,000.
 - **Stock route (diagnostic):** housing stock × 0.3 × 0.5 × kept cut ÷ price = 3,577 homes, 5.6 times the
   flow route. It applies a long-run stock elasticity to the whole housing stock rather than to five
