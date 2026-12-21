@@ -14,7 +14,7 @@ The five reforms, as the challenge defines them:
 
 Pick a state and you get a baseline first: the permits it would issue over 2026-2030 if current rules stay in place. New Hampshire's is 24,250, with a range of 12,991 to 38,616. The range is drawn so 80% of past five-year totals fall inside it; redrawn each year with only what was known then, it caught 61%. It comes from history and carries no probability.
 
-Then one bar per reform, ranked, with how many more homes the state could permit under it and one plain line under it. Behind each bar, "How we got this number" opens the reform's own page, where the number comes in three layers. The **benchmark** is what the reform produced where it was tried, scaled to your state (for ADUs, California's rate on New Hampshire's homes: about 1,700 finished homes). The **increment** is how much of that would be new, given what your state's law already allows: 219 permits for New Hampshire. The **total** is the baseline plus the increment. Every number carries its unit and its own low and high.
+Then one bar per reform, ranked, with how many more homes the state could permit under it and one plain line under it. Behind each bar, "How we got this number" opens the reform's own page, where the number comes in three layers. The **benchmark** is what the reform produced where it was tried, scaled to your state (for ADUs, California's rate on New Hampshire's homes: about 2,000 finished homes). The **increment** is how much of that would be new, given what your state's law already allows: 247 permits for New Hampshire. The **total** is the baseline plus the increment. Every number carries its unit and its own low and high.
 
 Current law works like a dimmer switch. New Hampshire's ADU law already has three of the four features of the benchmark reform, so only a quarter of it would be new; the line under the bar says so, and the reform page quotes and links the statute. A state with no law gets the full reform. A state with the same law gets zero.
 
@@ -23,6 +23,8 @@ What the tool can't tell you: which towns will build, what happens to prices or 
 Where to click first: open the site, press **Show me around** (five stops on New Hampshire, about three minutes), then pick your own state at the top of the page.
 
 **Open it:** https://rmanacha.github.io/housing-reform-estimator/ (no account, nothing to install). Or run it yourself with the three commands below.
+
+**Watch the demo:** a 4-minute walkthrough of Ohio, start to finish, with captions: https://www.loom.com/share/67290366001e4733a673c036c8da38e7 (no account needed).
 
 ## A ten-minute tour for reviewers
 

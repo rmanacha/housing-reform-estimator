@@ -2,7 +2,7 @@
 
 This checklist is advisory and is not a guarantee that a submission will be deemed complete. Refer to the [Official Rules](https://housingchallenge.turnout.rocks/rules.html) for all submission requirements.
 
-Status on 2026-12-11. Each ticked box says where it is shown; the [Judge Guide](docs/JUDGE_GUIDE.md) has the same items in more detail, and `make check` re-verifies the automated ones.
+Status on 2026-12-21. Each ticked box says where it is shown; the [Judge Guide](docs/JUDGE_GUIDE.md) has the same items in more detail, and `make check` re-verifies the automated ones.
 
 ## Eligibility gates
 
@@ -17,8 +17,8 @@ See docs/REPO_SETUP_GUIDE.md for turning on the repository security settings.
 ## Deliverables
 
 - [x] Interactive tool (functional) (https://rmanacha.github.io/housing-reform-estimator/; `make run` or `docker compose up` locally)
-- [ ] Slide deck (≤ 30 slides, PDF) (not yet made)
-- [ ] Demo video (5 minutes, viewable without an account) (not yet made)
+- [x] Slide deck (≤ 30 slides, PDF) (25 slides, attached to the release `v1.0.0-submission`)
+- [x] Demo video (5 minutes, viewable without an account) (4:15 with captions, on Loom: https://www.loom.com/share/67290366001e4733a673c036c8da38e7)
 - [x] Model & Assumptions Overview (≤ 25 pages) (`docs/MODEL_AND_ASSUMPTIONS.md`, 23 pages; `docs/evidence/page_counts.json`)
 - [x] Source code (public GitHub repo) (https://github.com/rmanacha/housing-reform-estimator)
 - [x] Software Bill of Materials (SBOM) (`docs/sbom/sbom.spdx.json`, GitHub's export, checked against both lock files)

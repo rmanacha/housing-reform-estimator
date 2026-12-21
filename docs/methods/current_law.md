@@ -81,9 +81,9 @@ Hampshire ADUs, 3 of 4 × 1 = 0.75; Arizona middle housing, 3 of 4 × 0.0523 = 0
 
 **What the equal weights do, worked on New Hampshire's ADUs.** Three of the four features are in
 law; the missing one is no added parking, since towns may require one more space. With equal
-weights that feature is a quarter of the reform, so 25% is new and the published middle is 219
+weights that feature is a quarter of the reform, so 25% is new and the published middle is 247
 permits over 2026-2030. The increment moves in proportion to the share that's new: if the parking
-feature were 10% of the reform, the middle would be 88 (219 × 10 / 25), and if it were none of it,
+feature were 10% of the reform, the middle would be 99 (247 × 10 / 25), and if it were none of it,
 0. Those two figures only illustrate the rule; the tool doesn't publish them. Each reproduces with
 `hre run --state NH --law-dir` on a copy of the law files with New Hampshire's ADU strength set to
 0.90 or 1. The local fact that would settle it: how many New Hampshire towns use their power to

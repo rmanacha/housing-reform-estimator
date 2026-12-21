@@ -90,8 +90,8 @@ Deliverables:
 
 - [x] Interactive tool, working (`make run`, Docker)
 - [x] Interactive tool at its public address: https://rmanacha.github.io/housing-reform-estimator/
-- [ ] Slide deck, 30 slides or fewer, PDF (not yet made)
-- [ ] Demo video, 5 minutes, viewable without an account (not yet made)
+- [x] Slide deck, 30 slides or fewer, PDF (25 slides, attached to the release `v1.0.0-submission`)
+- [x] Demo video, 5 minutes, viewable without an account (4:15 with captions, on Loom: https://www.loom.com/share/67290366001e4733a673c036c8da38e7)
 - [x] Model & Assumptions Overview, 25 pages or fewer (23)
 - [x] Source code in a public repository
 - [x] Policy Scenario Comparison, 4 pages or fewer (4)

@@ -36,19 +36,21 @@ the package with that reform left out under the same rules. Because rule 1 keeps
 and missing middle gives more near stations, adding a reform never lowers the package: every
 contribution is zero or more (`docs/evidence/results_overview.md`).
 
-## Worked example: New Hampshire (results run 2026-12-14)
+## Worked example: New Hampshire (results run 2026-12-20)
 
 | Set | ADU | Missing middle | TOD | Parking | Fees | Sum of parts | Package |
 |---|---|---|---|---|---|---|---|
-| Low | 34.4 | 0 | 0 | 0 | 0 | 34.4 | 34.4 |
-| Mid, alone | 219.1 | 849.4 | 3.0 | 61.3 | 638.7 | 1,771.7 | |
-| Mid, in the package | 218.9 | 847.6 | 3.0 | 61.3 | 638.7 | | **1,769.7** |
-| High, alone | 1,067.0 | 2,050.2 | 34.7 | 352.7 | 3,672.6 | 7,177.2 | |
-| High, in the package | 1,064.7 | 2,046.8 | 34.7 | 352.7 | 3,672.6 | | **7,171.5** |
+| Low | 42.3 | 0 | 0 | 0 | 0 | 42.3 | 42.3 |
+| Mid, alone | 247.0 | 849.4 | 3.0 | 61.3 | 638.7 | 1,799.5 | |
+| Mid, in the package | 246.7 | 849.4 | 2.4 | 61.3 | 638.7 | | **1,798.7** |
+| High, alone | 1,314.0 | 2,050.2 | 34.7 | 352.7 | 3,672.6 | 7,424.2 | |
+| High, in the package | 1,310.6 | 2,046.8 | 34.7 | 352.7 | 3,672.6 | | **7,417.5** |
 
-At mid, rule 1 moves 302 detached homes near New Hampshire's few rail and ferry stops out of the
-missing-middle exposure (849.4 to 847.6 permits), and rule 2 removes about 253 redeveloped
-lots from the 410,440 detached homes that could add an ADU (219.1 to 218.9). The overlap is small
+At mid, missing middle gives more than transit on the lots near New Hampshire's few rail and ferry
+stops, so rule 1 leaves them with missing middle and counts transit only where it gives more (3.0 to
+2.4 permits); rule 2 removes about 306 redeveloped lots from the 410,440 detached homes that could
+add an ADU (247.0 to 246.7). At high, transit gives more there, so rule 1 moves those 302 detached
+homes to transit (missing middle 2,050.2 to 2,046.8). The overlap is small
 in New Hampshire because little housing sits near rail; in a state with large transit-served
 central counties rule 1 moves far more. Rules 3 and 4 change nothing numerically and exist so the
 sum is done in one unit and the cost cut is counted once.
