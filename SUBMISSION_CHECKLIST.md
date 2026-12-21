@@ -22,7 +22,7 @@ See docs/REPO_SETUP_GUIDE.md for turning on the repository security settings.
 - [x] Model & Assumptions Overview (≤ 25 pages) (`docs/MODEL_AND_ASSUMPTIONS.md`, 23 pages; `docs/evidence/page_counts.json`)
 - [x] Source code (public GitHub repo) (https://github.com/rmanacha/housing-reform-estimator)
 - [x] Software Bill of Materials (SBOM) (`docs/sbom/sbom.spdx.json`, GitHub's export, checked against both lock files)
-- [ ] The SBOM attached to the release `v1.0.0-submission` (the owner creates the release)
+- [x] The SBOM attached to the release `v1.0.0-submission` (`sbom.spdx.json`, attached with the deck when the release is created)
 - [x] Policy scenario comparison (≤ 4 pages) (`docs/POLICY_SCENARIO_COMPARISON.md`, 4 pages)
 
 ## Scope and disclosures

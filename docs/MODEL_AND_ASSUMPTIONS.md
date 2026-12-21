@@ -1,53 +1,53 @@
 # Model & Assumptions Overview
 
-Housing Reform Estimator works out how many more homes would get building permits over 2026-2030 if a state passed one of five housing reforms, compared with the laws it has today. It covers all 50 states and DC. This document says what the tool assumes, where each number comes from, and how far to trust it.
+Housing Reform Estimator works out how many more homes would get building permits over 2026-2030 under each of five housing reforms than under a state's current laws. It covers all 50 states and DC. This document says what the tool assumes, where each number comes from, and how far to trust it.
 
-Every table inside a "generated" marker is written by `make docs` from the files the model itself reads (the assumption register, the state law files, the validation ledger and the committed results). A test fails if one of those tables drifts from its source, so the numbers here are the numbers the website shows. Everything else was written by the team.
+`make docs` writes every table inside a "generated" marker from the files the model reads: our table of assumptions (the register), the state law files, the validation ledger and the committed results. A test fails if one of those tables drifts from its source, so the numbers here match the website. We wrote everything else.
 
 # Purpose and Scope
 
 **The question.** If a state passed a benchmark reform, how many more building permits for new homes would it see over the next five years than under current law, and how sure can anyone be?
 
-**Who it's for.** State legislators and their staff, first. Analysts who want to check the work or run it for another state, second. The website explains every term in plain language and links each number to its source; this document and the methods notes in `docs/methods/` are the technical companion.
+**Who it's for.** State legislators and their staff first, then analysts who want to check the work or run it for another state. The website explains every term in plain language and links each number to its source. This document and the methods notes in `docs/methods/` are the technical companion.
 
-**Geography and time.** Every state and DC, built up from counties and reported as statewide totals. Five years, 2026 to 2030, as the challenge sets.
+**Geography and time.** We add up county estimates into statewide totals for each state and DC. The challenge sets the five years, 2026 to 2030.
 
 **The outcome: building permits for new homes.** We count housing units authorized by building permits, as the Census Bureau's Building Permits Survey reports them. We chose permits for three reasons:
 
-1. It's the one annual series that covers every county in every state the same way, and at state level it goes back to 1980, which lets us test the baseline against 35 years of history.
+1. It's the only annual series that covers every county in every state the same way. State totals go back to 1980, so we can test the baseline against 35 years of history.
 2. A state reform changes the permission to build, and a permit is the first place that permission shows up.
-3. Every source the model borrows from converts to permits with a stated factor (Census: about 100 houses, 92 homes of all kinds and 79 apartments are completed for every 100 permitted).
+3. Every source we borrow from converts to permits with a stated factor. For every 100 permitted, the Census counts about 100 houses, 92 homes of all kinds and 79 apartments completed.
 
 **The five reforms (all five are modeled).**
 
 1. Accessory dwelling units (ADUs): one ADU allowed by right on every single-family lot.
-2. Missing middle: two to six homes allowed on lots now limited to one house (the challenge's definition), counted in the mix Portland permitted: 269 of 271 permitted homes in buildings of two to four, 2 in a sixplex.
+2. Missing middle: two to six homes allowed on lots now limited to one house (the challenge's definition). We count them in Portland's mix: 269 of 271 permitted homes were in buildings of two to four, and 2 were in a sixplex.
 3. Transit-oriented density: more homes allowed near rail, streetcar, subway and ferry stops.
 4. Parking: no minimum parking requirement for new homes.
 5. Fees: development and impact fees cut by half, from the challenge's $50,000 a home to $25,000.
 
-**Three layers for every reform.** Each reform comes out as three numbers, and each carries its unit (its outcome label) so that numbers in different units are never added or ranked together.
+**Three layers for every reform.** Each reform produces three numbers, each with its unit (its outcome label), so we never add or rank numbers in different units together.
 
-- The **benchmark** is what the reform produced where it was measured, moved to this state's homes and lots, in the source's own unit (completed ADUs, net permits, homes added to the stock, or cost-response permits).
-- The **increment over current law** is the part of the benchmark that would be new here, given what the state's statutes already allow, phased in by year and converted to permits. This is the number to compare across reforms.
+- The **benchmark** is what the reform produced where it was measured, applied to this state's homes and lots. It stays in the source's unit (completed ADUs, net permits, homes added to the stock, or cost-response permits).
+- The **increment over current law** is the additional permits: the part of the benchmark that would be new here, given what the state's statutes already allow, phased in by year and converted to permits. Compare reforms on this number.
 - The **total** is the baseline plus the increment, low with low, middle with middle and high with high.
 
-**In scope:** statewide permit totals for 2026-2030 under each reform, with low, middle and high assumption sets; what current state law already provides; one assumption at a time and all at once; named what-if cases (25%, 50% or 100% of homes newly affected, starting after 0, 1 or 2 years); the five reforms together as an illustration.
+**In scope:** statewide permit totals for 2026-2030 under each reform with low, middle and high assumption sets, what current state law already provides, one assumption changed at a time and all at once, named what-if cases (25%, 50% or 100% of homes newly affected, starting after 0, 1 or 2 years) and the five reforms together as an illustration.
 
-**Out of scope:** which towns or lots will build; prices, rents, affordability, homelessness and who moves in; local ordinances; years after 2030; any probability attached to a range.
+**Out of scope:** which towns or lots will build, prices, rents, affordability, homelessness, who moves in, local ordinances, years after 2030 and any probability attached to a range.
 
 # Core Assumptions and Their Rationale
 
-These eight assumptions carry the model. Each has a value, a range, a source and the arithmetic in the register (`src/hre/assumptions/parameters.yaml`); the table below lists every entry.
+These eight assumptions carry the model. Our register (`src/hre/assumptions/parameters.yaml`) gives each a value, a range, a source and the arithmetic. The table below lists every entry.
 
-1. **Without a reform, the recent pace continues.** The baseline is each county's 2023-2025 average permits, by structure type, times five. A backtest on every state, for forecasts made from 1999 to 2020, picked the three-year average: it is within three points of the most accurate rule tried, and one odd year moves it a third as much as a one-year rule.
-2. **A reform here produces what it produced where it was measured.** ADU rates come from California cities with similar home values; missing middle from Portland's first year; transit density from Los Angeles, with Chicago's zero as the low end. Parking and fees have no clean "reform passed, homes followed" study, so they go through a measured builder response to cost.
-3. **What state law already allows is subtracted.** If a state's statutes already deliver part of a reform, only the rest counts as new. That share is the current strength, set from the statute itself (next section).
-4. **Uptake takes time.** ADUs reach 25%, 40%, 55%, 70% and 85% of their full rate in years 1 to 5 at the middle. Missing middle and transit density use their source rate from year 1 at the middle (Portland's rate is its first year; the Los Angeles rate already averages six years) and Auckland's slower build-up in the low set.
-5. **Geography decides who is exposed.** Missing middle counts single-family homes in the central counties of metropolitan areas only. Transit density counts homes in block groups whose center lies within half a mile of a rail, streetcar, subway or ferry stop. The parking response is halved outside those central counties at the middle.
-6. **Prices scale borrowed rates, within limits.** For missing middle and transit density, a county with homes worth more than the source city gets a higher rate, by the square root of the value ratio, held between half and one and a half times the source rate.
-7. **Builders respond to cost.** Builders keep about two-thirds of a cost cut once prices fall (0.65 ÷ 0.95, from Baum-Snow and Han's supply elasticity and the demand elasticity); each 1% of the new-home price they keep adds 0% (low), 0.75% (middle) or, at the high end, 0.15 divided by the state's housing growth since 2020 (2.84% for the nation) to five years of building. The low end is a stress case: some fees buy the approvals that let building happen.
-8. **Low, middle and high are named assumption sets.** The sets move only the assumptions that carry each source's evidence range. The other assumptions are swung one at a time in the tornado and all together in the joint cases. No probability is attached to any range.
+1. **Without a reform, the recent pace continues.** The baseline is each county's 2023-2025 average permits, by structure type, times five. We tested forecasts made from 1999 to 2020 in every state and picked the three-year average. It came within three points of the most accurate rule we tried, and one odd year moves it a third as much as a one-year rule.
+2. **A reform here produces what it produced where it was measured.** ADU rates come from California cities with similar home values. Missing middle comes from Portland's first year. Transit density comes from Los Angeles, with Chicago's zero as the low end. No clean study links a parking or fee reform to new homes, so those use a measured builder response to cost.
+3. **What state law already allows is subtracted.** If a state's statutes already deliver part of a reform, only the rest counts as new. That share, set from the statute itself, is the current strength (next section).
+4. **Uptake takes time.** In the middle set, ADUs reach 25%, 40%, 55%, 70% and 85% of their full rate in years 1 to 5. Missing middle and transit density use their source rate from year 1, because Portland's rate is its first year and the Los Angeles rate already averages six years. The low set uses Auckland's slower build-up.
+5. **Geography decides who is exposed.** Missing middle counts single-family homes in the central counties of metropolitan areas only. Transit density counts homes in block groups whose center lies within half a mile of a rail, streetcar, subway or ferry stop. In the middle set, the parking response is halved outside those central counties.
+6. **Prices scale borrowed rates, within limits.** For missing middle and transit density, a county with homes worth more than the source city gets a higher rate. It scales by the square root of the value ratio and stays between half and one and a half times the source rate.
+7. **Builders respond to cost.** Once prices fall, builders keep about two-thirds of a cost cut (0.65 ÷ 0.95, from Baum-Snow and Han's supply elasticity and the demand elasticity). Each 1% of the new-home price they keep adds 0% (low) or 0.75% (middle) to five years of building. At the high end it adds 0.15 divided by the state's housing growth since 2020 (2.84% for the nation). The low end is a stress case, since some fees pay for the approvals that let building happen.
+8. **Low, middle and high are named assumption sets.** The sets move only the assumptions that carry each source's evidence range. We swing the others one at a time in the tornado and all together in the joint cases. We attach no probability to any range.
 
 <!-- BEGIN generated:core-assumptions -->
 | Assumption (used by; grade, confidence) | Low / middle / high | Why this value | Sources |
@@ -116,13 +116,13 @@ These eight assumptions carry the model. Each has a value, a range, a source and
 
 ## What state law already does
 
-A reform's increment depends on how much of it a state already has. We filed each state's statutes in `src/hre/current_law/{ST}.yaml`: the citation, a quote checked against the official page, and a feature-by-feature comparison with the benchmark. The strength is three factors a reader can check against the statute and the Census:
+What a reform adds depends on how much of it a state already has. For each state we filed in `src/hre/current_law/{ST}.yaml` the citation, a quote checked against the official page and a feature-by-feature comparison with the benchmark. The strength multiplies three factors a reader can check against the statute and the Census:
 
     strength = core feature in law (1 or 0) × share of benchmark features in law × share of the reform's homes the law reaches
 
-The core feature is the one that makes the reform real (for ADUs, towns must allow one per lot). A law that only lets towns act scores 0. A feature that takes effect inside 2026-2030 counts for the share of the five years it is in force, and none counts before the core feature takes effect. The reach is the share of the state's detached homes for ADUs; for transit, parking and some middle-housing laws it is weighted county by county by where that reform's homes would be built, and a parking law counts the required spaces it removes. Arizona's ADU law has all four features but exempts towns of 75,000 people or fewer, so it reaches 80% of the state's detached homes and its strength is 0.80.
+The core feature is the one that makes the reform real (for ADUs, towns must allow one per lot). A law that only lets towns act scores 0. A feature that takes effect during 2026-2030 counts for the share of the five years it is in force, and no feature counts before the core feature takes effect. For ADUs the reach is the share of the state's detached homes. For transit, parking and some middle-housing laws we weight it county by county by where that reform's homes would be built, and a parking law counts the required spaces it removes. Arizona's ADU law has all four features but exempts towns of 75,000 people or fewer. It reaches 80% of the state's detached homes, so its strength is 0.80.
 
-All 865 quotes were checked against their pages on December 12, 2026: 809 by a script anyone can rerun (`make law-check`) and 56 by hand on sites that refuse scripts, each with the date and method recorded. How many a script finds on a given day depends on which state sites answer it: a rerun from another machine or on another day can lose pages that refuse it. Every record states its review status: "Team reading" means the quotes were checked against the statute's page and the feature reading is the team's own, which no lawyer has checked; no policy specialist signed any record.
+On December 12, 2026, we checked all 865 quotes against their pages. A script anyone can rerun (`make law-check`) checked 809, and we checked 56 by hand on sites that refuse scripts, recording the date and method for each. The script's count depends on which state sites answer it, so a rerun from another machine or on another day can lose pages. Every record states its review status. "Team reading" means the quotes were checked against the statute's page and the feature reading is our own (see Limitations).
 
 ADUs, every state and DC:
 
@@ -160,7 +160,7 @@ ADUs, every state and DC:
 22 jurisdictions have part of the ADU benchmark in state law; 5 have an ADU statute whose core feature (towns must allow one ADU per lot) is not required, so their strength is 0; 24 have no statewide ADU requirement (strength 0, the whole benchmark counts as new): Alaska, Alabama, Georgia, Illinois, Kentucky, Louisiana, Michigan, Minnesota, Missouri, Mississippi, North Dakota, Nebraska, New Jersey, New Mexico, New York, Ohio, Oklahoma, Pennsylvania, South Carolina, South Dakota, Tennessee, Texas, Wisconsin, Wyoming.
 <!-- END generated:current-law-adu -->
 
-All five reforms in the three showcase states:
+All five reforms in the three example states:
 
 <!-- BEGIN generated:current-law-showcase -->
 **Utah**
@@ -196,7 +196,7 @@ All five reforms in the three showcase states:
 
 # Data Sources and Cleaning Steps
 
-Every input is a public file anyone can download without a key or an account. `hre fetch` downloads each one and records its URL, size, SHA-256 and date in `data/manifests/`, so a reviewer can confirm they hold the same bytes. No raw data is committed. Full provenance, licences and known limits are in [DATA_PROVENANCE.md](DATA_PROVENANCE.md).
+Every input is a public file anyone can download without a key or an account. `hre fetch` downloads each one and records its URL, size, SHA-256 and date in `data/manifests/`, so a reviewer can confirm they have the same file. We commit no raw data. Full provenance, licences and known limits are in [DATA_PROVENANCE.md](DATA_PROVENANCE.md).
 
 | Source | What the model takes from it | Release used |
 |---|---|---|
@@ -213,30 +213,30 @@ Every input is a public file anyone can download without a key or an account. `h
 | State statutes and session laws | the current-law register | each file's access date |
 | National Transit Database | flags rail agencies with no stop on the map | 2024 |
 
-Cleaning, in brief (code in `src/hre/data/` and `src/hre/build/`):
+Cleaning steps (code in `src/hre/data/` and `src/hre/build/`):
 
-- **Permits.** We use the Census series that includes its imputation for places that didn't report. Connecticut switched from eight counties to nine planning regions in 2023, so its 2016-2022 permits are allocated to the regions by their 2023-2025 shares, and the notes say so.
-- **Two traps we found and handled.** The Census Address Count Listing Files sum to about twice each state's housing stock from July 2023 on, and the ratio drifts from 1.89 to 2.11 across states, so the series is excluded everywhere (the check is in `docs/evidence/aclf_ratio_check_all_states.md`). California's ADU reports repeat a project in every year it has activity, so each project counts once per stage (2024 permits: 29,647 after the rule, against HCD's own 30,354).
-- **Transit.** A stop is "major" when its routes include tram, streetcar, light rail, subway, rail or ferry. Distance runs from each block group's center of population to the nearest major stop. Bus rapid transit can't be identified in the national feeds and isn't counted.
-- **Parcels.** In seven Utah counties and in Maricopa and Pinal, Arizona, a county's count of single-family parcels replaces the survey count of detached homes, but only when the two agree within 30%. The adapters ask the county's server for counts and never download a parcel row, an owner name or an address.
+- **Permits.** We use the Census series that includes its imputation for places that didn't report. Connecticut switched from eight counties to nine planning regions in 2023, so we allocate its 2016-2022 permits to the regions by their 2023-2025 shares and say so in the notes.
+- **Two traps we found and handled.** From July 2023 on, the Census Address Count Listing Files add up to about twice each state's housing stock, and the ratio drifts from 1.89 to 2.11 across states. We exclude the series everywhere (the check is in `docs/evidence/aclf_ratio_check_all_states.md`). California's ADU reports repeat a project in every year it has activity, so we count each project once per stage. That gives 29,647 permits for 2024, against HCD's own 30,354.
+- **Transit.** A stop is "major" when its routes include tram, streetcar, light rail, subway, rail or ferry. Distance runs from each block group's center of population to the nearest major stop. The national feeds can't identify bus rapid transit, so we don't count it.
+- **Parcels.** In seven Utah counties and in Maricopa and Pinal, Arizona, a county's count of single-family parcels replaces the survey count of detached homes only when the two agree within 30%. Our code asks the county's server for counts and never downloads a parcel row, an owner name or an address.
 - **Personal data.** None. Every processed file holds county and block-group totals from published tables.
 
 # Methodological Approach
 
 ![How a number is made: public files are fetched, built and run; inside the run, exposure times a source rate gives the benchmark, current law and a phase-in give the increment, and the baseline plus the increment gives the total](figures/logic_flow.svg)
 
-Everything runs ahead of time. `hre run` writes one results file per state; `hre export` collects them into the bundle the website reads (`web/public/results/`). The website is static: it has no server and runs no model. When a user changes an assumption the page recomputes the result from the engine's own exported pieces, and a test checks that arithmetic against the engine to one part in a billion.
+We run the model ahead of time. `hre run` writes one results file per state, and `hre export` collects them into the bundle the website reads (`web/public/results/`). The website is static, with no server and no model. When a user changes an assumption, the page recomputes the result from pieces the engine exported. A test checks that arithmetic against the engine to one part in a billion.
 
 ## The baseline
 
     permits over 2026-2030 = average permits a year in 2023-2025, by county and structure type, × 5
     range                  = that total × 0.5357 (low) to × 1.5924 (high)
 
-0.5357 and 1.5924 are the 10th and 90th percentiles of actual divided by forecast when this exact rule is rerun on every state for every five-year period starting 1990 to 2015. On the periods starting 2016 to 2020, left out of the fit (their years overlap its last ones), 251 of 255 state totals fell inside. The range describes the size of past surprises; in the 2005-2010 bust only 56% of totals fell inside, and the site says so beside every baseline. A second range from the team's earlier prototype (each state's own slowest and fastest five-year stretch of the past 20 years) is shown on the Validation page, never mixed into the headline.
+We reran this exact rule on every state for every five-year period starting 1990 to 2015 and divided actual permits by the forecast. 0.5357 and 1.5924 are the 10th and 90th percentiles of that ratio. We left the periods starting 2016 to 2020 out of the fit, since their years overlap its last ones, and 251 of their 255 state totals fell inside. The range shows how big past surprises were. In the 2005-2010 bust only 56% of totals fell inside, and the site says so beside every baseline. The Validation page shows a second range from our earlier prototype (each state's own slowest and fastest five-year stretch of the past 20 years), kept out of the headline.
 
 ## The five reforms
 
-One formula per reform, as the website shows it:
+Each reform's formula, as the website shows it:
 
 <!-- BEGIN generated:formulas -->
 | Estimate | Unit of the evidence | Formula |
@@ -249,27 +249,27 @@ One formula per reform, as the website shows it:
 | Development and impact fees cut in half | cost-response permits | permits = baseline permits x builder response x (fee cut x share builders keep / new-home price); fee cut = $50,000 x 50% |
 <!-- END generated:formulas -->
 
-New Hampshire, worked through at the middle set (numbers from `web/public/results/NH.json`):
+New Hampshire, worked through with the middle set (numbers from `web/public/results/NH.json`):
 
-- **ADUs.** 410,440 detached homes. Four counties are valued below the point of California's lowest home-value tier and take its rate (0.062% of detached homes add an ADU each year); the other six get a rate between that and the second tier's (0.159%), Rockingham close to the second. Five years gives a benchmark of 1,997 completed ADUs. New Hampshire's law already gives three of the four benchmark features, so 25% is new; with the phase-in that is 275 ADUs. Counties that build slower than the nation keep between half and all of theirs, which leaves 209, or 247 permits at 1.18 permits per completed ADU.
-- **Missing middle.** 190,319 detached homes in the two central metropolitan counties × 80% on single-family-only lots × Portland's 0.1705% a year × 5 = 1,298 net permits (no building-code penalty at the middle, since Portland's rate was measured under the same code). Home values below Portland's scale it to 1,150, and Hillsborough, which builds at 0.54 of the national rate, keeps 54% of its share: 849 permits. No state law covers it.
-- **Transit density.** 6,371 homes within half a mile of a rail or ferry stop × 0.0117% a year × 5 is about 4 homes; home values below Los Angeles's scale that to about 2.4 homes, or 3 permits. New Hampshire has very little housing near rail.
-- **Parking.** 7,260 baseline apartment permits. In Hillsborough the metro's codes require 1.8 spaces a home; 21% of them would go unbuilt at $52,000 each, a saving of 3.7% of a new home's price, of which builders keep 68% once prices fall (2.5%), and 0.75 × 2.5% of 2,205 permits is 42. The state sums to 108, and New Hampshire's 2025 cap of one space a home has already done 43% of it, leaving 61 permits.
-- **Fees.** A $25,000 cut is 4.7% of a new Hillsborough home, and builders keep 68% of it (3.2%); × 0.75 × its 4,810 baseline permits ≈ 117. The state sums to 639 permits. The register keeps a variant with the typical actual fee ($13,627, so a $6,814 cut), which gives 174.
+- **ADUs.** 410,440 detached homes. Four counties have home values below the point of California's lowest tier and take its rate: 0.062% of detached homes add an ADU each year. The other six get a rate between that and the second tier's 0.159%, with Rockingham close to the second. Five years gives a benchmark of 1,997 completed ADUs. New Hampshire's law already has three of the four benchmark features, so 25% is new. With the phase-in, that is 275 ADUs. Counties that build slower than the nation keep between half and all of theirs, which leaves 209 ADUs, or 247 permits at 1.18 per completed ADU.
+- **Missing middle.** 190,319 detached homes in the two central metropolitan counties × 80% on single-family-only lots × Portland's 0.1705% a year × 5 = 1,298 net permits. The middle set has no building-code penalty, since Portland's rate was measured under the same code. Home values below Portland's bring it down to 1,150. Hillsborough builds at 0.54 of the national rate, so it keeps 54% of its share, for 849 permits. No state law covers it.
+- **Transit density.** 6,371 homes within half a mile of a rail or ferry stop × 0.0117% a year × 5 is about 4 homes. Home values below Los Angeles's bring that down to about 2.4 homes, or 3 permits. New Hampshire has very little housing near rail.
+- **Parking.** 7,260 baseline apartment permits. In Hillsborough the metro's codes require 1.8 spaces a home. 21% of them would go unbuilt at $52,000 each, which saves 3.7% of a new home's price. Builders keep 68% of that once prices fall (2.5%), and 0.75 × 2.5% of 2,205 permits is 42. The state adds up to 108. New Hampshire's 2025 cap of one space a home already does 43% of that, leaving 61 permits.
+- **Fees.** A $25,000 cut is 4.7% of a new Hillsborough home, and builders keep 68% of it (3.2%). Then 3.2% × 0.75 × its 4,810 baseline permits ≈ 117. The state adds up to 639 permits. The register keeps a variant with the typical actual fee ($13,627, so a $6,814 cut), which gives 174.
 
 ## Cases and the phase-in
 
-The headline case takes the newly affected share from current law (1 minus the strength), the reform's phase-in and no delay. Users can pick 25%, 50% or 100% newly affected, starting after 0, 1 or 2 years, or a reform that starts after 2030 (zero). Each case keeps its outcome label and its assumptions as plain sentences.
+The headline case uses the newly affected share from current law (1 minus the strength), the reform's phase-in and no delay. Users can pick 25%, 50% or 100% newly affected, starting after 0, 1 or 2 years, or a reform that starts after 2030 (zero). Each case keeps its outcome label and states its assumptions in plain sentences.
 
 ## The five reforms together
 
-Legislators ask what happens if a bill does all of it. No study has measured these five together, so the package is labeled an illustration and follows four rules: lots near rail count under transit density or missing middle, whichever gives more; lots redeveloped as middle housing can't also add an ADU; parking and fee savings are one cost cut with one builder response; totals are added only in permits. The code checks that the package is never larger than the sum of its parts.
+Legislators ask what happens if a bill does all five. No study has measured them together, so we label the package an illustration. It follows four rules. Lots near rail count under transit density or missing middle, whichever gives more. Lots redeveloped as middle housing can't also add an ADU. Parking and fee savings are one cost cut with one builder response. Totals are added only in permits. The code checks that the package is never larger than the sum of its parts.
 
 ## How the method is checked
 
-**Tests.** More than 300 automated Python tests and 50 website tests run on every push (`make test`, `make test-web`). They recompute hand-worked examples (New Hampshire's fee formula, before the share builders keep, reproduces the 842 in the team's earlier prototype from the same inputs), check every register entry for a source and locator, recompute every current-law strength from its features, and fail if the committed bundle is older than the code that makes it.
+**Tests.** More than 300 automated Python tests and 50 website tests run on every push (`make test`, `make test-web`). They recompute hand-worked examples. New Hampshire's fee formula, before the share builders keep, reproduces the 842 in our earlier prototype from the same inputs. They also check every register entry for a source and locator and recompute every current-law strength from its features. They fail if the committed bundle is older than the code that makes it.
 
-**The validation ledger.** Every check of the model is recorded with its evidence class, the prediction, the outcome and what it does and does not show. Calibration sources are labeled as calibration, because a number can't also test the place it came from. Hits and misses stay in the ledger. No tier rate was changed after a check; after Seattle's miss its plateau became the high case's overlay, so Seattle counts as calibration. That overlay was later removed because it never raised a high; Seattle's first years still set the ADU ramp's high.
+**The validation ledger.** We record every check with its evidence class, the prediction, the outcome and what it does and does not show. We label calibration sources as calibration, because a number can't also test the place it came from. Hits and misses stay in the ledger. We changed no tier rate after a check. After Seattle's miss, its plateau became an overlay on the high case, so Seattle counts as calibration. We later removed that overlay because it never raised a high. Seattle's first years still set the high end of the ADU ramp.
 
 <!-- BEGIN generated:validation-ledger -->
 | Check | Evidence class | Place and years | Outcome | Model low / mid / high | Actual | Result |
@@ -291,31 +291,31 @@ Legislators ask what happens if a bill does all of it. No study has measured the
 Totals: 1 hit, 5 miss, 1 pending, 6 not a test.
 <!-- END generated:validation-ledger -->
 
-**Frozen checks.** For a frozen check, the place, years, outcome rule and the model's range are written to `validation/<check>/protocol.json`, its SHA-256 is committed and pushed, and only then is the outcome fetched. Austin's ADU permits were frozen this way (a miss: 117 a year against a range of 139 to 1,217). Every state's 2026 permits were frozen on 2026-11-03 (US Eastern time; 2026-11-04 in UTC), before any 2026 total existed; the Census publishes them in 2027. Austin's push and fetch fell inside one minute, so its order rests on the team's own record of that minute. The rule now is to wait for CI to finish on the commit that holds the hash, and to record that run in the result file, before fetching.
+**Frozen checks.** For a frozen check, we write the place, years, outcome rule and the model's range to `validation/<check>/protocol.json`, commit and push its SHA-256, and only then fetch the outcome. We froze Austin's ADU permits this way, and it missed: 117 a year against a range of 139 to 1,217. We froze every state's 2026 permits on 2026-11-03 (US Eastern time; 2026-11-04 in UTC), before any 2026 total existed. The Census publishes them in 2027. Austin's push and fetch fell within one minute, so their order rests on our own record of that minute. We now always wait for CI to finish on the commit that holds the hash and record that run in the result file before fetching.
 
 # Limitations and Known Edge Cases
 
-- **Permits aren't homes.** About 79 of every 100 permitted apartments and nearly every permitted house are finished. The Census permit survey also misses homes built where no permit is needed and the garage and basement conversions California's ADU counts include, so the ADU increment and the all-five total count some homes the baseline doesn't. In a 2021 survey of California ADU owners, 53% of ADUs were new detached buildings; if only those counted, the national ADU middle would be about 73,600 instead of 138,914, but one state's survey can't set the national share.
+- **Permits aren't homes.** About 79 of every 100 permitted apartments get finished, and nearly every permitted house does. The Census permit survey also misses homes built where no permit is needed and the garage and basement conversions California's ADU counts include. So the ADU increment and the all-five total count some homes the baseline doesn't. In a 2021 survey of California ADU owners, 53% of ADUs were new detached buildings. If only those counted, the national ADU middle would be about 73,600 instead of 138,914, but one state's survey can't set the national share.
 - **Five years is short.** Portland's middle housing kept growing after year one, and Auckland's upzoning built up over five years. Anything a reform produces after 2030 is outside the estimate.
-- **Two to six homes, as Portland built them.** The rate counts Portland's first year: 269 of the 271 permitted homes were in buildings of two to four and 2 in a sixplex (Year-One Report, PDF p. 29), and homes per permit follow that mix. The same rate, one city with a strong program in a hot market, sits at the optimistic end. It counts homes net of the 46 houses they replaced (225 of 271), while the baseline and the other reforms count permits, so as a permit count the middle runs about a sixth low.
-- **The market can turn.** The baseline range is drawn so 80% of past five-year totals fall inside it; redrawn each year with only what was known then, it caught 61%, and under 5% of those forecast in 2005-2008. In the median period the three-year rule ran about 10% below what was built (origins 1999-2020), and the middle is not adjusted for it. A state law passed in 2024 or 2025 counts as current law, so the increment leaves it out, but its homes may not have reached 2023-2025 permits yet; where that's true, the baseline may run low.
-- **Local practice decides a lot.** The tool reads state law only. Towns can comply on paper and still slow building through fees, permitting speed, discretionary review or opposition; local ordinances that go further than state law aren't counted either. The one national survey of local zoning (NZLUD, 2019) can't fill the gap: its multifamily measure counts zoning districts rather than land, and its ADU flag counts towns that allow ADUs anywhere by any process, so the single-family-only share stays a national 80%.
+- **Two to six homes, as Portland built them.** The rate counts Portland's first year. Of the 271 permitted homes, 269 were in buildings of two to four and 2 in a sixplex (Year-One Report, PDF p. 29), and homes per permit follow that mix. The rate comes from one city with a strong program in a hot market, so it sits at the optimistic end. It counts homes net of the 46 houses they replaced (225 of 271). The baseline and the other reforms count permits, so as a permit count the middle runs about a sixth low.
+- **The market can turn.** We drew the baseline range so 80% of past five-year totals fall inside it. Redrawn each year with only what was known then, it caught 61%, and under 5% of those forecast in 2005-2008. In the median period the three-year rule ran about 10% below what was built (forecasts made 1999-2020), and we don't adjust the middle for it. A state law passed in 2024 or 2025 counts as current law, so the increment leaves it out. Its homes may not have reached 2023-2025 permits yet, and where that's true, the baseline may run low.
+- **Local practice decides a lot.** The tool reads state law only. Towns can comply on paper and still slow building through fees, permitting speed, discretionary review or opposition. Local ordinances that go further than state law aren't counted either. The one national survey of local zoning (NZLUD, 2019) can't fill the gap. Its multifamily measure counts zoning districts, whatever their size, and its ADU flag counts towns that allow ADUs anywhere by any process. So the single-family-only share stays at a national 80%.
 - **Which parcels.** Results are statewide totals built from county figures. The tool doesn't say which towns or lots would build, or whether a given lot is buildable.
-- **Prices, rents, affordability and homelessness are out of scope.** The fee scenario treats a fee as a cost a builder passes on; nothing estimates what renters or buyers pay or who moves in.
-- **Transit density rests on thin evidence.** In Los Angeles applications rose sharply but new supply barely did; in Chicago permits didn't rise at all. Bus rapid transit and frequent buses aren't counted, because the national stop map can't identify them, so states that rely on buses read low. The map codes the Memphis, El Paso and Milwaukee streetcars as bus, so they don't count either. An Amtrak station counts only where the map has it as a rail stop, which is why the Downeaster counts in New Hampshire (through its operator's feed) and an Amtrak-only station elsewhere doesn't. The estimate has no intensity lever: it doesn't change with a bill's height or floor-area limits, because no study measures how the size of an upzoning changes building.
+- **Prices, rents, affordability and homelessness are out of scope.** The fee scenario treats a fee as a cost a builder passes on. The tool doesn't estimate what renters or buyers pay or who moves in.
+- **Transit density rests on thin evidence.** In Los Angeles, applications rose sharply but new supply barely moved. In Chicago, permits didn't rise at all. The national stop map can't identify bus rapid transit or frequent buses, so we don't count them, and states that rely on buses read low. The map codes the Memphis, El Paso and Milwaukee streetcars as bus, so they don't count either. An Amtrak station counts only where the map lists it as a rail stop. That's why the Downeaster counts in New Hampshire (through its operator's feed) and an Amtrak-only station elsewhere doesn't. The estimate doesn't change with a bill's height or floor-area limits, because no study measures how the size of an upzoning changes building.
 - **Several reforms at once.** The package removes the overlaps we can name. Nobody has measured how five reforms interact.
-- **Crowd-out is a judgment.** In a county that builds slower than the nation, the ADU and missing-middle middles keep between half and all of the increment, by the county's permits per existing home (Wayne County, Michigan, keeps half; Franklin County, Ohio, all of it). No study measures crowd-out, so the low set scales fully and the high set not at all. The package is the five increments less the overlapping lots; it reaches 16% of the baseline at most (Rhode Island).
-- **Parking and fees work only through cost.** Parking enters as a cost saving on apartment permits; it misses small infill lots where a minimum makes a project impossible, because no study measures how many such projects minimums block. Fees and parking both divide by a single-family price, even for apartments: the Census publishes no sale price for new apartments, only the construction cost permits declare.
-- **Borrowed evidence.** ADU rates come from California, whose law is the benchmark, so California's own ADU increment is zero by design. The curve gives tier 1's rate to every county valued below $352,324, but the cheapest California city behind it is valued at $155,500, so below that the rate has no evidence. The two ADU checks missed in opposite directions (Seattle built 2.4 times the middle; Austin permitted about a third of it): one city's uptake can sit far outside the range, which is why the policy number is the statewide increment over current law. The market adjustment scales the missing-middle and transit rates by the square root of a county's value against the source city's and stops at half, so a county below a quarter of that value ($145,000 for Portland, $230,000 for Los Angeles) gets no further cut.
-- **Edge cases we know about.** Connecticut's 2016-2022 county permits are an allocation. States with no rail stop get a transit increment of zero. A county with no median home value uses the middle ADU tier's rate and says so. Increments of a few dozen permits are within the noise of the inputs. The Census housing-unit cross-check differs most in New Jersey, whose baseline is 2.4 times its 2020-2025 net change because the estimates net out demolitions and conversions while it permitted about 206,000 homes, and in DC, whose baseline is half of it because permits fell from about 7,000 a year in 2020-2022 to about 2,100 in 2023-2025. Connecticut's ADU coverage uses the only list of opted-out towns that exists (an advocacy group's 2023 survey), and Virginia's is an upper bound. Mayer and Somerville is quoted from its open working paper; Baum-Snow and Han from the journal's abstract, because its open draft could not be reached. Pennsylvania's ADU bills did not become law: on the legislature's site on 2026-12-11, H.B. 2186 was still in a Senate committee and S.B. 1346 had been laid on the table when the 2025-2026 session ended, so Pennsylvania stays at strength 0.
-- **The law reading is the team's.** Every current-law record states its review status: the quotes were checked against the statute's page, by script or by hand, and the feature reading is the team's own, which no lawyer has checked. No policy specialist signed any record, so treat each strength as the team's reading of the statute, open to correction, and the equal weight of the features as an assumption.
-- **What an outside economist would test next.** None of these is done here, and each needs data or a study the tool doesn't have: a fee-specific builder response from places that changed their fees against similar places that didn't; a Portland comparison group, lot by lot across the rule's boundary; a national count of lots zoned for one home; bus service and walking routes for transit; permits followed through to completion; tests of future reforms written down before the results; and rents, who gains and displacement. Local data would settle new-home prices from local sales, surface against garage parking costs and whether minimums bind, ordinances the law search missed, Portland's other rule changes at the same time, the Los Angeles incentives behind the transit rate, and the infrastructure fee revenue pays for. The ADU curve could be refitted by region or year with whole states held out (only California has the data), and Maine's first year as the ADU low end could be revisited.
+- **Crowd-out is a judgment.** In a county that builds slower than the nation, the middle ADU and missing-middle estimates keep between half and all of the increment, scaled by the county's permits per existing home. Wayne County, Michigan, keeps half, and Franklin County, Ohio, all of it. No study measures crowd-out, so the low set scales fully and the high set not at all. The package is the five increments minus the overlapping lots, and it reaches 16% of the baseline at most (Rhode Island).
+- **Parking and fees work only through cost.** Parking enters as a cost saving on apartment permits. It misses small infill lots where a minimum makes a project impossible, because no study measures how many such projects minimums block. Fees and parking both divide by a single-family price, even for apartments, because the Census publishes no sale price for new apartments. It publishes only the construction cost declared on permits.
+- **Borrowed evidence.** ADU rates come from California, whose law is the benchmark, so California's own ADU increment is zero by design. The curve gives tier 1's rate to every county valued below $352,324. The cheapest California city behind that rate is valued at $155,500, so below that the rate has no evidence. The two ADU checks missed in opposite directions. Seattle built 2.4 times the middle, and Austin permitted about a third of it. One city's uptake can sit far outside the range, which is why the policy number is the statewide increment over current law. The market adjustment scales the missing-middle and transit rates by the square root of a county's value against the source city's and stops at half. A county below a quarter of that value ($145,000 for Portland, $230,000 for Los Angeles) gets no further cut.
+- **Edge cases we know about.** Connecticut's 2016-2022 county permits are an allocation. States with no rail stop get a transit increment of zero. A county with no median home value uses the middle ADU tier's rate and says so. Increments of a few dozen permits are within the noise of the inputs. The Census housing-unit cross-check differs most in New Jersey, whose baseline is 2.4 times its 2020-2025 net change because the estimates net out demolitions and conversions while it permitted about 206,000 homes. In DC the baseline is half of it, because permits fell from about 7,000 a year in 2020-2022 to about 2,100 in 2023-2025. Connecticut's ADU coverage uses the only list of opted-out towns that exists (an advocacy group's 2023 survey), and Virginia's is an upper bound. We quote Mayer and Somerville from its open working paper, and Baum-Snow and Han from the journal's abstract, because we couldn't reach its open draft. Pennsylvania's ADU bills did not become law. On the legislature's site on 2026-12-11, H.B. 2186 was still in a Senate committee, and S.B. 1346 had been laid on the table when the 2025-2026 session ended. Pennsylvania stays at strength 0.
+- **The law reading is the team's.** Every current-law record states its review status. We checked the quotes against the statute's page, by script or by hand, and the feature reading is our own. No lawyer has checked it and no policy specialist signed any record, so treat each strength as our reading of the statute, open to correction, and the equal weight of the features as an assumption.
+- **What an outside economist would test next.** We haven't done any of these, and each needs data or a study the tool doesn't have: a fee-specific builder response from places that changed their fees against similar places that didn't, a Portland comparison group lot by lot across the rule's boundary, a national count of lots zoned for one home, bus service and walking routes for transit, permits followed through to completion, tests of future reforms written down before the results, and rents, who gains and displacement. Local data would settle new-home prices from local sales, surface versus garage parking costs and whether minimums bind, ordinances our law search missed, Portland's other rule changes at the same time, the Los Angeles incentives behind the transit rate, and the infrastructure that fee revenue pays for. The ADU curve could be refitted by region or year with whole states held out (only California has the data), and Maine's first year as the ADU low end could be revisited.
 
 # Sensitivity Notes
 
-Three views nest. The **tornado** moves one assumption from its low to its high value with everything else at the middle; the longest bar is the assumption that matters most. The **low and high sets** move the assumptions that carry each source's evidence range. The **joint cases** put every assumption at its worst or best end at once; they are always at least as wide as the sets, and they are an extreme that nobody expects to happen.
+The three views nest. The **tornado** moves one assumption from its low to its high value with everything else at the middle. The longest bar is the assumption that matters most. The **low and high sets** move the assumptions that carry each source's evidence range. The **joint cases** put every assumption at its worst or best end at once. They are always at least as wide as the sets, and nobody expects that extreme to happen.
 
-The table gives, for each reform in the three showcase states, the middle increment with its set range, the two largest single swings and the joint cases (all in permits):
+For each reform in the three example states, the table gives the middle increment with its set range, the two largest single swings and the joint cases (all in permits):
 
 <!-- BEGIN generated:sensitivity -->
 | State | Reform | More permits than current law: middle (low to high set) | Largest single swing | Second largest | Every assumption at its worst to its best end |
@@ -337,24 +337,24 @@ The table gives, for each reform in the three showcase states, the middle increm
 | Arizona | Fees cut in half | 7,492 (0 to 16,499) | Builder response to lower costs: 0.00% per 1% to 1.65% per 1% gives 0 to 16,499 | New home price compared with the median home value: 1.00 to 1.57 gives 9,399 to 5,970 | 0 to 23,272 |
 <!-- END generated:sensitivity -->
 
-What it says:
+What it shows:
 
-- **The builder response decides parking and fees.** At the low end (no response, the null result Mayer and Somerville report for impact fees) both are zero; at the high end they are almost four times the middle. It is the one number in the tool most worth arguing about.
-- **Each borrowed rate decides its reform.** Missing middle swings from zero (a stress case) to Portland's gross ceiling; ADUs swing with the California tier rate where most of a state's homes sit; transit density with the Los Angeles rate.
+- **The builder response decides parking and fees.** At the low end (no response, the null result Mayer and Somerville report for impact fees), both are zero. At the high end they are almost four times the middle. It's the number in the tool most worth arguing about.
+- **Each borrowed rate decides its reform.** Missing middle swings from zero (a stress case) to Portland's gross ceiling. ADUs swing with the California tier rate that covers most of a state's homes, and transit density with the Los Angeles rate.
 - **Phase-in comes second.** A slow start like Auckland's cuts the missing-middle increment by about half and the ADU increment by 40% in all three states. It is the second-largest swing for missing middle and among the three largest for ADUs.
 - **The ranking can flip.** The Policy Scenario Comparison names every single assumption that reorders the reforms in Utah, New Hampshire and Arizona.
 
-Any other value can be run exactly: `uv run hre run --state NH --set builder_response_override=1.2` (or `--level id=high`) writes a results file with the value recorded.
+You can run any other value exactly. `uv run hre run --state NH --set builder_response_override=1.2` (or `--level id=high`) writes a results file that records the value.
 
 # Intended Users and Appropriate Use Cases
 
-**Who should use it.** Legislators, legislative staff and agency analysts comparing state reforms; advocates and researchers who want a checkable starting point; anyone replicating the method for a state or a reform we haven't filed.
+**Who should use it.** Legislators, legislative staff and agency analysts comparing state reforms, advocates and researchers who want a starting point they can check, and anyone replicating the method for a state or a reform we haven't filed.
 
 **Good uses.**
 
 - Comparing the five reforms in one state, in one unit, against current law.
 - Seeing how much of a reform a state's statutes already deliver, and which features are missing.
-- Asking "what would have to be true" for a reform to matter: changing an assumption and watching the result move.
+- Asking what would have to be true for a reform to matter, by changing an assumption and watching the result move.
 - Checking a claim about a reform against a sourced, reproducible estimate with its range.
 
 **Uses it isn't built for.**
@@ -363,5 +363,5 @@ Any other value can be run exactly: `uv run hre run --state NH --set builder_res
 - Budgeting: the ranges carry no probabilities and the baseline can miss in a downturn.
 - Judging affordability, rents, displacement or homelessness.
 - Choosing between two reforms that differ by a few dozen permits.
-- Legal advice: the current-law register summarizes statutes for modeling and is not a legal opinion; local law isn't in it.
+- Legal advice: the current-law register summarizes statutes for modeling and is not a legal opinion. It leaves out local law.
 - Anything after 2030.
